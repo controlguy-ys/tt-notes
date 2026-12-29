@@ -1,8 +1,22 @@
+**English (Default)** | [한국어](./i18n/ko/README.md) | [日本語](./i18n/ja/README.md) | [中文](./i18n/zh/README.md)
+
 # `tt-notes` — Tenstorrent QuietBox Blackhole (QB2) Benchmarks, Setup & Model Hub
 
 Real-silicon benchmarks, bare-metal & TTNN optimization notes, and verified JSON receipts for **Tenstorrent QuietBox Blackhole (QB2 — 2× P300c, 4 Blackhole dies, 480 Tensix cores, 128 GB GDDR6)**.
 
 This repository is organized by **model route (`models/<model>/`)** so every new Tenstorrent / QB2 model drops in cleanly with its own hub `README.md`, Hugging Face links, logs, reports, and raw silicon receipts.
+
+---
+
+## Mathematical & Bare-Metal Engineering Guide
+
+- **[Mathematical Foundations & Bare-Metal Engineering Guide (English — Default)](./docs/math_and_engineering_guide.md)** · [한국어](./i18n/ko/math_and_engineering_guide.md) · [日本語](./i18n/ja/math_and_engineering_guide.md) · [中文](./i18n/zh/math_and_engineering_guide.md)
+  - Blackhole Roofline physics & `TP=4` vs `DP=4` parallelism proofs
+  - Hardware-native `BFP2_b`/`BFP4_b`/`BFP8_b`, non-uniform GSQ-RCO quantization, and Zero Double-Quantization
+  - Zero-PCIe single-doorbell execution & 8-link Ethernet Ring `BFP8_b` All-Reduce
+  - Exact lossless Speculative Decoding proof, Tree-DFlash-2 & Prompt Lookup (PLD)
+  - 1M-context attention & breaking the $O(T^2)$ indexer wall (`tt-lab` Min-Heap/`strip_max` + `bh-gsq-tp4` M9→M12)
+  - Hierarchical Prefix KV cache, preemptive `SmartScheduler`, 0-VRAM CPU Vision, DiT mixed-precision & silicon safety invariants
 
 ---
 
