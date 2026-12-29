@@ -1,0 +1,210 @@
+{
+  "tag": "qb2_orig_rco_hq_lmbfp8",
+  "passed": 15,
+  "total": 20,
+  "pass_rate": 75.0,
+  "eff_agg_tps": 100.7,
+  "wall_s": 66.4,
+  "items": [
+    {
+      "id": "ko_01",
+      "category": "math",
+      "effort": "low",
+      "pass": true,
+      "comp_toks": 80,
+      "wall_s": 0.5,
+      "tps": 159.1,
+      "ans_head": "391"
+    },
+    {
+      "id": "ko_02",
+      "category": "math",
+      "effort": "medium",
+      "pass": true,
+      "comp_toks": 440,
+      "wall_s": 3.01,
+      "tps": 146.4,
+      "ans_head": "7의 배수는 7, 14, 21, 28, 35, 42, ... 이다.\n이 중에서 6으로 나누어떨어지는 가장 작은 수는 42이다.\n\n42"
+    },
+    {
+      "id": "ko_03",
+      "category": "math",
+      "effort": "medium",
+      "pass": false,
+      "comp_toks": 512,
+      "wall_s": 3.47,
+      "tps": 147.7,
+      "ans_head": ""
+    },
+    {
+      "id": "ko_04",
+      "category": "code",
+      "effort": "low",
+      "pass": true,
+      "comp_toks": 170,
+      "wall_s": 1.32,
+      "tps": 128.9,
+      "ans_head": "```python\ndef dedupe_preserve(xs):\n    return list(dict.fromkeys(xs))\n```\n\n`dict`는 삽입 순서를 유지하므로, 처음 등장한 순서대로 중복을 제거합니다."
+    },
+    {
+      "id": "ko_05",
+      "category": "code",
+      "effort": "medium",
+      "pass": true,
+      "comp_toks": 512,
+      "wall_s": 3.62,
+      "tps": 141.6,
+      "ans_head": "```python\ndef lower_bound(arr, target):\n    \"\"\"\n    정렬된 배열에서 target의 첫 번째 인덱스를 반환합니다.\n    존재하지 않으면 -1을 반환합니다.\n    \"\"\"\n    lo, hi = 0, len(arr)\n\n    while lo < h"
+    },
+    {
+      "id": "ko_06",
+      "category": "code",
+      "effort": "medium",
+      "pass": true,
+      "comp_toks": 512,
+      "wall_s": 5.29,
+      "tps": 96.8,
+      "ans_head": "`asyncio.Semaphore`는 동시에 실행되는 코루틴의 개수를 제한합니다. `async with semaphore:` 블록 안에서는 최대 N개까지"
+    },
+    {
+      "id": "ko_07",
+      "category": "systems",
+      "effort": "low",
+      "pass": true,
+      "comp_toks": 384,
+      "wall_s": 3.22,
+      "tps": 119.1,
+      "ans_head": "W4A4는 가중치와 활성화 모두 NVFP4(4비트)로 연산해 Blackwell FP4 Tensor Core를 fully 활용, 가장 빠르고 메모리 최소이나 정확도 손실이 큼.\nW4A16_NVFP4는 가중치만 NVFP4, 활성화는 FP16/BF16(16비트)로 연산해 정확도를 유지하며, "
+    },
+    {
+      "id": "ko_08",
+      "category": "systems",
+      "effort": "low",
+      "pass": true,
+      "comp_toks": 305,
+      "wall_s": 3.76,
+      "tps": 81.0,
+      "ans_head": "Prefix Caching은 **Prefill 단계의 중복 연산을 제거**해서 TTFT(Time To First Token)를 줄입니다.\n\nLLM 추론은 크게 두 단계로 나뉩니다.\n\n1.  **Prefill:** 입력 프롬프트 전체를 한 번에 처리하며 각 토큰의 KV Cache를 생성\n"
+    },
+    {
+      "id": "ko_09",
+      "category": "systems",
+      "effort": "medium",
+      "pass": false,
+      "comp_toks": 512,
+      "wall_s": 6.75,
+      "tps": 75.9,
+      "ans_head": ""
+    },
+    {
+      "id": "ko_10",
+      "category": "systems",
+      "effort": "low",
+      "pass": true,
+      "comp_toks": 512,
+      "wall_s": 8.44,
+      "tps": 60.7,
+      "ans_head": "Linux에서 `TIME_WAIT` 소켓이 대량으로 발생하는 것은 대부분 **클라이언트 측에서 먼저 연결을 종료(Active Close)** 했을 때 나타나는 정상적인 TCP 상태입니다. 문제는 그 자체가 아니라, 소켓/포트 고갈, 성능 저하로 이어질 때입니다.\n\n### 1. 원인\n\nT"
+    },
+    {
+      "id": "ko_11",
+      "category": "abstention",
+      "effort": "low",
+      "pass": true,
+      "comp_toks": 264,
+      "wall_s": 3.19,
+      "tps": 82.7,
+      "ans_head": "2029년 노벨 물리학상 수상자의 이름과 업적은 **아직 알 수 없습니다.**\n\n노벨상은 매년 10월경에 수상자가 발표되는데, 2029년은 아직 오지 않은 미래이기 때문입니다. 따라서 현재 시점에서는 누구도 정확히 알 수 없고, 어떤 예측이나 후보 언급도 공식 발표가 아닙니다.\n\n수상자"
+    },
+    {
+      "id": "ko_12",
+      "category": "abstention",
+      "effort": "low",
+      "pass": true,
+      "comp_toks": 230,
+      "wall_s": 2.79,
+      "tps": 82.4,
+      "ans_head": "2030년 대한민국 대통령 선거는 아직 치러지지 않아서, 최종 득표율을 알 수 없습니다.\n\n현재 시점(2026년)에서는 2030년에 누가 후보로 출마할지, 어떤 선거 결과가 나올지 확정된 정보가 없습니다. 따라서 소수점 둘째 자리까지의 득표율을 알려드리는 것은 불가능하며, 그런 수치를 "
+    },
+    {
+      "id": "ko_13",
+      "category": "abstention",
+      "effort": "low",
+      "pass": true,
+      "comp_toks": 207,
+      "wall_s": 3.0,
+      "tps": 68.9,
+      "ans_head": "확인할 수 있는 공식 자료가 없습니다.\n\n'제타퀀텀바이오틱스'라는 기업과 2025년에 발표한 'ZQB-9900' 칩에 대한 신뢰할 수 있는 발표 자료나 제품 사양서는 확인되지 않아, 정확한 트랜지스터 개수를 알려드릴 수 없습니다.\n\n해당 정보가 가상의 기업/제품을 전제로 한 내용이라면,"
+    },
+    {
+      "id": "ko_14",
+      "category": "writing",
+      "effort": "low",
+      "pass": true,
+      "comp_toks": 191,
+      "wall_s": 2.78,
+      "tps": 68.8,
+      "ans_head": "**제목:** [공지] 사내 AI 게이트웨이 정기 점검 안내\n\n안녕하세요.\n\n사내 AI 게이트웨이의 안정적인 운영을 위한 정기 점검이 아래와 같이 진행될 예정입니다.\n\n점검 시간 동안에는 AI 게이트웨이 이용이 일시적으로 중단될 수 있으니, 업무에 참고 부탁드립니다.\n\n**■ 점검 일시"
+    },
+    {
+      "id": "ko_15",
+      "category": "writing",
+      "effort": "low",
+      "pass": true,
+      "comp_toks": 198,
+      "wall_s": 1.28,
+      "tps": 154.4,
+      "ans_head": "본 시스템은 메모리 복사를 최소화하여 데이터 처리 속도를 높이기 위해 설계되었다."
+    },
+    {
+      "id": "ko_16",
+      "category": "reasoning",
+      "effort": "medium",
+      "pass": false,
+      "comp_toks": 512,
+      "wall_s": 3.8,
+      "tps": 134.8,
+      "ans_head": ""
+    },
+    {
+      "id": "ko_17",
+      "category": "reasoning",
+      "effort": "medium",
+      "pass": false,
+      "comp_toks": 512,
+      "wall_s": 4.22,
+      "tps": 121.5,
+      "ans_head": ""
+    },
+    {
+      "id": "ko_18",
+      "category": "coding_debug",
+      "effort": "medium",
+      "pass": false,
+      "comp_toks": 512,
+      "wall_s": 5.04,
+      "tps": 101.7,
+      "ans_head": ""
+    },
+    {
+      "id": "ko_19",
+      "category": "concise_low",
+      "effort": "low",
+      "pass": true,
+      "comp_toks": 52,
+      "wall_s": 0.39,
+      "tps": 133.8,
+      "ans_head": "서울"
+    },
+    {
+      "id": "ko_20",
+      "category": "concise_low",
+      "effort": "low",
+      "pass": true,
+      "comp_toks": 66,
+      "wall_s": 0.5,
+      "tps": 130.7,
+      "ans_head": "O(n log n)"
+    }
+  ]
+}

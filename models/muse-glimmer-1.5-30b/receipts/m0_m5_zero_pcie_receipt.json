@@ -1,0 +1,66 @@
+{
+  "campaign": "Muse-Glimmer-1.5-30B QB2 Zero-PCIe On-Chip Engine + M5 Production OpenAI Server",
+  "traceability": {
+    "request_id": "4c8b2e51-9f37-4a62-b109-7e5d3a8c6f14",
+    "work_id": "a8f3d612-7c49-4b85-8e21-4d9c6a1f3b72",
+    "run_id": "e7a3c915-4d28-4b60-9f42-1c8e5a7b3d60"
+  },
+  "static_safety_gates": {
+    "brisc_elf_text_bytes": 113968,
+    "brisc_elf_limit_bytes": 161792,
+    "forbidden_fp_insn_check": "PASS (0 hits)",
+    "stack_brisc_main": "1184 / 7168 B (PASS)",
+    "stack_trisc_worker_main": "368 / 384 B (PASS)",
+    "arc_scratch_zero_check": "PASS",
+    "stack_canary_bad_silicon": "0 / 480",
+    "eth_ring_health": "retrains=0, uncorr_cw=0, 8 mutual links"
+  },
+  "m4_5_bare_metal_records_orig_bfp4": {
+    "plain_b1_tps": 76.6,
+    "target_52l_b32_wall_ms": 22.17,
+    "dflash_5l_b32_micro_prof_ms": {"conv": 0.34, "qkv_kv": 0.65, "attn": 0.50, "o_ffn": 1.91, "lm": 0.55, "sel": 0.01},
+    "linear_2x16_math_python": {
+      "t_step_ms": 27.36,
+      "user0_math_tau": 8.00,
+      "user0_tps": 292.4,
+      "user1_python_tau": 10.50,
+      "user1_tps": 383.8,
+      "agg_tps": 676.3,
+      "avg_per_user_tps": 338.1,
+      "lossless_match": "32/32"
+    },
+    "tree_2x24_math_python": {
+      "t_step_ms": 34.45,
+      "user0_tps": 269.5,
+      "user1_tps": 340.0,
+      "agg_tps": 609.5,
+      "avg_per_user_tps": 304.8
+    },
+    "tree_2x24_pld_json_peak": {
+      "t_step_ms": 34.90,
+      "tau_per_user": 18.82,
+      "per_user_tps": 539.2,
+      "agg_tps": 1078.4,
+      "lossless_verified_bf16_ar": "64/64"
+    }
+  },
+  "m5_production_openai_http_server": {
+    "binary": "~/bh-muse-1k/build/muse-zero-pcie-server",
+    "source": "~/bh-muse-1k/src/muse_zero_pcie_server.cpp",
+    "tokenizer": "Native C++20 o200k BPE (25/25 bit-exact vs HF tokenizers)",
+    "features": [
+      "GET /health (chip_temps_c via hwmon, active_slots, queue_depth, total_requests/tokens/steps)",
+      "GET /v1/models",
+      "POST /v1/chat/completions & POST /v1/completions (stream: true SSE & stream: false JSON)",
+      "Dynamic Batch=1 / Batch=2 Continuous Batching + Fused 2-Slot B=48 Parallel Prefill",
+      "Tree-2x24 + 2-Step Chain + Suffix/PLD + On-Chip KV Compaction",
+      "UTF-8-safe incremental streaming & ARC hwmon thermal guard (--max-temp 85C)"
+    ],
+    "live_http_e2e_verified": {
+      "korean_sse_single_user": {"ttft_ms": 53.0, "sse_chunks": 47, "utf8_clean": true},
+      "concurrent_b2_math_python": {"prompt_ms": 45.3, "pure_decode_agg_tps": 415.0, "e2e_incl_prefill_tps": 338.8},
+      "concurrent_b2_json_pld": {"prompt_ms": 335.2, "pure_decode_agg_tps": 932.3, "avg_per_user_tps": 466.1, "e2e_incl_prefill_tps": 544.5},
+      "chip_temps_c_under_load": [41.2, 41.5, 38.4, 38.8]
+    }
+  }
+}

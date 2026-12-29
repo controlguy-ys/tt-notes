@@ -1,0 +1,44 @@
+[
+  {
+    "answer": "7412-MARLIN",
+    "ttft_s": 2.15,
+    "e2e_s": 2.185,
+    "decode_tok_s": 318.6,
+    "prompt_tokens": 32000,
+    "completion_tokens": 8,
+    "prefix_reused": 0,
+    "name": "needle_32k_d05",
+    "isl": 32000,
+    "depth": 0.5,
+    "passcode": "7412-MARLIN",
+    "found": true
+  },
+  {
+    "answer": "6305-KESTREL",
+    "ttft_s": 18.775,
+    "e2e_s": 18.825,
+    "decode_tok_s": 206.6,
+    "prompt_tokens": 262000,
+    "completion_tokens": 9,
+    "prefix_reused": 0,
+    "name": "needle_262k_d05",
+    "isl": 262000,
+    "depth": 0.5,
+    "passcode": "6305-KESTREL",
+    "found": true
+  },
+  {
+    "answer": "5924-FALCON",
+    "ttft_s": 88.754,
+    "e2e_s": 88.815,
+    "decode_tok_s": 152.3,
+    "prompt_tokens": 1048000,
+    "completion_tokens": 8,
+    "prefix_reused": 0,
+    "name": "needle_1m_d05",
+    "isl": 1048000,
+    "depth": 0.5,
+    "passcode": "5924-FALCON",
+    "found": true
+  }
+]

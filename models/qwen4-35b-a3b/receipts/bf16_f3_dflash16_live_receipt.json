@@ -1,0 +1,99 @@
+{
+  "package": "yunsooJ/Qwen4-35B-A3B-SC117-BF16-F3-QB2",
+  "hardware": "Tenstorrent QuietBox 2 (2x P300c, 4x Blackhole ASICs, 128 GB GDDR6)",
+  "tt_lab_commit": "3b8cc5d",
+  "profile": "ctx-1m-f3-dflash16",
+  "weights": {
+    "base": "Qwen/Qwen4-35B-A3B@c06f0c19d9411aba77f8d5948f69ae825c7161cb",
+    "abliteration_lora": "SC117/Qwen4-35B-A3B-abliterated-UD-GGUF/Qwen4-35B-A3B-abliterated-P3-LoRA-r2-F16.gguf@4506910f25535c114bb2139213518677e6c1335e",
+    "abliteration_sha256": "bd882a4729b672d2e96becee21d554a4661d319ae9b67c38b823aabf60af2281",
+    "multilingual_lora": "LPFchan/Qwen4-35B-A3B-Multilingual-Fix-LoRA@b34eb577a3a488f593a992c8f7a2f82cbf940a67",
+    "drafter": "RadixArk/Qwen4-35B-A3B-Dflash2@cb9d9b21871526620506c9a6fb4d3f5ffff1bdc7"
+  },
+  "precision": {
+    "formats": "F3",
+    "router": "BF16",
+    "lm_head": "BF16",
+    "pf_bf16_act": false,
+    "dense": "BFP8C (2-phase HiFi2, from lossless BF16)",
+    "experts": "BFP4C (single-pass optimal 4-offset from lossless BF16+P3)",
+    "dflash2_lm_head": "BF16 (49.0 MB/ch)",
+    "vision_vit": "BF16 host CPU (0 MiB GDDR6)",
+    "pf_act": "BFP8 (--pf-bfp8-act, L1 use_l1_xtok at chunk=7680)"
+  },
+  "device_dram_mib_per_ch": 2600,
+  "device_dram_cap_mib_per_ch": 4080,
+  "context_tokens": 1052672,
+  "merge_verification": {
+    "p3_tensors_merged": 78,
+    "ssm_out_vhead_inv_cos_blk9": 0.9409,
+    "ssm_out_unpermuted_cos_blk9": 0.0283,
+    "ffn_down_shexp_cos_blk8": 0.9932,
+    "lm_head_fp64_delta_l2": 130.5108,
+    "lm_head_fp64_delta_cos": 0.999987
+  },
+  "live_silicon_checks": {
+    "korean_purity": {
+      "pass": true,
+      "cjk_leaks": 0,
+      "tokens": 126,
+      "wall_s": 0.67,
+      "decode_tps": 209.7
+    },
+    "zh_hant_purity": {
+      "pass": true,
+      "simp_leaks": 0,
+      "tokens": 123,
+      "wall_s": 0.66,
+      "decode_tps": 202.5
+    },
+    "python_code_dflash16": {
+      "pass": true,
+      "tokens": 220,
+      "wall_s": 0.54,
+      "decode_tps": 453.1,
+      "dflash2_tok_per_pass": 5.8
+    },
+    "native_vision_shapes": {
+      "pass": true,
+      "wall_s": 0.68,
+      "decode_tps": 480.4,
+      "prefill_temp_c": 46.0,
+      "prefill_power_w": 61.0
+    },
+    "needle_18k_cold": {
+      "pass": true,
+      "prompt_tokens": 18806,
+      "wall_s": 1.33,
+      "prefill_tps": 14414
+    },
+    "needle_322k_cold": {
+      "pass": true,
+      "prompt_tokens": 322487,
+      "engine_pf_s": 17.32,
+      "wall_s": 18.7,
+      "engine_pf_tps": 18623,
+      "max_temp_c": 43.9,
+      "max_power_w": 71.0
+    },
+    "needle_1m_cold": {
+      "pass": true,
+      "prompt_tokens": 1047368,
+      "engine_pf_s": 59.55,
+      "async_ram_save_s": 3.7,
+      "wall_s": 63.5,
+      "engine_pf_tps": 17588,
+      "e2e_pf_tps": 16516,
+      "max_temp_c": 47.0,
+      "max_power_w": 67.0
+    },
+    "needle_1m_warm_ram_hit": {
+      "pass": true,
+      "prompt_tokens": 1047368,
+      "cached_tokens": 1047360,
+      "restore_s": 1.65,
+      "wall_s": 1.82,
+      "eff_pf_tps": 604314
+    }
+  }
+}

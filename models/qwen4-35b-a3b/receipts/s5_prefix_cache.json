@@ -1,0 +1,62 @@
+[
+  {
+    "answer": "5924-FALCON",
+    "ttft_s": 69.165,
+    "e2e_s": 69.219,
+    "decode_tok_s": 144.9,
+    "prompt_tokens": 1048002,
+    "completion_tokens": 8,
+    "prefix_reused": 0,
+    "label": "1_1m_docA_cold_q1",
+    "expected": "5924-FALCON",
+    "found": true
+  },
+  {
+    "answer": "6305-KESTREL",
+    "ttft_s": 16.31,
+    "e2e_s": 16.358,
+    "decode_tok_s": 190.1,
+    "prompt_tokens": 262002,
+    "completion_tokens": 9,
+    "prefix_reused": 0,
+    "label": "2_262k_docB_cold_wipe_q1",
+    "expected": "6305-KESTREL",
+    "found": true
+  },
+  {
+    "answer": "5924-FALCON",
+    "ttft_s": 3.388,
+    "e2e_s": 3.446,
+    "decode_tok_s": 135.5,
+    "prompt_tokens": 1047990,
+    "completion_tokens": 8,
+    "prefix_reused": 1047936,
+    "label": "3_1m_docA_RAM_HIT_q2",
+    "expected": "5924-FALCON",
+    "found": true
+  },
+  {
+    "answer": "The secret passcode is **6305-KESTREL**.",
+    "ttft_s": 0.945,
+    "e2e_s": 1.0,
+    "decode_tok_s": 274.5,
+    "prompt_tokens": 261990,
+    "completion_tokens": 16,
+    "prefix_reused": 261952,
+    "label": "4_262k_docB_RAM_HIT_q2",
+    "expected": "6305-KESTREL",
+    "found": true
+  },
+  {
+    "answer": "5924-FALCON",
+    "ttft_s": 6.352,
+    "e2e_s": 6.41,
+    "decode_tok_s": 135.5,
+    "prompt_tokens": 1047990,
+    "completion_tokens": 8,
+    "prefix_reused": 1047936,
+    "label": "5_1m_docA_DISK_HIT_after_restart_q2",
+    "expected": "5924-FALCON",
+    "found": true
+  }
+]

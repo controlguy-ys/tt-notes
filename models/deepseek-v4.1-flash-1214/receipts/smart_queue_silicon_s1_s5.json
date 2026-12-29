@@ -1,0 +1,433 @@
+{
+  "run_ts": "20261225_130432",
+  "base_url": "http://127.0.0.1:8010",
+  "model": "deepseek-v4.1-flash-1214-bh",
+  "scenarios": {
+    "S1": {
+      "pass": false,
+      "checks": {
+        "bench_rc_0": true,
+        "core7_quality_7of7": true,
+        "core7_srv_avg_ge_114": true,
+        "core7_srv_peak_ge_148": true,
+        "vision_pass": false,
+        "health_ok": true,
+        "queue_ok": true,
+        "props_ok": true,
+        "prom_strata_queue_ok": true,
+        "prom_vllm_preemptions_ok": true
+      },
+      "core7": {
+        "pass_count": 7,
+        "total": 7,
+        "server_warm_avg_tps": 117.37,
+        "server_peak_tps": 153.1,
+        "wall_warm_avg_tps": 117.34,
+        "wall_peak_tps": 151.19
+      },
+      "vision": {
+        "pass": false,
+        "ttft_s": 0.0,
+        "post_text_tps": 0.0
+      },
+      "health": {
+        "status": "ok",
+        "max_context": 1048576,
+        "model": "deepseek-v4.1-flash-1214-bh",
+        "family": "deepseek41",
+        "images": true,
+        "api_key": false,
+        "image_generation": false,
+        "loaded": true,
+        "service": "strata",
+        "queue": {
+          "enabled": true,
+          "mode": "smart_queue",
+          "active_lane": null,
+          "queued_total": 0,
+          "lane_depths": {
+            "P0": 0,
+            "P1": 0,
+            "P2": 0,
+            "P3": 0
+          },
+          "preemptions": 2,
+          "slices_run": 24
+        }
+      },
+      "queue_snapshot": {
+        "enabled": true,
+        "mode": "smart_queue",
+        "active_lane": null,
+        "active_user": null,
+        "active_request_id": null,
+        "active_since_s": null,
+        "active_slice": null,
+        "queued_total": 0,
+        "lane_depths": {
+          "P0": 0,
+          "P1": 0,
+          "P2": 0,
+          "P3": 0
+        },
+        "exclusive_waiters": 0,
+        "total_served_by_lane": {
+          "P0": 14,
+          "P1": 5,
+          "P2": 3,
+          "P3": 1
+        },
+        "preemptions": 2,
+        "slices_run": 24,
+        "adaptive_fast_slices": 2,
+        "aged_promotions": {
+          "p1_to_p0": 2,
+          "p2_guaranteed": 0
+        },
+        "cancel_drops": 0,
+        "p0_wait_p50_ms": 0.01,
+        "p0_wait_p95_ms": 17458.0,
+        "p1_wait_p50_ms": 0.01,
+        "p1_wait_p95_ms": 14240.78,
+        "prefix_cache": {
+          "active_tokens": 25343,
+          "kept_slots": 19,
+          "slot_cap": 64,
+          "pinned_prefixes": 1
+        },
+        "config": {
+          "p0_max_dt": 64,
+          "p0_explicit_max_dt": 1024,
+          "p1_max_dt": 8192,
+          "age_s": 20.0,
+          "p2_age_s": 60.0,
+          "slice_contended": 8192,
+          "slice_idle": 16384,
+          "sse_heartbeat": true,
+          "heartbeat_s": 2.0,
+          "drr_quantum": 1024.0
+        },
+        "waiters": []
+      },
+      "props_smart_queue": {
+        "enabled": true,
+        "mode": "smart_queue",
+        "active_lane": null,
+        "queued_total": 0,
+        "lane_depths": {
+          "P0": 0,
+          "P1": 0,
+          "P2": 0,
+          "P3": 0
+        },
+        "preemptions": 2,
+        "slices_run": 24,
+        "config": {
+          "p0_max_dt": 64,
+          "p0_explicit_max_dt": 1024,
+          "p1_max_dt": 8192,
+          "age_s": 20.0,
+          "p2_age_s": 60.0,
+          "slice_contended": 8192,
+          "slice_idle": 16384,
+          "sse_heartbeat": true,
+          "heartbeat_s": 2.0,
+          "drr_quantum": 1024.0
+        }
+      },
+      "missing_strata_metrics": [],
+      "has_vllm_preemptions": true
+    },
+    "S2": {
+      "pass": true,
+      "checks": {
+        "http_200": true,
+        "slices_ge_3": true,
+        "adaptive_fast_eq_0": true,
+        "strict_needle_7492": true,
+        "zero_waste_ttft_le_118s": true
+      },
+      "prompt_tokens": 65536,
+      "final_slice_cached_tokens": 49154,
+      "ttft_s": 98.254,
+      "total_s": 98.304,
+      "effective_prefill_tok_s": 667.0,
+      "slices_delta": 3,
+      "adaptive_fast_delta": 0,
+      "preemptions_delta": 0,
+      "needle_ok": true,
+      "reply": "7492 Hz"
+    },
+    "S3": {
+      "pass": true,
+      "checks": {
+        "bulk_entered_p2": true,
+        "all_5_users_recall_pass": true,
+        "all_5_finished_while_bulk_mid_prefill": true,
+        "worst_5_ttft_dramatically_below_373s": true,
+        "sse_queued_heartbeats_received": true,
+        "preemptions_ge_1": true,
+        "adaptive_fast_slices_ge_1": true,
+        "bulk_256k_needle_9643_pass": true
+      },
+      "warmup": {
+        "alice": {
+          "prompt_tokens": 4003,
+          "ttft_s": 10.488,
+          "ack": "READY"
+        },
+        "bob": {
+          "prompt_tokens": 4000,
+          "ttft_s": 10.395,
+          "ack": "READY"
+        },
+        "charlie": {
+          "prompt_tokens": 4045,
+          "ttft_s": 10.469,
+          "ack": "READY"
+        }
+      },
+      "concurrent_users": {
+        "eve": {
+          "http_status": 200,
+          "ttft_s": 17.101,
+          "total_s": 17.208,
+          "prompt_tokens": 27,
+          "cached_tokens": 0,
+          "completion_tokens": 8,
+          "queued_comment_count": 9,
+          "queued_comments": [
+            "queued lane=P0 pos=4 est_dt=25 eta_s=6.3",
+            "queued lane=P0 pos=4 est_dt=25 eta_s=4.3",
+            "queued lane=P0 pos=4 est_dt=25 eta_s=2.3",
+            "queued lane=P0 pos=4 est_dt=25 eta_s=0.5",
+            "queued lane=P0 pos=4 est_dt=25 eta_s=0.5",
+            "queued lane=P0 pos=4 est_dt=25 eta_s=0.5",
+            "queued lane=P0 pos=4 est_dt=25 eta_s=0.5",
+            "queued lane=P0 pos=4 est_dt=25 eta_s=0.5",
+            "queued lane=P0 pos=4 est_dt=25 eta_s=0.5"
+          ],
+          "expected": [
+            "238",
+            "EVE-8808"
+          ],
+          "recall_ok": true,
+          "reply": "EVE-8808 238",
+          "error": null,
+          "finished_before_bulk_s": 356.26
+        },
+        "bob": {
+          "http_status": 200,
+          "ttft_s": 17.336,
+          "total_s": 17.415,
+          "prompt_tokens": 4022,
+          "cached_tokens": 4003,
+          "completion_tokens": 6,
+          "queued_comment_count": 9,
+          "queued_comments": [
+            "queued lane=P0 pos=1 est_dt=19 eta_s=6.0",
+            "queued lane=P0 pos=2 est_dt=19 eta_s=4.1",
+            "queued lane=P0 pos=2 est_dt=19 eta_s=2.1",
+            "queued lane=P0 pos=2 est_dt=19 eta_s=0.3",
+            "queued lane=P0 pos=2 est_dt=19 eta_s=0.3",
+            "queued lane=P0 pos=2 est_dt=19 eta_s=0.3",
+            "queued lane=P0 pos=2 est_dt=19 eta_s=0.3",
+            "queued lane=P0 pos=2 est_dt=19 eta_s=0.3",
+            "queued lane=P0 pos=2 est_dt=19 eta_s=0.3"
+          ],
+          "expected": [
+            "BOB-2718"
+          ],
+          "recall_ok": true,
+          "reply": "BOB-2718",
+          "error": null,
+          "finished_before_bulk_s": 356.05
+        },
+        "charlie": {
+          "http_status": 200,
+          "ttft_s": 17.546,
+          "total_s": 17.621,
+          "prompt_tokens": 4068,
+          "cached_tokens": 4048,
+          "completion_tokens": 7,
+          "queued_comment_count": 9,
+          "queued_comments": [
+            "queued lane=P0 pos=1 est_dt=20 eta_s=6.0",
+            "queued lane=P0 pos=1 est_dt=20 eta_s=4.0",
+            "queued lane=P0 pos=1 est_dt=20 eta_s=2.0",
+            "queued lane=P0 pos=1 est_dt=20 eta_s=0.2",
+            "queued lane=P0 pos=1 est_dt=20 eta_s=0.2",
+            "queued lane=P0 pos=1 est_dt=20 eta_s=0.2",
+            "queued lane=P0 pos=1 est_dt=20 eta_s=0.2",
+            "queued lane=P0 pos=1 est_dt=20 eta_s=0.2",
+            "queued lane=P0 pos=1 est_dt=20 eta_s=0.2"
+          ],
+          "expected": [
+            "CHARLIE-1618"
+          ],
+          "recall_ok": true,
+          "reply": "CHARLIE-1618",
+          "error": null,
+          "finished_before_bulk_s": 355.84
+        },
+        "alice": {
+          "http_status": 200,
+          "ttft_s": 17.756,
+          "total_s": 17.831,
+          "prompt_tokens": 4026,
+          "cached_tokens": 4006,
+          "completion_tokens": 6,
+          "queued_comment_count": 9,
+          "queued_comments": [
+            "queued lane=P0 pos=3 est_dt=20 eta_s=6.2",
+            "queued lane=P0 pos=3 est_dt=20 eta_s=4.2",
+            "queued lane=P0 pos=3 est_dt=20 eta_s=2.2",
+            "queued lane=P0 pos=3 est_dt=20 eta_s=0.4",
+            "queued lane=P0 pos=3 est_dt=20 eta_s=0.4",
+            "queued lane=P0 pos=3 est_dt=20 eta_s=0.4",
+            "queued lane=P0 pos=3 est_dt=20 eta_s=0.4",
+            "queued lane=P0 pos=3 est_dt=20 eta_s=0.4",
+            "queued lane=P0 pos=3 est_dt=20 eta_s=0.4"
+          ],
+          "expected": [
+            "ALICE-3141"
+          ],
+          "recall_ok": true,
+          "reply": "ALICE-3141",
+          "error": null,
+          "finished_before_bulk_s": 355.63
+        },
+        "dave": {
+          "http_status": 200,
+          "ttft_s": 19.374,
+          "total_s": 19.527,
+          "prompt_tokens": 446,
+          "cached_tokens": 0,
+          "completion_tokens": 18,
+          "queued_comment_count": 9,
+          "queued_comments": [
+            "queued lane=P1 pos=5 est_dt=444 eta_s=6.4",
+            "queued lane=P1 pos=5 est_dt=444 eta_s=4.4",
+            "queued lane=P1 pos=5 est_dt=444 eta_s=2.4",
+            "queued lane=P1 pos=5 est_dt=444 eta_s=0.6",
+            "queued lane=P1 pos=5 est_dt=444 eta_s=0.6",
+            "queued lane=P1 pos=5 est_dt=444 eta_s=0.6",
+            "queued lane=P1 pos=5 est_dt=444 eta_s=0.6",
+            "queued lane=P1 pos=5 est_dt=444 eta_s=0.6",
+            "queued lane=P1 pos=5 est_dt=444 eta_s=0.6"
+          ],
+          "expected": [
+            "551",
+            "DAVE-4242"
+          ],
+          "recall_ok": true,
+          "reply": "19 \u00d7 29 = 551. Reference code: DAVE-4242.",
+          "error": null,
+          "finished_before_bulk_s": 353.94
+        }
+      },
+      "worst_5_ttft_s": 19.374,
+      "best_5_ttft_s": 17.101,
+      "all_5_lead_before_bulk_s": 353.94,
+      "total_sse_queued_heartbeats": 45,
+      "bulk_256k": {
+        "prompt_tokens": 262144,
+        "final_slice_cached_tokens": 253964,
+        "ttft_s": 379.67,
+        "total_s": 379.728,
+        "needle_9643_ok": true,
+        "reply": "9643 Hz"
+      },
+      "preemptions_delta": 1,
+      "slices_delta": 16,
+      "adaptive_fast_delta": 1,
+      "peak_queued": 5,
+      "first_preempt_snap": {
+        "t_rel": 23.35,
+        "active_lane": "P0",
+        "active_user": "eve",
+        "queued_total": 5,
+        "lane_depths": {
+          "P0": 3,
+          "P1": 1,
+          "P2": 1,
+          "P3": 0
+        },
+        "preemptions": 1,
+        "slices_run": 4,
+        "adaptive_fast_slices": 0
+      },
+      "first_adaptive_snap": {
+        "t_rel": 36.42,
+        "active_lane": "P2",
+        "active_user": "bulk_user",
+        "queued_total": 0,
+        "lane_depths": {
+          "P0": 0,
+          "P1": 0,
+          "P2": 0,
+          "P3": 0
+        },
+        "preemptions": 1,
+        "slices_run": 5,
+        "adaptive_fast_slices": 1
+      },
+      "queue_after": {
+        "enabled": true,
+        "mode": "smart_queue",
+        "active_lane": null,
+        "active_user": null,
+        "active_request_id": null,
+        "active_since_s": null,
+        "active_slice": null,
+        "queued_total": 0,
+        "lane_depths": {
+          "P0": 0,
+          "P1": 0,
+          "P2": 0,
+          "P3": 0
+        },
+        "exclusive_waiters": 0,
+        "total_served_by_lane": {
+          "P0": 12,
+          "P1": 5,
+          "P2": 2,
+          "P3": 0
+        },
+        "preemptions": 1,
+        "slices_run": 19,
+        "adaptive_fast_slices": 1,
+        "aged_promotions": {
+          "p1_to_p0": 1,
+          "p2_guaranteed": 0
+        },
+        "cancel_drops": 0,
+        "p0_wait_p50_ms": 0.01,
+        "p0_wait_p95_ms": 17478.77,
+        "p1_wait_p50_ms": 0.01,
+        "p1_wait_p95_ms": 14240.78,
+        "prefix_cache": {
+          "active_tokens": 262148,
+          "kept_slots": 15,
+          "slot_cap": 64,
+          "pinned_prefixes": 0
+        },
+        "config": {
+          "p0_max_dt": 64,
+          "p0_explicit_max_dt": 1024,
+          "p1_max_dt": 8192,
+          "age_s": 20.0,
+          "p2_age_s": 60.0,
+          "slice_contended": 8192,
+          "slice_idle": 16384,
+          "sse_heartbeat": true,
+          "heartbeat_s": 2.0,
+          "drr_quantum": 1024.0
+        },
+        "waiters": []
+      }
+    }
+  },
+  "fatal_error": "RuntimeError('S4a failed: bulk_cancel never entered P2')",
+  "overall_pass": false
+}

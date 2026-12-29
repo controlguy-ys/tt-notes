@@ -1,0 +1,138 @@
+{
+  "release": "v6.2 (M12 v4.2)",
+  "hardware": "QuietBox 2 (2x Tenstorrent Blackhole P300c, 4 ASICs @ 1350 MHz, 480 Tensix tiles, 128 GiB GDDR6, Ryzen 7 9700X 8c/16t Zen 5 AVX-512, 249 GiB DDR5)",
+  "firmware_sha256": "a9750d2068435927e99cc4580bb6637e5d4f726af2b61eea76585e7fb32511a5",
+  "engine_sha256": "2a73dd3d8352e30eb1316fa2d725e5580a92ec099fe60670c5d6407b31959873",
+  "unified_nvme_cache_tag": "48b0214aee3a2673",
+  "prefill_chunk": 32768,
+  "smartqueue_slice_idle": 16384,
+  "smartqueue_slice_contended": 8192,
+  "silicon_microbench_v41": {
+    "bad_canary": "0/480",
+    "bad_err": "0/480",
+    "dspark_t6_25e_us": 461.0,
+    "zero_pcie_chain_t1024_ms_per_layer": 13.56,
+    "zero_pcie_chain_speedup_vs_separate": 3.05,
+    "zero_pcie_chain_cos": 0.9999974
+  },
+  "lossless_cold_prefill": {
+    "1024": {
+      "s": 2.43,
+      "tok_s": 420.9,
+      "needle": "4729 Hz",
+      "pass": true
+    },
+    "4096": {
+      "s": 6.37,
+      "tok_s": 643.2,
+      "needle": "5193 Hz",
+      "pass": true
+    },
+    "16383": {
+      "s": 17.46,
+      "tok_s": 938.3,
+      "needle": "5813 Hz",
+      "pass": true
+    },
+    "65536": {
+      "s": 61.99,
+      "tok_s": 1057.2,
+      "needle": "7492 Hz",
+      "pass": true,
+      "bh_util_pct": 92.4,
+      "decode_tok_s": 77.22
+    },
+    "262144": {
+      "s": 247.11,
+      "tok_s": 1060.8,
+      "needle": "9643 Hz",
+      "pass": true,
+      "bh_util_pct": 96.7,
+      "decode_tok_s": 63.9
+    },
+    "524288": {
+      "s": 518.96,
+      "tok_s": 1010.3,
+      "needle": "8147 Hz",
+      "pass": true,
+      "decode_tok_s": 54.79
+    },
+    "1047792": {
+      "s": 1121.67,
+      "tok_s": 934.1,
+      "needles_4_of_4": true,
+      "pass": true,
+      "bh_util_pct": 98.2
+    }
+  },
+  "m11_fast_cold_prefill": {
+    "65536": {
+      "s": 54.12,
+      "tok_s": 1210.9,
+      "needle": "7492 Hz",
+      "pass": true,
+      "decode_tok_s": 80.48
+    },
+    "262144": {
+      "s": 215.74,
+      "tok_s": 1215.1,
+      "needle": "9643 Hz",
+      "pass": true,
+      "decode_tok_s": 57.89
+    },
+    "1048400": {
+      "s": 953.7,
+      "tok_s": 1099.3,
+      "needle": "7319 Hz",
+      "pass": true,
+      "bh_util_pct": 97.7,
+      "decode_tok_s": 36.3
+    }
+  },
+  "warm_1m_suite": {
+    "dt4_ttft_ms": 129.2,
+    "dt4_needle": "7319 Hz",
+    "dt31_ttft_ms": 554.1,
+    "dt31_needle": "8429 Hz",
+    "dt499_ttft_s": 4.122,
+    "dt499_needle": "9173 Hz",
+    "ram_slot_save_gb": 0.98,
+    "ram_slot_save_s": 0.1,
+    "ram_slot_restore_s": 0.0,
+    "ram_restore_dt31_ttft_ms": 598.6,
+    "ram_restore_needle": "5683 Hz",
+    "pass": true
+  },
+  "decode_core7_e6": {
+    "warm_avg_tok_s": 116.2,
+    "peak_tok_s": 150.86,
+    "quality": "7/7 PASS"
+  },
+  "vision_0vram_cpu": {
+    "ttft_s": 1.8,
+    "post_text_tok_s": 143.66,
+    "vram_mib": 0,
+    "pass": true
+  },
+  "smartqueue_staging": {
+    "s2_p0_preempt_lead_s": 31.12,
+    "s2_p0_ttft_s": 12.28,
+    "s2_p2_needle": "7492 Hz",
+    "s2_pass": true,
+    "s3_warm_ttft_s": 0.116,
+    "s3_cache_hit_pct": 99.93,
+    "s3_needle": "5813",
+    "s3_pass": true,
+    "s4a_p0_s": 10.48,
+    "s4a_p1_b_s": 14.05,
+    "s4a_p1_a_s": 17.58,
+    "s4a_p2_s": 51.68,
+    "s4a_pass": true
+  },
+  "invariants": {
+    "cpu_routed_experts": 0,
+    "fallbacks": 0,
+    "min_mem_avail_gib": 94.27,
+    "swap_used_gib": 0.01
+  }
+}

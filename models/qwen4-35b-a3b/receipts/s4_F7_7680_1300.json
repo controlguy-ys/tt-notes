@@ -1,0 +1,72 @@
+[
+  {
+    "answer": "7412-MARLIN",
+    "ttft_s": 2.09,
+    "e2e_s": 2.125,
+    "decode_tok_s": 319.1,
+    "prompt_tokens": 32000,
+    "completion_tokens": 8,
+    "prefix_reused": 0,
+    "name": "needle_32k_d05",
+    "isl": 32000,
+    "depth": 0.5,
+    "passcode": "7412-MARLIN",
+    "found": true
+  },
+  {
+    "answer": "6305-KESTREL",
+    "ttft_s": 18.164,
+    "e2e_s": 18.215,
+    "decode_tok_s": 207.4,
+    "prompt_tokens": 262000,
+    "completion_tokens": 9,
+    "prefix_reused": 0,
+    "name": "needle_262k_d05",
+    "isl": 262000,
+    "depth": 0.5,
+    "passcode": "6305-KESTREL",
+    "found": true
+  },
+  {
+    "answer": "3819-OSPREY",
+    "ttft_s": 86.423,
+    "e2e_s": 86.489,
+    "decode_tok_s": 148.2,
+    "prompt_tokens": 1048000,
+    "completion_tokens": 9,
+    "prefix_reused": 0,
+    "name": "needle_1m_d01",
+    "isl": 1048000,
+    "depth": 0.1,
+    "passcode": "3819-OSPREY",
+    "found": true
+  },
+  {
+    "answer": "5924-FALCON",
+    "ttft_s": 85.962,
+    "e2e_s": 86.025,
+    "decode_tok_s": 131.3,
+    "prompt_tokens": 1048000,
+    "completion_tokens": 8,
+    "prefix_reused": 0,
+    "name": "needle_1m_d05",
+    "isl": 1048000,
+    "depth": 0.5,
+    "passcode": "5924-FALCON",
+    "found": true
+  },
+  {
+    "answer": "8147-HERON",
+    "ttft_s": 86.31,
+    "e2e_s": 86.368,
+    "decode_tok_s": 179.9,
+    "prompt_tokens": 1048000,
+    "completion_tokens": 8,
+    "prefix_reused": 0,
+    "name": "needle_1m_d09",
+    "isl": 1048000,
+    "depth": 0.9,
+    "passcode": "8147-HERON",
+    "found": true
+  }
+]

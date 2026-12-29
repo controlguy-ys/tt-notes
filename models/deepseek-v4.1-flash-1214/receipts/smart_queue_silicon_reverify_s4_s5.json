@@ -1,0 +1,103 @@
+{
+  "overall_pass": true,
+  "S4a_token23": {
+    "pass": true,
+    "checks": {
+      "seed_64k_needle_6113": true,
+      "tok23_classified_p2": true,
+      "tok23_exact_hit_len_23": true,
+      "cancel_drops_ge_1": true,
+      "idle_le_5s": true,
+      "cancel_slices_le_1": true,
+      "post_cancel_sanity_42": true
+    },
+    "true_lcp": 23,
+    "seed": {
+      "ttft_s": 96.859,
+      "total_s": 96.908,
+      "prompt_tokens": 65536,
+      "cached_tokens": 49152,
+      "reply": "6113 Hz"
+    },
+    "active_slice_seen": {
+      "kind": "slice",
+      "hit_len": 23,
+      "end_pos": 16407,
+      "slice_tokens": 16384,
+      "after": 49129,
+      "prefill_mode": "exact",
+      "adaptive_fast": false,
+      "contended": false
+    },
+    "cancel_drops_delta": 1,
+    "idle_return_s": 0.759,
+    "slices_delta_cancel": 0,
+    "sanity_reply": "42"
+  },
+  "S4b_prewarm_p3": {
+    "pass": true,
+    "checks": {
+      "prewarm_rc_0": true,
+      "prewarm_lane_p3": true,
+      "verify_hit_ge_98pct": true,
+      "verify_ttft_le_0_50s": true
+    },
+    "p3_served_delta": 1,
+    "warmup": {
+      "ttft_s": 48.634,
+      "total_s": 48.635,
+      "prompt_tokens": 25334,
+      "cached_tokens": 16385,
+      "completion_tokens": 1,
+      "pinned": true,
+      "lane": "p3",
+      "finish_reason": "length"
+    },
+    "verify": {
+      "ttft_s": 0.044,
+      "total_s": 0.134,
+      "prompt_tokens": 25335,
+      "cached_tokens": 25334,
+      "cache_hit_pct": 100.0,
+      "completion_tokens": 8,
+      "reply": "The user wants a single word: READ"
+    }
+  },
+  "S5_residency": {
+    "pass": true,
+    "checks": {
+      "ram_avail_ge_90_gib": true,
+      "swap_used_le_0_05_gib": true,
+      "zero_cpu_routed_experts": true,
+      "zero_vram_vision": true,
+      "engine_gen_1_pid_unchanged": true,
+      "zero_crashes": true,
+      "health_loaded": true
+    },
+    "meminfo_gib": {
+      "mem_total_gib": 249.31,
+      "mem_used_gib": 153.01,
+      "mem_avail_gib": 96.3,
+      "swap_total_gib": 8.0,
+      "swap_used_gib": 0.01,
+      "swap_free_gib": 7.99
+    },
+    "engine": {
+      "gen": 1,
+      "cpu_experts": 0,
+      "ram_experts": 0,
+      "expert_slots": 15360,
+      "kv_resident": 1048576,
+      "vision_mib": 0
+    },
+    "pids": {
+      "start": [
+        773436
+      ],
+      "end": [
+        773436
+      ]
+    },
+    "crash_lines": []
+  }
+}

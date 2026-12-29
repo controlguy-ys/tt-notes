@@ -1,0 +1,9 @@
+# Temporary & OS files
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+*.tar.gz
+*.safetensors
+*.bin
+*.gguf

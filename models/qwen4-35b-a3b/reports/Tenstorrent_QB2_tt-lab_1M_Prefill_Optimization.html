@@ -1,0 +1,1950 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tenstorrent Blackhole QB2 tt-lab 1M 컨텍스트 프리필 최적화 기술문서</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F5F7FA;
+      --surface: #FFFFFF;
+      --surface-alt: #EAEFF5;
+      --ink: #0F1722;
+      --ink-muted: #475467;
+      --border: #D4DCE7;
+      --border-strong: #B4C1D3;
+      --accent: #0052CC;
+      --accent-deep: #003A94;
+      --accent-tint: #E8F0FE;
+      --danger: #C83E2B;
+      --danger-tint: #FCECE9;
+      --success: #0E7C5B;
+      --success-tint: #E6F4EF;
+      --slate: #2D3F54;
+      --steel: #5F738C;
+      --amber: #B26A00;
+      --code-bg: #111827;
+      --code-ink: #E5ECF6;
+
+      --font-sans: "IBM Plex Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+      /* Strict 3-size body scale (+ 1 compact table step, H1 & brand exempt) */
+      --text-h2: 1.5rem;
+      --text-body: 1rem;
+      --text-sm: 0.875rem;
+      --text-table: 0.84375rem;
+
+      --radius: 6px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --header-h: 56px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-h) + 24px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: var(--text-body);
+      line-height: 1.7;
+      font-variant-numeric: tabular-nums;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Single-line top navigation bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: var(--header-h);
+      background: rgba(245, 247, 250, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid transparent;
+      transition: border-color 180ms var(--ease), background-color 180ms var(--ease);
+    }
+
+    .topbar.scrolled {
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom-color: var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1280px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      font-size: 1.0625rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .brand span {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .top-nav::-webkit-scrollbar { display: none; }
+
+    .top-nav a {
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--ink-muted);
+      text-decoration: none;
+      white-space: nowrap;
+      padding: 4px 0;
+      border-bottom: 2px solid transparent;
+      transition: color 160ms var(--ease), border-color 160ms var(--ease);
+    }
+
+    .top-nav a:hover,
+    .top-nav a.active {
+      color: var(--ink);
+      border-bottom-color: var(--accent);
+    }
+
+    /* Shell layout: sticky TOC + document sheet */
+    .shell {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 28px 24px 80px;
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      gap: 44px;
+      align-items: start;
+    }
+
+    .toc {
+      position: sticky;
+      top: calc(var(--header-h) + 28px);
+      padding-right: 16px;
+      border-right: 1px solid var(--border);
+    }
+
+    .toc-title {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0 0 12px;
+    }
+
+    .toc ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .toc a {
+      display: block;
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+      text-decoration: none;
+      padding: 5px 8px;
+      border-radius: 4px;
+      line-height: 1.4;
+      transition: color 160ms var(--ease), background-color 160ms var(--ease);
+    }
+
+    .toc a:hover {
+      color: var(--ink);
+      background: var(--surface-alt);
+    }
+
+    .toc a.active {
+      color: var(--accent);
+      background: var(--accent-tint);
+      font-weight: 600;
+    }
+
+    .toc-meta {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    .toc-meta strong {
+      display: block;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Main document column */
+    .doc {
+      min-width: 0;
+    }
+
+    .doc-header {
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(1.9rem, 3.2vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.16;
+      letter-spacing: -0.035em;
+      color: var(--ink);
+    }
+
+    .doc-meta-line {
+      margin: 0 0 16px;
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+    }
+
+    .doc-meta-line span {
+      white-space: nowrap;
+    }
+
+    .doc-meta-line strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    p {
+      margin: 0 0 16px;
+      font-size: var(--text-body);
+      max-width: 65ch;
+      color: var(--ink);
+    }
+
+    .prose-wide {
+      max-width: 72ch;
+    }
+
+    section {
+      padding: 36px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:first-of-type {
+      padding-top: 0;
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: var(--text-h2);
+      font-weight: 700;
+      line-height: 1.28;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    h3 {
+      margin: 26px 0 10px;
+      font-size: var(--text-body);
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+
+    ul, ol {
+      margin: 0 0 18px;
+      padding-left: 22px;
+      max-width: 65ch;
+    }
+
+    li {
+      font-size: var(--text-body);
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+
+    li strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.875em;
+      background: var(--surface-alt);
+      color: var(--ink);
+      padding: 1px 5px;
+      border-radius: 4px;
+      overflow-wrap: anywhere;
+    }
+
+    /* Interactive stage panels (flat architectural sheets, no nested cards) */
+    .stage {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      margin: 20px 0 24px;
+    }
+
+    .stage-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .stage-title {
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .stage-note {
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+      margin: 4px 0 0;
+      max-width: none;
+    }
+
+    /* Connected segmented control (non-button radio tabs) */
+    .segmented {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 3px;
+      gap: 2px;
+      flex-wrap: wrap;
+    }
+
+    .segmented input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .segmented label {
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--ink-muted);
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 160ms var(--ease), color 160ms var(--ease);
+    }
+
+    .segmented label:hover {
+      color: var(--ink);
+    }
+
+    .segmented input[type="radio"]:checked + label {
+      background: var(--surface);
+      color: var(--accent);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(15, 23, 34, 0.08);
+    }
+
+    .segmented input[type="radio"]:focus-visible + label {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    /* Key figures row inside workbench */
+    .metric-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      padding: 16px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .metric-item {
+      min-width: 0;
+    }
+
+    .metric-label {
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .metric-value {
+      font-size: var(--text-h2);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .metric-value.accent {
+      color: var(--accent);
+    }
+
+    .metric-value.good {
+      color: var(--success);
+    }
+
+    .metric-sub {
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    /* Stacked horizontal breakdown bar */
+    .bar-track-wrap {
+      margin: 8px 0 14px;
+    }
+
+    .bar-track {
+      width: 100%;
+      height: 36px;
+      background: var(--surface-alt);
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .bar-seg {
+      height: 100%;
+      transition: width 240ms var(--ease);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: #FFFFFF;
+      white-space: nowrap;
+    }
+
+    .bar-legend {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px 24px;
+      margin-top: 14px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: var(--text-sm);
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--surface-alt);
+    }
+
+    .legend-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--ink);
+    }
+
+    .swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .legend-val {
+      font-family: var(--font-mono);
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+    }
+
+    /* Two-column editorial comparison (flat divider, no card-in-card) */
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+      margin: 20px 0;
+    }
+
+    .split-col {
+      padding-top: 14px;
+      border-top: 2px solid var(--border-strong);
+    }
+
+    .split-col.accent-top {
+      border-top-color: var(--accent);
+    }
+
+    .split-col h3 {
+      margin-top: 0;
+    }
+
+    /* Callout note */
+    .callout {
+      border-left: 3px solid var(--accent);
+      background: var(--surface);
+      padding: 14px 18px;
+      margin: 18px 0 22px;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      max-width: 72ch;
+    }
+
+    .callout.warn {
+      border-left-color: var(--danger);
+      background: var(--danger-tint);
+    }
+
+    .callout p {
+      margin: 0;
+      max-width: none;
+      font-size: var(--text-sm);
+      line-height: 1.6;
+    }
+
+    /* Tables */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 18px 0 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--text-table);
+      text-align: left;
+    }
+
+    thead th {
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-weight: 600;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--surface-alt);
+      vertical-align: top;
+      color: var(--ink);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr.highlight-row td {
+      background: var(--accent-tint);
+      font-weight: 600;
+    }
+
+    tbody tr.hit-row td {
+      background: var(--success-tint);
+      font-weight: 600;
+    }
+
+    td.num, th.num {
+      text-align: right;
+      font-family: var(--font-mono);
+      white-space: nowrap;
+    }
+
+    .status-pass {
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    .status-warn {
+      color: var(--danger);
+      font-weight: 600;
+    }
+
+    /* Diagrams */
+    .diagram-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .figure-caption {
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+      margin-top: 12px;
+      max-width: none;
+    }
+
+    /* Code blocks with single copy action */
+    .code-block {
+      background: var(--code-bg);
+      color: var(--code-ink);
+      border-radius: var(--radius);
+      margin: 16px 0 22px;
+      overflow: hidden;
+    }
+
+    .code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 14px;
+      background: #1B2435;
+      border-bottom: 1px solid #2A364B;
+      font-size: var(--text-sm);
+      color: #B9C6DA;
+      font-family: var(--font-mono);
+    }
+
+    .copy-btn {
+      background: transparent;
+      border: 1px solid #3D4E6B;
+      color: #E5ECF6;
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      padding: 3px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background-color 160ms var(--ease), border-color 160ms var(--ease);
+    }
+
+    .copy-btn:hover {
+      background: #2A364B;
+      border-color: #6B82A8;
+    }
+
+    pre {
+      margin: 0;
+      padding: 16px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: var(--text-sm);
+      line-height: 1.55;
+      color: var(--code-ink);
+    }
+
+    pre code {
+      background: transparent;
+      color: inherit;
+      padding: 0;
+      font-size: inherit;
+    }
+
+    /* Profile selector output */
+    .profile-detail {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin: 16px 0;
+      padding: 14px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .profile-detail div {
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+    }
+
+    .profile-detail strong {
+      display: block;
+      color: var(--ink);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    footer {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 24px 24px 48px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px 24px;
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 980px) {
+      .shell {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0;
+        padding-top: 20px;
+      }
+      .toc {
+        display: none;
+      }
+      .metric-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .split-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .profile-detail {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .topbar-inner {
+        padding: 0 16px;
+        gap: 12px;
+      }
+      .brand {
+        font-size: 0.9375rem;
+      }
+      .top-nav {
+        gap: 12px;
+        min-width: 0;
+      }
+      .shell {
+        padding: 18px 16px 64px;
+      }
+      .doc-meta-line span {
+        white-space: normal;
+      }
+      .stage {
+        padding: 16px;
+      }
+      .metric-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+      .metric-value {
+        font-size: 1.25rem;
+      }
+      .bar-legend {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .segmented {
+        width: 100%;
+      }
+      .segmented label {
+        flex: 1 1 auto;
+        text-align: center;
+        padding: 6px 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <a href="#overview" class="brand">Blackhole QB2 <span>tt-lab 1M</span></a>
+      <nav class="top-nav" aria-label="문서 섹션">
+        <a href="#overview">개요</a>
+        <a href="#bottleneck">병목 해부</a>
+        <a href="#firmware">펌웨어 최적화</a>
+        <a href="#prefix-cache">프리픽스 캐시</a>
+        <a href="#benchmarks">실측 벤치마크</a>
+        <a href="#operations">배포 및 운용</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="toc" aria-label="목차">
+      <p class="toc-title">기술문서 목차</p>
+      <ul>
+        <li><a href="#overview">1M 프리필 최적화 요약</a></li>
+        <li><a href="#architecture">하드웨어 및 런타임 구조</a></li>
+        <li><a href="#bottleneck">실리콘 X-Ray 병목 해부</a></li>
+        <li><a href="#firmware">펌웨어 및 스케줄링 최적화</a></li>
+        <li><a href="#prefix-cache">호스트 프리픽스 상태 캐시</a></li>
+        <li><a href="#benchmarks">전체 벤치마크 및 검증</a></li>
+        <li><a href="#operations">배포 프로파일 및 운용 가이드</a></li>
+      </ul>
+      <div class="toc-meta">
+        <strong>검증 대상 시스템</strong>
+        TT-QuietBox 2 (4× Blackhole P300c)<br />
+        Ryzen 7 9700X · 249 GiB DDR5<br />
+        Qwen4-35B-A3B (sc117 + DFlash2)<br />
+        커밋 <code>82d464a</code> · 2026-12-12
+      </div>
+    </aside>
+
+    <main class="doc">
+      <div class="doc-header" id="overview">
+        <h1>Tenstorrent Blackhole QB2 환경의 1M 컨텍스트 프리필 가속 아키텍처</h1>
+        <div class="doc-meta-line">
+          <span><strong>대상 런타임</strong> tt-lab bare-metal C++ / RISC-V 펌웨어</span>
+          <span><strong>하드웨어</strong> 4× Blackhole P300c (480 Tensix, 128 GB GDDR6)</span>
+          <span><strong>모델</strong> Qwen4-35B-A3B (3B 활성, 1M 네이티브 컨텍스트)</span>
+        </div>
+        <p class="prose-wide">
+          Tenstorrent QuietBox 2(QB2)에서 베어메탈 <code>tt-lab</code> 런타임으로 1,048,000 토큰을 처리할 때
+          발생하던 228.99초(<code>--fast</code> 기준 166.45초)의 프리필 지연을 칩 내부 사이클 프로파일링으로
+          분해하고, 펌웨어 알고리즘·코어 로드밸런싱·클럭 제어·PCIe DMA 호스트 프리픽스 캐시를 단계적으로
+          적용해 콜드 <strong>63.09초 (16,732 tok/s)</strong>, 캐시 히트 <strong>3.39초 (서버 3.07초)</strong>까지
+          단축한 엔지니어링 기록입니다.
+        </p>
+      </div>
+
+      <!-- Opening live interactive workbench -->
+      <section aria-label="1M 프리필 단계별 인터랙티브 분석">
+        <div class="stage">
+          <div class="stage-head">
+            <div>
+              <h2 class="stage-title" style="font-size: 1rem;">1M 컨텍스트 (1,048,000 토큰) 스테이지별 실측 프로파일 탐색기</h2>
+              <p class="stage-note">최적화 단계를 전환하면 실제 QB2 실리콘에서 계측된 스테이지 소요 시간과 가속 배율을 비교할 수 있습니다.</p>
+            </div>
+            <div class="segmented" role="radiogroup" aria-label="최적화 단계 선택">
+              <input type="radio" name="stage-mode" id="m-base" value="base" />
+              <label for="m-base">기준 (--fast)</label>
+              <input type="radio" name="stage-mode" id="m-heap" value="heap" />
+              <label for="m-heap">Min-Heap</label>
+              <input type="radio" name="stage-mode" id="m-exact" value="exact" />
+              <label for="m-exact">Exact 최종</label>
+              <input type="radio" name="stage-mode" id="m-blk4" value="blk4" checked />
+              <label for="m-blk4">Ultra-Fast</label>
+              <input type="radio" name="stage-mode" id="m-cache" value="cache" />
+              <label for="m-cache">RAM 캐시 히트</label>
+            </div>
+          </div>
+
+          <div class="metric-strip" aria-live="polite">
+            <div class="metric-item">
+              <div class="metric-label">1M TTFT (클라이언트)</div>
+              <div class="metric-value accent" id="kpi-ttft">63.09 s</div>
+              <div class="metric-sub" id="kpi-ttft-sub">서버 런 62.63 s</div>
+            </div>
+            <div class="metric-item">
+              <div class="metric-label">유효 프리필 속도</div>
+              <div class="metric-value" id="kpi-tps">16,732 tok/s</div>
+              <div class="metric-sub" id="kpi-tps-sub">청크 7,680 · 1,300 MHz</div>
+            </div>
+            <div class="metric-item">
+              <div class="metric-label">원본 Default 대비 가속</div>
+              <div class="metric-value good" id="kpi-speedup">3.63×</div>
+              <div class="metric-sub" id="kpi-speedup-sub">원본 --fast 대비 2.64×</div>
+            </div>
+            <div class="metric-item">
+              <div class="metric-label">정확도 검증 상태</div>
+              <div class="metric-value" id="kpi-acc">97.5%</div>
+              <div class="metric-sub" id="kpi-acc-sub">1M Needle 3/3 · GSM8K 195/200</div>
+            </div>
+          </div>
+
+          <div class="bar-track-wrap">
+            <div class="bar-track" id="stage-bar" role="img" aria-label="1M 프리필 스테이지별 시간 비율 막대"></div>
+            <div class="bar-legend" id="stage-legend"></div>
+          </div>
+          <p class="figure-caption" id="stage-desc"></p>
+        </div>
+      </section>
+
+      <!-- Section: Hardware & Runtime Architecture -->
+      <section id="architecture">
+        <h2>베어메탈 tt-lab 런타임과 Blackhole 실리콘 기준치</h2>
+        <p>
+          Tenstorrent 환경에서 LLM을 구동하는 경로는 공식 프레임워크 스택(<code>tt-metal</code> / <code>ttnn</code>)과
+          단일 C++ 바이너리 베어메탈 스택(<code>tt-lab</code>)으로 나뉩니다. <code>tt-lab</code>은 Python 런타임과
+          호스트 커맨드 디스패치 계층을 완전히 제거하고, 각 Tensix 타일에 상주(persistent)하는 RISC-V 펌웨어와
+          400G 이더넷 링 릴레이를 직접 구동하여 동일 QB2 하드웨어에서 <code>ttnn</code> 대비 디코드 3.5배,
+          프리필 2.2배 이상의 기본 성능 우위를 제공합니다.
+        </p>
+
+        <div class="split-grid">
+          <div class="split-col">
+            <h3>Blackhole P300c × 2 (QB2) 물리 한계치</h3>
+            <ul>
+              <li><strong>연산 그리드</strong>: 칩당 120 Tensix 코어(10×12), 4칩 총 480코어. 코어당 L1 SRAM 1,464 KB 및 Write-through L1 데이터 캐시 탑재.</li>
+              <li><strong>Matrix Engine (FPU)</strong>: 1.35 GHz 기준 코어당 LoFi 5.4 TFLOPS, HiFi2 2.7 TFLOPS, HiFi4 1.35 TFLOPS.</li>
+              <li><strong>GDDR6 메모리</strong>: 칩당 8채널 32 GB (~512 GB/s), 4칩 총 128 GB (~2,048 GB/s). 1M 컨텍스트 할당 시 채널당 3,168 / 4,080 MiB 사용.</li>
+              <li><strong>칩 간 인터커넥트</strong>: 0-1-2-3-0 링 토폴로지(인접 칩당 400G 링크 2개, 단방향 50 GB/s/링크). 대각선 링크는 없으며 ERISC1 2.8 KB 커스텀 릴레이로 콜렉티브 처리.</li>
+            </ul>
+          </div>
+          <div class="split-col accent-top">
+            <h3>Qwen4-35B-A3B 하이브리드 구조와 프리필 특성</h3>
+            <ul>
+              <li><strong>40개 레이어 구성</strong>: Gated Delta Net 선형 어텐션 30레이어(O(N))와 Sparse Attention(QSA) 10레이어, 그리고 레이어 1의 해시 n-gram(PLE) 임베딩으로 구성.</li>
+              <li><strong>이중 펌웨어 분리</strong>: 디코드는 칩당 64타일(워커 8 × 헬퍼 7), 프리필은 칩당 전체 120타일(BRISC + TRISC 0/1/2) 전용 이미지로 전환해 실행.</li>
+              <li><strong>양자화 계층</strong>: 256개 Routed Experts(Top-8)는 GPTQ BFP4, Dense/Shared 가중치는 BFP8C, QSA KV 캐시는 4토큰 블록 BFP8(2,176 B/blk)로 저장.</li>
+              <li><strong>유일한 O(N²) 경로</strong>: QSA Flash SDPA는 Top-512 블록(2,048토큰) 고정이라 O(N)이지만, 과거 모든 4토큰 블록 키를 스코어링하는 10개 QSA 인덱서만 길이에 제곱 비례.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>비교 항목</th>
+                <th>tt-metal / ttnn (rc5)</th>
+                <th>원본 tt-lab (--fast)</th>
+                <th>최적화 tt-lab (1m-fast-blk4-pc)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>호스트 스택 및 디스패치</td>
+                <td>Python + TTNN + Metal Trace</td>
+                <td>단일 C++ 바이너리 + 120코어 상주 펌웨어</td>
+                <td>단일 C++ + Min-Heap/7680 청크 + PCIe DMA 캐시</td>
+              </tr>
+              <tr>
+                <td>1M 콜드 프리필 TTFT</td>
+                <td><code>497.60 s</code></td>
+                <td><code>166.45 s</code></td>
+                <td><strong>63.09 s</strong> (Exact 85.96 s)</td>
+              </tr>
+              <tr>
+                <td>1M 재질의 (타 문서 전환 후)</td>
+                <td><code>497.60 s</code> (단일 슬롯)</td>
+                <td><code>166.45 s</code> (단일 슬롯)</td>
+                <td><strong>3.39 s</strong> (RAM) / <strong>6.35 s</strong> (NVMe)</td>
+              </tr>
+              <tr>
+                <td>디코드 속도 (DFlash2 GSM8K)</td>
+                <td><code>139.0 tok/s</code></td>
+                <td><code>439.8 tok/s</code></td>
+                <td><code>~440 tok/s</code> (동일 디코드 이미지 유지)</td>
+              </tr>
+              <tr>
+                <td>멀티유저 / 멀티모달 적합성</td>
+                <td>강점 (vLLM 배치, 비전/DiT)</td>
+                <td>1유저 직렬 큐, 텍스트 전용</td>
+                <td>1유저 직렬 큐 + 다중 1M 문서 고속 스위칭</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section: Silicon X-Ray Bottleneck Dissection -->
+      <section id="bottleneck">
+        <h2>실리콘 사이클 계측으로 드러난 진짜 병목</h2>
+        <p>
+          추측 대신 <code>brisc_q4_pf.cpp</code>의 <code>PfStatus</code>에 QSA 5개 서브스테이지(<code>proj</code>,
+          <code>prep</code>, <code>idx</code>, <code>flash</code>, <code>out</code>)와 인덱서 내부 4개 타이머
+          (<code>dram_mcast</code>, <code>fpu_mm</code>, <code>cpu_filt</code>, <code>sync_bar</code>)를 직접 삽입해
+          1,048,000 토큰 실행을 프로파일링했습니다. 그 결과 기존 통념과 완전히 다른 사실이 확인되었습니다.
+        </p>
+        <ul>
+          <li><strong>DRAM과 FPU는 병목이 아니었다</strong>: 1M 기준 <code>idx_k</code> DRAM 읽기 및 멀티캐스트 대기(<code>dram_mcast</code>)는 <code>2.68 s</code>, 3-TRISC FPU 행렬곱(<code>fpu_mm</code>)은 <code>10.63 s</code>에 불과했습니다.</li>
+          <li><strong>43.85초가 순수 배리어 대기로 증발</strong>: 120코어 중 가장 느린 단일 코어의 총 작업량 합(<code>max_core_work</code>)은 <code>23.30 s</code>였는데, 실제 배리어 대기(<code>sync_bar</code>)만 <code>43.85 s</code>가 찍혔습니다.</li>
+          <li><strong>480-스레드 Jensen 불평등 직렬화</strong>: 코어당 4개 RV32 CPU(BRISC + TRISC 0/1/2)가 각자 후보 버퍼가 1,024개에 찰 때마다 <code>quickselect(1024)</code>(~90 µs)를 호출했습니다. 개별 토큰의 호출 확률이 낮더라도 480개 스레드가 매 32-스트립 슬랩마다 <code>pf_sync_chip()</code>으로 동기화되면 어느 한 스레드가 스파이크를 일으킬 확률이 <code>1 - (1 - p)^480 ≈ 100%</code>가 되어 65만 회의 슬랩마다 최악 지연이 누적되었습니다.</li>
+          <li><strong>역순 스캔의 0점 폭주와 불필요한 Tap 덮어쓰기</strong>: ReLU 이후 0.0f 점수가 많은 토큰은 역순 스캔 시 <code>b &lt; min_b</code> 조건을 매번 통과해 <code>quickselect</code>를 매 슬랩 호출했고, DFlash2 <code>tap</code> 링(최근 2,240토큰만 보관)을 256개 전 청크에 걸쳐 반복 기록하느라 <code>2.52 s</code>를 낭비하고 있었습니다.</li>
+        </ul>
+
+        <div class="stage">
+          <div class="stage-head">
+            <div>
+              <h3 style="margin: 0;">퍼-슬랩 동기화 스파이크 직렬화 vs 512 Min-Heap 균일 실행</h3>
+              <p class="stage-note">매 32-스트립 슬랩마다 발생하던 랜덤 quickselect 지연을 상수 시간 힙 갱신과 SFPU 스트립 최댓값 스킵으로 제거한 구조 비교</p>
+            </div>
+          </div>
+
+          <svg class="diagram-svg" viewBox="0 0 880 310" role="img" aria-label="quickselect 배리어 직렬화와 512 Binary Min-Heap 파이프라인 비교 다이어그램">
+            <!-- Top lane: Before -->
+            <text x="12" y="24" font-family="IBM Plex Sans KR, sans-serif" font-size="14" font-weight="700" fill="#0F1722">최적화 전: quickselect(1024) + 32-스트립 배리어 (1M qsa_idx = 82.13 s, 배리어 대기 43.85 s)</text>
+            <rect x="12" y="36" width="856" height="106" rx="5" fill="#F8FAFC" stroke="#D4DCE7" />
+
+            <!-- Slab boundaries -->
+            <line x1="295" y1="36" x2="295" y2="142" stroke="#C83E2B" stroke-width="1.5" stroke-dasharray="4 3" />
+            <line x1="580" y1="36" x2="580" y2="142" stroke="#C83E2B" stroke-width="1.5" stroke-dasharray="4 3" />
+            <line x1="852" y1="36" x2="852" y2="142" stroke="#C83E2B" stroke-width="1.5" stroke-dasharray="4 3" />
+
+            <text x="24" y="60" font-family="JetBrains Mono, monospace" font-size="12" fill="#475467">Core 0</text>
+            <rect x="86" y="48" width="38" height="18" rx="3" fill="#0052CC" />
+            <rect x="126" y="48" width="44" height="18" rx="3" fill="#5F738C" />
+            <rect x="172" y="48" width="119" height="18" rx="3" fill="#FCECE9" stroke="#C83E2B" stroke-dasharray="3 2" />
+            <text x="231" y="61" text-anchor="middle" font-family="IBM Plex Sans KR, sans-serif" font-size="11" fill="#C83E2B">유휴 대기</text>
+
+            <rect x="301" y="48" width="38" height="18" rx="3" fill="#0052CC" />
+            <rect x="341" y="48" width="44" height="18" rx="3" fill="#5F738C" />
+            <rect x="387" y="48" width="189" height="18" rx="3" fill="#FCECE9" stroke="#C83E2B" stroke-dasharray="3 2" />
+            <text x="481" y="61" text-anchor="middle" font-family="IBM Plex Sans KR, sans-serif" font-size="11" fill="#C83E2B">유휴 대기</text>
+
+            <rect x="586" y="48" width="38" height="18" rx="3" fill="#0052CC" />
+            <rect x="626" y="48" width="142" height="18" rx="3" fill="#C83E2B" />
+            <text x="697" y="61" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#FFFFFF">quickselect</text>
+            <rect x="770" y="48" width="78" height="18" rx="3" fill="#FCECE9" stroke="#C83E2B" stroke-dasharray="3 2" />
+
+            <text x="24" y="92" font-family="JetBrains Mono, monospace" font-size="12" fill="#475467">Core 47</text>
+            <rect x="86" y="80" width="38" height="18" rx="3" fill="#0052CC" />
+            <rect x="126" y="80" width="165" height="18" rx="3" fill="#C83E2B" />
+            <text x="208" y="93" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#FFFFFF">quickselect (~95 us)</text>
+
+            <rect x="301" y="80" width="38" height="18" rx="3" fill="#0052CC" />
+            <rect x="341" y="80" width="42" height="18" rx="3" fill="#5F738C" />
+            <rect x="385" y="80" width="191" height="18" rx="3" fill="#FCECE9" stroke="#C83E2B" stroke-dasharray="3 2" />
+
+            <rect x="586" y="80" width="38" height="18" rx="3" fill="#0052CC" />
+            <rect x="626" y="80" width="42" height="18" rx="3" fill="#5F738C" />
+            <rect x="670" y="80" width="178" height="18" rx="3" fill="#FCECE9" stroke="#C83E2B" stroke-dasharray="3 2" />
+
+            <text x="24" y="124" font-family="JetBrains Mono, monospace" font-size="12" fill="#475467">Core 119</text>
+            <rect x="86" y="112" width="38" height="18" rx="3" fill="#0052CC" />
+            <rect x="126" y="112" width="40" height="18" rx="3" fill="#5F738C" />
+            <rect x="168" y="112" width="123" height="18" rx="3" fill="#FCECE9" stroke="#C83E2B" stroke-dasharray="3 2" />
+
+            <rect x="301" y="112" width="38" height="18" rx="3" fill="#0052CC" />
+            <rect x="341" y="112" width="235" height="18" rx="3" fill="#C83E2B" />
+            <text x="458" y="125" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#FFFFFF">quickselect + 0점 재삽입</text>
+
+            <rect x="586" y="112" width="38" height="18" rx="3" fill="#0052CC" />
+            <rect x="626" y="112" width="222" height="18" rx="3" fill="#C83E2B" />
+            <text x="737" y="125" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#FFFFFF">quickselect</text>
+
+            <!-- Bottom lane: After -->
+            <text x="12" y="176" font-family="IBM Plex Sans KR, sans-serif" font-size="14" font-weight="700" fill="#0F1722">최적화 후: SFPU strip_max + 512 Binary Min-Heap + 56-스트립 슬랩 (배리어 대기 43.85 s → 2.57 s, 17.1× 감소)</text>
+            <rect x="12" y="188" width="856" height="92" rx="5" fill="#F8FAFC" stroke="#D4DCE7" />
+
+            <line x1="258" y1="188" x2="258" y2="280" stroke="#0E7C5B" stroke-width="1.5" stroke-dasharray="4 3" />
+            <line x1="430" y1="188" x2="430" y2="280" stroke="#0E7C5B" stroke-width="1.5" stroke-dasharray="4 3" />
+            <line x1="602" y1="188" x2="602" y2="280" stroke="#0E7C5B" stroke-width="1.5" stroke-dasharray="4 3" />
+
+            <text x="24" y="212" font-family="JetBrains Mono, monospace" font-size="12" fill="#475467">Core 0</text>
+            <rect x="86" y="200" width="66" height="18" rx="3" fill="#0052CC" />
+            <rect x="154" y="200" width="96" height="18" rx="3" fill="#0E7C5B" />
+            <text x="202" y="213" text-anchor="middle" font-family="IBM Plex Sans KR, sans-serif" font-size="11" fill="#FFFFFF">smax + Heap</text>
+            <rect x="264" y="200" width="66" height="18" rx="3" fill="#0052CC" />
+            <rect x="332" y="200" width="90" height="18" rx="3" fill="#0E7C5B" />
+            <rect x="436" y="200" width="66" height="18" rx="3" fill="#0052CC" />
+            <rect x="504" y="200" width="90" height="18" rx="3" fill="#0E7C5B" />
+
+            <text x="24" y="240" font-family="JetBrains Mono, monospace" font-size="12" fill="#475467">Core 47</text>
+            <rect x="86" y="228" width="66" height="18" rx="3" fill="#0052CC" />
+            <rect x="154" y="228" width="98" height="18" rx="3" fill="#0E7C5B" />
+            <rect x="264" y="228" width="66" height="18" rx="3" fill="#0052CC" />
+            <rect x="332" y="228" width="92" height="18" rx="3" fill="#0E7C5B" />
+            <rect x="436" y="228" width="66" height="18" rx="3" fill="#0052CC" />
+            <rect x="504" y="228" width="92" height="18" rx="3" fill="#0E7C5B" />
+
+            <text x="24" y="268" font-family="JetBrains Mono, monospace" font-size="12" fill="#475467">Core 119</text>
+            <rect x="86" y="256" width="66" height="18" rx="3" fill="#0052CC" />
+            <rect x="154" y="256" width="94" height="18" rx="3" fill="#0E7C5B" />
+            <rect x="264" y="256" width="66" height="18" rx="3" fill="#0052CC" />
+            <rect x="332" y="256" width="88" height="18" rx="3" fill="#0E7C5B" />
+            <rect x="436" y="256" width="66" height="18" rx="3" fill="#0052CC" />
+            <rect x="504" y="256" width="90" height="18" rx="3" fill="#0E7C5B" />
+
+            <!-- Savings bracket -->
+            <rect x="618" y="206" width="234" height="58" rx="4" fill="#E6F4EF" stroke="#0E7C5B" />
+            <text x="735" y="230" text-anchor="middle" font-family="IBM Plex Sans KR, sans-serif" font-size="13" font-weight="700" fill="#0E7C5B">동일 시간 내 3.1× 더 많은 블록 처리</text>
+            <text x="735" y="250" text-anchor="middle" font-family="IBM Plex Sans KR, sans-serif" font-size="12" fill="#0F1722">100% 비트 일치 Top-512 · 0점 스킵</text>
+
+            <!-- Legend -->
+            <rect x="12" y="292" width="12" height="12" rx="2" fill="#0052CC" />
+            <text x="30" y="302" font-family="IBM Plex Sans KR, sans-serif" font-size="12" fill="#475467">FPU 내적 + SFPU ReLU/Max</text>
+            <rect x="200" y="292" width="12" height="12" rx="2" fill="#5F738C" />
+            <text x="218" y="302" font-family="IBM Plex Sans KR, sans-serif" font-size="12" fill="#475467">일반 필터 스캔</text>
+            <rect x="332" y="292" width="12" height="12" rx="2" fill="#C83E2B" />
+            <text x="350" y="302" font-family="IBM Plex Sans KR, sans-serif" font-size="12" fill="#475467">quickselect 스파이크 / 배리어 대기</text>
+            <rect x="560" y="292" width="12" height="12" rx="2" fill="#0E7C5B" />
+            <text x="578" y="302" font-family="IBM Plex Sans KR, sans-serif" font-size="12" fill="#475467">SFPU smax 스킵 + O(log 512) Min-Heap</text>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Section: Firmware & Scheduling Optimizations -->
+      <section id="firmware">
+        <h2>펌웨어 알고리즘, 120코어 균등 배치, 클럭 제어</h2>
+        <p>
+          네 가지 직교하는 펌웨어 및 런타임 최적화를 결합해 1M 콜드 프리필을 166.45초에서 Exact 모드 85.96초,
+          Block-4 코얼레싱 모드 63.09초로 단축했습니다.
+        </p>
+
+        <h3>SFPU 스트립 최댓값 스킵과 512 Binary Min-Heap</h3>
+        <p>
+          <code>run_qsa_idx_trisc1</code>에서 ReLU와 4-헤드 합산 직후 이미 <code>Dst</code> 레지스터에 올라와 있는
+          16개 블록 점수를 <code>trisc_qsa_hmax8()</code>로 즉시 환원해 스트립당 1개의 최댓값(<code>sc_max_l1</code>)을
+          함께 패킹합니다. BRISC와 TRISC 0/1/2 필터는 호이스팅된 3명령어 루프(<code>if (*mp &lt; thresh) continue</code>)로
+          1M 기준 89.6% 이상의 스트립을 1회 로드로 건너뛰며, 살아남은 후보만 512-원소 Binary Min-Heap의 루트와 비교해
+          <code>sift_down</code>(최대 9단계)으로 갱신합니다. 또한 점수 0.0f 블록은 스캔 중 절대 삽입하지 않고,
+          종료 시점에만 512개 미만인 토큰에 한해 가장 작은 미사용 블록 ID로 채워 수학적으로 100% 동일한 Top-512를 보장합니다.
+        </p>
+
+        <h3>전 코어 100% 균등 배치를 위한 청크 7,680 확장</h3>
+        <p>
+          기존 <code>--pf-chunk 4096</code>은 칩당 256개의 4-토큰 쿼리 그룹(<code>qb4</code>)을 120코어에 나누어
+          16개 코어는 3배치(12쿼리), 104개 코어는 2배치(8쿼리)만 처리하는 1.5배 불균형이 발생했습니다.
+          <code>TT_PF_MAX_TOKENS</code>를 7,680(<code>30 × 256</code>)으로 확장하고 <code>trisc_qsa.h</code>의
+          32슬롯 리플레이 버퍼를 <code>8 + 8 + 16</code>으로 재배치해 <code>n_my = 4</code>(<code>m_rows = 64</code>)를
+          수용함으로써 칩당 480개 <code>qb4</code>를 <strong>120코어 × 4배치로 100% 균등 분배</strong>했습니다.
+        </p>
+
+        <div class="stage">
+          <div class="stage-head">
+            <div>
+              <h3 style="margin: 0;">120코어(10×12) 인덱서 배치 균형: chunk = 4,096 vs chunk = 7,680</h3>
+              <p class="stage-note">청크 크기 확장으로 코어 유휴 구간을 없애고 1M 전체 청크 수를 256회에서 137회로 46.5% 축소</p>
+            </div>
+          </div>
+
+          <svg class="diagram-svg" viewBox="0 0 880 205" role="img" aria-label="120코어 그리드 청크 4096과 7680 로드밸런싱 비교">
+            <!-- Left: chunk=4096 -->
+            <text x="12" y="22" font-family="IBM Plex Sans KR, sans-serif" font-size="14" font-weight="700" fill="#0F1722">기존 chunk = 4,096 (256 qb4/칩 · 256 청크/1M)</text>
+            <rect x="12" y="34" width="404" height="122" rx="5" fill="#F8FAFC" stroke="#D4DCE7" />
+            <!-- 16 straggler cores (n_my=3) -->
+            <rect x="24" y="48" width="380" height="28" rx="3" fill="#C83E2B" />
+            <text x="214" y="66" text-anchor="middle" font-family="IBM Plex Sans KR, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF">Core 0..15 (16코어): 3배치 (12쿼리) · 전체 소요시간 결정</text>
+            <!-- 104 cores (n_my=2 + 1 idle) -->
+            <rect x="24" y="84" width="253" height="58" rx="3" fill="#0052CC" />
+            <text x="150" y="117" text-anchor="middle" font-family="IBM Plex Sans KR, sans-serif" font-size="12" font-weight="600" fill="#FFFFFF">Core 16..119 (104코어): 2배치</text>
+            <rect x="281" y="84" width="123" height="58" rx="3" fill="#EAEFF5" stroke="#B4C1D3" stroke-dasharray="4 3" />
+            <text x="342" y="110" text-anchor="middle" font-family="IBM Plex Sans KR, sans-serif" font-size="12" font-weight="600" fill="#475467">유휴 슬롯</text>
+            <text x="342" y="128" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#475467">-28.9% 효율 손실</text>
+
+            <!-- Right: chunk=7680 -->
+            <text x="456" y="22" font-family="IBM Plex Sans KR, sans-serif" font-size="14" font-weight="700" fill="#0F1722">개선 chunk = 7,680 (480 qb4/칩 · 137 청크/1M)</text>
+            <rect x="456" y="34" width="412" height="122" rx="5" fill="#F8FAFC" stroke="#D4DCE7" />
+            <rect x="468" y="48" width="388" height="94" rx="3" fill="#0E7C5B" />
+            <text x="662" y="86" text-anchor="middle" font-family="IBM Plex Sans KR, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">Core 0..119 전체 120코어: 정확히 4배치 (16쿼리)</text>
+            <text x="662" y="108" text-anchor="middle" font-family="IBM Plex Sans KR, sans-serif" font-size="12" fill="#E6F4EF">100.0% 균등 분배 · idx_k 스캔 횟수 46.5% 감소</text>
+            <text x="662" y="128" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#E6F4EF">DRAM 증가 +35 MiB/ch (3,168 / 4,080 MiB/ch)</text>
+
+            <!-- Footer note inside SVG -->
+            <text x="12" y="180" font-family="IBM Plex Sans KR, sans-serif" font-size="12" fill="#475467">동적 L1 오프셋(kMoeL1TokRtsOff=0x0D4000, kMoeL1XtokOff=0x0D8000)으로 T=7,680에서도 MoE peer-L1 x_tok 캐시 64슬롯/코어를 유지합니다.</text>
+            <text x="12" y="198" font-family="IBM Plex Sans KR, sans-serif" font-size="12" fill="#475467">TRISC 필터 함수는 작은 I-cache 특성상 -O2보다 -Os 컴파일이 2.5초 더 빨라(9.41s vs 11.98s) 실측 기반으로 -Os를 유지했습니다.</text>
+          </svg>
+        </div>
+
+        <h3>클럭 튜닝, LoFi 어텐션, 그리고 Block-4 쿼리 코얼레싱</h3>
+        <ul>
+          <li><strong>DVFS 1,300 MHz 안정점 확보</strong>: <code>1,350 MHz</code>(uncapped)는 P300c 보드의 120코어 FPU 순간 전력 강하로 hang이 발생했으나, 명시적 상한인 <code>--pf-aiclk 1300</code>은 1M 프롬프트 3회 연속(314만 토큰) 실행 중 최고 49.8°C, 1,293~1,300 MHz 무스로틀링으로 완전히 안정 동작하며 전 구간을 일괄 14% 가속했습니다.</li>
+          <li><strong>F7 LoFi 확장</strong>: <code>q4_pf_qsa_flash.h</code>의 <code>Q@K^T</code>와 <code>P@V</code>(이미 7비트 가수부 BFP8 KV 캐시 기반)가 <code>ld.dense_phases</code>를 따르도록 연결해 <code>F7</code>에서 <code>qsa_flash</code>를 추가 단축했습니다.</li>
+          <li><strong>옵션 <code>--pf-idx-blk4</code></strong>: Qwen4의 키 인덱서가 이미 4토큰 블록 단위로 압축된다는 구조적 대칭을 활용해, 동일 4토큰 블록(<code>qb4</code>)의 쿼리 4개를 평균 풀링해 하나의 대표 <code>Idx_Q</code>(<code>n_eff = 1</code>)로 Top-512를 선택합니다. 이로써 <code>qsa_idx</code>가 <strong>20.95 s → 8.23 s</strong>로 줄고, 인접 16토큰의 선택 블록 합집합(<code>n_u</code>) 크기까지 줄어들어 <code>qsa_flash</code>도 <strong>19.15 s → 8.84 s</strong>로 동반 가속됩니다.</li>
+        </ul>
+
+        <div class="callout warn">
+          <p>
+            <strong>운용 시 정밀도 선택 기준</strong>: <code>--pf-idx-blk4</code>는 1M Needle(깊이 0.1 / 0.5 / 0.9) 3/3 통과 및
+            GSM8K-200 195/200(97.5%)으로 실사용 정확도를 유지하지만, 개별 토큰 단위 Top-512 선택이 반드시 필요한
+            검증 워크로드에서는 플래그를 뺀 <code>1m-exact-F5-pc</code>(100% 엄밀 HiFi2, 88.75 s)로 즉시 전환할 수 있습니다.
+          </p>
+        </div>
+      </section>
+
+      <!-- Section: Host Prefix State Cache -->
+      <section id="prefix-cache">
+        <h2>호스트 256 GB DDR5와 PCIe DMA 기반 프리픽스 상태 캐시</h2>
+        <p>
+          콜드 프리필을 63초까지 줄였더라도 사내 코드베이스, 장비 매뉴얼, 긴 문서를 반복 질의하는 실제 워크로드에서는
+          매번 1M 토큰을 재연산할 필요가 없습니다. 기존 <code>tt-lab</code>은 직전 1개 프롬프트만 칩 DRAM에 유지해
+          다른 문서나 사용자가 한 번만 끼어들어도 캐시가 즉시 무효화되었습니다. 이를 해결하기 위해 QB2의 249 GiB 호스트
+          DDR5 RAM과 NVMe를 계층적으로 사용하는 <code>Q4PrefixCache</code>(<code>src/q4_prefix_cache.h</code>)를 구현했습니다.
+        </p>
+
+        <div class="stage">
+          <div class="stage-head">
+            <div>
+              <h3 style="margin: 0;">1M 상태 중복 제거 저장(3.80 s) 및 온디바이스 복원(2.78 s) 데이터플로우</h3>
+              <p class="stage-note">GQA 2-way와 인덱서 4-way 중복 제거로 1M 상태를 11.31 GiB로 압축하고, 64 MiB 핀드 PCIe DMA로 45배 빠른 저장 달성</p>
+            </div>
+          </div>
+
+          <svg class="diagram-svg" viewBox="0 0 880 290" role="img" aria-label="호스트 프리픽스 상태 캐시 PCIe DMA 저장 및 480코어 EXPORT_QSA 복원 아키텍처">
+            <defs>
+              <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0052CC" />
+              </marker>
+              <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0E7C5B" />
+              </marker>
+            </defs>
+
+            <!-- Save path -->
+            <text x="12" y="22" font-family="IBM Plex Sans KR, sans-serif" font-size="14" font-weight="700" fill="#0F1722">저장 경로 (Save): 최초 1M 프리필 직후 시스템/문서 경계에서 자동 저장 (3.80 s RAM / 5.53 s NVMe 포함)</text>
+
+            <rect x="12" y="34" width="210" height="84" rx="5" fill="#FFFFFF" stroke="#B4C1D3" />
+            <text x="26" y="56" font-family="IBM Plex Sans KR, sans-serif" font-size="13" font-weight="700" fill="#0F1722">4× Blackhole GDDR6</text>
+            <text x="26" y="76" font-family="JetBrains Mono, monospace" font-size="11" fill="#475467">Chip 0,2: pf_kv (10.62 GiB)</text>
+            <text x="26" y="93" font-family="JetBrains Mono, monospace" font-size="11" fill="#475467">Chip 0: pf_idx_k (0.63 GiB)</text>
+            <text x="26" y="110" font-family="JetBrains Mono, monospace" font-size="11" fill="#475467">Chip 0..3: snap (68 MiB)</text>
+
+            <line x1="222" y1="76" x2="292" y2="76" stroke="#0052CC" stroke-width="2" marker-end="url(#arr-blue)" />
+            <text x="257" y="66" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#0052CC">DMA_OUT</text>
+
+            <rect x="298" y="34" width="248" height="84" rx="5" fill="#E8F0FE" stroke="#0052CC" />
+            <text x="312" y="56" font-family="IBM Plex Sans KR, sans-serif" font-size="13" font-weight="700" fill="#003A94">TT_PF_OP_DMA_OUT (8채널 병렬)</text>
+            <text x="312" y="76" font-family="IBM Plex Sans KR, sans-serif" font-size="12" fill="#0F1722">칩당 64 MiB 핀드 호스트 버퍼</text>
+            <text x="312" y="94" font-family="IBM Plex Sans KR, sans-serif" font-size="12" fill="#0F1722">디바이스 주도 PCIe 쓰기 (~3 GB/s)</text>
+            <text x="312" y="111" font-family="JetBrains Mono, monospace" font-size="11" fill="#0052CC">MMIO 읽기 171.5 s → 3.80 s (45×)</text>
+
+            <line x1="546" y1="76" x2="612" y2="76" stroke="#0052CC" stroke-width="2" marker-end="url(#arr-blue)" />
+
+            <rect x="618" y="34" width="250" height="84" rx="5" fill="#FFFFFF" stroke="#B4C1D3" />
+            <text x="632" y="56" font-family="IBM Plex Sans KR, sans-serif" font-size="13" font-weight="700" fill="#0F1722">Host DDR5 LRU + NVMe 영속화</text>
+            <text x="632" y="76" font-family="IBM Plex Sans KR, sans-serif" font-size="12" fill="#475467">RAM 64 GiB: 1M 문서 5개 동시 상주</text>
+            <text x="632" y="94" font-family="IBM Plex Sans KR, sans-serif" font-size="12" fill="#475467">NVMe: pc_&lt;pos&gt;_&lt;hash&gt;.q4pc (1.73 s)</text>
+            <text x="632" y="111" font-family="JetBrains Mono, monospace" font-size="11" fill="#0E7C5B">총 크기 11.31 GiB / 1M</text>
+
+            <!-- Divider -->
+            <line x1="12" y1="142" x2="868" y2="142" stroke="#D4DCE7" />
+
+            <!-- Restore path -->
+            <text x="12" y="168" font-family="IBM Plex Sans KR, sans-serif" font-size="14" font-weight="700" fill="#0F1722">복원 경로 (Restore): 타 문서로 칩 전체가 덮어써진 뒤에도 최장 공통 프리픽스 자동 복구 (2.78 s RAM / 5.73 s NVMe)</text>
+
+            <rect x="12" y="180" width="210" height="88" rx="5" fill="#FFFFFF" stroke="#B4C1D3" />
+            <text x="26" y="202" font-family="IBM Plex Sans KR, sans-serif" font-size="13" font-weight="700" fill="#0F1722">최장 프리픽스 매칭</text>
+            <text x="26" y="222" font-family="IBM Plex Sans KR, sans-serif" font-size="12" fill="#475467">1) 인-DRAM 단일 스냅샷 (&lt;1 ms)</text>
+            <text x="26" y="240" font-family="IBM Plex Sans KR, sans-serif" font-size="12" fill="#475467">2) Host RAM LRU (0.00 s)</text>
+            <text x="26" y="258" font-family="IBM Plex Sans KR, sans-serif" font-size="12" fill="#475467">3) NVMe 디스크 로드 (2.92 s)</text>
+
+            <line x1="222" y1="224" x2="292" y2="224" stroke="#0E7C5B" stroke-width="2" marker-end="url(#arr-green)" />
+            <text x="257" y="214" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#0E7C5B">1.37 s</text>
+
+            <rect x="298" y="180" width="248" height="88" rx="5" fill="#E6F4EF" stroke="#0E7C5B" />
+            <text x="312" y="202" font-family="IBM Plex Sans KR, sans-serif" font-size="13" font-weight="700" fill="#0E7C5B">4-스레드 병렬 PCIe 업로드</text>
+            <text x="312" y="222" font-family="IBM Plex Sans KR, sans-serif" font-size="12" fill="#0F1722">24.3 GiB Write-Combining 전송</text>
+            <text x="312" y="240" font-family="IBM Plex Sans KR, sans-serif" font-size="12" fill="#0F1722">실측 대역폭 ~17.6 GB/s (4칩 병렬)</text>
+            <text x="312" y="258" font-family="JetBrains Mono, monospace" font-size="11" fill="#0E7C5B">pf_kv(0,1 / 2,3) + idx_k + snap</text>
+
+            <line x1="546" y1="224" x2="612" y2="224" stroke="#0E7C5B" stroke-width="2" marker-end="url(#arr-green)" />
+            <text x="579" y="214" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="#0E7C5B">1.41 s</text>
+
+            <rect x="618" y="180" width="250" height="88" rx="5" fill="#FFFFFF" stroke="#0E7C5B" />
+            <text x="632" y="202" font-family="IBM Plex Sans KR, sans-serif" font-size="13" font-weight="700" fill="#0F1722">480코어 온디바이스 EXPORT_QSA</text>
+            <text x="632" y="222" font-family="IBM Plex Sans KR, sans-serif" font-size="12" fill="#475467">BFP8 pf_kv → 디코드 BF16 qsa_kv</text>
+            <text x="632" y="240" font-family="IBM Plex Sans KR, sans-serif" font-size="12" fill="#475467">idx_k → 디코드 qsa_keys + GDN 복원</text>
+            <text x="632" y="258" font-family="JetBrains Mono, monospace" font-size="11" fill="#0E7C5B">신규 질문 32토큰 프리필 → 3.07 s</text>
+          </svg>
+        </div>
+
+        <ul>
+          <li><strong>PCIe 읽기/쓰기 비대칭 해결</strong>: 호스트에서 BAR0 MMIO로 칩 DRAM을 읽으면 비게시(non-posted) 8바이트 트랜잭션으로 직렬화되어 <code>67 MB/s</code>(11.31 GiB에 171.5초)밖에 나오지 않았습니다. <code>TENSTORRENT_IOCTL_PIN_PAGES</code>로 칩당 64 MiB 버퍼를 고정하고 8개 코어가 각자 DRAM 채널을 읽어 PCIe 타일(<code>19, 24</code>)로 직접 DMA 쓰기하는 <code>TT_PF_OP_DMA_OUT</code>을 추가해 저장 시간을 <strong>3.80초(45배 단축)</strong>로 끌어내렸습니다.</li>
+          <li><strong>자동 시스템/문서 경계 캐싱</strong>: OpenAI API 요청에 메시지가 2개 이상(<code>system</code> 문서 + <code>user</code> 질문, 또는 멀티턴 대화)이면 마지막 메시지의 내용을 비운 스텁 렌더링과 최장 공통 프리픽스를 계산해 질문 직전의 32-토큰 경계에서 자동 스냅샷합니다. 또한 <code>job.image_end - job.prefix_reused &gt;= min_tokens</code> 조건을 두어 32토큰 질문 때문에 11.31 GiB를 중복 저장하지 않도록 보호했습니다.</li>
+          <li><strong>DFlash2 무손실 교차 복원</strong>: 다른 문서에서 돌아올 때는 <code>d_.device().clear_ring()</code>으로 구 문서의 드래프터 컨텍스트 링을 비우고 위치를 동기화해, 타깃 모델 검증과 100% 일치하는 무손실 추론을 보장합니다.</li>
+        </ul>
+      </section>
+
+      <!-- Section: Comprehensive Benchmarks -->
+      <section id="benchmarks">
+        <h2>전체 실측 벤치마크 및 정확도 검증</h2>
+        <p>
+          모든 벤치마크는 QB2 실리콘에서 <code>tale-of-two-cities.txt</code> 기반의 정확한 토큰 길이(<code>32,000</code>,
+          <code>262,000</code>, <code>1,048,000</code>) Needle 프롬프트와 공식 <code>gsm8k-test.jsonl</code>(200문항,
+          <code>reasoning_effort: off</code>, greedy DFlash2)로 수행했습니다.
+        </p>
+
+        <!-- Interactive Scaling Chart (SVG) -->
+        <div class="stage">
+          <div class="stage-head">
+            <div>
+              <h3 style="margin: 0;">컨텍스트 길이별 TTFT 스케일링 비교 (32K · 262K · 1M)</h3>
+              <p class="stage-note">선형 축에서는 1M 구간의 절대 시간 격차를, 로그 축에서는 캐시 히트(3.39 s)까지의 두 자릿수 배율 차이를 확인할 수 있습니다.</p>
+            </div>
+            <div class="segmented" role="radiogroup" aria-label="차트 축 스케일">
+              <input type="radio" name="scale-mode" id="sc-lin" value="linear" checked />
+              <label for="sc-lin">선형 축 (초)</label>
+              <input type="radio" name="scale-mode" id="sc-log" value="log" />
+              <label for="sc-log">로그 축 (배율)</label>
+            </div>
+          </div>
+          <svg id="scaling-svg" class="diagram-svg" viewBox="0 0 860 320" role="img" aria-label="컨텍스트 길이별 프리필 TTFT 비교 차트"></svg>
+        </div>
+
+        <h3>단계별 1M·262K·32K 실측 성능 및 정확도 표</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>단계 및 설정</th>
+                <th class="num">32K TTFT</th>
+                <th class="num">262K TTFT</th>
+                <th class="num">1M TTFT</th>
+                <th class="num">1M tok/s</th>
+                <th class="num">qsa_idx</th>
+                <th class="num">qsa_flash</th>
+                <th>검증 결과</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>원본 Default (F3, 2048, 1100 MHz)</td>
+                <td class="num">3.33 s</td>
+                <td class="num">36.14 s</td>
+                <td class="num">228.99 s</td>
+                <td class="num">4,586</td>
+                <td class="num">~120 s</td>
+                <td class="num">~26 s</td>
+                <td>GSM8K 196/200 (98.0%)</td>
+              </tr>
+              <tr>
+                <td>기준선 --fast (F5, 4096, 1100 MHz)</td>
+                <td class="num">2.66 s</td>
+                <td class="num">27.59 s</td>
+                <td class="num">166.45 s</td>
+                <td class="num">6,313</td>
+                <td class="num">82.13 s</td>
+                <td class="num">25.50 s</td>
+                <td><span class="status-pass">PASS</span> 3/3 Needle · 97.5%</td>
+              </tr>
+              <tr>
+                <td>Step 2: F7 LoFi Dense (4096, 1100 MHz)</td>
+                <td class="num">2.61 s</td>
+                <td class="num">27.22 s</td>
+                <td class="num">164.95 s</td>
+                <td class="num">6,370</td>
+                <td class="num">82.05 s</td>
+                <td class="num">25.41 s</td>
+                <td><span class="status-pass">PASS</span> 3/3 Needle</td>
+              </tr>
+              <tr>
+                <td>Step 3A: smax + Zero-Skip + Tap-Skip (F5, 4096)</td>
+                <td class="num">2.59 s</td>
+                <td class="num">26.60 s</td>
+                <td class="num">152.67 s</td>
+                <td class="num">6,885</td>
+                <td class="num">70.99 s</td>
+                <td class="num">25.04 s</td>
+                <td><span class="status-pass">PASS</span> Exact 3/3 Needle</td>
+              </tr>
+              <tr>
+                <td>Step 3B: 512 Min-Heap + slab56 (F5, 4096)</td>
+                <td class="num">2.55 s</td>
+                <td class="num">22.95 s</td>
+                <td class="num">108.62 s</td>
+                <td class="num">9,688</td>
+                <td class="num">26.48 s</td>
+                <td class="num">25.51 s</td>
+                <td><span class="status-pass">PASS</span> Exact 3/3 Needle</td>
+              </tr>
+              <tr>
+                <td>Step 3C: chunk=7680 균등 배치 (F5, 1100 MHz)</td>
+                <td class="num">2.45 s</td>
+                <td class="num">21.60 s</td>
+                <td class="num">102.56 s</td>
+                <td class="num">10,264</td>
+                <td class="num">24.82 s</td>
+                <td class="num">24.43 s</td>
+                <td><span class="status-pass">PASS</span> Exact 3/3 Needle</td>
+              </tr>
+              <tr>
+                <td>Step 4A: Exact HiFi2 (F5, 7680, 1300 MHz)</td>
+                <td class="num">2.15 s</td>
+                <td class="num">18.78 s</td>
+                <td class="num">88.75 s</td>
+                <td class="num">11,869</td>
+                <td class="num">21.01 s</td>
+                <td class="num">20.72 s</td>
+                <td><span class="status-pass">PASS</span> GSM8K 195/200 (97.5%)</td>
+              </tr>
+              <tr>
+                <td>Step 4A: Exact LoFi (F7 + QSA-LoFi, 7680, 1300 MHz)</td>
+                <td class="num">2.09 s</td>
+                <td class="num">18.16 s</td>
+                <td class="num">85.96 s</td>
+                <td class="num">12,255</td>
+                <td class="num">20.95 s</td>
+                <td class="num">19.15 s</td>
+                <td><span class="status-pass">PASS</span> 1M d0.1/0.5/0.9 3/3</td>
+              </tr>
+              <tr class="highlight-row">
+                <td>Step 4B: Ultra-Fast (F7, 7680, 1300 MHz, blk4)</td>
+                <td class="num">1.88 s</td>
+                <td class="num">14.73 s</td>
+                <td class="num">63.09 s</td>
+                <td class="num">16,732</td>
+                <td class="num">8.23 s</td>
+                <td class="num">8.84 s</td>
+                <td><span class="status-pass">PASS</span> 1M 3/3 · GSM8K 97.5%</td>
+              </tr>
+              <tr class="hit-row">
+                <td>Step 5: Host RAM Prefix Cache HIT (교차 문서)</td>
+                <td class="num">~0.15 s</td>
+                <td class="num">0.95 s</td>
+                <td class="num">3.39 s</td>
+                <td class="num">341,107</td>
+                <td class="num">0.07 s</td>
+                <td class="num">0.00 s</td>
+                <td><span class="status-pass">PASS</span> Doc A/B 교차 질의</td>
+              </tr>
+              <tr class="hit-row">
+                <td>Step 5: NVMe Disk Prefix Cache HIT (재시작 후)</td>
+                <td class="num">~0.25 s</td>
+                <td class="num">~1.70 s</td>
+                <td class="num">6.35 s</td>
+                <td class="num">173,969</td>
+                <td class="num">0.07 s</td>
+                <td class="num">0.00 s</td>
+                <td><span class="status-pass">PASS</span> 서버 재부팅 후 복구</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>다중 문서 교차 프리픽스 캐시 시나리오 실측</h3>
+        <p>
+          1M 문서 A를 캐싱한 뒤 완전히 다른 262K 문서 B로 4개 칩의 모든 GDDR6 캐시를 덮어쓰고, 다시 문서 A에 새로운
+          질문을 보낸 결과와 서버 프로세스를 완전히 종료·재기동한 뒤 NVMe에서 복원한 실측 결과입니다.
+        </p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>요청 시나리오</th>
+                <th class="num">프롬프트</th>
+                <th class="num">재사용 토큰</th>
+                <th class="num">복원/저장 세부</th>
+                <th class="num">서버 TTFT</th>
+                <th class="num">클라이언트 TTFT</th>
+                <th>응답 검증</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1. 1M Doc A 최초 질의 Q1 (콜드 + 자동 저장)</td>
+                <td class="num">1,048,002</td>
+                <td class="num">0</td>
+                <td class="num">DMA 저장 3.80 s + NVMe 1.73 s</td>
+                <td class="num">68.84 s</td>
+                <td class="num">69.17 s</td>
+                <td><span class="status-pass">PASS</span> 5924-FALCON</td>
+              </tr>
+              <tr>
+                <td>2. 262K Doc B 질의 Q1 (4칩 DRAM 완전 덮어쓰기)</td>
+                <td class="num">262,002</td>
+                <td class="num">0</td>
+                <td class="num">DMA 저장 0.97 s + NVMe 0.39 s</td>
+                <td class="num">16.22 s</td>
+                <td class="num">16.31 s</td>
+                <td><span class="status-pass">PASS</span> 6305-KESTREL</td>
+              </tr>
+              <tr class="hit-row">
+                <td>3. 1M Doc A 신규 질의 Q2 (Host RAM 히트)</td>
+                <td class="num">1,047,990</td>
+                <td class="num">1,047,936</td>
+                <td class="num">PCIe 1.37 s + EXPORT 1.41 s</td>
+                <td class="num">3.07 s</td>
+                <td class="num">3.39 s</td>
+                <td><span class="status-pass">PASS</span> 5924-FALCON</td>
+              </tr>
+              <tr class="hit-row">
+                <td>4. 262K Doc B 신규 질의 Q2 (Host RAM 히트)</td>
+                <td class="num">261,990</td>
+                <td class="num">261,952</td>
+                <td class="num">PCIe 0.30 s + EXPORT 0.38 s</td>
+                <td class="num">0.86 s</td>
+                <td class="num">0.95 s</td>
+                <td><span class="status-pass">PASS</span> 6305-KESTREL</td>
+              </tr>
+              <tr class="hit-row">
+                <td>5. 서버 완전 재시작 후 1M Doc A Q2 (NVMe 히트)</td>
+                <td class="num">1,047,990</td>
+                <td class="num">1,047,936</td>
+                <td class="num">NVMe 2.92 s + PCIe 1.40 s + EXP 1.41 s</td>
+                <td class="num">6.02 s</td>
+                <td class="num">6.35 s</td>
+                <td><span class="status-pass">PASS</span> 5924-FALCON</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>DVFS 클럭 스윕 및 열·전력 안정성 실측</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>설정 클럭 (<code>--pf-aiclk</code>)</th>
+                <th class="num">실측 AICLK</th>
+                <th class="num">최고 온도</th>
+                <th class="num">262K TTFT (4096)</th>
+                <th class="num">1M TTFT (7680, F5)</th>
+                <th>안정성 판정</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1,100 MHz (기존 기본값)</td>
+                <td class="num">1,100 MHz</td>
+                <td class="num">45.0 °C</td>
+                <td class="num">22.95 s</td>
+                <td class="num">102.56 s</td>
+                <td><span class="status-pass">안정</span></td>
+              </tr>
+              <tr>
+                <td>1,200 MHz</td>
+                <td class="num">1,200 MHz</td>
+                <td class="num">44.2 °C</td>
+                <td class="num">21.31 s</td>
+                <td class="num">~95.4 s</td>
+                <td><span class="status-pass">안정</span></td>
+              </tr>
+              <tr>
+                <td>1,250 MHz</td>
+                <td class="num">1,250 MHz</td>
+                <td class="num">45.2 °C</td>
+                <td class="num">20.60 s</td>
+                <td class="num">~92.0 s</td>
+                <td><span class="status-pass">안정</span></td>
+              </tr>
+              <tr class="highlight-row">
+                <td>1,300 MHz (배포 채택)</td>
+                <td class="num">1,293~1,300 MHz</td>
+                <td class="num">49.8 °C</td>
+                <td class="num">19.94 s</td>
+                <td class="num">88.75 s</td>
+                <td><span class="status-pass">3× 1M 연속 무스로틀링</span></td>
+              </tr>
+              <tr>
+                <td>1,350 MHz (uncapped <code>host_fmax=0</code>)</td>
+                <td class="num">Uncapped</td>
+                <td class="num">N/A</td>
+                <td class="num">Timeout</td>
+                <td class="num">Timeout</td>
+                <td><span class="status-warn">부적합 (P300c 전력 강하 hang)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Section: Deployment & Operations -->
+      <section id="operations">
+        <h2>실서버 배포 구성 및 원커맨드 프로파일 전환</h2>
+        <p>
+          최적화 바이너리는 기존 원본 바이너리(<code>tt-lab-x86-64-v4</code>)를 덮어쓰지 않고
+          <code>~/qwen4-p300x2/bin/tt-lab-1m-opt-x86-64-v4</code>에 병렬 배치했습니다.
+          현재 QB2 <code>0.0.0.0:8000</code>에는 <code>sc117</code> 체크포인트 기반의 <code>1m-fast-blk4-pc</code>
+          프로파일이 배포되어 있으며, 로컬 LiteLLM 게이트웨이 및
+          <code>qb2-vision-router</code>(<code><lan-ip>:8000</code>)와 정상 연동 중입니다.
+        </p>
+
+        <div class="stage">
+          <div class="stage-head">
+            <div>
+              <h3 style="margin: 0;">배포 프로파일 명세 및 전환 명령</h3>
+              <p class="stage-note">원하는 프로파일을 선택하면 해당 구성의 세부 파라미터와 즉시 전환 명령을 확인할 수 있습니다.</p>
+            </div>
+            <div class="segmented" role="radiogroup" aria-label="프로파일 선택">
+              <input type="radio" name="prof-mode" id="p-fast" value="fast" checked />
+              <label for="p-fast">1m-fast-blk4-pc (현재)</label>
+              <input type="radio" name="prof-mode" id="p-exact" value="exact" />
+              <label for="p-exact">1m-exact-F5-pc</label>
+              <input type="radio" name="prof-mode" id="p-prev" value="prev" />
+              <label for="p-prev">prev-256k-F3-orig (백업)</label>
+            </div>
+          </div>
+
+          <div class="profile-detail" id="prof-detail">
+            <div>바이너리<strong id="pd-bin">tt-lab-1m-opt-x86-64-v4 (82d464a)</strong></div>
+            <div>컨텍스트 및 정밀도<strong id="pd-ctx">1,052,672 (1M) · F7 LoFi · blk4</strong></div>
+            <div>프리필 · 캐시<strong id="pd-opt">chunk=7680 · 1300MHz · 64GiB RAM+NVMe</strong></div>
+          </div>
+
+          <div class="code-block">
+            <div class="code-head">
+              <span id="prof-file">~/qwen4-p300x2-sc117/profiles/1m-fast-blk4-pc.env</span>
+              <button type="button" class="copy-btn" data-copy="prof-cmd">복사</button>
+            </div>
+            <pre><code id="prof-cmd"># 상태 확인 및 프로파일 전환 (QB2)
+ssh <qb2-host> "~/qwen4-p300x2-sc117/switch-profile.sh status"
+ssh <qb2-host> "~/qwen4-p300x2-sc117/switch-profile.sh 1m-fast-blk4-pc"</code></pre>
+          </div>
+        </div>
+
+        <h3>소스 변경 파일 및 검증 산출물 위치</h3>
+        <div class="code-block">
+          <div class="code-head">
+            <span>QB2: ~/tt-lab-1m-opt (git commit 82d464a)</span>
+            <button type="button" class="copy-btn" data-copy="build-cmd">복사</button>
+          </div>
+          <pre><code id="build-cmd"># 재빌드 (SFPI 8.2.0 + AVX-512, ~15초)
+cd ~/tt-lab-1m-opt && ./make.py :build --env X86_64_V4=1
+
+# 주요 수정 파일 (총 22개 파일, +1,526 / -298 lines)
+# - src/trisc_qsa.h, src/q4_pf_qsa_idx.h    : SFPU strip_max, 512 Min-Heap, slab_s=56, n_my=4, --pf-idx-blk4
+# - src/q4_pf_fw.h, q4_pf_{gr,gdn,moe,qsa}* : TT_PF_MAX_TOKENS=7680 동적 L1/DRAM 오프셋 및 QSA-Flash LoFi
+# - src/q4_prefix_cache.h, q4_pf_handoff.h  : Host 256GB RAM + NVMe Prefix Cache, TT_PF_OP_DMA_OUT, EXPORT_QSA
+# - src/qwen4_serve.cpp, q4_pf_engine.*     : --pf-aiclk, --prefix-cache-*, Tap-Skip, 스테이지 사이클 프로파일링</code></pre>
+        </div>
+
+        <div class="callout">
+          <p>
+            <strong>운용 주의사항</strong>: <code>tt-metal</code> 또는 <code>ttnn</code> 프로세스(예: <code>tt-profiling</code>,
+            <code>minimax-h3</code>)가 Blackhole 4칩을 사용한 뒤 <code>tt-lab</code>으로 복귀할 때는 반드시
+            <code>tt-smi -r</code>로 칩을 리셋한 다음 <code>switch-profile.sh</code>를 실행해야 합니다.
+            로컬 네트워크 라우팅이 정상 구성되어 있습니다.
+          </p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <span>Tenstorrent Blackhole QuietBox 2 · tt-lab 1M Prefill Optimization Technical Report</span>
+    <span>Source workspace: <code><qb2-host>:~/tt-lab-1m-opt</code> (<code>82d464a</code>)</span>
+  </footer>
+
+  <script>
+    (function () {
+      /* Sticky topbar surface separation on scroll */
+      const topbar = document.getElementById("topbar");
+      const onScroll = () => {
+        topbar.classList.toggle("scrolled", window.scrollY > 12);
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      /* Active TOC & topnav highlight */
+      const sections = Array.from(document.querySelectorAll("section[id], div[id='overview']"));
+      const navLinks = Array.from(document.querySelectorAll(".toc a, .top-nav a"));
+      const observer = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              const id = entry.target.id;
+              navLinks.forEach((a) => {
+                a.classList.toggle("active", a.getAttribute("href") === "#" + id);
+              });
+            }
+          }
+        },
+        { rootMargin: "-20% 0px -65% 0px", threshold: 0 }
+      );
+      sections.forEach((s) => observer.observe(s));
+
+      /* Interactive 1M Stage Breakdown Workbench */
+      const STAGE_COLORS = {
+        idx: "#C83E2B",
+        flash: "#0052CC",
+        moe: "#2D3F54",
+        gdn: "#5F738C",
+        gr: "#8496AD",
+        other: "#B26A00",
+        restore: "#0E7C5B"
+      };
+
+      const MODES = {
+        base: {
+          ttft: "166.45 s",
+          ttftSub: "서버 런 165.96 s (chunk 4,096)",
+          tps: "6,313 tok/s",
+          tpsSub: "F5 HiFi2 · 1,100 MHz",
+          speedup: "1.38×",
+          speedupSub: "원본 --fast 기준선 (1.00×)",
+          acc: "97.5%",
+          accSub: "1M Needle PASS · GSM8K 195/200",
+          desc: "기준선(--fast)에서는 10개 QSA 레이어의 Sparse Indexer(82.13 s)가 전체 시간의 49.5%를 차지하며, 그중 43.85 s가 quickselect(1024)에 의한 480-스레드 배리어 대기입니다.",
+          segs: [
+            { key: "idx", label: "QSA Indexer", val: 82.13 },
+            { key: "flash", label: "QSA Flash SDPA", val: 25.50 },
+            { key: "moe", label: "MoE (256 experts)", val: 25.74 },
+            { key: "gdn", label: "GDN (30L)", val: 12.83 },
+            { key: "gr", label: "Gated Residual", val: 12.07 },
+            { key: "other", label: "QSA기타·PLE·Tap", val: 7.69 }
+          ]
+        },
+        heap: {
+          ttft: "108.62 s",
+          ttftSub: "서버 런 108.12 s (chunk 4,096)",
+          tps: "9,688 tok/s",
+          tpsSub: "F5 HiFi2 · 1,100 MHz · Min-Heap",
+          speedup: "2.11×",
+          speedupSub: "원본 --fast 대비 1.53×",
+          acc: "97.5%",
+          accSub: "100% 비트 일치 Top-512",
+          desc: "SFPU strip_max 스킵, 0점 스킵, 512 Binary Min-Heap, 56-스트립 슬랩, Tap-Skip 적용만으로 sync_bar가 43.85 s에서 2.57 s로 17.1배 줄어 57.8초가 즉시 단축되었습니다.",
+          segs: [
+            { key: "idx", label: "QSA Indexer", val: 26.48 },
+            { key: "flash", label: "QSA Flash SDPA", val: 25.51 },
+            { key: "moe", label: "MoE (256 experts)", val: 26.03 },
+            { key: "gdn", label: "GDN (30L)", val: 12.84 },
+            { key: "gr", label: "Gated Residual", val: 12.08 },
+            { key: "other", label: "QSA기타·PLE·Tap", val: 5.18 }
+          ]
+        },
+        exact: {
+          ttft: "85.96 s",
+          ttftSub: "서버 런 85.47 s (chunk 7,680)",
+          tps: "12,255 tok/s",
+          tpsSub: "F7 LoFi · 1,300 MHz · Exact Top-512",
+          speedup: "2.66×",
+          speedupSub: "원본 --fast 대비 1.94×",
+          acc: "3/3 PASS",
+          accSub: "1M d0.1/0.5/0.9 통과 · Exact",
+          desc: "120×4 균등 배치(chunk=7,680), 1,300 MHz DVFS, F7 Dense+QSA LoFi를 결합해 개별 토큰 단위 Exact Top-512를 유지하면서 1M에서도 12,255 tok/s를 달성했습니다.",
+          segs: [
+            { key: "idx", label: "QSA Indexer", val: 20.95 },
+            { key: "flash", label: "QSA Flash SDPA", val: 19.15 },
+            { key: "moe", label: "MoE (256 experts)", val: 22.82 },
+            { key: "gdn", label: "GDN (30L)", val: 9.31 },
+            { key: "gr", label: "Gated Residual", val: 9.55 },
+            { key: "other", label: "QSA기타·PLE·Tap", val: 3.69 }
+          ]
+        },
+        blk4: {
+          ttft: "63.09 s",
+          ttftSub: "서버 런 62.63 s (chunk 7,680)",
+          tps: "16,732 tok/s",
+          tpsSub: "F7 LoFi · 1,300 MHz · --pf-idx-blk4",
+          speedup: "3.63×",
+          speedupSub: "원본 --fast 대비 2.64×",
+          acc: "97.5%",
+          accSub: "1M Needle 3/3 · GSM8K 195/200",
+          desc: "4토큰 블록 평균 풀링(--pf-idx-blk4)이 QSA Indexer를 8.23 s(10.0×)로, QSA Flash SDPA의 블록 합집합 연산을 8.84 s(2.88×)로 동시에 압축해 1M 콜드 프리필 63.09초를 기록했습니다.",
+          segs: [
+            { key: "idx", label: "QSA Indexer", val: 8.23 },
+            { key: "flash", label: "QSA Flash SDPA", val: 8.84 },
+            { key: "moe", label: "MoE (256 experts)", val: 22.96 },
+            { key: "gdn", label: "GDN (30L)", val: 9.32 },
+            { key: "gr", label: "Gated Residual", val: 9.55 },
+            { key: "other", label: "QSA기타·PLE·Tap", val: 3.70 }
+          ]
+        },
+        cache: {
+          ttft: "3.39 s",
+          ttftSub: "서버 프롬프트 3.07 s (1,047,936 재사용)",
+          tps: "341,107 tok/s",
+          tpsSub: "Host RAM 64 GiB · 교차 문서 히트",
+          speedup: "74.5×",
+          speedupSub: "ttnn rc5(497.6 s) 대비 162×",
+          acc: "PASS",
+          accSub: "Doc B 덮어쓰기 후 Doc A Q2 정확 응답",
+          desc: "다른 문서로 4개 칩 DRAM이 완전히 덮어써진 상태에서도 Host DDR5에서 4스레드 병렬 PCIe 업로드(1.37 s)와 480코어 EXPORT_QSA(1.41 s)로 1M 상태를 복구해 3초대에 응답합니다.",
+          segs: [
+            { key: "restore", label: "4칩 병렬 PCIe 업로드", val: 1.37 },
+            { key: "flash", label: "480코어 EXPORT_QSA", val: 1.41 },
+            { key: "idx", label: "신규 질문 32토큰 프리필", val: 0.17 },
+            { key: "other", label: "호스트 토크나이즈·스냅샷", val: 0.12 }
+          ]
+        }
+      };
+
+      function renderMode(key) {
+        const m = MODES[key];
+        document.getElementById("kpi-ttft").textContent = m.ttft;
+        document.getElementById("kpi-ttft-sub").textContent = m.ttftSub;
+        document.getElementById("kpi-tps").textContent = m.tps;
+        document.getElementById("kpi-tps-sub").textContent = m.tpsSub;
+        document.getElementById("kpi-speedup").textContent = m.speedup;
+        document.getElementById("kpi-speedup-sub").textContent = m.speedupSub;
+        document.getElementById("kpi-acc").textContent = m.acc;
+        document.getElementById("kpi-acc-sub").textContent = m.accSub;
+        document.getElementById("stage-desc").textContent = m.desc;
+
+        const total = m.segs.reduce((a, b) => a + b.val, 0);
+        const bar = document.getElementById("stage-bar");
+        const legend = document.getElementById("stage-legend");
+        bar.innerHTML = "";
+        legend.innerHTML = "";
+
+        m.segs.forEach((s) => {
+          const pct = (s.val / total) * 100;
+          const div = document.createElement("div");
+          div.className = "bar-seg";
+          div.style.width = pct.toFixed(2) + "%";
+          div.style.background = STAGE_COLORS[s.key] || "#5F738C";
+          div.title = `${s.label}: ${s.val.toFixed(2)} s (${pct.toFixed(1)}%)`;
+          if (pct >= 11) {
+            div.textContent = s.val.toFixed(1) + "s";
+          }
+          bar.appendChild(div);
+
+          const item = document.createElement("div");
+          item.className = "legend-item";
+          item.innerHTML =
+            `<span class="legend-left"><span class="swatch" style="background:${STAGE_COLORS[s.key]}"></span>${s.label}</span>` +
+            `<span class="legend-val">${s.val.toFixed(2)}s (${pct.toFixed(0)}%)</span>`;
+          legend.appendChild(item);
+        });
+      }
+
+      document.querySelectorAll('input[name="stage-mode"]').forEach((el) => {
+        el.addEventListener("change", (e) => renderMode(e.target.value));
+      });
+      renderMode("blk4");
+
+      /* Scaling chart (32K / 262K / 1M, Linear or Log Y) */
+      const SERIES = [
+        { name: "ttnn rc5", color: "#94A3B8", dash: "5 4", pts: [9.5, 83.6, 497.6] },
+        { name: "tt-lab Default (F3)", color: "#5F738C", dash: "4 3", pts: [3.33, 36.14, 228.99] },
+        { name: "tt-lab --fast (F5)", color: "#C83E2B", dash: "", pts: [2.66, 27.59, 166.45] },
+        { name: "Exact 최종 (F7 7680 1300MHz)", color: "#2D3F54", dash: "", pts: [2.09, 18.16, 85.96] },
+        { name: "Ultra-Fast (F7 7680 blk4)", color: "#0052CC", dash: "", pts: [1.88, 14.73, 63.09] },
+        { name: "Host RAM Prefix Cache HIT", color: "#0E7C5B", dash: "", pts: [0.15, 0.95, 3.39] }
+      ];
+
+      function renderScaling(mode) {
+        const svg = document.getElementById("scaling-svg");
+        const W = 860, H = 320;
+        const padL = 62, padR = 230, padT = 22, padB = 42;
+        const plotW = W - padL - padR;
+        const plotH = H - padT - padB;
+        const xs = [padL + 24, padL + plotW * 0.45, padL + plotW - 14];
+        const xLabels = ["32K (32,000)", "262K (262,000)", "1M (1,048,000)"];
+
+        const yMap = (v) => {
+          if (mode === "log") {
+            const minL = Math.log10(0.1), maxL = Math.log10(600);
+            const t = (Math.log10(Math.max(0.1, v)) - minL) / (maxL - minL);
+            return padT + plotH * (1 - t);
+          }
+          const t = Math.min(500, v) / 500;
+          return padT + plotH * (1 - t);
+        };
+
+        const ticks = mode === "log" ? [0.2, 1, 5, 20, 100, 500] : [0, 100, 200, 300, 400, 500];
+        let out = "";
+
+        ticks.forEach((tk) => {
+          const y = yMap(tk);
+          out += `<line x1="${padL}" y1="${y.toFixed(1)}" x2="${padL + plotW}" y2="${y.toFixed(1)}" stroke="#E3E9F0" />`;
+          out += `<text x="${padL - 10}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" fill="#475467">${tk}s</text>`;
+        });
+
+        xs.forEach((x, i) => {
+          out += `<line x1="${x.toFixed(1)}" y1="${padT}" x2="${x.toFixed(1)}" y2="${padT + plotH}" stroke="#EFF3F8" />`;
+          out += `<text x="${x.toFixed(1)}" y="${H - 14}" text-anchor="middle" font-family="IBM Plex Sans KR, sans-serif" font-size="12" font-weight="600" fill="#0F1722">${xLabels[i]}</text>`;
+        });
+
+        // Compute non-overlapping label positions at 1M endpoint
+        const endLabels = SERIES.map((s, idx) => ({
+          idx,
+          name: s.name,
+          val: s.pts[2],
+          color: s.color,
+          y: yMap(s.pts[2])
+        })).sort((a, b) => a.y - b.y);
+
+        for (let i = 1; i < endLabels.length; i++) {
+          if (endLabels[i].y - endLabels[i - 1].y < 22) {
+            endLabels[i].y = endLabels[i - 1].y + 22;
+          }
+        }
+        const labelYByIdx = {};
+        endLabels.forEach((l) => { labelYByIdx[l.idx] = l.y; });
+
+        SERIES.forEach((s, idx) => {
+          const d = s.pts
+            .map((v, i) => `${i === 0 ? "M" : "L"}${xs[i].toFixed(1)},${yMap(v).toFixed(1)}`)
+            .join(" ");
+          const sw = idx >= 4 ? 2.6 : 1.9;
+          out += `<path d="${d}" fill="none" stroke="${s.color}" stroke-width="${sw}" ${s.dash ? `stroke-dasharray="${s.dash}"` : ""} />`;
+          s.pts.forEach((v, i) => {
+            out += `<circle cx="${xs[i].toFixed(1)}" cy="${yMap(v).toFixed(1)}" r="${idx >= 4 ? 4.2 : 3.2}" fill="${s.color}" />`;
+          });
+          const ly = labelYByIdx[idx];
+          const lx = padL + plotW + 10;
+          out += `<text x="${lx}" y="${(ly + 4).toFixed(1)}" font-family="IBM Plex Sans KR, sans-serif" font-size="12" font-weight="${idx >= 4 ? 700 : 500}" fill="${s.color}">${s.name} (${s.pts[2]}s)</text>`;
+        });
+
+        svg.innerHTML = out;
+      }
+
+      document.querySelectorAll('input[name="scale-mode"]').forEach((el) => {
+        el.addEventListener("change", (e) => renderScaling(e.target.value));
+      });
+      renderScaling("linear");
+
+      /* Operations profile selector */
+      const PROFILES = {
+        fast: {
+          bin: "tt-lab-1m-opt-x86-64-v4 (82d464a)",
+          ctx: "1,052,672 (1M) · F7 LoFi · --pf-idx-blk4",
+          opt: "chunk=7680 · 1300MHz · 64GiB RAM + NVMe Cache",
+          file: "~/qwen4-p300x2-sc117/profiles/1m-fast-blk4-pc.env",
+          cmd: `# 현재 운영 상태 확인 및 1M 최고속 프로파일 활성화 (QB2)
+ssh <qb2-host> "~/qwen4-p300x2-sc117/switch-profile.sh status"
+ssh <qb2-host> "~/qwen4-p300x2-sc117/switch-profile.sh 1m-fast-blk4-pc"`
+        },
+        exact: {
+          bin: "tt-lab-1m-opt-x86-64-v4 (82d464a)",
+          ctx: "1,052,672 (1M) · F5 HiFi2 · Exact Top-512",
+          opt: "chunk=7680 · 1300MHz · 64GiB RAM + NVMe Cache",
+          file: "~/qwen4-p300x2-sc117/profiles/1m-exact-F5-pc.env",
+          cmd: `# 100% 엄밀 Exact 인덱싱 + HiFi2 프로파일로 전환 (1M 88.75s / 캐시 3.4s)
+ssh <qb2-host> "~/qwen4-p300x2-sc117/switch-profile.sh 1m-exact-F5-pc"`
+        },
+        prev: {
+          bin: "tt-lab-x86-64-v4 (원본 203b8caab97c)",
+          ctx: "266,240 (256K) · F3 기본 정밀도",
+          opt: "chunk=2048 · 1100MHz · 원본 가중치 캐시 유지",
+          file: "~/qwen4-p300x2-sc117/profiles/prev-256k-F3-orig.env",
+          cmd: `# 이전 256K 원본 운영 프로파일로 원커맨드 롤백
+ssh <qb2-host> "~/qwen4-p300x2-sc117/switch-profile.sh prev-256k-F3-orig"`
+        }
+      };
+
+      function renderProfile(key) {
+        const p = PROFILES[key];
+        document.getElementById("pd-bin").textContent = p.bin;
+        document.getElementById("pd-ctx").textContent = p.ctx;
+        document.getElementById("pd-opt").textContent = p.opt;
+        document.getElementById("prof-file").textContent = p.file;
+        document.getElementById("prof-cmd").textContent = p.cmd;
+      }
+
+      document.querySelectorAll('input[name="prof-mode"]').forEach((el) => {
+        el.addEventListener("change", (e) => renderProfile(e.target.value));
+      });
+      renderProfile("fast");
+
+      /* Copy buttons */
+      document.querySelectorAll(".copy-btn").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const target = document.getElementById(btn.dataset.copy);
+          if (!target) return;
+          try {
+            await navigator.clipboard.writeText(target.textContent);
+            const prev = btn.textContent;
+            btn.textContent = "복사됨";
+            setTimeout(() => { btn.textContent = prev; }, 1400);
+          } catch (_) {
+            btn.textContent = "선택 후 복사";
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

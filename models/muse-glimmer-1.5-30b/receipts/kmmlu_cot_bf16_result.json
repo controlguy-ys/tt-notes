@@ -1,0 +1,344 @@
+{
+  "benchmark": "KMMLU CoT [orig_bf16 RAW BF16] (45 Subjects x 10 Stratified, Native Reasoning low=8)",
+  "model": "Muse-Glimmer-1.5-30B-Uncensored",
+  "preset": "orig_bfp4_zero_pcie",
+  "reasoning_effort": "low",
+  "num_subjects": 45,
+  "total_questions": 450,
+  "total_correct": 342,
+  "parse_rate_pct": 100.0,
+  "macro_avg_pct": 76.0,
+  "micro_avg_pct": 76.0,
+  "domain_macro_pct": {
+    "Applied Science": 71.82,
+    "HUMSS": 75.0,
+    "Other": 76.67,
+    "STEM": 78.95
+  },
+  "avg_completion_tokens": 254.8,
+  "effective_agg_tps": 127.9,
+  "wall_sec": 896.1,
+  "chip_temps_c": [
+    51.623,
+    51.879,
+    47.585,
+    48.162
+  ],
+  "subjects": {
+    "accounting": {
+      "acc": 90.0,
+      "correct": 9,
+      "n": 10,
+      "domain": "HUMSS",
+      "avg_tokens": 287.4
+    },
+    "agricultural-sciences": {
+      "acc": 70.0,
+      "correct": 7,
+      "n": 10,
+      "domain": "Applied Science",
+      "avg_tokens": 254.8
+    },
+    "aviation-engineering-and-maintenance": {
+      "acc": 100.0,
+      "correct": 10,
+      "n": 10,
+      "domain": "Applied Science",
+      "avg_tokens": 263.8
+    },
+    "biology": {
+      "acc": 90.0,
+      "correct": 9,
+      "n": 10,
+      "domain": "STEM",
+      "avg_tokens": 184.7
+    },
+    "chemical-engineering": {
+      "acc": 90.0,
+      "correct": 9,
+      "n": 10,
+      "domain": "STEM",
+      "avg_tokens": 157.8
+    },
+    "chemistry": {
+      "acc": 100.0,
+      "correct": 10,
+      "n": 10,
+      "domain": "STEM",
+      "avg_tokens": 177.3
+    },
+    "civil-engineering": {
+      "acc": 50.0,
+      "correct": 5,
+      "n": 10,
+      "domain": "STEM",
+      "avg_tokens": 345.3
+    },
+    "computer-science": {
+      "acc": 100.0,
+      "correct": 10,
+      "n": 10,
+      "domain": "STEM",
+      "avg_tokens": 137.5
+    },
+    "construction": {
+      "acc": 80.0,
+      "correct": 8,
+      "n": 10,
+      "domain": "Applied Science",
+      "avg_tokens": 274.1
+    },
+    "criminal-law": {
+      "acc": 50.0,
+      "correct": 5,
+      "n": 10,
+      "domain": "HUMSS",
+      "avg_tokens": 341.2
+    },
+    "ecology": {
+      "acc": 60.0,
+      "correct": 6,
+      "n": 10,
+      "domain": "STEM",
+      "avg_tokens": 264.8
+    },
+    "economics": {
+      "acc": 100.0,
+      "correct": 10,
+      "n": 10,
+      "domain": "HUMSS",
+      "avg_tokens": 328.5
+    },
+    "education": {
+      "acc": 100.0,
+      "correct": 10,
+      "n": 10,
+      "domain": "HUMSS",
+      "avg_tokens": 265.0
+    },
+    "electrical-engineering": {
+      "acc": 70.0,
+      "correct": 7,
+      "n": 10,
+      "domain": "STEM",
+      "avg_tokens": 249.6
+    },
+    "electronics-engineering": {
+      "acc": 100.0,
+      "correct": 10,
+      "n": 10,
+      "domain": "STEM",
+      "avg_tokens": 237.6
+    },
+    "energy-management": {
+      "acc": 60.0,
+      "correct": 6,
+      "n": 10,
+      "domain": "Applied Science",
+      "avg_tokens": 222.7
+    },
+    "environmental-science": {
+      "acc": 70.0,
+      "correct": 7,
+      "n": 10,
+      "domain": "STEM",
+      "avg_tokens": 230.5
+    },
+    "fashion": {
+      "acc": 80.0,
+      "correct": 8,
+      "n": 10,
+      "domain": "Applied Science",
+      "avg_tokens": 247.1
+    },
+    "food-processing": {
+      "acc": 60.0,
+      "correct": 6,
+      "n": 10,
+      "domain": "Applied Science",
+      "avg_tokens": 169.4
+    },
+    "gas-technology-and-engineering": {
+      "acc": 60.0,
+      "correct": 6,
+      "n": 10,
+      "domain": "STEM",
+      "avg_tokens": 293.7
+    },
+    "geomatics": {
+      "acc": 80.0,
+      "correct": 8,
+      "n": 10,
+      "domain": "STEM",
+      "avg_tokens": 207.8
+    },
+    "health": {
+      "acc": 80.0,
+      "correct": 8,
+      "n": 10,
+      "domain": "Applied Science",
+      "avg_tokens": 288.1
+    },
+    "industrial-engineer": {
+      "acc": 70.0,
+      "correct": 7,
+      "n": 10,
+      "domain": "STEM",
+      "avg_tokens": 176.3
+    },
+    "information-technology": {
+      "acc": 100.0,
+      "correct": 10,
+      "n": 10,
+      "domain": "STEM",
+      "avg_tokens": 152.1
+    },
+    "interior-architecture-and-design": {
+      "acc": 70.0,
+      "correct": 7,
+      "n": 10,
+      "domain": "Applied Science",
+      "avg_tokens": 173.0
+    },
+    "korean-history": {
+      "acc": 30.0,
+      "correct": 3,
+      "n": 10,
+      "domain": "HUMSS",
+      "avg_tokens": 599.1
+    },
+    "law": {
+      "acc": 70.0,
+      "correct": 7,
+      "n": 10,
+      "domain": "HUMSS",
+      "avg_tokens": 256.7
+    },
+    "machine-design-and-manufacturing": {
+      "acc": 60.0,
+      "correct": 6,
+      "n": 10,
+      "domain": "STEM",
+      "avg_tokens": 192.3
+    },
+    "management": {
+      "acc": 70.0,
+      "correct": 7,
+      "n": 10,
+      "domain": "HUMSS",
+      "avg_tokens": 227.1
+    },
+    "maritime-engineering": {
+      "acc": 70.0,
+      "correct": 7,
+      "n": 10,
+      "domain": "Applied Science",
+      "avg_tokens": 265.6
+    },
+    "marketing": {
+      "acc": 80.0,
+      "correct": 8,
+      "n": 10,
+      "domain": "HUMSS",
+      "avg_tokens": 184.1
+    },
+    "materials-engineering": {
+      "acc": 80.0,
+      "correct": 8,
+      "n": 10,
+      "domain": "STEM",
+      "avg_tokens": 213.5
+    },
+    "math": {
+      "acc": 100.0,
+      "correct": 10,
+      "n": 10,
+      "domain": "STEM",
+      "avg_tokens": 269.3
+    },
+    "mechanical-engineering": {
+      "acc": 60.0,
+      "correct": 6,
+      "n": 10,
+      "domain": "STEM",
+      "avg_tokens": 242.2
+    },
+    "nondestructive-testing": {
+      "acc": 70.0,
+      "correct": 7,
+      "n": 10,
+      "domain": "STEM",
+      "avg_tokens": 255.0
+    },
+    "patent": {
+      "acc": 80.0,
+      "correct": 8,
+      "n": 10,
+      "domain": "HUMSS",
+      "avg_tokens": 349.1
+    },
+    "political-science-and-sociology": {
+      "acc": 80.0,
+      "correct": 8,
+      "n": 10,
+      "domain": "HUMSS",
+      "avg_tokens": 299.4
+    },
+    "psychology": {
+      "acc": 70.0,
+      "correct": 7,
+      "n": 10,
+      "domain": "HUMSS",
+      "avg_tokens": 267.5
+    },
+    "public-safety": {
+      "acc": 60.0,
+      "correct": 6,
+      "n": 10,
+      "domain": "Other",
+      "avg_tokens": 201.5
+    },
+    "railway-and-automotive-engineering": {
+      "acc": 70.0,
+      "correct": 7,
+      "n": 10,
+      "domain": "Applied Science",
+      "avg_tokens": 258.6
+    },
+    "real-estate": {
+      "acc": 90.0,
+      "correct": 9,
+      "n": 10,
+      "domain": "Other",
+      "avg_tokens": 310.4
+    },
+    "refrigerating-machinery": {
+      "acc": 50.0,
+      "correct": 5,
+      "n": 10,
+      "domain": "Applied Science",
+      "avg_tokens": 341.1
+    },
+    "social-welfare": {
+      "acc": 80.0,
+      "correct": 8,
+      "n": 10,
+      "domain": "HUMSS",
+      "avg_tokens": 183.7
+    },
+    "taxation": {
+      "acc": 80.0,
+      "correct": 8,
+      "n": 10,
+      "domain": "Other",
+      "avg_tokens": 466.7
+    },
+    "telecommunications-and-wireless-technology": {
+      "acc": 90.0,
+      "correct": 9,
+      "n": 10,
+      "domain": "STEM",
+      "avg_tokens": 151.4
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "commit": "3b8cc5d4ba747edbd36fc506d9b9978934e22ef2",
+  "profile": "ctx-1m-b1-extreme",
+  "hardware": "QuietBox 2 (2x P300c, 4x Blackhole, 1325 MHz PF AICLK)",
+  "device_dram_mib_per_ch": "2564/4080",
+  "peak_temp_c": 47.9,
+  "needle_1m_d05_cold": {
+    "prompt_tokens": 1048000,
+    "engine_prefill_s": 58.351,
+    "engine_prefill_tok_s": 17960,
+    "async_save_s": 3.70,
+    "disk_flush_bg_s": 1.53,
+    "prompt_s": 62.358,
+    "passcode": "5924-FALCON",
+    "found": true
+  },
+  "needle_1m_d05_warm_ram_hit": {
+    "prompt_tokens": 1048000,
+    "cached_tokens": 1047968,
+    "restore_s": 1.66,
+    "prompt_s": 1.831,
+    "effective_prefill_tok_s": 572483.2,
+    "e2e_s": 1.888,
+    "found": true
+  },
+  "gsm8k_100_effort_off": {
+    "correct": 98,
+    "total": 100,
+    "accuracy": 0.98,
+    "pooled_decode_tok_s": 448.2,
+    "peak_decode_tok_s": 668.8
+  },
+  "snapshot_check": "identical",
+  "vision_live_suite": {
+    "passed": 5,
+    "total": 5,
+    "prefix_cache_pollution": 0
+  },
+  "multiuser_prefix_cache": {
+    "interleaved_user_ab_5turns": "PASS (0 contamination, RAM entries fixed at 3 via parent replacement)",
+    "burst_16_concurrent": "16/16 HTTP 200 (0x 429), 14/14 short/warm beat earlier-queued 48K cold, 7 shared-prefix L1 clustered at 50-60ms",
+    "async_disk_lru_1gib_cap": "PASS (2 files, 0.814 GiB <= 1.0 GiB, 0 .tmp files)",
+    "post_restart_nvme_reload": "PASS (31936 cached_tokens restored in 0.18s, 0.27s E2E)"
+  }
+}
