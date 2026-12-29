@@ -13,8 +13,15 @@
       suite: { overview: "Observatory (4-Zoom)", deepseek: "DeepSeek 748.5B Sim ↗", qwen4: "Qwen4 1M X-Ray ↗", muse: "Muse 45-Subj KMMLU ↗" },
       obs: {
         title: "Tenstorrent QuietBox Blackhole (QB2)",
+        tocMetaTitle: "Verified Silicon System",
+        metaHw: "Hardware",
+        metaHost: "Host",
+        metaFabric: "Fabric",
         hwDocLink: "6-Layer Hardware MD ↗",
         mathDocLink: "Math & Engineering MD ↗",
+        linkDs: "DeepSeek 748.5B Report →",
+        linkQwen: "Qwen4 1M X-Ray →",
+        linkMuse: "Muse 45-Subj KMMLU →",
         openFullDs: "Open Full DeepSeek Report →",
         canvasHint: "Click any hardware block on the canvas to inspect specs and equations."
       },
@@ -132,8 +139,15 @@
       suite: { overview: "통합 관측소 (4-Zoom)", deepseek: "DeepSeek 748.5B 시뮬 ↗", qwen4: "Qwen4 1M X-Ray ↗", muse: "Muse 45과목 KMMLU ↗" },
       obs: {
         title: "Tenstorrent QuietBox Blackhole (QB2)",
+        tocMetaTitle: "검증 실리콘 시스템",
+        metaHw: "하드웨어",
+        metaHost: "호스트",
+        metaFabric: "인터커넥트",
         hwDocLink: "6-계층 하드웨어 MD ↗",
         mathDocLink: "수학·공학 가이드 MD ↗",
+        linkDs: "DeepSeek 748.5B 리포트 →",
+        linkQwen: "Qwen4 1M X-Ray →",
+        linkMuse: "Muse 45과목 KMMLU →",
         openFullDs: "DeepSeek 전체 리포트 열기 →",
         canvasHint: "캔버스의 하드웨어 블록을 클릭하면 실측 제원과 수식이 우측 인스펙터에 표시됩니다."
       },
@@ -251,8 +265,15 @@
       suite: { overview: "統合観測所 (4-Zoom)", deepseek: "DeepSeek 748.5B シミュ ↗", qwen4: "Qwen4 1M X-Ray ↗", muse: "Muse 45科目 KMMLU ↗" },
       obs: {
         title: "Tenstorrent QuietBox Blackhole (QB2)",
+        tocMetaTitle: "検証済みシリコン構成",
+        metaHw: "ハードウェア",
+        metaHost: "ホスト",
+        metaFabric: "インターコネクト",
         hwDocLink: "6層ハードウェア MD ↗",
         mathDocLink: "数学・工学ガイド MD ↗",
+        linkDs: "DeepSeek 748.5B レポート →",
+        linkQwen: "Qwen4 1M X-Ray →",
+        linkMuse: "Muse 45科目 KMMLU →",
         openFullDs: "DeepSeek 詳細レポートを開く →",
         canvasHint: "キャンバス上のハードウェアブロックをクリックすると詳細仕様と数式が表示されます。"
       },
@@ -370,8 +391,15 @@
       suite: { overview: "综合观测台 (4-Zoom)", deepseek: "DeepSeek 748.5B 仿真 ↗", qwen4: "Qwen4 1M X-Ray ↗", muse: "Muse 45科 KMMLU ↗" },
       obs: {
         title: "Tenstorrent QuietBox Blackhole (QB2)",
+        tocMetaTitle: "已验证硅片系统",
+        metaHw: "硬件",
+        metaHost: "主机",
+        metaFabric: "互联",
         hwDocLink: "6 层硬件文档 MD ↗",
         mathDocLink: "数学与工程指南 MD ↗",
+        linkDs: "DeepSeek 748.5B 报告 →",
+        linkQwen: "Qwen4 1M X-Ray →",
+        linkMuse: "Muse 45 科 KMMLU →",
         openFullDs: "打开 DeepSeek 完整报告 →",
         canvasHint: "点击画布中的任意硬件模块，可在右侧检查实测规格与公式。"
       },

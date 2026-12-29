@@ -788,6 +788,10 @@
     .top-nav { flex: 1 1 0; justify-content: center; min-width: 0; }
     .top-nav a[aria-current="page"] { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
     .top-actions { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .lang-switch { display: inline-flex; background: var(--surface-alt); border: 1px solid var(--border); border-radius: var(--radius); padding: 2px; gap: 2px; }
+    .lang-btn { background: none; border: 0; cursor: pointer; padding: 3px 8px; border-radius: 4px; font-family: var(--font-mono); font-size: 0.78125rem; font-weight: 600; color: var(--slate); transition: background-color 150ms var(--ease), color 150ms var(--ease); }
+    .lang-btn:hover { color: var(--ink); }
+    .lang-btn[aria-pressed="true"] { background: var(--surface); color: var(--accent); box-shadow: 0 1px 2px rgba(15, 23, 34, 0.08); }
     .top-gh { font-family: var(--font-mono); font-size: 0.78125rem; font-weight: 600; color: var(--ink-muted); padding: 4px 10px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); white-space: nowrap; text-decoration: none; transition: border-color 150ms var(--ease), color 150ms var(--ease); }
     .top-gh:hover { border-color: var(--accent); color: var(--accent); }
     .topbar { border-bottom-color: var(--border); overflow-x: clip; }
@@ -816,6 +820,10 @@
         <a href="./muse-kmmlu.html">Muse KMMLU</a>
       </nav>
       <div class="top-actions">
+        <div class="lang-switch" role="group" aria-label="Language selector">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" class="lang-btn" data-lang="ko" aria-pressed="true">KO</button>
+        </div>
         <a class="top-gh" href="https://github.com/controlguy-ys/tt-notes" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </div>
     </div>
@@ -1783,8 +1791,15 @@ cd ~/tt-lab-1m-opt && ./make.py :build --env X86_64_V4=1
         }
       };
 
+      let activeStageMode = "blk4";
+      let activeScaleMode = "linear";
+      let activeProfMode = "fast";
+
       function renderMode(key) {
-        const m = MODES[key];
+        activeStageMode = key;
+        const lang = window.QB2_QWEN4_LANG || "ko";
+        const enModes = window.QWEN4_I18N_DATA && window.QWEN4_I18N_DATA.modes && window.QWEN4_I18N_DATA.modes.en;
+        const m = (lang === "en" && enModes && enModes[key]) ? enModes[key] : MODES[key];
         document.getElementById("kpi-ttft").textContent = m.ttft;
         document.getElementById("kpi-ttft-sub").textContent = m.ttftSub;
         document.getElementById("kpi-tps").textContent = m.tps;
@@ -1838,7 +1853,14 @@ cd ~/tt-lab-1m-opt && ./make.py :build --env X86_64_V4=1
       ];
 
       function renderScaling(mode) {
+        activeScaleMode = mode;
         const svg = document.getElementById("scaling-svg");
+        const lang = window.QB2_QWEN4_LANG || "ko";
+        const enNames = (window.QWEN4_I18N_DATA && window.QWEN4_I18N_DATA.seriesNamesEn) || null;
+        const activeSeries = SERIES.map((s, i) => ({
+          ...s,
+          name: (lang === "en" && enNames && enNames[i]) ? enNames[i] : s.name
+        }));
         const W = 860, H = 320;
         const padL = 62, padR = 230, padT = 22, padB = 42;
         const plotW = W - padL - padR;
@@ -1871,7 +1893,7 @@ cd ~/tt-lab-1m-opt && ./make.py :build --env X86_64_V4=1
         });
 
         // Compute non-overlapping label positions at 1M endpoint
-        const endLabels = SERIES.map((s, idx) => ({
+        const endLabels = activeSeries.map((s, idx) => ({
           idx,
           name: s.name,
           val: s.pts[2],
@@ -1887,7 +1909,7 @@ cd ~/tt-lab-1m-opt && ./make.py :build --env X86_64_V4=1
         const labelYByIdx = {};
         endLabels.forEach((l) => { labelYByIdx[l.idx] = l.y; });
 
-        SERIES.forEach((s, idx) => {
+        activeSeries.forEach((s, idx) => {
           const d = s.pts
             .map((v, i) => `${i === 0 ? "M" : "L"}${xs[i].toFixed(1)},${yMap(v).toFixed(1)}`)
             .join(" ");
@@ -1939,13 +1961,22 @@ cd ~/tt-lab-1m-opt && ./make.py :build --env X86_64_V4=1
       };
 
       function renderProfile(key) {
-        const p = PROFILES[key];
+        activeProfMode = key;
+        const lang = window.QB2_QWEN4_LANG || "ko";
+        const enProfs = window.QWEN4_I18N_DATA && window.QWEN4_I18N_DATA.profilesEn;
+        const p = (lang === "en" && enProfs && enProfs[key]) ? enProfs[key] : PROFILES[key];
         document.getElementById("pd-bin").textContent = p.bin;
         document.getElementById("pd-ctx").textContent = p.ctx;
         document.getElementById("pd-opt").textContent = p.opt;
         document.getElementById("prof-file").textContent = p.file;
         document.getElementById("prof-cmd").textContent = p.cmd;
       }
+
+      window.QWEN4_RERENDER_WIDGETS = function () {
+        renderMode(activeStageMode);
+        renderScaling(activeScaleMode);
+        renderProfile(activeProfMode);
+      };
 
       document.querySelectorAll('input[name="prof-mode"]').forEach((el) => {
         el.addEventListener("change", (e) => renderProfile(e.target.value));
@@ -1957,17 +1988,18 @@ cd ~/tt-lab-1m-opt && ./make.py :build --env X86_64_V4=1
         btn.addEventListener("click", async () => {
           const target = document.getElementById(btn.dataset.copy);
           if (!target) return;
+          const isEn = (window.QB2_QWEN4_LANG || "ko") === "en";
           try {
             await navigator.clipboard.writeText(target.textContent);
-            const prev = btn.textContent;
-            btn.textContent = "복사됨";
-            setTimeout(() => { btn.textContent = prev; }, 1400);
+            btn.textContent = isEn ? "Copied" : "복사됨";
+            setTimeout(() => { btn.textContent = isEn ? "Copy" : "복사"; }, 1400);
           } catch (_) {
-            btn.textContent = "선택 후 복사";
+            btn.textContent = isEn ? "Select & copy" : "선택 후 복사";
           }
         });
       });
     })();
   </script>
+  <script src="./assets/qwen4-1m-i18n.js"></script>
 </body>
 </html>
