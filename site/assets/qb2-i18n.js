@@ -9,18 +9,36 @@
       docHw: DOC_BASE + "hardware/qb2-complete-hardware-analysis.md",
       docMath: DOC_BASE + "docs/math_and_engineering_guide.md",
       skip: "Skip to simulator",
-      nav: { observatory: "Simulator", hardware: "Hardware", mathLab: "Math Lab", benchmarks: "Benchmarks", autopsies: "Autopsies" },
+      nav: { observatory: "Simulator", hardware: "Hardware", deepDives: "Reports & SVGs", mathLab: "Math Lab", benchmarks: "Benchmarks", autopsies: "Autopsies" },
+      suite: { overview: "Observatory (4-Zoom)", deepseek: "DeepSeek 748.5B Sim ↗", qwen4: "Qwen4 1M X-Ray ↗", muse: "Muse 45-Subj KMMLU ↗" },
       obs: {
         title: "Tenstorrent QuietBox Blackhole (QB2)",
         hwDocLink: "6-Layer Hardware MD ↗",
         mathDocLink: "Math & Engineering MD ↗",
+        openFullDs: "Open Full DeepSeek Report →",
         canvasHint: "Click any hardware block on the canvas to inspect specs and equations."
       },
       zoom: {
         z0: "L0 · Chassis & Thermal",
         z1: "L1 · 4-Die & 4-Model Flow",
         z2: "L2 · 17×12 NoC Die",
-        z3: "L3 · Tensix 5-RISC-V"
+        z3: "L3 · Tensix 5-RISC-V",
+        ds: "DS 748.5B · 6-Stage Sim"
+      },
+      dd: {
+        heading: "Interactive Deep-Dive Reports & Silicon SVG Diagrams",
+        openCta: "Open Interactive Report →",
+        dsTitle: "DeepSeek-V4.1-Flash 748.5B Teardown",
+        dsDesc: "Full 6-stage hardware simulator, 128 GiB GDDR6 + 256 GB DDR5 memory map, 7 expandable failure autopsies, and SmartQueue preemption.",
+        qwenTitle: "Qwen4-35B-A3B tt-lab 1M Prefill X-Ray",
+        qwenDesc: "Interactive 1M stage breakdown workbench, linear/log context scaling SVG, SFPU strip_max + 512 Min-Heap firmware diagrams, and profile selector.",
+        museTitle: "Muse-Glimmer-1.5 45-Subject KMMLU Matrix",
+        museDesc: "Original BF16 vs GSQ-RCO vs lm_head BFP8 vs BFP4 accuracy & speed charts, 4-domain breakdown, and searchable 45-subject KMMLU & HARD table.",
+        svgGalleryTitle: "Verified Architecture & Scaling SVG Charts (Auto EN / KO)",
+        svg1: "128 GiB GDDR6 + 256 GB DDR5 Residency Map (15,744 Experts, 0 CPU Offload)",
+        svg2: "Serial PP=4 Bubbles (14.85 tok/s) vs Virtual 1-GPU TP=4 (116.2 / 150.9 tok/s)",
+        svg3: "1K → 1M Long-Context Prefill & Decode Scaling Trajectory",
+        svg4: "Trial-to-Breakthrough Progression Across Bare-Metal Milestones"
       },
       ctrl: { play: "Play", pause: "Pause", step: "+1 Step", model: "Model", stage: "Mode", dvfs: "AICLK DVFS", format: "Format", copy: "Copy", copied: "Copied" },
       badge: { measured: "Measured", spec: "Official Spec", derived: "Derived" },
@@ -110,18 +128,36 @@
       docHw: DOC_BASE + "i18n/ko/qb2-complete-hardware-analysis.md",
       docMath: DOC_BASE + "i18n/ko/math_and_engineering_guide.md",
       skip: "시뮬레이터로 건너뛰기",
-      nav: { observatory: "시뮬레이터", hardware: "하드웨어", mathLab: "수식 랩", benchmarks: "벤치마크", autopsies: "실패 부검" },
+      nav: { observatory: "시뮬레이터", hardware: "하드웨어", deepDives: "상세 리포트 · SVG", mathLab: "수식 랩", benchmarks: "벤치마크", autopsies: "실패 부검" },
+      suite: { overview: "통합 관측소 (4-Zoom)", deepseek: "DeepSeek 748.5B 시뮬 ↗", qwen4: "Qwen4 1M X-Ray ↗", muse: "Muse 45과목 KMMLU ↗" },
       obs: {
         title: "Tenstorrent QuietBox Blackhole (QB2)",
         hwDocLink: "6-계층 하드웨어 MD ↗",
         mathDocLink: "수학·공학 가이드 MD ↗",
+        openFullDs: "DeepSeek 전체 리포트 열기 →",
         canvasHint: "캔버스의 하드웨어 블록을 클릭하면 실측 제원과 수식이 우측 인스펙터에 표시됩니다."
       },
       zoom: {
         z0: "L0 · 섀시 · 수랭 · 전원",
         z1: "L1 · 4-다이 & 4-모델 플로우",
         z2: "L2 · 17×12 NoC 다이",
-        z3: "L3 · Tensix 5-RISC-V"
+        z3: "L3 · Tensix 5-RISC-V",
+        ds: "DS 748.5B · 6-스테이지 시뮬"
+      },
+      dd: {
+        heading: "인터랙티브 상세 리포트 & 실리콘 SVG 다이어그램",
+        openCta: "인터랙티브 리포트 열기 →",
+        dsTitle: "DeepSeek-V4.1-Flash 748.5B 완전 해부",
+        dsDesc: "6-스테이지 실리콘 시뮬레이터, 128 GiB GDDR6 + 256 GB DDR5 메모리 맵, 7대 실패 부검 및 SmartQueue 선점 아키텍처.",
+        qwenTitle: "Qwen4-35B-A3B tt-lab 1M 프리필 X-Ray",
+        qwenDesc: "1M 스테이지별 실측 탐색기, 선형/로그 스케일링 SVG, SFPU strip_max·512 최소 힙 펌웨어 도식 및 프로파일 전환기.",
+        museTitle: "Muse-Glimmer-1.5 45과목 KMMLU 성적표",
+        museDesc: "원본 BF16 vs GSQ-RCO vs lm_head BFP8 vs BFP4 정확도·속도 차트, 4대 도메인 비교 및 45과목 검색/필터 테이블.",
+        svgGalleryTitle: "실측 아키텍처 · 스케일링 SVG 차트 (EN / KO 자동 전환)",
+        svg1: "128 GiB GDDR6 + 256 GB DDR5 메모리 배치 맵 (15,744 전문가 · CPU 0)",
+        svg2: "직렬 PP=4 버블 (14.85 tok/s) 대 Virtual 1-GPU TP=4 (116.2 / 150.9 tok/s)",
+        svg3: "1K → 1M 장문 컨텍스트 프리필 · 디코드 스케일링 궤적",
+        svg4: "베어메탈 마일스톤별 시행착오 → 돌파구 추이"
       },
       ctrl: { play: "재생", pause: "일시정지", step: "+1 스텝", model: "모델", stage: "모드", dvfs: "AICLK DVFS", format: "포맷", copy: "복사", copied: "복사됨" },
       badge: { measured: "실측", spec: "공식 스펙", derived: "산출" },
@@ -211,18 +247,36 @@
       docHw: DOC_BASE + "i18n/ja/qb2-complete-hardware-analysis.md",
       docMath: DOC_BASE + "i18n/ja/math_and_engineering_guide.md",
       skip: "シミュレータへ移動",
-      nav: { observatory: "シミュレータ", hardware: "ハードウェア", mathLab: "数式ラボ", benchmarks: "ベンチマーク", autopsies: "失敗解剖" },
+      nav: { observatory: "シミュレータ", hardware: "ハードウェア", deepDives: "詳細レポート・SVG", mathLab: "数式ラボ", benchmarks: "ベンチマーク", autopsies: "失敗解剖" },
+      suite: { overview: "統合観測所 (4-Zoom)", deepseek: "DeepSeek 748.5B シミュ ↗", qwen4: "Qwen4 1M X-Ray ↗", muse: "Muse 45科目 KMMLU ↗" },
       obs: {
         title: "Tenstorrent QuietBox Blackhole (QB2)",
         hwDocLink: "6層ハードウェア MD ↗",
         mathDocLink: "数学・工学ガイド MD ↗",
+        openFullDs: "DeepSeek 詳細レポートを開く →",
         canvasHint: "キャンバス上のハードウェアブロックをクリックすると詳細仕様と数式が表示されます。"
       },
       zoom: {
         z0: "L0 · シャーシ・液冷・電源",
         z1: "L1 · 4ダイ & 4モデルフロー",
         z2: "L2 · 17×12 NoC ダイ",
-        z3: "L3 · Tensix 5-RISC-V"
+        z3: "L3 · Tensix 5-RISC-V",
+        ds: "DS 748.5B · 6ステージ"
+      },
+      dd: {
+        heading: "インタラクティブ詳細レポート & シリコン SVG 図表",
+        openCta: "詳細レポートを開く →",
+        dsTitle: "DeepSeek-V4.1-Flash 748.5B 完全解剖",
+        dsDesc: "6ステージ・ハードウェアシミュレータ、128 GiB GDDR6 + 256 GB DDR5 配置図、7つの失敗解剖と SmartQueue。",
+        qwenTitle: "Qwen4-35B-A3B tt-lab 1M プリフィル X-Ray",
+        qwenDesc: "1M ステージ別プロファイル探索機、線形/対数スケーリング SVG、SFPU strip_max＋512 最小ヒープ図解。",
+        museTitle: "Muse-Glimmer-1.5 45科目 KMMLU マトリクス",
+        museDesc: "BF16 vs GSQ-RCO vs lm_head BFP8 vs BFP4 精度・速度グラフと 45 科目検索・フィルタ対応表。",
+        svgGalleryTitle: "検証済みアーキテクチャ・スケーリング SVG チャート",
+        svg1: "128 GiB GDDR6 + 256 GB DDR5 常駐マップ（15,744 専門家・CPU 0）",
+        svg2: "直列 PP=4 バブル（14.85）対 Virtual 1-GPU TP=4（116.2 / 150.9 tok/s）",
+        svg3: "1K → 1M 長文コンテキスト プリフィル・デコード推移",
+        svg4: "ベアメタル主要マイルストーンの試行錯誤から突破口まで"
       },
       ctrl: { play: "再生", pause: "一時停止", step: "+1 ステップ", model: "モデル", stage: "モード", dvfs: "AICLK DVFS", format: "フォーマット", copy: "コピー", copied: "コピー済" },
       badge: { measured: "実測", spec: "公式仕様", derived: "算出" },
@@ -312,18 +366,36 @@
       docHw: DOC_BASE + "i18n/zh/qb2-complete-hardware-analysis.md",
       docMath: DOC_BASE + "i18n/zh/math_and_engineering_guide.md",
       skip: "跳转到仿真器",
-      nav: { observatory: "仿真器", hardware: "硬件解剖", mathLab: "数学实验室", benchmarks: "基准测试", autopsies: "故障复盘" },
+      nav: { observatory: "仿真器", hardware: "硬件解剖", deepDives: "深度报告 · SVG", mathLab: "数学实验室", benchmarks: "基准测试", autopsies: "故障复盘" },
+      suite: { overview: "综合观测台 (4-Zoom)", deepseek: "DeepSeek 748.5B 仿真 ↗", qwen4: "Qwen4 1M X-Ray ↗", muse: "Muse 45科 KMMLU ↗" },
       obs: {
         title: "Tenstorrent QuietBox Blackhole (QB2)",
         hwDocLink: "6 层硬件文档 MD ↗",
         mathDocLink: "数学与工程指南 MD ↗",
+        openFullDs: "打开 DeepSeek 完整报告 →",
         canvasHint: "点击画布中的任意硬件模块，可在右侧检查实测规格与公式。"
       },
       zoom: {
         z0: "L0 · 机箱 · 液冷 · 供电",
         z1: "L1 · 4 芯片 & 4 模型流",
         z2: "L2 · 17×12 NoC 芯片",
-        z3: "L3 · Tensix 5-RISC-V"
+        z3: "L3 · Tensix 5-RISC-V",
+        ds: "DS 748.5B · 6 阶段仿真"
+      },
+      dd: {
+        heading: "交互式深度专题报告与硅片 SVG 架构图",
+        openCta: "打开交互报告 →",
+        dsTitle: "DeepSeek-V4.1-Flash 748.5B 深度拆解",
+        dsDesc: "6 阶段硬件映射仿真器、128 GiB GDDR6 + 256 GB DDR5 内存映射、7 项故障复盘与 SmartQueue 抢占调度。",
+        qwenTitle: "Qwen4-35B-A3B tt-lab 1M 预填充 X-Ray",
+        qwenDesc: "1M 上下文阶段耗时探索器、线性/对数缩放 SVG、SFPU strip_max + 512 最小堆固件图与配置切换器。",
+        museTitle: "Muse-Glimmer-1.5 45 科 KMMLU 评测矩阵",
+        museDesc: "原始 BF16 对比 GSQ-RCO、lm_head BFP8、BFP4 精度与吞吐柱状图及可检索 45 学科成绩表。",
+        svgGalleryTitle: "实测架构与扩展曲线 SVG 图表（自动切换 EN / KO）",
+        svg1: "128 GiB GDDR6 + 256 GB DDR5 驻留图（15,744 专家 · 零 CPU 卸载）",
+        svg2: "串行 PP=4 气泡（14.85）对比 Virtual 1-GPU TP=4（116.2 / 150.9 tok/s）",
+        svg3: "1K → 1M 长上下文预填充与解码扩展曲线",
+        svg4: "裸机里程碑试错到性能突破演进曲线"
       },
       ctrl: { play: "播放", pause: "暂停", step: "+1 步", model: "模型", stage: "模式", dvfs: "AICLK DVFS", format: "格式", copy: "复制", copied: "已复制" },
       badge: { measured: "实测", spec: "官方规格", derived: "推导" },

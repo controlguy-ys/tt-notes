@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="tb-title tb-desc">
+  <title id="tb-title">DeepSeek-V4.1-Flash (748.5B) 추론 처리량 단계별 도약</title>
+  <desc id="tb-desc">QB2-Node 4x Blackhole P300c에서 DeepSeek-V4.1-Flash 748.5B MoE 모델의 디코드 속도가 0.92 tok/s 스핀 경합 실패와 3.49 tok/s CPU 기준선, M8.2-v3 256K(116.66 / 153.43)를 거쳐 v6.2 M12 v4.2 1M 컨텍스트·Zero-PCIe·SmartQueue(116.20 avg / 150.86 peak tok/s, 디코드 무저하, 프리필 1,050 t/s 초과, BH 가동률 98.2%)까지 진화한 실측 차트.</desc>
+  <style>
+    .t-head   { font: 700 20px/1.3 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', -apple-system, sans-serif; fill: #10151C; letter-spacing: -0.02em; }
+    .t-sub    { font: 400 12.5px/1.4 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', -apple-system, sans-serif; fill: #4A5564; }
+    .t-lbl    { font: 500 12px/1.25 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', -apple-system, sans-serif; fill: #10151C; }
+    .t-lbl-b  { font: 700 12px/1.25 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', -apple-system, sans-serif; fill: #10151C; }
+    .t-note   { font: 400 11px/1.25 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', -apple-system, sans-serif; fill: #4A5564; font-variant-numeric: tabular-nums; }
+    .t-note-a { font: 600 11px/1.25 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', -apple-system, sans-serif; fill: #1A56DB; font-variant-numeric: tabular-nums; }
+    .t-val    { font: 700 12px/1.25 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', -apple-system, sans-serif; fill: #10151C; font-variant-numeric: tabular-nums; }
+    .t-val-a  { font: 700 13px/1.25 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', -apple-system, sans-serif; fill: #1A56DB; font-variant-numeric: tabular-nums; }
+    .t-val-f  { font: 700 12px/1.25 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', -apple-system, sans-serif; fill: #B8421E; font-variant-numeric: tabular-nums; }
+    .t-bar-w  { font: 600 11px/1.2 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', -apple-system, sans-serif; fill: #F2F5F9; font-variant-numeric: tabular-nums; }
+    .t-axis   { font: 500 11.5px/1.2 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', -apple-system, sans-serif; fill: #4A5564; font-variant-numeric: tabular-nums; }
+    .t-leg    { font: 500 11.5px/1.2 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', -apple-system, sans-serif; fill: #4A5564; }
+    .grid     { stroke: #D5DDE6; stroke-width: 1; }
+    .axis     { stroke: #94A3B8; stroke-width: 1; }
+    .stem     { stroke: #94A3B8; stroke-width: 1.4; stroke-dasharray: 3 3; }
+    .stem-a   { stroke: #1A56DB; stroke-width: 1.5; stroke-dasharray: 3 3; }
+  </style>
+
+  <!-- Title and Axis Subtitle -->
+  <text x="24" y="32" class="t-head">DeepSeek-V4.1-Flash (748.5B) 추론 처리량 단계별 도약</text>
+  <text x="24" y="52" class="t-sub">QB2-Node (4x Blackhole P300c) 실측 디코드 속도: v6.2 M12 v4.2에서 1M 4배 확장 및 SmartQueue 추가에도 디코드 무저하</text>
+
+  <!-- Minimal Inline Legend -->
+  <rect x="24" y="68" width="14" height="10" rx="1.5" fill="#1A56DB"/>
+  <text x="44" y="77" class="t-leg">TP=4 전환 (평균 tok/s)</text>
+  <rect x="192" y="68" width="14" height="10" rx="1.5" fill="#64748B"/>
+  <text x="212" y="77" class="t-leg">기준선·중간 단계</text>
+  <rect x="326" y="68" width="14" height="10" rx="1.5" fill="#B8421E"/>
+  <text x="346" y="77" class="t-leg">실패·역행 실험</text>
+  <polygon points="452,68 458,73 452,78 446,73" fill="#1A56DB"/>
+  <text x="466" y="77" class="t-leg">실측 피크 속도 (peak tok/s)</text>
+
+  <!-- Plot Area: x=300..800 (width=500 for 0..160 tok/s, 3.125 px per tok/s) -->
+  <line x1="300" y1="94" x2="300" y2="494" class="axis"/>
+  <line x1="425" y1="94" x2="425" y2="494" class="grid"/>
+  <line x1="550" y1="94" x2="550" y2="494" class="grid"/>
+  <line x1="675" y1="94" x2="675" y2="494" class="grid"/>
+  <line x1="800" y1="94" x2="800" y2="494" class="grid"/>
+
+  <!-- X-Axis Ticks -->
+  <text x="300" y="514" text-anchor="middle" class="t-axis">0</text>
+  <text x="425" y="514" text-anchor="middle" class="t-axis">40</text>
+  <text x="550" y="514" text-anchor="middle" class="t-axis">80</text>
+  <text x="675" y="514" text-anchor="middle" class="t-axis">120</text>
+  <text x="800" y="514" text-anchor="middle" class="t-axis">160 tok/s</text>
+
+  <!-- Row 1: Spin Contention Fail = 0.92 tok/s -->
+  <text x="286" y="111" text-anchor="end" class="t-lbl">동적 BAR4 승격 + 72스레드 스핀</text>
+  <text x="286" y="125" text-anchor="end" class="t-note">콜드 미스 18 ms 스톨, CPU 대비 역행</text>
+  <rect x="300" y="102" width="4" height="18" rx="1.5" fill="#B8421E"/>
+  <text x="314" y="115" class="t-val-f">0.92 tok/s (실패)</text>
+
+  <!-- Row 2: CPU Baseline = 3.49 tok/s -->
+  <text x="286" y="155" text-anchor="end" class="t-lbl">순수 CPU 기준선 (Ryzen 7 9700X)</text>
+  <text x="286" y="169" text-anchor="end" class="t-note">AVX-512, DDR5 대역폭 한계</text>
+  <rect x="300" y="146" width="10.9" height="18" rx="1.5" fill="#64748B"/>
+  <text x="321" y="159" class="t-val">3.49 tok/s (1.0x)</text>
+
+  <!-- Row 3: Hybrid Split = 6.25 tok/s -->
+  <text x="286" y="199" text-anchor="end" class="t-lbl">Hybrid Split (Dense BH + CPU Sparse)</text>
+  <text x="286" y="213" text-anchor="end" class="t-note">LM Head 5.8x 가속, 희소 CPU 한계</text>
+  <rect x="300" y="190" width="19.5" height="18" rx="1.5" fill="#64748B"/>
+  <text x="330" y="203" class="t-val">6.25 tok/s (1.79x)</text>
+
+  <!-- Row 4: Stage 1+2 = 12.93 avg, 14.67 peak -->
+  <text x="286" y="243" text-anchor="end" class="t-lbl">Stage 1+2 (68.4% BFP2_b + DSpark-3)</text>
+  <text x="286" y="257" text-anchor="end" class="t-note">전문가 10,771개 사전 적재, 칩 비대칭 배분</text>
+  <rect x="300" y="234" width="40.4" height="18" rx="1.5" fill="#64748B"/>
+  <polygon points="345.8,238 351.3,243 345.8,248 340.3,243" fill="#475569"/>
+  <text x="360" y="247" class="t-val">12.93 avg / 14.67 peak (3.70x)</text>
+
+  <!-- Row 5: Stage 3A = 14.85 avg, 18.03 peak -->
+  <text x="286" y="287" text-anchor="end" class="t-lbl">Stage 3A (100% GDDR6, PP=4)</text>
+  <text x="286" y="301" text-anchor="end" class="t-note">전문가 15,744개 전량 상주, 1K TTFT 143.09 s</text>
+  <rect x="300" y="278" width="46.4" height="18" rx="1.5" fill="#64748B"/>
+  <line x1="346.4" y1="287" x2="356.3" y2="287" class="stem"/>
+  <polygon points="356.3,282 361.8,287 356.3,292 350.8,287" fill="#475569"/>
+  <text x="370" y="291" class="t-val">14.85 avg / 18.03 peak (4.26x)</text>
+
+  <!-- Subtle Horizontal Divider Marking PP=4 to TP=4 Inflection -->
+  <line x1="24" y1="322" x2="936" y2="322" stroke="#D5DDE6" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="936" y="316" text-anchor="end" class="t-note-a">가상 1-GPU 대칭 TP=4 전환 (4칩 2,048 GB/s 동시 결합)</text>
+
+  <!-- Row 6: TP=4 M7.2 = 85.10 avg, 112.47 peak -->
+  <text x="286" y="347" text-anchor="end" class="t-lbl-b">Virtual 1-GPU TP=4 (M7.2, Wave 4C)</text>
+  <text x="286" y="362" text-anchor="end" class="t-note">480타일 NCRISC, 1K TTFT 4.85 s</text>
+  <rect x="300" y="338" width="265.9" height="20" rx="1.5" fill="#639BFF"/>
+  <line x1="565.9" y1="348" x2="651.5" y2="348" class="stem-a"/>
+  <polygon points="651.5,342 657.5,348 651.5,354 645.5,348" fill="#639BFF"/>
+  <text x="666" y="352" class="t-val">85.10 avg / 112.47 peak (24.4x)</text>
+
+  <!-- Row 7: TP=4 M8.2-v3 + Wave 5B = 116.66 avg, 153.43 peak -->
+  <text x="286" y="399" text-anchor="end" class="t-lbl-b">M8.2-v3 + Wave 5B (256K)</text>
+  <text x="286" y="414" text-anchor="end" class="t-note">0-VRAM 비전, 1K TTFT 3.59 s</text>
+  <rect x="300" y="390" width="364.6" height="20" rx="1.5" fill="#3B73E6"/>
+  <line x1="664.6" y1="400" x2="779.5" y2="400" class="stem-a"/>
+  <polygon points="779.5,394 785.5,400 779.5,406 773.5,400" fill="#3B73E6"/>
+  <text x="794" y="398" class="t-val">116.66 avg (33.4x)</text>
+  <text x="794" y="413" class="t-note">153.43 peak · 256K</text>
+
+  <!-- Row 8: v6.2 M12 v4.2 + SmartQueue = 116.20 avg, 150.86 peak -->
+  <text x="286" y="453" text-anchor="end" class="t-lbl-b">v6.2 M12 v4.2 + SmartQueue (1M)</text>
+  <text x="286" y="468" text-anchor="end" class="t-note">Zero-PCIe 체인(3.05x), P0-P3, TTFT 2.43 s</text>
+  <rect x="300" y="444" width="363.1" height="24" rx="1.5" fill="#1A56DB"/>
+  <text x="310" y="460" class="t-bar-w">1M 확장(4x) · &gt;1,050 t/s 프리필 · 3.05x 온칩 · 98.2% 가동</text>
+  <line x1="663.1" y1="456" x2="771.4" y2="456" class="stem-a"/>
+  <polygon points="771.4,449 778.4,456 771.4,463 764.4,456" fill="#1A56DB"/>
+  <text x="786" y="454" class="t-val-a">116.20 avg (33.3x)</text>
+  <text x="786" y="470" class="t-note">150.86 peak · 무저하</text>
+</svg>

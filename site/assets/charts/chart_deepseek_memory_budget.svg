@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-labelledby="mb-title mb-desc">
+  <title id="mb-title">748.5B MoE Memory Budget Compression &amp; Physical Tier Split (v6.2 1M)</title>
+  <desc id="mb-desc">Diagram showing how the 748.5B DeepSeek-V4.1-Flash model (~1,497 GB in BF16) compresses via GSQ-RCO IQ1_M quantization and splits across 127.40 / 127.50 GiB (99.92%) of 4x Blackhole GDDR6 and 249.3 GiB of Host DDR5 (94.3 to 98.0 GiB free post-1M, 0.01 GiB swap) with an 80 GiB / 64-slot FastSlotBuf pool and 0-VRAM CPU Vision.</desc>
+  <defs>
+    <marker id="mb-arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#1A56DB"/>
+    </marker>
+    <marker id="mb-arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#4A5564"/>
+    </marker>
+  </defs>
+  <style>
+    .t-head  { font: 700 20px/1.3 'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; fill: #10151C; letter-spacing: -0.02em; }
+    .t-sub   { font: 400 13px/1.4 'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; fill: #4A5564; }
+    .t-sec   { font: 700 13.5px/1.3 'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; fill: #10151C; }
+    .t-sec-a { font: 700 13.5px/1.3 'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; fill: #1A56DB; }
+    .t-lbl   { font: 600 12px/1.3 'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; fill: #10151C; }
+    .t-note  { font: 400 11px/1.35 'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; fill: #4A5564; font-variant-numeric: tabular-nums; }
+    .t-val   { font: 700 12px/1.3 'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; fill: #10151C; font-variant-numeric: tabular-nums; }
+    .t-val-a { font: 700 12px/1.3 'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; fill: #1A56DB; font-variant-numeric: tabular-nums; }
+    .t-val-f { font: 700 12px/1.3 'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; fill: #B8421E; font-variant-numeric: tabular-nums; }
+    .t-chip  { font: 700 12px/1.2 'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; fill: #10151C; font-variant-numeric: tabular-nums; }
+    .t-bar-w { font: 600 11.5px/1.2 'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; fill: #F2F5F9; font-variant-numeric: tabular-nums; }
+    .rule    { stroke: #D5DDE6; stroke-width: 1; }
+    .leader  { stroke: #94A3B8; stroke-width: 1; fill: none; }
+    .flow-a  { stroke: #1A56DB; stroke-width: 1.5; fill: none; stroke-dasharray: 4 3; }
+    .flow-s  { stroke: #4A5564; stroke-width: 1.4; fill: none; stroke-dasharray: 4 3; }
+  </style>
+
+  <!-- Title and Subtitle -->
+  <text x="24" y="32" class="t-head">748.5B MoE Memory Budget Compression &amp; Physical Tier Split</text>
+  <text x="24" y="54" class="t-sub">GSQ-RCO (IQ1_M, 100.2% recovery) and Host DDR5 tiering fit a ~1,497 GB BF16 model plus 1M context into QB2 (v6.2)</text>
+
+  <!-- Band 1: Linear Compression Funnel (y=76 to 192) -->
+  <!-- Row A: BF16 Baseline (~1,497 GB -> 580 px) -->
+  <text x="200" y="95" text-anchor="end" class="t-lbl">BF16 Uncompressed (est.)</text>
+  <rect x="212" y="80" width="580" height="22" rx="2" fill="#CBD5E1"/>
+  <rect x="212" y="80" width="580" height="22" rx="2" fill="none" stroke="#94A3B8" stroke-width="1"/>
+  <text x="222" y="95" class="t-lbl">~1,497 GB (551.9B backbone + 196.6B Engram · linear scale)</text>
+  <text x="802" y="95" class="t-val-f">Exceeds single box</text>
+
+  <!-- Row B: GSQ-RCO Package (224.13 GiB -> 96 px total) -->
+  <text x="200" y="131" text-anchor="end" class="t-lbl">GSQ-RCO Package</text>
+  <text x="200" y="146" text-anchor="end" class="t-note">IQ1_M + Engram + DSpark-3</text>
+  <rect x="212" y="116" width="51" height="24" rx="2" fill="#1A56DB"/>
+  <rect x="264" y="116" width="44" height="24" rx="2" fill="#475569"/>
+  <text x="318" y="132" class="t-val-a">224.13 GiB (6.2x ratio)</text>
+  <text x="456" y="132" class="t-note">Backbone 112.73 + DSpark-3 7.92 (GDDR6) · Engram 103.00 + Vision 0.48 GiB (DDR5)</text>
+
+  <!-- Non-overlapping Routing Connectors from Funnel to Physical Split -->
+  <path d="M 237 142 L 237 174 L 136 174 L 136 202" class="flow-a" marker-end="url(#mb-arr-blue)"/>
+  <text x="246" y="180" class="t-val-a">TP=4 16x16 tile repack → 127.40 GiB GDDR6</text>
+
+  <path d="M 286 142 L 286 156 L 680 156 L 680 202" class="flow-s" marker-end="url(#mb-arr-slate)"/>
+  <text x="690" y="176" class="t-note">Sparse lookup, 1M slots &amp; Vision → Host DDR5</text>
+
+  <line x1="24" y1="194" x2="936" y2="194" class="rule"/>
+
+  <!-- Band 2 Left: 4x Blackhole GDDR6 Memory Castle (x=24..500) -->
+  <text x="24" y="220" class="t-sec-a">4x Blackhole P300c GDDR6 (127.40 / 127.50 GiB · 99.92%)</text>
+  <text x="24" y="238" class="t-note">Symmetric TP=4 · 31.85 / 31.875 GiB per chip (8 ch x 4,080 MiB) · 2,048 GB/s agg.</text>
+
+  <!-- Y-axis scale for 31.875 GiB per chip: y=262..470 (height=208 px) -->
+  <text x="24" y="266" class="t-note">31.88</text>
+  <text x="24" y="370" class="t-note">16G</text>
+  <text x="24" y="472" class="t-note">0G</text>
+  <line x1="58" y1="262" x2="236" y2="262" class="rule" stroke-dasharray="3 3"/>
+  <line x1="58" y1="470" x2="236" y2="470" stroke="#94A3B8" stroke-width="1"/>
+
+  <!-- 4 Symmetric Chips (width=34 each, gap=8) -->
+  <g transform="translate(64, 0)">
+    <rect x="0" y="317" width="34" height="153" fill="#1A56DB"/>
+    <rect x="0" y="270" width="34" height="47" fill="#639BFF"/>
+    <rect x="0" y="263" width="34" height="7" fill="#475569"/>
+    <rect x="0" y="262" width="34" height="1.5" fill="#94A3B8"/>
+    <text x="17" y="488" text-anchor="middle" class="t-chip">BH0</text>
+    <text x="17" y="503" text-anchor="middle" class="t-note">31.85G</text>
+  </g>
+  <g transform="translate(106, 0)">
+    <rect x="0" y="317" width="34" height="153" fill="#1A56DB"/>
+    <rect x="0" y="270" width="34" height="47" fill="#639BFF"/>
+    <rect x="0" y="263" width="34" height="7" fill="#475569"/>
+    <rect x="0" y="262" width="34" height="1.5" fill="#94A3B8"/>
+    <text x="17" y="488" text-anchor="middle" class="t-chip">BH1</text>
+    <text x="17" y="503" text-anchor="middle" class="t-note">31.85G</text>
+  </g>
+  <g transform="translate(148, 0)">
+    <rect x="0" y="317" width="34" height="153" fill="#1A56DB"/>
+    <rect x="0" y="270" width="34" height="47" fill="#639BFF"/>
+    <rect x="0" y="263" width="34" height="7" fill="#475569"/>
+    <rect x="0" y="262" width="34" height="1.5" fill="#94A3B8"/>
+    <text x="17" y="488" text-anchor="middle" class="t-chip">BH2</text>
+    <text x="17" y="503" text-anchor="middle" class="t-note">31.85G</text>
+  </g>
+  <g transform="translate(190, 0)">
+    <rect x="0" y="317" width="34" height="153" fill="#1A56DB"/>
+    <rect x="0" y="270" width="34" height="47" fill="#639BFF"/>
+    <rect x="0" y="263" width="34" height="7" fill="#475569"/>
+    <rect x="0" y="262" width="34" height="1.5" fill="#94A3B8"/>
+    <text x="17" y="488" text-anchor="middle" class="t-chip">BH3</text>
+    <text x="17" y="503" text-anchor="middle" class="t-note">31.85G</text>
+  </g>
+
+  <!-- Direct Leader Callouts -->
+  <line x1="228" y1="265" x2="246" y2="265" class="leader"/>
+  <rect x="250" y="257" width="10" height="10" rx="1.5" fill="#475569"/>
+  <text x="266" y="266" class="t-lbl">Dense BFP4_b + scratchpad</text>
+  <text x="266" y="282" class="t-note">4.66 GiB (1.16/chip · 3.7%) + 0.10G free</text>
+
+  <line x1="228" y1="294" x2="246" y2="316" class="leader"/>
+  <rect x="250" y="309" width="10" height="10" rx="1.5" fill="#639BFF"/>
+  <text x="266" y="318" class="t-lbl">HOT Experts BFP2_b (2,828)</text>
+  <text x="266" y="334" class="t-val">29.13 GiB (7.28/chip · 22.8%)</text>
+  <text x="266" y="349" class="t-note">HW native 55.4 µs · 9.87 TB/s eff.</text>
+
+  <line x1="228" y1="396" x2="246" y2="396" class="leader"/>
+  <rect x="250" y="388" width="10" height="10" rx="1.5" fill="#1A56DB"/>
+  <text x="266" y="397" class="t-lbl">COLD Experts BH-TQ1_75 (12,916)</text>
+  <text x="266" y="413" class="t-val-a">93.61 GiB (23.40/chip · 73.4%)</text>
+  <text x="266" y="428" class="t-note">5-RISC-V on-chip unpack · 64B strip</text>
+
+  <line x1="250" y1="449" x2="494" y2="449" class="rule"/>
+  <text x="250" y="468" class="t-val-a">Expert residency: 15,744 / 15,744 (100%)</text>
+  <text x="250" y="486" class="t-lbl">Vision VRAM: 0.00 GiB (0 MiB) · CPU lanes: 0</text>
+  <text x="250" y="504" class="t-note">NVMe TP=4 pack cache 123.0 GiB (warm ~25 s)</text>
+
+  <!-- Vertical Separator -->
+  <line x1="508" y1="210" x2="508" y2="532" class="rule"/>
+
+  <!-- Band 2 Right: Host DDR5 RAM (x=526..936, width=410) -->
+  <text x="526" y="220" class="t-sec">Host DDR5-5600 RAM (249.3 GiB · v6.2 Full 1M)</text>
+  <text x="526" y="238" class="t-note">Engram sparse lookup · 1M FastSlotBuf pool · 0-VRAM Vision (45.3 GB/s)</text>
+
+  <rect x="526" y="262" width="169" height="36" rx="2" fill="#334155"/>
+  <text x="610" y="284" text-anchor="middle" class="t-bar-w">Engram 103.0 GiB</text>
+
+  <rect x="696" y="262" width="78" height="36" fill="#64748B"/>
+  <text x="735" y="284" text-anchor="middle" class="t-bar-w">~47 GiB</text>
+
+  <rect x="775" y="262" width="4" height="36" fill="#1A56DB"/>
+
+  <rect x="780" y="262" width="156" height="36" rx="2" fill="#EDF1F6" stroke="#94A3B8" stroke-width="1" stroke-dasharray="4 2"/>
+  <text x="858" y="284" text-anchor="middle" class="t-val-a">94.3-98.0 GiB free</text>
+
+  <text x="526" y="314" class="t-note">0 GiB</text>
+  <text x="776" y="314" text-anchor="middle" class="t-note">~151 GiB used</text>
+  <text x="936" y="314" text-anchor="end" class="t-note">249.3 GiB</text>
+
+  <g transform="translate(526, 336)">
+    <rect x="0" y="2" width="10" height="10" rx="1.5" fill="#334155"/>
+    <text x="16" y="11" class="t-lbl">Engram-IQ4_NL (196.6B mmap)</text>
+    <text x="410" y="11" text-anchor="end" class="t-val">103.00 GiB</text>
+    <text x="16" y="27" class="t-note">1-row sparse lookup at layers 1 &amp; 14 (zero GDDR6 cost)</text>
+  </g>
+
+  <g transform="translate(526, 380)">
+    <rect x="0" y="2" width="10" height="10" rx="1.5" fill="#64748B"/>
+    <text x="16" y="11" class="t-lbl">1M runtime + active KV + pinned DMA</text>
+    <text x="410" y="11" text-anchor="end" class="t-val">~47 GiB</text>
+    <text x="16" y="27" class="t-note">1M MLA+YOCO KV + 4x 40 MiB DMA staging + OS cache</text>
+  </g>
+
+  <g transform="translate(526, 424)">
+    <rect x="0" y="2" width="10" height="10" rx="1.5" fill="#0F172A"/>
+    <text x="16" y="11" class="t-lbl">DeepSeek-ViT (Q8_0, 0 MiB VRAM)</text>
+    <text x="410" y="11" text-anchor="end" class="t-val">494 MiB</text>
+    <text x="16" y="27" class="t-note">Pinned to Zen 5 physical cores 0-7 · image TTFT 1.80 s</text>
+  </g>
+
+  <g transform="translate(526, 468)">
+    <rect x="0" y="2" width="10" height="10" rx="1.5" fill="#1A56DB"/>
+    <text x="16" y="11" class="t-lbl">FastSlotBuf (80 GiB / 64 slots) + 16G prefix</text>
+    <text x="410" y="11" text-anchor="end" class="t-val-a">0.98 GB / 1M slot</text>
+    <text x="16" y="27" class="t-note">Lazy pool (CED+CSA2+FP4) · 1M restore 599 ms (4/4 PASS)</text>
+  </g>
+
+  <line x1="526" y1="506" x2="936" y2="506" class="rule"/>
+  <text x="526" y="525" class="t-val-a">Free RAM post-1M: 94.3 - 98.0 GiB (swap 0.01 GiB)</text>
+</svg>

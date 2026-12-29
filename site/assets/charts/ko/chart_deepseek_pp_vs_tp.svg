@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="pt-title pt-desc">
+  <title id="pt-title">PP=4 파이프라인 버블 vs Virtual 1-GPU 대칭 TP=4 (v6.2 M12 v4.2)</title>
+  <desc id="pt-desc">단일 스트림 B=1 추론에서 PP=4가 3개 칩 360개 Tensix 코어를 유휴 상태로 두어 14.85 tok/s 및 1K TTFT 143.09 s에 머무르는 반면, Virtual 1-GPU 대칭 TP=4 v6.2 M12 v4.2는 Zero-PCIe 온칩 희소 어텐션 체인(13.56 ms/L, 3.05x), 73.3 TFLOP/s BFP8_K 인덱서, BH 가동률 98.2%, 1K TTFT 2.43 s(58.9x), 64K-256K 1,050 t/s 초과, 1M 무손실 18m 42s / M11 Fast 15m 54s, 디코드 116.20 avg / 150.86 peak tok/s를 달성한 비교 차트.</desc>
+  <style>
+    .t-head  { font: 700 19.5px/1.3 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', -apple-system, sans-serif; fill: #10151C; letter-spacing: -0.02em; }
+    .t-sub   { font: 400 12.5px/1.4 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', -apple-system, sans-serif; fill: #4A5564; }
+    .t-sec   { font: 700 13px/1.3 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', -apple-system, sans-serif; fill: #10151C; }
+    .t-sec-a { font: 700 13px/1.3 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', -apple-system, sans-serif; fill: #1A56DB; }
+    .t-sec-f { font: 700 13px/1.3 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', -apple-system, sans-serif; fill: #B8421E; }
+    .t-chip  { font: 700 12px/1.2 'Space Grotesk', 'Pretendard Variable', sans-serif; fill: #10151C; font-variant-numeric: tabular-nums; }
+    .t-lbl   { font: 600 12px/1.25 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', -apple-system, sans-serif; fill: #10151C; }
+    .t-note  { font: 400 11px/1.3 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', -apple-system, sans-serif; fill: #4A5564; font-variant-numeric: tabular-nums; }
+    .t-val   { font: 700 11.5px/1.25 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', -apple-system, sans-serif; fill: #10151C; font-variant-numeric: tabular-nums; }
+    .t-val-a { font: 700 12px/1.25 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', -apple-system, sans-serif; fill: #1A56DB; font-variant-numeric: tabular-nums; }
+    .t-val-f { font: 700 12px/1.25 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', -apple-system, sans-serif; fill: #B8421E; font-variant-numeric: tabular-nums; }
+    .t-bar   { font: 600 10.5px/1.2 'Pretendard Variable', 'Pretendard', sans-serif; fill: #F2F5F9; font-variant-numeric: tabular-nums; }
+    .t-idle  { font: 500 10.5px/1.2 'Pretendard Variable', 'Pretendard', sans-serif; fill: #9A4A33; }
+    .rule    { stroke: #D5DDE6; stroke-width: 1; }
+    .grid    { stroke: #D5DDE6; stroke-width: 1; }
+    .axis    { stroke: #94A3B8; stroke-width: 1; }
+    .bubble  { fill: #FBF3F0; stroke: #E2B4A5; stroke-width: 1; stroke-dasharray: 3 2; }
+    .stem    { stroke: #94A3B8; stroke-width: 1.4; stroke-dasharray: 3 3; }
+    .stem-a  { stroke: #1A56DB; stroke-width: 1.5; stroke-dasharray: 3 3; }
+  </style>
+
+  <!-- Title and Subtitle -->
+  <text x="24" y="30" class="t-head">PP=4 파이프라인 버블 vs Virtual 1-GPU 대칭 TP=4 (v6.2 M12 v4.2)</text>
+  <text x="24" y="50" class="t-sub">단일 스트림(B=1) 기준 4칩 Blackhole(480 Tensix 코어) 가동률, Zero-PCIe 1M 프리필 및 디코드 실측 비교</text>
+
+  <!-- Panel A: PP=4 Sequential Pipeline -->
+  <text x="24" y="80" class="t-sec-f">PP=4 직렬 파이프라인 (Stage 3A · 100% GDDR6 상주)</text>
+  <text x="644" y="80" text-anchor="end" class="t-note">1 토큰 생성 구간 (40 레이어 순차 실행)</text>
+
+  <!-- Timeline Box x=80..644 -->
+  <!-- BH0 -->
+  <text x="24" y="108" class="t-chip">BH0</text>
+  <rect x="80" y="94" width="138" height="19" rx="2" fill="#64748B"/>
+  <text x="149" y="107" text-anchor="middle" class="t-bar">L0-9 활성</text>
+  <rect x="222" y="94" width="422" height="19" rx="2" class="bubble"/>
+  <text x="433" y="107" text-anchor="middle" class="t-idle">유휴 버블 (대기 75%)</text>
+
+  <!-- BH1 -->
+  <text x="24" y="132" class="t-chip">BH1</text>
+  <rect x="80" y="118" width="138" height="19" rx="2" class="bubble"/>
+  <rect x="222" y="118" width="138" height="19" rx="2" fill="#64748B"/>
+  <text x="291" y="131" text-anchor="middle" class="t-bar">L10-19 활성</text>
+  <rect x="364" y="118" width="280" height="19" rx="2" class="bubble"/>
+  <text x="504" y="131" text-anchor="middle" class="t-idle">유휴 버블</text>
+
+  <!-- BH2 -->
+  <text x="24" y="156" class="t-chip">BH2</text>
+  <rect x="80" y="142" width="280" height="19" rx="2" class="bubble"/>
+  <text x="220" y="155" text-anchor="middle" class="t-idle">유휴 버블</text>
+  <rect x="364" y="142" width="138" height="19" rx="2" fill="#64748B"/>
+  <text x="433" y="155" text-anchor="middle" class="t-bar">L20-29 활성</text>
+  <rect x="506" y="142" width="138" height="19" rx="2" class="bubble"/>
+
+  <!-- BH3 -->
+  <text x="24" y="180" class="t-chip">BH3</text>
+  <rect x="80" y="166" width="422" height="19" rx="2" class="bubble"/>
+  <text x="291" y="179" text-anchor="middle" class="t-idle">유휴 버블 (대기 75%)</text>
+  <rect x="506" y="166" width="138" height="19" rx="2" fill="#64748B"/>
+  <text x="575" y="179" text-anchor="middle" class="t-bar">L30-39 활성</text>
+
+  <!-- Panel A Right Metrics -->
+  <text x="660" y="106" class="t-val-f">칩 유휴율 75% (360 / 480 유휴)</text>
+  <text x="660" y="125" class="t-note">유효 GDDR6 대역폭: 512 GB/s (1칩/시점)</text>
+  <text x="660" y="145" class="t-val">디코드: 14.85 avg / 18.03 peak tok/s</text>
+  <text x="660" y="164" class="t-note">1K 콜드 TTFT: 143.09 s (프리필 CPU 병목)</text>
+  <text x="660" y="182" class="t-note">GGUF 256-블록 정렬 제약으로 네이티브 TP=4 불가</text>
+
+  <line x1="24" y1="200" x2="936" y2="200" class="rule"/>
+
+  <!-- Panel B: Virtual 1-GPU TP=4 -->
+  <text x="24" y="222" class="t-sec-a">Virtual 1-GPU 대칭 TP=4 (v6.2 M12 v4.2 · Zero-PCIe 체인)</text>
+  <text x="644" y="222" text-anchor="end" class="t-note">480코어 온칩 체인 · 98.2% BH 가동</text>
+
+  <!-- Sync Vertical Bars -->
+  <rect x="214" y="234" width="7" height="94" fill="#639BFF" opacity="0.45"/>
+  <rect x="356" y="234" width="7" height="94" fill="#639BFF" opacity="0.45"/>
+  <rect x="498" y="234" width="7" height="94" fill="#639BFF" opacity="0.45"/>
+  <rect x="637" y="234" width="7" height="94" fill="#639BFF" opacity="0.45"/>
+
+  <!-- BH0 TP=4 -->
+  <text x="24" y="250" class="t-chip">BH0</text>
+  <rect x="80" y="236" width="132" height="19" rx="2" fill="#1A56DB"/>
+  <rect x="223" y="236" width="131" height="19" rx="2" fill="#1A56DB"/>
+  <rect x="365" y="236" width="131" height="19" rx="2" fill="#1A56DB"/>
+  <rect x="507" y="236" width="128" height="19" rx="2" fill="#1A56DB"/>
+  <text x="146" y="249" text-anchor="middle" class="t-bar">TP0 120코어</text>
+  <text x="288" y="249" text-anchor="middle" class="t-bar">wq_b -&gt; SA -&gt; wo</text>
+  <text x="430" y="249" text-anchor="middle" class="t-bar">DSpark T=6 검증</text>
+  <text x="571" y="249" text-anchor="middle" class="t-bar">Zero-PCIe 3.05x</text>
+
+  <!-- BH1 TP=4 -->
+  <text x="24" y="274" class="t-chip">BH1</text>
+  <rect x="80" y="260" width="132" height="19" rx="2" fill="#1A56DB"/>
+  <rect x="223" y="260" width="131" height="19" rx="2" fill="#1A56DB"/>
+  <rect x="365" y="260" width="131" height="19" rx="2" fill="#1A56DB"/>
+  <rect x="507" y="260" width="128" height="19" rx="2" fill="#1A56DB"/>
+  <text x="146" y="273" text-anchor="middle" class="t-bar">TP1 120코어</text>
+  <text x="288" y="273" text-anchor="middle" class="t-bar">BFP8_K 73.3 TF</text>
+  <text x="430" y="273" text-anchor="middle" class="t-bar">5-RISC-V 언팩</text>
+  <text x="571" y="273" text-anchor="middle" class="t-bar">SmartQueue P0-P3</text>
+
+  <!-- BH2 TP=4 -->
+  <text x="24" y="298" class="t-chip">BH2</text>
+  <rect x="80" y="284" width="132" height="19" rx="2" fill="#1A56DB"/>
+  <rect x="223" y="284" width="131" height="19" rx="2" fill="#1A56DB"/>
+  <rect x="365" y="284" width="131" height="19" rx="2" fill="#1A56DB"/>
+  <rect x="507" y="284" width="128" height="19" rx="2" fill="#1A56DB"/>
+  <text x="146" y="297" text-anchor="middle" class="t-bar">TP2 120코어</text>
+  <text x="288" y="297" text-anchor="middle" class="t-bar">SFPU O_ACC</text>
+  <text x="430" y="297" text-anchor="middle" class="t-bar">NoC0 mcast</text>
+  <text x="571" y="297" text-anchor="middle" class="t-bar">0/480 카나리아</text>
+
+  <!-- BH3 TP=4 -->
+  <text x="24" y="322" class="t-chip">BH3</text>
+  <rect x="80" y="308" width="132" height="19" rx="2" fill="#1A56DB"/>
+  <rect x="223" y="308" width="131" height="19" rx="2" fill="#1A56DB"/>
+  <rect x="365" y="308" width="131" height="19" rx="2" fill="#1A56DB"/>
+  <rect x="507" y="308" width="128" height="19" rx="2" fill="#1A56DB"/>
+  <text x="146" y="321" text-anchor="middle" class="t-bar">TP3 120코어</text>
+  <text x="288" y="321" text-anchor="middle" class="t-bar">L1 캐시 13.56ms</text>
+  <text x="430" y="321" text-anchor="middle" class="t-bar">4코어 BFP8_KV</text>
+  <text x="571" y="321" text-anchor="middle" class="t-bar">1M 98.2% 가동</text>
+
+  <text x="360" y="343" text-anchor="middle" class="t-note">Zero-PCIe 온칩 체인 (13.56 ms/L, 3.05x) + 73.3 TFLOP/s BFP8_K 인덱서 + AVX-512 AllReduce (0.2%)</text>
+
+  <!-- Panel B Right Metrics -->
+  <text x="660" y="248" class="t-val-a">98.2% BH 가동 · Zero-PCIe 13.56 ms/L (3.05x)</text>
+  <text x="660" y="267" class="t-note">73.3 TFLOP/s BFP8_K 인덱서 · 2,048 GB/s GDDR6</text>
+  <text x="660" y="287" class="t-val-a">디코드: 116.20 avg / 150.86 peak tok/s</text>
+  <text x="660" y="306" class="t-note">1K TTFT: 2.43 s (58.9x) · 64K-256K &gt;1,050 t/s</text>
+  <text x="660" y="325" class="t-note">1M 콜드: 18m 42s 무손실 / 15m 54s M11 Fast</text>
+
+  <line x1="24" y1="358" x2="936" y2="358" class="rule"/>
+
+  <!-- Bottom Quantitative Throughput Comparison (0 to 160 tok/s, x=250..698, 2.8 px per tok/s) -->
+  <text x="24" y="381" class="t-sec">실측 디코드 도약 및 1K TTFT · 1M 프리필 가속 (선형 축, 단위: tok/s)</text>
+  <rect x="650" y="370" width="12" height="9" rx="1.5" fill="#1A56DB"/>
+  <text x="667" y="379" class="t-note">평균 (avg)</text>
+  <polygon points="738,370 744,375 738,380 732,375" fill="#1A56DB"/>
+  <text x="750" y="379" class="t-note">피크 (peak)</text>
+
+  <!-- Gridlines -->
+  <line x1="250" y1="392" x2="250" y2="514" class="axis"/>
+  <line x1="362" y1="392" x2="362" y2="514" class="grid"/>
+  <line x1="474" y1="392" x2="474" y2="514" class="grid"/>
+  <line x1="586" y1="392" x2="586" y2="514" class="grid"/>
+  <line x1="698" y1="392" x2="698" y2="514" class="grid"/>
+
+  <text x="250" y="530" text-anchor="middle" class="t-note">0</text>
+  <text x="362" y="530" text-anchor="middle" class="t-note">40</text>
+  <text x="474" y="530" text-anchor="middle" class="t-note">80</text>
+  <text x="586" y="530" text-anchor="middle" class="t-note">120</text>
+  <text x="698" y="530" text-anchor="middle" class="t-note">160 tok/s</text>
+
+  <!-- Row 1: PP=4 -->
+  <text x="238" y="412" text-anchor="end" class="t-lbl">PP=4 GDDR6 (Stage 3A)</text>
+  <rect x="250" y="400" width="41.6" height="15" rx="1.5" fill="#64748B"/>
+  <line x1="291.6" y1="407.5" x2="300.5" y2="407.5" class="stem"/>
+  <polygon points="300.5,402.5 305.5,407.5 300.5,412.5 295.5,407.5" fill="#475569"/>
+  <text x="314" y="412" class="t-val">14.85 / 18.03 (1.0x) · 1K TTFT 143.09 s</text>
+
+  <!-- Row 2: TP=4 M7.2 -->
+  <text x="238" y="441" text-anchor="end" class="t-lbl">TP=4 M7.2 (Wave 4C)</text>
+  <rect x="250" y="429" width="238.3" height="15" rx="1.5" fill="#639BFF"/>
+  <line x1="488.3" y1="436.5" x2="564.9" y2="436.5" class="stem-a"/>
+  <polygon points="564.9,431.5 569.9,436.5 564.9,441.5 559.9,436.5" fill="#639BFF"/>
+  <text x="578" y="441" class="t-val">85.10 / 112.47 (5.73x) · TTFT 4.85 s</text>
+
+  <!-- Row 3: TP=4 M8.2-v3 + Wave 5B -->
+  <text x="238" y="470" text-anchor="end" class="t-lbl">M8.2-v3 + Wave 5B (256K)</text>
+  <rect x="250" y="458" width="326.6" height="15" rx="1.5" fill="#3B73E6"/>
+  <line x1="576.6" y1="465.5" x2="679.6" y2="465.5" class="stem-a"/>
+  <polygon points="679.6,460.5 684.6,465.5 679.6,470.5 674.6,465.5" fill="#3B73E6"/>
+  <text x="692" y="470" class="t-val">116.66 / 153.43 · TTFT 3.59 s (39.9x)</text>
+
+  <!-- Row 4: v6.2 M12 v4.2 -->
+  <text x="238" y="502" text-anchor="end" class="t-lbl">v6.2 M12 v4.2 (1M 최종)</text>
+  <rect x="250" y="488" width="325.4" height="19" rx="1.5" fill="#1A56DB"/>
+  <text x="260" y="501" class="t-bar">1M · &gt;1,050 t/s 프리필 · 18m 42s / 15m 54s Fast</text>
+  <line x1="575.4" y1="497.5" x2="672.4" y2="497.5" class="stem-a"/>
+  <polygon points="672.4,491.5 678.4,497.5 672.4,503.5 666.4,497.5" fill="#1A56DB"/>
+  <text x="686" y="502" class="t-val-a">116.20 / 150.86 · TTFT 2.43 s (58.9x)</text>
+</svg>

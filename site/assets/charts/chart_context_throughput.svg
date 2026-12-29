@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" width="960" height="580" role="img" aria-labelledby="ct-title ct-desc">
+  <title id="ct-title">Qwen4-35B-A3B 1M-Context Prefill Latency Reduction</title>
+  <desc id="ct-desc">Step-by-step latency reduction of Qwen4-35B-A3B 1M-token cold prefill on QB2-Node from 497.60 s down to 58.35 s, plus PCIe DMA prefix-cache restore in 3.39 s from Host RAM and 6.35 s from NVMe.</desc>
+  <style>
+    .t-head  { font: 700 20px/1.3 'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; fill: #10151C; letter-spacing: -0.02em; }
+    .t-sub   { font: 400 13px/1.4 'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; fill: #4A5564; }
+    .t-band  { font: 700 13px/1.3 'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; fill: #10151C; }
+    .t-lbl   { font: 500 12.5px/1.3 'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; fill: #10151C; }
+    .t-lbl-b { font: 700 12.5px/1.3 'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; fill: #10151C; }
+    .t-val   { font: 700 12.5px/1.3 'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; fill: #10151C; font-variant-numeric: tabular-nums; }
+    .t-val-a { font: 700 13px/1.3 'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; fill: #1A56DB; font-variant-numeric: tabular-nums; }
+    .t-val-f { font: 700 12.5px/1.3 'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; fill: #B8421E; font-variant-numeric: tabular-nums; }
+    .t-note  { font: 400 11.5px/1.3 'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; fill: #4A5564; font-variant-numeric: tabular-nums; }
+    .t-axis  { font: 500 11.5px/1.2 'Segoe UI', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; fill: #4A5564; font-variant-numeric: tabular-nums; }
+    .grid    { stroke: #D5DDE6; stroke-width: 1; }
+    .axis    { stroke: #94A3B8; stroke-width: 1; }
+  </style>
+
+  <!-- Title -->
+  <text x="24" y="34" class="t-head">Qwen4-35B-A3B 1M-Context Prefill Latency Reduction</text>
+  <text x="24" y="56" class="t-sub">Bare-metal tt-lab 1,048,000-token prefill TTFT (seconds, lower is faster) and prefix-cache restore on QB2-Node</text>
+
+  <!-- BAND 1: Cold 1M Prefill (0 to 500 s, x=280..780, 1.0 px per second) -->
+  <text x="24" y="88" class="t-band">Cold 1M Prefill Optimization (linear scale: 0 to 500 s)</text>
+
+  <line x1="280" y1="98" x2="280" y2="394" class="axis"/>
+  <line x1="380" y1="98" x2="380" y2="394" class="grid"/>
+  <line x1="480" y1="98" x2="480" y2="394" class="grid"/>
+  <line x1="580" y1="98" x2="580" y2="394" class="grid"/>
+  <line x1="680" y1="98" x2="680" y2="394" class="grid"/>
+  <line x1="780" y1="98" x2="780" y2="394" class="grid"/>
+
+  <text x="280" y="411" text-anchor="middle" class="t-axis">0</text>
+  <text x="380" y="411" text-anchor="middle" class="t-axis">100</text>
+  <text x="480" y="411" text-anchor="middle" class="t-axis">200</text>
+  <text x="580" y="411" text-anchor="middle" class="t-axis">300</text>
+  <text x="680" y="411" text-anchor="middle" class="t-axis">400</text>
+  <text x="780" y="411" text-anchor="middle" class="t-axis">500 s</text>
+
+  <!-- Bar 1: ttnn rc5 = 497.60 s -->
+  <text x="268" y="121" text-anchor="end" class="t-lbl">tt-metal / ttnn (rc5 baseline)</text>
+  <rect x="280" y="106" width="497.6" height="20" rx="1.5" fill="#B8421E"/>
+  <text x="786" y="121" class="t-val-f">497.60 s (2,106 tok/s)</text>
+
+  <!-- Bar 2: tt-lab Default = 228.99 s -->
+  <text x="268" y="157" text-anchor="end" class="t-lbl">tt-lab stock default (1,100 MHz)</text>
+  <rect x="280" y="142" width="229.0" height="20" rx="1.5" fill="#64748B"/>
+  <text x="518" y="157" class="t-val">228.99 s (4,586 tok/s)</text>
+
+  <!-- Bar 3: tt-lab fast mode = 166.45 s -->
+  <text x="268" y="193" text-anchor="end" class="t-lbl">tt-lab fast mode (4,096 chunk)</text>
+  <rect x="280" y="178" width="166.5" height="20" rx="1.5" fill="#64748B"/>
+  <text x="456" y="193" class="t-val">166.45 s (6,313 tok/s, barrier 43.85 s)</text>
+
+  <!-- Bar 4: Min-Heap + slab56 = 108.62 s -->
+  <text x="268" y="229" text-anchor="end" class="t-lbl">512 Min-Heap + 56-slab</text>
+  <rect x="280" y="214" width="108.6" height="20" rx="1.5" fill="#475569"/>
+  <text x="398" y="229" class="t-val">108.62 s (9,688 tok/s, barrier 2.57 s)</text>
+
+  <!-- Bar 5: chunk 7680 = 102.56 s -->
+  <text x="268" y="265" text-anchor="end" class="t-lbl">7,680 chunk even core balance</text>
+  <rect x="280" y="250" width="102.6" height="20" rx="1.5" fill="#475569"/>
+  <text x="392" y="265" class="t-val">102.56 s (10,264 tok/s, 120 cores balanced)</text>
+
+  <!-- Bar 6: 1300 MHz DVFS = 85.96 s -->
+  <text x="268" y="301" text-anchor="end" class="t-lbl">1,300 MHz DVFS sweet spot (Exact)</text>
+  <rect x="280" y="286" width="86.0" height="20" rx="1.5" fill="#4E80EE"/>
+  <text x="375" y="301" class="t-val">85.96 s (12,255 tok/s, 49.8 °C steady)</text>
+
+  <!-- Bar 7: blk4 1300 MHz = 63.09 s -->
+  <text x="268" y="337" text-anchor="end" class="t-lbl-b">blk4 query coalescing (1,300 MHz)</text>
+  <rect x="280" y="322" width="63.1" height="20" rx="1.5" fill="#1A56DB"/>
+  <text x="352" y="337" class="t-val-a">63.09 s (16,732 tok/s, 3.63x vs tt-lab)</text>
+
+  <!-- Bar 8: 112-slab Extreme = 58.35 s -->
+  <text x="268" y="373" text-anchor="end" class="t-lbl-b">112-slab + 1,325 MHz peak tuning</text>
+  <rect x="280" y="358" width="58.4" height="20" rx="1.5" fill="#1A56DB"/>
+  <text x="348" y="373" class="t-val-a">58.35 s (17,960 tok/s, 8.53x vs ttnn)</text>
+
+  <!-- Clean Section Separator -->
+  <line x1="24" y1="432" x2="936" y2="432" stroke="#D5DDE6" stroke-width="1"/>
+
+  <!-- BAND 2: Warm Prefix Cache Restore (0 to 10 s, x=280..680, 40 px per second) -->
+  <text x="24" y="458" class="t-band">Warm 1M Context Restore on Prefix-Cache Hit (zoomed linear scale: 0 to 10 s)</text>
+
+  <line x1="280" y1="470" x2="280" y2="544" class="axis"/>
+  <line x1="360" y1="470" x2="360" y2="544" class="grid"/>
+  <line x1="440" y1="470" x2="440" y2="544" class="grid"/>
+  <line x1="520" y1="470" x2="520" y2="544" class="grid"/>
+  <line x1="600" y1="470" x2="600" y2="544" class="grid"/>
+  <line x1="680" y1="470" x2="680" y2="544" class="grid"/>
+
+  <text x="280" y="562" text-anchor="middle" class="t-axis">0</text>
+  <text x="360" y="562" text-anchor="middle" class="t-axis">2</text>
+  <text x="440" y="562" text-anchor="middle" class="t-axis">4</text>
+  <text x="520" y="562" text-anchor="middle" class="t-axis">6</text>
+  <text x="600" y="562" text-anchor="middle" class="t-axis">8</text>
+  <text x="680" y="562" text-anchor="middle" class="t-axis">10 s</text>
+
+  <!-- Bar 9: NVMe Prefix Cache HIT = 6.35 s -->
+  <text x="268" y="494" text-anchor="end" class="t-lbl">NVMe prefix cache (cold restart)</text>
+  <rect x="280" y="478" width="254.0" height="20" rx="1.5" fill="#4E80EE"/>
+  <text x="544" y="493" class="t-val">6.35 s (173,969 eff. tok/s, 78x vs ttnn)</text>
+
+  <!-- Bar 10: Host RAM Prefix Cache HIT = 3.39 s -->
+  <text x="268" y="530" text-anchor="end" class="t-lbl-b">Host RAM prefix cache (45x DMA)</text>
+  <rect x="280" y="514" width="135.6" height="20" rx="1.5" fill="#1A56DB"/>
+  <text x="426" y="529" class="t-val-a">3.39 s (341,107 eff. tok/s, 146x vs ttnn)</text>
+</svg>

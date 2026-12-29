@@ -1,0 +1,971 @@
+/* DeepSeek-V4.1-Flash on Tenstorrent QuietBox 2 - Technical Deep-Dive Stylesheet
+ * Architectural Hardware-Lab Editorial sibling to styles.css.
+ * Reuses exact palette tokens, 2 font families, and 3-size body scale from styles.css.
+ */
+
+/* Dark frosted header separation when scrolled over dark #simulator stage */
+.site-header.is-scrolled-dark {
+  background-color: rgba(12, 17, 23, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom-color: var(--line-dark);
+}
+
+.site-header.is-scrolled-dark .lang-switch {
+  border-color: var(--line-dark);
+  background-color: var(--bg-obsidian-soft);
+}
+
+section[id] {
+  scroll-margin-top: calc(var(--header-h) + 12px);
+}
+
+/* ==========================================================================
+   Full-Bleed Obsidian Hero (bleeds to y = 0, joins seamlessly into #simulator)
+   ========================================================================== */
+.ds-hero {
+  position: relative;
+  width: 100%;
+  min-height: clamp(600px, 86dvh, 840px);
+  background-color: var(--bg-obsidian);
+  color: var(--ink-on-dark);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.ds-hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.ds-hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left center;
+}
+
+/* Directional architectural obsidian gradient preserving left silicon matrix and >12:1 right pocket */
+.ds-hero-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(12, 17, 23, 0.72) 0%,
+      rgba(12, 17, 23, 0.14) 22%,
+      rgba(12, 17, 23, 0.18) 76%,
+      rgba(12, 17, 23, 1) 100%
+    ),
+    linear-gradient(
+      98deg,
+      rgba(12, 17, 23, 0.08) 0%,
+      rgba(12, 17, 23, 0.28) 36%,
+      rgba(12, 17, 23, 0.84) 56%,
+      rgba(12, 17, 23, 0.95) 100%
+    );
+}
+
+.ds-hero-inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding-top: calc(var(--header-h) + clamp(3rem, 7dvh, 5.5rem));
+  padding-bottom: clamp(3.5rem, 8dvh, 6rem);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.ds-hero-copy {
+  width: 100%;
+  max-width: 620px;
+}
+
+.ds-hero-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, min(5.2vw, 8.6dvh), 4.4rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: var(--ink-on-dark);
+  word-break: keep-all;
+}
+
+.ds-hero-summary {
+  margin: 1.375rem 0 0;
+  max-width: 46ch;
+  font-size: clamp(1.03125rem, 1.3vw, 1.1875rem);
+  font-weight: 400;
+  line-height: 1.62;
+  color: var(--ink-on-dark-muted);
+  word-break: keep-all;
+  font-variant-numeric: tabular-nums;
+}
+
+.ds-hero-actions {
+  margin-top: 2rem;
+}
+
+/* ==========================================================================
+   Section: Interactive Hardware-Mapping Simulator (#simulator, Matte Obsidian)
+   ========================================================================== */
+.ds-sim-section {
+  padding-top: clamp(2.5rem, 5vw, 4rem);
+  padding-bottom: clamp(4.5rem, 8vw, 6.5rem);
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.ds-sim-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: 1.75rem;
+}
+
+.ds-sim-header h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-heading);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.028em;
+  color: var(--ink-on-dark);
+  word-break: keep-all;
+}
+
+.ds-sim-header p {
+  margin: 0;
+  max-width: 54ch;
+  font-size: var(--text-sm);
+  color: var(--ink-on-dark-muted);
+  word-break: keep-all;
+}
+
+.hw-sim-host,
+.sim-root {
+  width: 100%;
+}
+
+.hw-sim {
+  width: 100%;
+  border-top: 1px solid var(--line-dark);
+}
+
+/* Control Strip: 6-Stage Tablist + 4-Workload Switch + Playback Utilities */
+.hw-sim-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.hw-sim-stage-tabs {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: stretch;
+  border-bottom: 1px solid var(--line-dark);
+  gap: 0;
+}
+
+.hw-sim-tab {
+  position: relative;
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 0.8rem 0.7rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  min-width: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--ink-on-dark-muted);
+  cursor: pointer;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.hw-sim-tab-label {
+  display: block;
+  line-height: 1.3;
+}
+
+.hw-sim-tab-val {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--ink-on-dark-muted);
+  line-height: 1.25;
+}
+
+.hw-sim-tab[aria-selected="true"] .hw-sim-tab-val,
+.hw-sim-tab.is-active .hw-sim-tab-val {
+  color: var(--accent-on-dark);
+}
+
+.hw-sim-tab::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background-color: var(--accent-on-dark);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--dur-med) var(--ease-out);
+}
+
+.hw-sim-tab:hover {
+  color: var(--ink-on-dark);
+}
+
+.hw-sim-tab[aria-selected="true"],
+.hw-sim-tab.is-active {
+  color: var(--ink-on-dark);
+  font-weight: 700;
+}
+
+.hw-sim-tab[aria-selected="true"]::after,
+.hw-sim-tab.is-active::after {
+  transform: scaleX(1);
+}
+
+.hw-sim-tab:focus-visible,
+.hw-sim-flow:focus-visible,
+.hw-sim-playback button:focus-visible,
+.hw-sim-block-nav button:focus-visible {
+  outline: 2px solid var(--accent-on-dark);
+  outline-offset: -2px;
+}
+
+.hw-sim-subbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding-block: 0.75rem;
+  border-bottom: 1px solid var(--line-dark);
+}
+
+/* Connected non-button segmented control for 4 workload flow modes */
+.hw-sim-flow-tabs {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  background-color: var(--bg-obsidian-soft);
+  border: 1px solid var(--line-dark);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.hw-sim-flow {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-right: 1px solid var(--line-dark);
+  padding: 0.5rem 0.875rem;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--ink-on-dark-muted);
+  cursor: pointer;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.hw-sim-flow:last-child {
+  border-right: 0;
+}
+
+.hw-sim-flow:hover {
+  color: var(--ink-on-dark);
+  background-color: rgba(99, 155, 255, 0.08);
+}
+
+.hw-sim-flow[aria-selected="true"],
+.hw-sim-flow.is-active {
+  background-color: var(--accent-primary);
+  color: var(--ink-on-dark);
+  font-weight: 600;
+}
+
+/* Playback controls: Play/Pause, Step, Speed segmented strip */
+.hw-sim-playback {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hw-sim-playback > button,
+.hw-sim-btn {
+  appearance: none;
+  background-color: var(--bg-obsidian-soft);
+  border: 1px solid var(--line-dark);
+  border-radius: 3px;
+  padding: 0.45rem 0.85rem;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--ink-on-dark);
+  cursor: pointer;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.hw-sim-playback > button:hover,
+.hw-sim-btn:hover {
+  border-color: var(--accent-on-dark);
+  color: var(--accent-on-dark);
+}
+
+.hw-sim-playback > button[aria-pressed="true"],
+.hw-sim-btn[aria-pressed="true"],
+.hw-sim-btn.is-active {
+  border-color: var(--accent-on-dark);
+  color: var(--accent-on-dark);
+}
+
+.hw-sim-speed-group {
+  display: inline-flex;
+  align-items: stretch;
+  background-color: var(--bg-obsidian-soft);
+  border: 1px solid var(--line-dark);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.hw-sim-speed-group button,
+.hw-sim-speed {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  border-right: 1px solid var(--line-dark);
+  padding: 0.45rem 0.65rem;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--ink-on-dark-muted);
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+  transition:
+    background-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.hw-sim-speed-group button:last-child,
+.hw-sim-speed:last-child {
+  border-right: 0;
+}
+
+.hw-sim-speed-group button:hover,
+.hw-sim-speed:hover {
+  color: var(--ink-on-dark);
+}
+
+.hw-sim-speed-group button[aria-pressed="true"],
+.hw-sim-speed-group button.is-active,
+.hw-sim-speed[aria-pressed="true"],
+.hw-sim-speed.is-active {
+  background-color: rgba(99, 155, 255, 0.2);
+  color: var(--ink-on-dark);
+  font-weight: 700;
+}
+
+/* Telemetry Readout Strip (Tabular Numerals, Hairline Grid, Zero Fake LIVE Dots) */
+.hw-sim-telemetry {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.hw-sim-metric {
+  padding: 0.875rem 1rem 0.875rem 0;
+  border-right: 1px solid var(--line-dark);
+  padding-left: 1rem;
+  min-width: 0;
+}
+
+.hw-sim-metric:first-child {
+  padding-left: 0;
+}
+
+.hw-sim-metric:last-child {
+  border-right: 0;
+  padding-right: 0;
+}
+
+.hw-sim-metric dt {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--ink-on-dark-muted);
+  line-height: 1.35;
+}
+
+.hw-sim-metric dd {
+  margin: 0.25rem 0 0;
+  font-family: var(--font-display);
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--ink-on-dark);
+  line-height: 1.35;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+}
+
+.hw-sim-metric--accent dd {
+  color: var(--accent-on-dark);
+}
+
+.hw-sim-metric--warn dd {
+  color: #F28B6B;
+}
+
+/* Main Stage Grid: Responsive HiDPI Canvas + Technical Hardware Inspector */
+.hw-sim-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(310px, 0.78fr);
+  gap: 0 1.5rem;
+  align-items: stretch;
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.hw-sim-canvas-wrap {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 1.25rem 0 1rem 0;
+}
+
+.hw-sim-canvas {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  background-color: var(--bg-obsidian);
+  cursor: pointer;
+}
+
+/* 7 Hardware Block Keyboard-Focusable Hairline Selector Bar */
+.hw-sim-block-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0;
+  margin-top: 0.875rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line-dark);
+}
+
+.hw-sim-block-nav button,
+.hw-sim-block-btn {
+  position: relative;
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 0.45rem 0.75rem;
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--ink-on-dark-muted);
+  cursor: pointer;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.hw-sim-block-nav button::after,
+.hw-sim-block-btn::after {
+  content: "";
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: 0;
+  height: 2px;
+  background-color: var(--accent-on-dark);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--dur-fast) var(--ease-out);
+}
+
+.hw-sim-block-nav button:hover,
+.hw-sim-block-btn:hover {
+  color: var(--ink-on-dark);
+}
+
+.hw-sim-block-nav button[aria-selected="true"],
+.hw-sim-block-nav button[aria-pressed="true"],
+.hw-sim-block-nav button.is-active,
+.hw-sim-block-btn[aria-selected="true"],
+.hw-sim-block-btn[aria-pressed="true"],
+.hw-sim-block-btn.is-active {
+  color: var(--accent-on-dark);
+  font-weight: 700;
+}
+
+.hw-sim-block-nav button[aria-selected="true"]::after,
+.hw-sim-block-nav button[aria-pressed="true"]::after,
+.hw-sim-block-nav button.is-active::after,
+.hw-sim-block-btn[aria-selected="true"]::after,
+.hw-sim-block-btn[aria-pressed="true"]::after,
+.hw-sim-block-btn.is-active::after {
+  transform: scaleX(1);
+}
+
+/* Live Hardware Block Inspector Panel */
+.hw-sim-inspector {
+  padding: 1.25rem 0 1.25rem 1.5rem;
+  border-left: 1px solid var(--line-dark);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.hw-sim-inspector-head {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.hw-sim-inspector-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--ink-on-dark);
+  line-height: 1.35;
+  word-break: keep-all;
+}
+
+.hw-sim-inspector-role {
+  margin: 0.375rem 0 0;
+  font-size: var(--text-sm);
+  color: var(--accent-on-dark);
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+.hw-sim-spec-list {
+  margin: 0;
+  padding: 0;
+}
+
+.hw-sim-spec-list > div {
+  padding-block: 0.875rem;
+  border-bottom: 1px solid var(--line-dark);
+}
+
+.hw-sim-spec-list > div:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.hw-sim-spec-list dt {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--ink-on-dark-muted);
+  margin-bottom: 0.25rem;
+}
+
+.hw-sim-spec-list dd {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--ink-on-dark);
+  line-height: 1.6;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+}
+
+.hw-sim-caption {
+  margin: 1rem 0 0;
+  font-size: var(--text-sm);
+  color: var(--ink-on-dark-muted);
+  max-width: 72ch;
+}
+
+/* ==========================================================================
+   Section: Physical Hardware & Memory Placement Anatomy (#memory-map)
+   ========================================================================== */
+.hw-anatomy-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(2rem, 4vw, 3.5rem);
+  border-top: 1px solid var(--ink-primary);
+  margin-top: clamp(2rem, 3.5vw, 3rem);
+}
+
+.hw-anatomy-item {
+  padding-block: 1.75rem;
+  border-bottom: 1px solid var(--line-subtle);
+}
+
+.hw-anatomy-item h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--ink-primary);
+  line-height: 1.4;
+  word-break: keep-all;
+}
+
+.hw-anatomy-spec {
+  margin: 0.375rem 0 0;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--accent-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.hw-anatomy-desc {
+  margin: 0.75rem 0 0;
+  font-size: var(--text-body);
+  color: var(--ink-secondary);
+  line-height: 1.64;
+  word-break: keep-all;
+}
+
+.hw-anatomy-math {
+  margin: 0.625rem 0 0;
+  font-size: var(--text-sm);
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.55;
+  word-break: keep-all;
+}
+
+/* ==========================================================================
+   Section: Engineering Chronicle & Failure Autopsy (#autopsy)
+   ========================================================================== */
+.autopsy-step--rejected dt {
+  color: var(--ink-secondary);
+}
+
+.ds-highlight-row td {
+  color: var(--ink-primary);
+  font-weight: 600;
+}
+
+.ds-highlight-row td:first-child {
+  color: var(--accent-primary);
+}
+
+.ds-fail-row td:first-child,
+.ds-fail-row .num {
+  color: var(--accent-trial);
+  font-weight: 600;
+}
+
+.data-table td.num {
+  white-space: normal;
+  word-break: keep-all;
+}
+
+/* ==========================================================================
+   Section: Quantization, Kernels & Industry Comparison (#kernels)
+   ========================================================================== */
+.kernel-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(2rem, 4vw, 3.5rem);
+  border-top: 1px solid var(--ink-primary);
+}
+
+.kernel-item {
+  padding-block: 1.75rem;
+  border-bottom: 1px solid var(--line-subtle);
+}
+
+.kernel-item h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--ink-primary);
+  line-height: 1.4;
+  word-break: keep-all;
+}
+
+.kernel-formula {
+  margin: 0.5rem 0 0;
+  padding: 0.625rem 0.875rem;
+  background-color: var(--bg-subtle);
+  border-left: 2px solid var(--accent-primary);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.kernel-item p {
+  margin: 0.75rem 0 0;
+  font-size: var(--text-body);
+  color: var(--ink-secondary);
+  line-height: 1.64;
+  word-break: keep-all;
+}
+
+.kernel-cite {
+  margin-top: 0.625rem;
+  font-size: var(--text-sm);
+  color: var(--ink-secondary);
+}
+
+/* Final Artifact CTA Bar */
+.ds-cta-band {
+  margin-top: clamp(2.5rem, 4.5vw, 4rem);
+  padding-top: 2rem;
+  border-top: 1px solid var(--ink-primary);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+}
+
+.ds-cta-copy {
+  max-width: 60ch;
+}
+
+.ds-cta-copy h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--ink-primary);
+  word-break: keep-all;
+}
+
+.ds-cta-copy p {
+  margin: 0.375rem 0 0;
+  font-size: var(--text-body);
+  color: var(--ink-secondary);
+  word-break: keep-all;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints (Desktop 1440/1366, Tablet <= 1080, Mobile 390x844)
+   ========================================================================== */
+@media (max-width: 1080px) {
+  .hw-sim-stage-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .hw-sim-tab {
+    padding: 0.75rem 0.75rem;
+    white-space: normal;
+    border-bottom: 1px solid var(--line-dark);
+  }
+
+  .hw-sim-tab:nth-child(3n + 2),
+  .hw-sim-tab:nth-child(3n + 3) {
+    border-left: 1px solid var(--line-dark);
+  }
+
+  .hw-sim-tab:nth-last-child(-n + 3) {
+    border-bottom: 0;
+  }
+
+  .hw-sim-telemetry {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .hw-sim-metric {
+    border-bottom: 1px solid var(--line-dark);
+  }
+
+  .hw-sim-metric:nth-child(3) {
+    border-right: 0;
+  }
+
+  .hw-sim-metric:nth-child(4) {
+    padding-left: 0;
+  }
+
+  .hw-sim-metric:nth-child(4),
+  .hw-sim-metric:nth-child(5) {
+    border-bottom: 0;
+  }
+
+  .hw-sim-stage {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .hw-sim-canvas-wrap {
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--line-dark);
+  }
+
+  .hw-sim-inspector {
+    padding: 1.25rem 0;
+    border-left: 0;
+  }
+}
+
+@media (max-width: 900px) {
+  .ds-hero-media::after {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(12, 17, 23, 0.72) 0%,
+        rgba(12, 17, 23, 0.62) 45%,
+        rgba(12, 17, 23, 0.92) 82%,
+        rgba(12, 17, 23, 1) 100%
+      );
+  }
+
+  .ds-hero-inner {
+    justify-content: flex-start;
+  }
+
+  .ds-hero-copy {
+    max-width: 100%;
+  }
+
+  .hw-anatomy-grid,
+  .kernel-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .editorial-section,
+  .ds-sim-section,
+  section[id] {
+    scroll-margin-top: 148px;
+  }
+
+  .ds-hero {
+    min-height: 540px;
+  }
+
+  .ds-hero-inner {
+    padding-top: 9.5rem;
+    padding-bottom: 3rem;
+  }
+
+  .ds-hero-title {
+    font-size: clamp(1.85rem, 7.6vw, 2.5rem);
+    line-height: 1.14;
+  }
+
+  .ds-hero-summary {
+    font-size: 1rem;
+  }
+
+  .hw-sim-stage-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow-x: visible;
+  }
+
+  .hw-sim-tab {
+    flex: none;
+    padding: 0.7rem 0.7rem;
+    white-space: normal;
+    border-left: 0;
+    border-bottom: 1px solid var(--line-dark);
+  }
+
+  .hw-sim-tab:nth-child(3n + 2),
+  .hw-sim-tab:nth-child(3n + 3) {
+    border-left: 0;
+  }
+
+  .hw-sim-tab:nth-child(2n) {
+    border-left: 1px solid var(--line-dark);
+  }
+
+  .hw-sim-tab:nth-last-child(-n + 3) {
+    border-bottom: 1px solid var(--line-dark);
+  }
+
+  .hw-sim-tab:nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+
+  .hw-sim-flow-tabs {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow-x: visible;
+  }
+
+  .hw-sim-flow {
+    padding: 0.5rem 0.625rem;
+    white-space: normal;
+    text-align: center;
+    border-right: 0;
+    border-bottom: 1px solid var(--line-dark);
+  }
+
+  .hw-sim-flow:nth-child(2n) {
+    border-left: 1px solid var(--line-dark);
+  }
+
+  .hw-sim-flow:nth-last-child(-n + 2) {
+    border-bottom: 0;
+  }
+
+  .hw-sim-telemetry {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .hw-sim-metric,
+  .hw-sim-metric:nth-child(n) {
+    padding: 0.75rem 0.75rem 0.75rem 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--line-dark);
+  }
+
+  .hw-sim-metric:nth-child(2n) {
+    padding-left: 0.75rem;
+    padding-right: 0;
+    border-left: 1px solid var(--line-dark);
+  }
+
+  .hw-sim-metric:last-child {
+    grid-column: 1 / -1;
+    padding-left: 0;
+    border-left: 0;
+    border-bottom: 0;
+  }
+
+  .hw-sim-canvas {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .hw-sim-block-nav {
+    flex-wrap: wrap;
+    overflow-x: visible;
+    gap: 0.125rem 0.25rem;
+  }
+
+  .hw-sim-block-nav button,
+  .hw-sim-block-btn {
+    padding: 0.45rem 0.625rem;
+  }
+}

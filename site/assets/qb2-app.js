@@ -8,7 +8,9 @@
 
   var state = {
     lang: "en",
-    modelFilter: "all"
+    modelFilter: "all",
+    activeTab: "1",
+    dsSimInstance: null
   };
 
   function detectInitialLang() {
@@ -109,7 +111,9 @@
 
     grid.querySelectorAll(".layer-card").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        sim.setZoom(Number(btn.getAttribute("data-jump-zoom")), btn.getAttribute("data-jump-block"));
+        var z = Number(btn.getAttribute("data-jump-zoom"));
+        setSimulatorTab(String(z), sim);
+        sim.setZoom(z, btn.getAttribute("data-jump-block"));
         document.getElementById("observatory").scrollIntoView({ behavior: "smooth" });
       });
     });
@@ -156,12 +160,46 @@
     });
   }
 
+  function setSimulatorTab(tabVal, sim) {
+    state.activeTab = String(tabVal);
+    var isDs = state.activeTab === "ds";
+    var zoomWrap = document.getElementById("zoom-stage-wrap");
+    var dsPanel = document.getElementById("ds-sim-panel");
+    var transportBar = document.getElementById("sim-transport-bar");
+
+    if (zoomWrap) zoomWrap.hidden = isDs;
+    if (dsPanel) dsPanel.hidden = !isDs;
+    if (transportBar) transportBar.style.display = isDs ? "none" : "";
+
+    document.querySelectorAll(".zoom-tab").forEach(function (t) {
+      t.setAttribute("aria-selected", String(t.getAttribute("data-zoom") === state.activeTab));
+    });
+
+    if (isDs) {
+      if (!state.dsSimInstance && window.DEEPSEEK_QB2_DATA && typeof window.initDeepSeekHardwareSim === "function") {
+        var dsRoot = document.getElementById("embedded-ds-sim-root");
+        if (dsRoot) {
+          state.dsSimInstance = window.initDeepSeekHardwareSim(dsRoot, window.DEEPSEEK_QB2_DATA, {
+            lang: state.lang === "ko" ? "ko" : "en"
+          });
+        }
+      } else if (state.dsSimInstance && typeof state.dsSimInstance.setLang === "function") {
+        state.dsSimInstance.setLang(state.lang === "ko" ? "ko" : "en");
+      }
+      window.dispatchEvent(new Event("resize"));
+    } else {
+      sim.setZoom(Number(state.activeTab));
+    }
+  }
+
   function renderSimChrome(snap, sim) {
     var d = dict();
 
     // Update Zoom tab selected states
     document.querySelectorAll(".zoom-tab").forEach(function (t) {
-      t.setAttribute("aria-selected", String(Number(t.getAttribute("data-zoom")) === snap.zoom));
+      var val = t.getAttribute("data-zoom");
+      var sel = state.activeTab === "ds" ? val === "ds" : Number(val) === snap.zoom;
+      t.setAttribute("aria-selected", String(sel));
     });
 
     // Update play button label
@@ -259,6 +297,16 @@
     if (mathLink) mathLink.href = d.docMath;
     if (mathCta) mathCta.href = d.docMath;
 
+    // Swap bilingual SVG architecture charts (KO when ko, EN otherwise)
+    var svgLang = state.lang === "ko" ? "ko" : "en";
+    document.querySelectorAll("img.bilingual-svg").forEach(function (img) {
+      var nextSrc = img.getAttribute(svgLang === "ko" ? "data-svg-ko" : "data-svg-en");
+      if (nextSrc && img.getAttribute("src") !== nextSrc) img.setAttribute("src", nextSrc);
+    });
+    if (state.dsSimInstance && typeof state.dsSimInstance.setLang === "function") {
+      state.dsSimInstance.setLang(svgLang);
+    }
+
     renderHardwareSection(sim);
     renderBenchmarks();
     renderAutopsiesAndEquations(mathLab);
@@ -276,10 +324,10 @@
       }
     });
 
-    // Zoom tabs
+    // Zoom tabs (L0..L3 + Embedded DeepSeek 6-Stage Sim)
     document.getElementById("zoom-tabs").addEventListener("click", function (e) {
       var btn = e.target.closest(".zoom-tab");
-      if (btn) sim.setZoom(Number(btn.getAttribute("data-zoom")));
+      if (btn) setSimulatorTab(btn.getAttribute("data-zoom"), sim);
     });
 
     // Transport controls
