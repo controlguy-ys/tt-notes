@@ -105,15 +105,15 @@
   <header class="topbar" id="topbar">
     <div class="topbar-inner">
       <div class="brand-group">
-        <a class="brand-parent" href="https://tech.overtimeworks.kr/">Overtimeworks Tech</a>
+        <a class="brand-parent" data-brand-home="otw" href="https://overtimeworks.kr/" target="_blank" rel="noopener noreferrer">Overtimeworks</a>
         <span class="brand-sep" aria-hidden="true">/</span>
-        <a class="brand" href="./index.html">Blackhole <span>QB2</span></a>
+        <a class="brand" data-brand-tech="1" href="https://tech.overtimeworks.kr/">Tech</a>
       </div>
-      <nav class="top-nav" aria-label="QuietBox 2 technical suite">
-        <a href="./index.html">Observatory</a>
-        <a href="./deepseek.html" aria-current="page">DeepSeek 748.5B</a>
-        <a href="./qwen4-1m.html">Qwen4 1M</a>
-        <a href="./muse-kmmlu.html">Muse KMMLU</a>
+      <nav class="top-nav" aria-label="Primary">
+        <a data-site-nav="articles" href="https://tech.overtimeworks.kr/#articles">Articles</a>
+        <a data-site-nav="qb2" href="./index.html" aria-current="page">QuietBox 2</a>
+        <a data-site-nav="projects" href="https://tech.overtimeworks.kr/projects/">Projects</a>
+        <a data-site-nav="principles" href="https://tech.overtimeworks.kr/#principles">Principles</a>
       </nav>
       <div class="top-actions">
         <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="langSwitchAria">
@@ -666,6 +666,7 @@
       renderLanguage(currentLang, false);
     })();
   </script>
+  <script src="./data/qb2-suite.js"></script>
   <script src="./assets/qb2-mobile.js"></script>
 </body>
 </html>

@@ -1,11 +1,10 @@
-/* Shared Shell, Theme Sync & Mobile Ergonomics Controller for all 4 QB2 Pages
- * Modeled directly on tech.overtimeworks.kr (/posts/*):
+/* Shared Shell, Hub-and-Spoke Wayfinding, Theme Sync & Mobile Controller for QB2 Pages
+ * Follows Apple HIG, Google Material Design 3, and Microsoft Fluent 2 Hub-and-Spoke guidelines:
+ * - Global topbar holds fixed site-wide destinations only (zero model tabs, zero dropdowns)
+ * - Breadcrumb + always-visible right-TOC series list + bottom Prev/Next (.post-nav) driven by window.QB2_SUITE
  * - Light / Dark mode toggle synced via localStorage("color-scheme")
  * - Topbar scroll reading progress bar (.scroll-progress)
- * - Language-synced breadcrumb + Overtimeworks Tech parent links (/ vs /en/)
- * - Collapsible Mobile Section TOC (<details class="mobile-toc">) mirrored from .toc
- * - Tap-to-Expand Fullscreen Lightbox for all SVG charts & inline diagrams
- * - Mobile table horizontal-swipe hint indicator
+ * - Collapsible Mobile TOC (sections + series), SVG lightbox, live simulator fullscreen toggle, table swipe hints
  */
 (function () {
   "use strict";
@@ -16,8 +15,14 @@
     en: {
       home: "Home",
       notes: "Articles",
+      projects: "Projects",
+      principles: "Principles",
       suite: "QuietBox 2",
       tocTitle: "On this page",
+      seriesTitle: "QuietBox 2 Series",
+      prev: "Previous",
+      next: "Next",
+      allNotes: "Browse all articles",
       zoomHint: "Tap diagram to zoom",
       close: "Close",
       expand: "Expand ⤢",
@@ -28,8 +33,14 @@
     ko: {
       home: "홈",
       notes: "기술 노트",
+      projects: "프로젝트",
+      principles: "설계 원칙",
       suite: "QuietBox 2",
       tocTitle: "목차",
+      seriesTitle: "QuietBox 2 시리즈",
+      prev: "이전 리포트",
+      next: "다음 리포트",
+      allNotes: "모든 기술 노트 보기",
       zoomHint: "다이어그램 탭하여 확대",
       close: "닫기",
       expand: "전체 화면 ⤢",
@@ -40,8 +51,14 @@
     ja: {
       home: "ホーム",
       notes: "技術ノート",
+      projects: "プロジェクト",
+      principles: "設計原則",
       suite: "QuietBox 2",
       tocTitle: "目次",
+      seriesTitle: "QuietBox 2 シリーズ",
+      prev: "前のレポート",
+      next: "次のレポート",
+      allNotes: "すべての技術ノート",
       zoomHint: "タップして図を拡大",
       close: "閉じる",
       expand: "拡大 ⤢",
@@ -52,8 +69,14 @@
     zh: {
       home: "首页",
       notes: "技术笔记",
+      projects: "项目",
+      principles: "设计原则",
       suite: "QuietBox 2",
       tocTitle: "目录",
+      seriesTitle: "QuietBox 2 系列",
+      prev: "上一篇报告",
+      next: "下一篇报告",
+      allNotes: "查看全部技术笔记",
       zoomHint: "点击图表放大查看",
       close: "关闭",
       expand: "全屏放大 ⤢",
@@ -75,6 +98,45 @@
     return getLangCode() === "ko"
       ? "https://tech.overtimeworks.kr/"
       : "https://tech.overtimeworks.kr/en/";
+  }
+
+  function getSuiteList() {
+    return Array.isArray(window.QB2_SUITE) ? window.QB2_SUITE : [];
+  }
+
+  function getCurrentFile() {
+    var seg = (window.location.pathname || "").split("/").filter(Boolean).pop() || "index.html";
+    if (seg === "qb2") return "index.html";
+    if (seg.indexOf(".") === -1) return seg + ".html";
+    return seg;
+  }
+
+  function getCurrentItemIndex(suite) {
+    var cur = getCurrentFile().toLowerCase();
+    for (var i = 0; i < suite.length; i++) {
+      if ((suite[i].file || "").toLowerCase() === cur) return i;
+    }
+    return 0;
+  }
+
+  function itemShortTitle(item) {
+    var lc = getLangCode();
+    if (item.shortTitle && item.shortTitle[lc]) return item.shortTitle[lc];
+    if (item.shortTitle && item.shortTitle.en) return item.shortTitle.en;
+    return item.id || item.file;
+  }
+
+  function itemFullTitle(item) {
+    var lc = getLangCode();
+    if (item.title && item.title[lc]) return item.title[lc];
+    if (item.title && item.title.en) return item.title.en;
+    return itemShortTitle(item);
+  }
+
+  function itemHref(item) {
+    var lc = getLangCode();
+    var langParam = lc === "ko" ? "ko" : (item.isHub ? lc : "en");
+    return "./" + item.file + "?lang=" + langParam;
   }
 
   /* 1. Light / Dark Theme Toggle (Shared with tech.overtimeworks.kr) */
@@ -170,14 +232,25 @@
     update();
   }
 
-  /* 3. Article Breadcrumb & Language-Synced Parent Links */
+  /* 3. Fixed Global Site Nav, Breadcrumb, Series Sidebar & Prev/Next (.post-nav) */
   var breadcrumbEl = null;
+  var tocSeriesEl = null;
+  var postNavEl = null;
 
-  function syncBreadcrumbAndParentLinks() {
+  function syncGlobalNavAndLinks() {
     var L = getLabels();
     var base = getParentBaseUrl();
+    var lc = getLangCode();
+    var hubHref = "./index.html?lang=" + lc;
 
     document.querySelectorAll(".brand-parent").forEach(function (a) {
+      if (a.getAttribute("data-brand-home") === "otw") {
+        a.setAttribute("href", lc === "ko" ? "https://overtimeworks.kr/" : "https://overtimeworks.kr/en/");
+      } else {
+        a.setAttribute("href", base);
+      }
+    });
+    document.querySelectorAll(".brand[data-brand-tech]").forEach(function (a) {
       a.setAttribute("href", base);
     });
     document.querySelectorAll('footer a[href^="https://tech.overtimeworks.kr/"]').forEach(function (a) {
@@ -186,38 +259,155 @@
         a.setAttribute("href", base);
       }
     });
+
+    document.querySelectorAll(".top-nav a[data-site-nav]").forEach(function (a) {
+      var key = a.getAttribute("data-site-nav");
+      if (key === "articles") {
+        a.textContent = L.notes;
+        a.setAttribute("href", base + "#articles");
+      } else if (key === "qb2") {
+        a.textContent = L.suite;
+        a.setAttribute("href", hubHref);
+      } else if (key === "projects") {
+        a.textContent = L.projects;
+        a.setAttribute("href", base + "projects/");
+      } else if (key === "principles") {
+        a.textContent = L.principles;
+        a.setAttribute("href", base + "#principles");
+      }
+    });
+
     if (themeBtnEl) {
       themeBtnEl.setAttribute("aria-label", L.themeLabel);
     }
 
-    if (!breadcrumbEl) return;
-    breadcrumbEl.innerHTML =
-      '<a href="' + base + '">' + L.home + "</a>" +
-      '<span aria-hidden="true">/</span>' +
-      '<a href="' + base + '#articles">' + L.notes + "</a>" +
-      '<span aria-hidden="true">/</span>' +
-      '<span aria-current="page">' + L.suite + "</span>";
+    var suite = getSuiteList();
+    var curIdx = getCurrentItemIndex(suite);
+    var curItem = suite[curIdx] || null;
+
+    /* Breadcrumb: Home / Articles / QuietBox 2 [/ Current Spoke] */
+    if (breadcrumbEl) {
+      var html =
+        '<a href="' + base + '">' + L.home + "</a>" +
+        '<span aria-hidden="true">/</span>' +
+        '<a href="' + base + '#articles">' + L.notes + "</a>" +
+        '<span aria-hidden="true">/</span>';
+      if (curItem && !curItem.isHub) {
+        html +=
+          '<a href="' + hubHref + '">' + L.suite + "</a>" +
+          '<span aria-hidden="true">/</span>' +
+          '<span aria-current="page">' + itemShortTitle(curItem) + "</span>";
+      } else {
+        html += '<span aria-current="page">' + L.suite + "</span>";
+      }
+      breadcrumbEl.innerHTML = html;
+    }
+
+    /* Always-visible Series List inside right sticky .toc */
+    if (tocSeriesEl && suite.length) {
+      tocSeriesEl.innerHTML = "";
+      var stitle = document.createElement("p");
+      stitle.className = "toc-title";
+      stitle.textContent = L.seriesTitle;
+      tocSeriesEl.appendChild(stitle);
+      var ul = document.createElement("ul");
+      suite.forEach(function (item, idx) {
+        var li = document.createElement("li");
+        var a = document.createElement("a");
+        a.href = itemHref(item);
+        a.textContent = itemShortTitle(item);
+        if (idx === curIdx) a.setAttribute("aria-current", "page");
+        li.appendChild(a);
+        ul.appendChild(li);
+      });
+      tocSeriesEl.appendChild(ul);
+    }
+
+    /* Bottom Prev / Next .post-nav (matching tech.overtimeworks.kr/posts/*) */
+    if (postNavEl && suite.length) {
+      postNavEl.innerHTML = "";
+      var prevItem = curIdx > 0 ? suite[curIdx - 1] : null;
+      var nextItem = curIdx < suite.length - 1 ? suite[curIdx + 1] : null;
+
+      var left = document.createElement("a");
+      left.className = "post-nav-link";
+      if (prevItem) {
+        left.href = itemHref(prevItem);
+        left.innerHTML =
+          '<span class="post-nav-label">← ' + L.prev + "</span>" +
+          '<span class="post-nav-title">' + itemFullTitle(prevItem) + "</span>";
+      } else {
+        left.href = base + "#articles";
+        left.innerHTML =
+          '<span class="post-nav-label">← ' + L.notes + "</span>" +
+          '<span class="post-nav-title">' + L.allNotes + "</span>";
+      }
+      postNavEl.appendChild(left);
+
+      if (nextItem) {
+        var right = document.createElement("a");
+        right.className = "post-nav-link";
+        right.href = itemHref(nextItem);
+        right.innerHTML =
+          '<span class="post-nav-label">' + L.next + " →</span>" +
+          '<span class="post-nav-title">' + itemFullTitle(nextItem) + "</span>";
+        postNavEl.appendChild(right);
+      } else {
+        var backAll = document.createElement("a");
+        backAll.className = "post-nav-link";
+        backAll.href = base + "#articles";
+        backAll.innerHTML =
+          '<span class="post-nav-label">' + L.notes + " →</span>" +
+          '<span class="post-nav-title">' + L.allNotes + "</span>";
+        postNavEl.appendChild(backAll);
+      }
+    }
   }
 
-  function initBreadcrumb() {
+  function initHubSpokeWayfinding() {
     var docHeader = document.querySelector(".doc .doc-header");
-    if (!docHeader || docHeader.querySelector(".qb2-breadcrumb")) return;
-    breadcrumbEl = document.createElement("nav");
-    breadcrumbEl.className = "qb2-breadcrumb";
-    breadcrumbEl.setAttribute("aria-label", "Breadcrumb");
-    docHeader.insertAdjacentElement("afterbegin", breadcrumbEl);
-    syncBreadcrumbAndParentLinks();
+    if (docHeader && !docHeader.querySelector(".qb2-breadcrumb")) {
+      breadcrumbEl = document.createElement("nav");
+      breadcrumbEl.className = "qb2-breadcrumb";
+      breadcrumbEl.setAttribute("aria-label", "Breadcrumb");
+      docHeader.insertAdjacentElement("afterbegin", breadcrumbEl);
+    }
+
+    var tocAside = document.querySelector("aside.toc");
+    if (tocAside && !tocAside.querySelector(".toc-series") && getSuiteList().length) {
+      tocSeriesEl = document.createElement("div");
+      tocSeriesEl.className = "toc-series";
+      var tocMeta = tocAside.querySelector(".toc-meta");
+      if (tocMeta) {
+        tocAside.insertBefore(tocSeriesEl, tocMeta);
+      } else {
+        tocAside.appendChild(tocSeriesEl);
+      }
+    }
+
+    var docMain = document.querySelector("main.doc");
+    if (docMain && !docMain.querySelector(".post-nav") && getSuiteList().length) {
+      postNavEl = document.createElement("nav");
+      postNavEl.className = "post-nav";
+      postNavEl.setAttribute("aria-label", "Series navigation");
+      docMain.appendChild(postNavEl);
+    }
+
+    syncGlobalNavAndLinks();
   }
 
-  /* 4. Collapsible Mobile Section TOC */
+  /* 4. Collapsible Mobile TOC (On-Page Sections + QuietBox 2 Series) */
   var mobileTocEl = null;
   var mobileTocSummary = null;
   var mobileTocList = null;
+  var mobileSeriesLabel = null;
+  var mobileSeriesList = null;
 
   function syncMobileToc() {
-    var desktopTocList = document.querySelector(".toc ul");
+    var L = getLabels();
+    var desktopTocList = document.querySelector(".toc > ul");
     if (!desktopTocList || !mobileTocList || !mobileTocSummary) return;
-    mobileTocSummary.textContent = getLabels().tocTitle;
+    mobileTocSummary.textContent = L.tocTitle + " · " + L.seriesTitle;
     mobileTocList.innerHTML = "";
     desktopTocList.querySelectorAll("a[href^='#']").forEach(function (a) {
       var li = document.createElement("li");
@@ -230,10 +420,26 @@
       li.appendChild(clone);
       mobileTocList.appendChild(li);
     });
+
+    var suite = getSuiteList();
+    if (mobileSeriesLabel && mobileSeriesList && suite.length) {
+      var curIdx = getCurrentItemIndex(suite);
+      mobileSeriesLabel.textContent = L.seriesTitle;
+      mobileSeriesList.innerHTML = "";
+      suite.forEach(function (item, idx) {
+        var li = document.createElement("li");
+        var a = document.createElement("a");
+        a.href = itemHref(item);
+        a.textContent = itemShortTitle(item);
+        if (idx === curIdx) a.setAttribute("aria-current", "page");
+        li.appendChild(a);
+        mobileSeriesList.appendChild(li);
+      });
+    }
   }
 
   function initMobileToc() {
-    var desktopTocList = document.querySelector(".toc ul");
+    var desktopTocList = document.querySelector(".toc > ul");
     var docHeader = document.querySelector(".doc .doc-header");
     if (!desktopTocList || !docHeader) return;
 
@@ -243,6 +449,15 @@
     mobileTocList = document.createElement("ul");
     mobileTocEl.appendChild(mobileTocSummary);
     mobileTocEl.appendChild(mobileTocList);
+
+    if (getSuiteList().length) {
+      mobileSeriesLabel = document.createElement("p");
+      mobileSeriesLabel.className = "mobile-toc-group-label";
+      mobileSeriesList = document.createElement("ul");
+      mobileTocEl.appendChild(mobileSeriesLabel);
+      mobileTocEl.appendChild(mobileSeriesList);
+    }
+
     docHeader.insertAdjacentElement("afterend", mobileTocEl);
     syncMobileToc();
   }
@@ -418,25 +633,21 @@
     });
   }
 
+  function syncAll() {
+    syncGlobalNavAndLinks();
+    syncMobileToc();
+    syncExpandBtns();
+    updateZoomHints();
+    updateTableHints();
+  }
+
   function observeLangChanges() {
-    var mo = new MutationObserver(function () {
-      syncBreadcrumbAndParentLinks();
-      syncMobileToc();
-      syncExpandBtns();
-      updateZoomHints();
-      updateTableHints();
-    });
+    var mo = new MutationObserver(syncAll);
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 
     document.querySelectorAll(".lang-btn[data-lang]").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        setTimeout(function () {
-          syncBreadcrumbAndParentLinks();
-          syncMobileToc();
-          syncExpandBtns();
-          updateZoomHints();
-          updateTableHints();
-        }, 40);
+        setTimeout(syncAll, 40);
       });
     });
   }
@@ -444,19 +655,14 @@
   function boot() {
     initThemeToggle();
     initScrollProgress();
-    initBreadcrumb();
+    initHubSpokeWayfinding();
     initMobileToc();
     initDiagramZoom();
     initSimExpand();
     updateTableHints();
     observeLangChanges();
     window.addEventListener("resize", updateTableHints, { passive: true });
-    window.addEventListener("load", function () {
-      syncBreadcrumbAndParentLinks();
-      syncMobileToc();
-      syncExpandBtns();
-      updateTableHints();
-    });
+    window.addEventListener("load", syncAll);
   }
 
   if (document.readyState === "loading") {

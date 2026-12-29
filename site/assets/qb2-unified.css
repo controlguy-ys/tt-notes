@@ -556,6 +556,17 @@ button {
   text-decoration: none;
 }
 
+.toc-series {
+  margin-top: 1.125rem;
+  padding-top: 0.875rem;
+  border-top: 1px solid var(--border);
+}
+.toc-series a[aria-current="page"] {
+  color: var(--ink);
+  border-left-color: var(--ink);
+  font-weight: 700;
+}
+
 .toc-meta {
   margin-top: 1.125rem;
   padding-top: 0.875rem;
@@ -2258,6 +2269,58 @@ details.accordion-item[open] summary::before {
   overflow-wrap: anywhere;
 }
 
+/* Post Pagination (Prev / Next Report — Identical to tech.overtimeworks.kr/posts/*) */
+.post-nav {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
+  gap: 1rem;
+  margin-top: 2.75rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--border);
+}
+.post-nav-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1.125rem 1.25rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  text-decoration: none;
+  transition: border-color 180ms ease;
+}
+.post-nav-link:hover {
+  border-color: var(--ink);
+  text-decoration: none;
+}
+.post-nav-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+.post-nav-title {
+  font-size: 0.96875rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.mobile-toc-group-label {
+  margin: 0;
+  padding: 8px 12px 4px;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+}
+.mobile-toc a[aria-current="page"] {
+  background: var(--surface-alt);
+  color: var(--ink);
+  font-weight: 700;
+}
+
 /* ==========================================================================
  * Unified Footer (Matching tech.overtimeworks.kr)
  * ========================================================================== */
@@ -2483,35 +2546,37 @@ a, button, summary, label, input, select {
 
 @media (max-width: 760px) {
   html {
-    scroll-padding-top: 104px;
+    scroll-padding-top: 68px;
   }
   .topbar {
     height: auto;
+    min-height: var(--header-h);
     padding-top: env(safe-area-inset-top);
   }
   .topbar-inner {
-    height: auto;
-    flex-wrap: wrap;
-    padding: 0;
-    gap: 0;
+    height: var(--header-h);
+    flex-wrap: nowrap;
+    padding: 0 14px;
+    gap: 8px;
   }
   .brand-group {
-    order: 1;
-    padding: 6px 0 6px 14px;
+    padding: 0;
     min-height: 44px;
+    min-width: 0;
   }
-  .brand-parent,
-  .brand-sep {
-    display: none;
+  .brand-parent {
+    font-size: 0.875rem;
   }
   .brand {
-    font-size: 0.9375rem;
-    color: var(--ink);
-    font-weight: 700;
+    font-size: 0.875rem;
+    color: var(--ink-muted);
+    font-weight: 600;
+  }
+  .top-nav {
+    display: none;
   }
   .top-actions {
-    order: 2;
-    padding: 6px 14px 6px 0;
+    padding: 0;
     min-height: 44px;
     gap: 5px;
   }
@@ -2521,34 +2586,6 @@ a, button, summary, label, input, select {
   .lang-btn {
     min-height: 28px;
     padding: 4px 7px;
-  }
-  .top-nav {
-    order: 3;
-    flex: 0 0 100%;
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 2px;
-    padding: 0 10px;
-    border-top: 1px solid var(--border);
-    background: var(--surface-panel);
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-  .top-nav::-webkit-scrollbar {
-    display: none;
-  }
-  .top-nav a {
-    flex: 0 0 auto;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    min-height: 40px;
-    padding: 6px 4px;
-    font-size: 0.78125rem;
-    white-space: nowrap;
   }
 
   .shell {
@@ -2800,16 +2837,12 @@ a, button, summary, label, input, select {
 }
 
 @media (max-width: 400px) {
+  .topbar-inner {
+    padding: 0 12px;
+  }
+  .brand-parent,
   .brand {
-    font-size: 0.875rem;
-  }
-  .top-nav {
-    padding: 0 8px;
-    gap: 2px;
-  }
-  .top-nav a {
-    font-size: 0.71875rem;
-    padding: 6px 3px;
+    font-size: 0.8125rem;
   }
   .lang-btn {
     padding: 4px 5px;
