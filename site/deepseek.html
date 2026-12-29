@@ -1,269 +1,361 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Running 748.5B DeepSeek on Tenstorrent QuietBox 2 (v6.2 · 1M Context)</title>
-  <meta name="description" content="Bare-metal architecture teardown and interactive hardware simulator for DeepSeek-V4.1-Flash v6.2 (M12 v4.2) on four Blackhole P300c chips: full 1M context, >1,050 tok/s lossless prefill, 116.20 avg / 150.86 peak decode, and SmartQueue preemption.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230C1117'/%3E%3Cpath d='M8 22L16 10l8 12' fill='none' stroke='%23639BFF' stroke-width='2.5' stroke-linecap='square'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&display=swap">
-  <link rel="canonical" href="https://tech.overtimeworks.kr/qb2/deepseek.html">
-  <link rel="stylesheet" href="./assets/legacy/styles.css">
-  <link rel="stylesheet" href="./assets/legacy/deepseek-qb2.css">
+  <meta name="description" content="Bare-metal architecture teardown and interactive hardware simulator for DeepSeek-V4.1-Flash v6.2 (M12 v4.2) on four Blackhole P300c chips: full 1M context, >1,050 tok/s lossless prefill, 116.20 avg / 150.86 peak decode, and SmartQueue preemption." />
+  <link rel="canonical" href="https://tech.overtimeworks.kr/qb2/deepseek.html" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F1722'/%3E%3Cpath d='M8 22L16 10l8 12' fill='none' stroke='%230052CC' stroke-width='2.5' stroke-linecap='square'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/qb2-unified.css" />
   <style>
-    .site-nav { flex-wrap: wrap; row-gap: 4px; }
-    .nav-suite-pill { padding: 3px 9px; border-radius: 999px; border: 1px solid rgba(148,163,184,0.35); font-size: 0.8125rem; }
-    .site-header.is-scrolled .nav-suite-pill { border-color: #cbd5e1; }
-    .site-header:not(.is-scrolled) .lang-btn[aria-pressed="false"] { color: rgba(241, 245, 249, 0.78); }
-    @media (max-width: 720px) { .nav-suite-extra { display: none; } }
+    .ds-banner-frame {
+      width: 100%;
+      max-height: 260px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      margin: 18px 0 22px;
+      background: #0F1722;
+    }
+    .ds-banner-frame img {
+      display: block;
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      object-position: left center;
+    }
+    .svg-figure {
+      margin: 18px 0 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+    .svg-figure-canvas {
+      padding: 16px;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+    }
+    .svg-figure-canvas img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .svg-figure figcaption {
+      padding: 12px 16px;
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+    .autopsy-dl {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 18px;
+      margin: 0;
+    }
+    .autopsy-dl > div {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 10px 12px;
+    }
+    .autopsy-dl dt {
+      font-family: var(--font-mono);
+      font-size: 0.78125rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+    .autopsy-dl dd {
+      margin: 0;
+      font-size: var(--text-sm);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    .autopsy-dl .step-symptom { border-left: 3px solid var(--danger); }
+    .autopsy-dl .step-impact { border-left: 3px solid var(--success); }
+    .ref-list {
+      padding-left: 20px;
+      margin: 10px 0 0;
+      max-width: none;
+    }
+    .ref-list li {
+      font-size: var(--text-sm);
+      margin-bottom: 6px;
+      color: var(--ink-muted);
+    }
+    @media (max-width: 760px) {
+      .ds-banner-frame img { height: 170px; }
+      .autopsy-dl { grid-template-columns: minmax(0, 1fr); }
+    }
   </style>
 </head>
 <body>
   <a class="skip-link" href="#simulator" data-i18n="skipLink">Skip to hardware simulator</a>
 
-  <header class="site-header" id="site-header">
-    <div class="container header-inner">
-      <a class="site-wordmark" href="./index.html">QB2 Observatory</a>
-      <nav class="site-nav" aria-label="Deep-dive section navigation" data-i18n-aria="navAria">
-        <a class="nav-suite-pill" href="./index.html">← 4-Zoom</a>
-        <a href="#simulator" data-i18n="navSimulator">Simulator</a>
-        <a href="#memory-map" data-i18n="navMemory">Memory Map</a>
-        <a href="#autopsy" data-i18n="navAutopsy">Autopsy</a>
-        <a href="#kernels" data-i18n="navKernels">Kernels</a>
-        <a class="nav-suite-pill nav-suite-extra" href="./qwen4-1m.html">Qwen4 1M</a>
-        <a class="nav-suite-pill nav-suite-extra" href="./muse-kmmlu.html">Muse KMMLU</a>
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a class="brand-parent" href="https://tech.overtimeworks.kr/">Overtimeworks Tech</a>
+        <span class="brand-sep" aria-hidden="true">/</span>
+        <a class="brand" href="./index.html">Blackhole <span>QB2</span></a>
+      </div>
+      <nav class="top-nav" aria-label="QuietBox 2 technical suite">
+        <a href="./index.html">Observatory</a>
+        <a href="./deepseek.html" aria-current="page">DeepSeek 748.5B</a>
+        <a href="./qwen4-1m.html">Qwen4 1M</a>
+        <a href="./muse-kmmlu.html">Muse KMMLU</a>
       </nav>
-      <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="langSwitchAria">
-        <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
-        <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">KO</button>
+      <div class="top-actions">
+        <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria="langSwitchAria">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">KO</button>
+        </div>
+        <a class="top-gh" href="https://github.com/controlguy-ys/tt-notes" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </div>
     </div>
   </header>
 
-  <main>
-    <!-- Full-Bleed Obsidian Hero (bleeds to y = 0, joins seamlessly into #simulator) -->
-    <section class="ds-hero" id="hero" aria-label="748.5B DeepSeek on QuietBox 2 overview" data-i18n-aria="heroAria">
-      <div class="ds-hero-media" aria-hidden="true">
-        <img src="./assets/media/era_silicon_longcontext.jpg" alt="" width="1344" height="756" fetchpriority="high">
+  <div class="shell">
+    <aside class="toc" aria-label="Section index">
+      <p class="toc-title">DeepSeek 748.5B</p>
+      <ul>
+        <li><a href="#overview" class="active">Overview</a></li>
+        <li><a href="#simulator" data-i18n="navSimulator">Simulator</a></li>
+        <li><a href="#memory-map" data-i18n="navMemory">Memory Map</a></li>
+        <li><a href="#autopsy" data-i18n="navAutopsy">Autopsy</a></li>
+        <li><a href="#context-1m">1M Context Scaling</a></li>
+        <li><a href="#kernels" data-i18n="navKernels">Kernels</a></li>
+        <li><a href="#references">Primary Sources</a></li>
+      </ul>
+      <div class="toc-meta">
+        <strong>Verified Release</strong>
+        DeepSeek-V4.1-Flash (748.5B)<br />
+        v6.2 M12 v4.2 · 4× P300c<br />
+        116.20 / 150.86 tok/s · 98.2%<br />
+        1M Cold 18m42s · Warm 129 ms
       </div>
-      <div class="container ds-hero-inner">
-        <div class="ds-hero-copy">
-          <h1 class="ds-hero-title" data-i18n="heroTitle">Running 748.5B DeepSeek on four Blackhole chips</h1>
-          <p class="ds-hero-summary">
-            <span data-i18n="heroSummaryPrefix">All 15,744 experts in 128 GiB GDDR6 driving full 1M context, &gt;1,050 tok/s lossless prefill, 116.20 / 150.86 tok/s decode, and SmartQueue via virtual </span><span class="nowrap" data-i18n="heroSummaryNowrap">1-GPU</span><span data-i18n="heroSummarySuffix"> TP=4.</span>
-          </p>
-          <div class="ds-hero-actions" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
-            <a class="btn-primary" href="#simulator" data-i18n="heroCta">Explore the hardware simulator</a>
-            <a class="btn-primary" href="./index.html" style="background:rgba(99,155,255,0.16);border:1px solid #639BFF;color:#F2F5F9;">← 4-Model QB2 Observatory (EN/KO/JA/ZH)</a>
+    </aside>
+
+    <main class="doc">
+      <div class="doc-header" id="overview">
+        <h1 data-i18n="heroTitle">Running 748.5B DeepSeek on four Blackhole chips</h1>
+        <div class="doc-meta-line">
+          <span><strong>Model</strong> DeepSeek-V4.1-Flash-1214 (748.5B MoE · 15,744 Experts)</span>
+          <span><strong>Runtime</strong> bh-gsq-tp4 v6.2 (M12 v4.2 Zero-PCIe + SmartQueue)</span>
+          <span><strong>Residency</strong> 127.40 / 127.50 GiB GDDR6 · 0 CPU Experts</span>
+        </div>
+        <p class="prose-wide">
+          <span data-i18n="heroSummaryPrefix">All 15,744 experts in 128 GiB GDDR6 driving full 1M context, &gt;1,050 tok/s lossless prefill, 116.20 / 150.86 tok/s decode, and SmartQueue via virtual </span><span data-i18n="heroSummaryNowrap">1-GPU</span><span data-i18n="heroSummarySuffix"> TP=4.</span>
+        </p>
+
+        <div class="metric-strip">
+          <div class="metric-item">
+            <div class="metric-label">Decode (avg / peak)</div>
+            <div class="metric-value accent">116.2 / 150.9</div>
+            <div class="metric-sub">tok/s · Virtual 1-GPU TP=4</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-label">1M Lossless / Fast</div>
+            <div class="metric-value">18m42s / 15m54s</div>
+            <div class="metric-sub">98.2% BH Util · 7/7 Needles</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-label">1M Warm Restore</div>
+            <div class="metric-value good">129 ms</div>
+            <div class="metric-sub">599 ms RAM · 0.98 GB KV</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-label">GDDR6 Experts</div>
+            <div class="metric-value good">15,744 / 15,744</div>
+            <div class="metric-sub">100% resident · 0 CPU offload</div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- Section 1: Interactive Hardware-Mapping Simulator (Full-Width Matte Obsidian Stage) -->
-    <section class="editorial-section editorial-section--obsidian ds-sim-section" id="simulator" aria-labelledby="simulator-heading">
-      <div class="container">
-        <div class="ds-sim-header">
-          <h2 id="simulator-heading" data-i18n="simHeading">Interactive hardware-mapping simulator</h2>
-          <p data-i18n="simIntro">Switch 6 evolution stages (CPU to M12 v4.2 1M), 4 workload flows, and 7 silicon blocks to inspect 480 Tensix cores at 98.2% utilization.</p>
+        <div class="ds-banner-frame">
+          <img src="./assets/media/era_silicon_longcontext.jpg" alt="748.5B DeepSeek on four Tenstorrent Blackhole P300c chips" width="1344" height="756" fetchpriority="high" />
         </div>
-
-        <div id="hardware-simulator-root" class="sim-root"></div>
       </div>
-    </section>
 
-    <!-- Section 2: Physical Hardware & Memory Placement Anatomy -->
-    <section class="editorial-section editorial-section--surface" id="memory-map" aria-labelledby="memory-map-heading">
-      <div class="container">
-        <div class="section-header">
-          <h2 id="memory-map-heading" data-i18n="memHeading">Physical hardware and memory placement</h2>
-          <p data-i18n="memIntro">A 748.5B MoE model requires roughly 1.5 TB in BF16. Here is the exact measured split across 128 GiB GDDR6 and 256 GB Host DDR5, mapped onto 480 Tensix cores and 2,400 RISC-V threads.</p>
+      <!-- Section 1: Interactive 6-Stage Hardware Simulator -->
+      <section id="simulator" aria-labelledby="simulator-heading">
+        <h2 id="simulator-heading" data-i18n="simHeading">Interactive hardware-mapping simulator</h2>
+        <p class="prose-wide" data-i18n="simIntro">Switch 6 evolution stages (CPU to M12 v4.2 1M), 4 workload flows, and 7 silicon blocks to inspect 480 Tensix cores at 98.2% utilization.</p>
+        <div class="stage">
+          <div id="hardware-simulator-root" class="sim-root"></div>
         </div>
+      </section>
 
-        <figure class="visual-figure" data-reveal>
-          <div class="visual-canvas">
+      <!-- Section 2: Physical Hardware & Memory Placement -->
+      <section id="memory-map" aria-labelledby="memory-map-heading">
+        <h2 id="memory-map-heading" data-i18n="memHeading">Physical hardware and memory placement</h2>
+        <p class="prose-wide" data-i18n="memIntro">A 748.5B MoE model requires roughly 1.5 TB in BF16. Here is the exact measured split across 128 GiB GDDR6 and 256 GB Host DDR5, mapped onto 480 Tensix cores and 2,400 RISC-V threads.</p>
+
+        <figure class="svg-figure">
+          <div class="svg-figure-canvas">
             <img
               id="memory-chart-img"
               src="./assets/charts/chart_deepseek_memory_budget.svg"
               data-svg-en="./assets/charts/chart_deepseek_memory_budget.svg"
               data-svg-ko="./assets/charts/ko/chart_deepseek_memory_budget.svg"
-              alt="Measured memory budget chart showing 748.5B DeepSeek-V4.1-Flash v6.2 compressed via GSQ-RCO IQ1_M, Zipf residency tiering, Host DDR5 Engram mmap, 1M KV with 80 GiB 64-slot pool, and 0-VRAM CPU Vision across 128 GiB GDDR6 and 256 GB Host DDR5"
+              alt="Measured memory budget chart for 748.5B DeepSeek-V4.1-Flash v6.2 across 128 GiB GDDR6 and 256 GB Host DDR5"
               width="960"
               height="560"
-            >
+            />
           </div>
-          <figcaption class="visual-caption" id="memory-chart-caption"></figcaption>
+          <figcaption id="memory-chart-caption"></figcaption>
         </figure>
 
-        <div class="hw-anatomy-grid" id="hw-anatomy-grid"></div>
+        <div class="flat-grid-2" id="hw-anatomy-grid"></div>
 
-        <div class="research-block" data-reveal>
-          <h3 data-i18n="memTableHeading">Per-chip GDDR6 (BH0..BH3) and Host DDR5 placement ledger</h3>
-          <p data-i18n="memTableIntro">Production v6.2 (M12 v4.2) allocation keeping all 15,744 routed and drafter experts resident in 128 GiB GDDR6 with zero NVMe repack alongside 256 GB Host DDR5 (249.3 GiB usable, 1M context + 80 GiB 64-slot pool).</p>
-          <div class="table-scroll">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th scope="col" data-i18n="memThDomain">Memory tier / domain</th>
-                  <th scope="col" data-i18n="memThContents">Payload and quantization format</th>
-                  <th scope="col" class="num" data-i18n="memThUsed">Measured usage</th>
-                  <th scope="col" class="num" data-i18n="memThHeadroom">Headroom / cap</th>
-                  <th scope="col" data-i18n="memThNote">Design rationale and notes</th>
-                </tr>
-              </thead>
-              <tbody id="memory-partition-tbody"></tbody>
-            </table>
-          </div>
-          <p class="table-note" id="memory-partition-note"></p>
+        <h3 data-i18n="memTableHeading">Per-chip GDDR6 (BH0..BH3) and Host DDR5 placement ledger</h3>
+        <p class="prose-wide" data-i18n="memTableIntro">Production v6.2 (M12 v4.2) allocation keeping all 15,744 routed and drafter experts resident in 128 GiB GDDR6 with zero NVMe repack alongside 256 GB Host DDR5.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col" data-i18n="memThDomain">Memory tier / domain</th>
+                <th scope="col" data-i18n="memThContents">Payload and quantization format</th>
+                <th scope="col" class="num" data-i18n="memThUsed">Measured usage</th>
+                <th scope="col" class="num" data-i18n="memThHeadroom">Headroom / cap</th>
+                <th scope="col" data-i18n="memThNote">Design rationale and notes</th>
+              </tr>
+            </thead>
+            <tbody id="memory-partition-tbody"></tbody>
+          </table>
         </div>
+        <p class="table-note" id="memory-partition-note"></p>
 
-        <div class="research-block" data-reveal>
-          <h3 data-i18n="hwTableHeading">QuietBox 2 hardware subsystems and inference roles</h3>
-          <p data-i18n="hwTableIntro">Verified specifications for host CPU, DDR5, switchless PCIe DMA, dual Blackhole P300c cards, 480 Tensix cores, L1 SRAM/NoC, and the 128 GiB GDDR6 memory castle.</p>
-          <div class="table-scroll">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th scope="col" data-i18n="hwThSub">Subsystem</th>
-                  <th scope="col" data-i18n="hwThTopo">Physical topology</th>
-                  <th scope="col" class="num" data-i18n="hwThBw">Bandwidth / capacity</th>
-                  <th scope="col" data-i18n="hwThRole">Role in DeepSeek-V4.1-Flash inference</th>
-                </tr>
-              </thead>
-              <tbody id="hardware-spec-tbody"></tbody>
-            </table>
-          </div>
+        <h3 data-i18n="hwTableHeading">QuietBox 2 hardware subsystems and inference roles</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col" data-i18n="hwThSub">Subsystem</th>
+                <th scope="col" data-i18n="hwThTopo">Physical topology</th>
+                <th scope="col" class="num" data-i18n="hwThBw">Bandwidth / capacity</th>
+                <th scope="col" data-i18n="hwThRole">Role in DeepSeek-V4.1-Flash inference</th>
+              </tr>
+            </thead>
+            <tbody id="hardware-spec-tbody"></tbody>
+          </table>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Section 3: Full Engineering Chronicle & Failure Autopsy -->
-    <section class="editorial-section" id="autopsy" aria-labelledby="autopsy-heading">
-      <div class="container">
-        <div class="section-header">
-          <h2 id="autopsy-heading" data-i18n="autopsyHeading">Failure autopsy from 0.92 tok/s to 1M Zero-PCIe M12 v4.2</h2>
-          <p data-i18n="autopsyIntro">Every dead end and breakthrough from spin-lock collapse (0.92 tok/s) and PP=4 pipeline bubbles (14.85 tok/s) through M8.2-v3 256K to v6.2 M12 v4.2: full 1M context, &gt;1,050 tok/s lossless prefill at 98.2% BH util, and 4-lane SmartQueue preemption.</p>
-        </div>
+      <!-- Section 3: Failure Autopsy & Milestone Progression -->
+      <section id="autopsy" aria-labelledby="autopsy-heading">
+        <h2 id="autopsy-heading" data-i18n="autopsyHeading">Failure autopsy from 0.92 tok/s to 1M Zero-PCIe M12 v4.2</h2>
+        <p class="prose-wide" data-i18n="autopsyIntro">Every dead end and breakthrough from spin-lock collapse (0.92 tok/s) and PP=4 pipeline bubbles (14.85 tok/s) through M8.2-v3 256K to v6.2 M12 v4.2.</p>
 
-        <figure class="visual-figure" data-reveal>
-          <div class="visual-canvas">
+        <figure class="svg-figure">
+          <div class="svg-figure-canvas">
             <img
               id="pptp-chart-img"
               src="./assets/charts/chart_deepseek_pp_vs_tp.svg"
               data-svg-en="./assets/charts/chart_deepseek_pp_vs_tp.svg"
               data-svg-ko="./assets/charts/ko/chart_deepseek_pp_vs_tp.svg"
-              alt="Comparison chart contrasting serial PP=4 pipeline bubbles (75% idle, 14.85 tok/s, 1K TTFT 143.09 s) against virtual 1-GPU symmetric TP=4 scaling from M7.2 and M8.2-v3 to v6.2 M12 v4.2 Zero-PCIe 1M (116.20 avg / 150.86 peak tok/s, 1K TTFT 2.43 s, 98.2% BH util)"
+              alt="Comparison chart contrasting serial PP=4 pipeline bubbles against virtual 1-GPU symmetric TP=4 scaling"
               width="960"
               height="540"
-            >
+            />
           </div>
-          <figcaption class="visual-caption" id="pptp-chart-caption"></figcaption>
+          <figcaption id="pptp-chart-caption"></figcaption>
         </figure>
 
-        <div class="research-block" data-reveal>
-          <h3 data-i18n="msTableHeading">Measured benchmark progression by stage</h3>
-          <p data-i18n="msTableIntro">All numbers come from the same QuietBox 2 workstation (4x Blackhole P300c + Ryzen 7 9700X), including every rejected failure.</p>
-          <div class="table-scroll">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th scope="col" data-i18n="msThStage">Stage / build</th>
-                  <th scope="col" data-i18n="msThArch">Execution architecture</th>
-                  <th scope="col" class="num" data-i18n="msThDecode">Decode (avg / peak)</th>
-                  <th scope="col" class="num" data-i18n="msThTtft">1K TTFT</th>
-                  <th scope="col" class="num" data-i18n="msThRes">GDDR6 experts</th>
-                  <th scope="col" data-i18n="msThVerdict">Primary bottleneck or breakthrough</th>
-                </tr>
-              </thead>
-              <tbody id="milestone-tbody"></tbody>
-            </table>
-          </div>
-          <p class="table-note" id="milestone-note"></p>
+        <h3 data-i18n="msTableHeading">Measured benchmark progression by stage</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col" data-i18n="msThStage">Stage / build</th>
+                <th scope="col" data-i18n="msThArch">Execution architecture</th>
+                <th scope="col" class="num" data-i18n="msThDecode">Decode (avg / peak)</th>
+                <th scope="col" class="num" data-i18n="msThTtft">1K TTFT</th>
+                <th scope="col" class="num" data-i18n="msThRes">GDDR6 experts</th>
+                <th scope="col" data-i18n="msThVerdict">Primary bottleneck or breakthrough</th>
+              </tr>
+            </thead>
+            <tbody id="milestone-tbody"></tbody>
+          </table>
         </div>
+        <p class="table-note" id="milestone-note"></p>
 
-        <div class="research-block" data-reveal>
-          <h3 data-i18n="autopsyLedgerHeading">Seven critical failure-to-breakthrough autopsies</h3>
-          <p data-i18n="autopsyLedgerIntro">Expand any entry to inspect the symptom, hardware or kernel root cause, rejected experiments (including Hybrid CLS-v2), and verified fix from v1 through v6.2.</p>
-          <div class="story-ledger" id="autopsy-ledger"></div>
+        <h3 data-i18n="autopsyLedgerHeading">Seven critical failure-to-breakthrough autopsies</h3>
+        <div class="accordion-list" id="autopsy-ledger"></div>
+      </section>
+
+      <!-- Section 4: 1M Context Scaling & SmartQueue -->
+      <section id="context-1m" aria-labelledby="ctx-heading">
+        <h2 id="ctx-heading" data-i18n="ctxTableHeading">1M context scaling (Lossless &amp; M11 Fast), real 1M warm, SmartQueue, and 0-VRAM vision</h2>
+        <p class="prose-wide" data-i18n="ctxTableIntro">Measured 1K to 1M sweep for v6.2 M12 v4.2 (--experts 6, 7/7 Needles PASS), opt-in M11 Fast (3/3 Needles PASS), real 1M warm (129 ms / 599 ms restore), SmartQueue S4a 4-way mix, and 1.80 s 0-VRAM Vision.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col" data-i18n="ctxThWorkload">Test point / workload</th>
+                <th scope="col" class="num" data-i18n="ctxThTtft">Cold TTFT / latency</th>
+                <th scope="col" class="num" data-i18n="ctxThPrefill">Prefill / restore</th>
+                <th scope="col" class="num" data-i18n="ctxThDecode">Decode speed</th>
+                <th scope="col" data-i18n="ctxThVerify">Memory and quality verification</th>
+              </tr>
+            </thead>
+            <tbody id="context-scaling-tbody"></tbody>
+          </table>
         </div>
+      </section>
 
-        <div class="research-block" data-reveal>
-          <h3 data-i18n="ctxTableHeading">1M context scaling (Lossless &amp; M11 Fast), real 1M warm, SmartQueue, and 0-VRAM vision</h3>
-          <p data-i18n="ctxTableIntro">Measured 1K to 1M sweep for v6.2 M12 v4.2 (--experts 6, 7/7 Needles PASS), opt-in M11 Fast (3/3 Needles PASS), real 1M warm (129 ms / 599 ms restore), SmartQueue S4a 4-way mix, and 1.80 s 0-VRAM Vision.</p>
-          <div class="table-scroll">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th scope="col" data-i18n="ctxThWorkload">Test point / workload</th>
-                  <th scope="col" class="num" data-i18n="ctxThTtft">Cold TTFT / latency</th>
-                  <th scope="col" class="num" data-i18n="ctxThPrefill">Prefill / restore</th>
-                  <th scope="col" class="num" data-i18n="ctxThDecode">Decode speed</th>
-                  <th scope="col" data-i18n="ctxThVerify">Memory and quality verification</th>
-                </tr>
-              </thead>
-              <tbody id="context-scaling-tbody"></tbody>
-            </table>
-          </div>
+      <!-- Section 5: Quantization, Kernels & Industry Context -->
+      <section id="kernels" aria-labelledby="kernels-heading">
+        <h2 id="kernels-heading" data-i18n="kernelsHeading">Ultra-low-bit quantization, kernels, and industry context</h2>
+        <p class="prose-wide" data-i18n="kernelsIntro">The math behind GSQ-RCO, native BFP2/BFP4, M12 v4.2 Zero-PCIe on-chip attention, M10c 73.3 TFLOP/s indexer, 1M MLA+YOCO KV (0.98 GB), SmartQueue preemption, and how QB2 compares across industry hardware.</p>
+
+        <div class="flat-grid-2" id="kernel-grid"></div>
+
+        <h3 data-i18n="indTableHeading">Local 748.5B MoE hardware comparison</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col" data-i18n="indThPlatform">Platform</th>
+                <th scope="col" data-i18n="indThMem">Accelerator / memory configuration</th>
+                <th scope="col" class="num" data-i18n="indThBw">Aggregate bandwidth</th>
+                <th scope="col" data-i18n="indThStrategy">748.5B MoE placement strategy and trade-offs</th>
+                <th scope="col" data-i18n="indThSource">Primary source</th>
+              </tr>
+            </thead>
+            <tbody id="industry-tbody"></tbody>
+          </table>
         </div>
-      </div>
-    </section>
+        <p class="table-note" id="industry-note"></p>
 
-    <!-- Section 4: Deep Technical Research - Quantization, Kernels & Industry Context -->
-    <section class="editorial-section editorial-section--surface" id="kernels" aria-labelledby="kernels-heading">
-      <div class="container">
-        <div class="section-header">
-          <h2 id="kernels-heading" data-i18n="kernelsHeading">Ultra-low-bit quantization, kernels, and industry context</h2>
-          <p data-i18n="kernelsIntro">The math behind GSQ-RCO (Gumbel-Softmax Quantization + Riemannian Constrained Optimization), native BFP2/BFP4, M12 v4.2 Zero-PCIe on-chip attention, M10c 73.3 TFLOP/s indexer, 1M MLA+YOCO KV (0.98 GB), SmartQueue preemption, and how QB2 compares across industry hardware.</p>
+        <div class="callout">
+          <p>
+            <strong data-i18n="ctaHeading">Apache-2.0 bare-metal kernels, SmartQueue, and v6.2 silicon receipts</strong> —
+            <span data-i18n="ctaDesc">The full v6.2 M12 v4.2 firmware, SmartQueue 4-lane server, 1M Lossless and M11 Fast Needle logs, 0/480 canary checks, and zero-repack deployment scripts are published on Hugging Face:</span>
+            <a href="https://huggingface.co/yunsooJ/DeepSeek-V4.1-Flash-1214-GSQ-RCO-QB2" target="_blank" rel="noopener noreferrer"><code>yunsooJ/DeepSeek-V4.1-Flash-1214-GSQ-RCO-QB2</code> ↗</a>
+          </p>
         </div>
+      </section>
 
-        <div class="kernel-grid" id="kernel-grid"></div>
-
-        <div class="research-block" data-reveal>
-          <h3 data-i18n="indTableHeading">Local 748.5B MoE hardware comparison</h3>
-          <p data-i18n="indTableIntro">How single-node memory capacity, bandwidth, power envelope, and required quantization strategies diverge across flagship platforms based on primary vendor specs.</p>
-          <div class="table-scroll">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th scope="col" data-i18n="indThPlatform">Platform</th>
-                  <th scope="col" data-i18n="indThMem">Accelerator / memory configuration</th>
-                  <th scope="col" class="num" data-i18n="indThBw">Aggregate bandwidth</th>
-                  <th scope="col" data-i18n="indThStrategy">748.5B MoE placement strategy and trade-offs</th>
-                  <th scope="col" data-i18n="indThSource">Primary source</th>
-                </tr>
-              </thead>
-              <tbody id="industry-tbody"></tbody>
-            </table>
-          </div>
-          <p class="table-note" id="industry-note"></p>
-        </div>
-
-        <div class="ds-cta-band" data-reveal>
-          <div class="ds-cta-copy">
-            <h3 data-i18n="ctaHeading">Apache-2.0 bare-metal kernels, SmartQueue, and v6.2 silicon receipts</h3>
-            <p data-i18n="ctaDesc">The full v6.2 M12 v4.2 firmware, SmartQueue 4-lane server, 1M Lossless and M11 Fast Needle logs, 0/480 canary checks, and zero-repack deployment scripts are published in the public repository.</p>
-          </div>
-          <a class="btn-primary" href="https://huggingface.co/yunsooJ/DeepSeek-V4.1-Flash-1214-GSQ-RCO-QB2" target="_blank" rel="noopener noreferrer" data-i18n="ctaBtn">Open Hugging Face repository</a>
-        </div>
-      </div>
-    </section>
-  </main>
+      <!-- Section 6: Primary Sources -->
+      <section id="references" aria-labelledby="ref-heading">
+        <h2 id="ref-heading" data-i18n="footerRefsHeading">Primary sources and technical literature</h2>
+        <ul class="ref-list" id="ds-ref-list"></ul>
+      </section>
+    </main>
+  </div>
 
   <footer class="site-footer">
-    <div class="container footer-grid">
-      <div>
-        <h2 class="footer-heading" data-i18n="footerRefsHeading">Primary sources and technical literature</h2>
-        <ul class="ref-list" id="ds-ref-list"></ul>
-      </div>
-      <div class="footer-meta">
-        <h2 class="footer-heading" data-i18n="footerMethodHeading">Measurement discipline and de-identification</h2>
-        <p data-i18n="footerMethodP1">All measured figures trace directly to public silicon evaluation receipts and engineering logs. Analytical estimates and theoretical limits are explicitly labeled in prose and tables.</p>
-        <p><span data-i18n="footerMethodP2Prefix">This static HTML5 archive omits personal identifiers, private IPs, internal hostnames, local paths, and credentials. </span><a href="./index.html">Return to QB2 4-Model Observatory →</a> · <a href="./qwen4-1m.html">Qwen4 1M X-Ray</a> · <a href="./muse-kmmlu.html">Muse 45-Subj KMMLU</a> · <a href="https://controlguy-ys.github.io/ai-journey-chronicle/" target="_blank" rel="noopener noreferrer">AI Infra Chronicle ↗</a></p>
-      </div>
+    <span>Tenstorrent QuietBox 2 · DeepSeek-V4.1-Flash 748.5B Technical Report (v6.2 M12 v4.2)</span>
+    <div class="footer-links">
+      <a href="./index.html">Observatory</a>
+      <a href="./qwen4-1m.html">Qwen4 1M</a>
+      <a href="./muse-kmmlu.html">Muse KMMLU</a>
+      <a href="https://controlguy-ys.github.io/ai-journey-chronicle/" target="_blank" rel="noopener noreferrer">AI Infra Chronicle ↗</a>
     </div>
   </footer>
 
@@ -272,293 +364,211 @@
   <script>
     (function () {
       "use strict";
-
       var allData = window.DEEPSEEK_QB2_DATA;
       if (!allData) return;
 
-      var STORAGE_KEY = "chronicle_lang";
-      var docEl = document.documentElement;
+      var topbar = document.getElementById("topbar");
+      var onScroll = function () { if (topbar) topbar.classList.toggle("scrolled", window.scrollY > 12); };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      var tocSections = Array.from(document.querySelectorAll(".doc section[id], .doc .doc-header[id]"));
+      var tocLinks = Array.from(document.querySelectorAll(".toc a"));
+      if (tocSections.length && tocLinks.length && "IntersectionObserver" in window) {
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              var id = entry.target.id;
+              tocLinks.forEach(function (a) { a.classList.toggle("active", a.getAttribute("href") === "#" + id); });
+            }
+          });
+        }, { rootMargin: "-20% 0px -65% 0px", threshold: 0 });
+        tocSections.forEach(function (s) { obs.observe(s); });
+      }
+
       var params = new URLSearchParams(window.location.search);
-      var queryReducedMotion = params.get("reducedMotion") === "1";
-      var mediaReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-
-      function isReducedMotion() {
-        return queryReducedMotion || mediaReducedMotion.matches;
-      }
-
-      if (queryReducedMotion) {
-        docEl.classList.add("reduced-motion");
-      }
-
       function normalizeLang(raw) {
-        var val = String(raw || "").trim().toLowerCase();
-        if (val === "ko") return "ko";
-        if (val === "en") return "en";
-        return null;
+        var v = String(raw || "").trim().toLowerCase();
+        return v === "ko" ? "ko" : (v === "en" ? "en" : null);
       }
-
       function resolveInitialLang() {
-        var fromQuery = normalizeLang(params.get("lang"));
-        if (fromQuery) return fromQuery;
+        var q = normalizeLang(params.get("lang"));
+        if (q) return q;
         try {
-          var fromQb2 = normalizeLang(window.localStorage.getItem("qb2_lang"));
-          if (fromQb2) return fromQb2;
-          var fromStorage = normalizeLang(window.localStorage.getItem(STORAGE_KEY));
-          if (fromStorage) return fromStorage;
-        } catch (err) {
-          // Ignore storage access errors in restricted contexts
-        }
+          var a = normalizeLang(localStorage.getItem("qb2_lang"));
+          if (a) return a;
+          var b = normalizeLang(localStorage.getItem("chronicle_lang"));
+          if (b) return b;
+        } catch (e) {}
         return "en";
       }
-
-      function persistLang(lang) {
-        try {
-          window.localStorage.setItem(STORAGE_KEY, lang);
-          window.localStorage.setItem("qb2_lang", lang);
-        } catch (err) {
-          // Ignore storage access errors
-        }
-      }
-
-      function el(tag, className, text) {
-        var node = document.createElement(tag);
-        if (className) node.className = className;
-        if (text !== undefined) node.textContent = text;
-        return node;
+      function el(tag, cls, text) {
+        var n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (text !== undefined) n.textContent = text;
+        return n;
       }
 
       var currentLang = resolveInitialLang();
       var autopsyOpenState = [true, false, false, false, false, false, true];
-
-      // 1. Mount interactive hardware-mapping simulator once with bilingual data
       var simRoot = document.getElementById("hardware-simulator-root");
-      var simInstance = null;
-      if (simRoot && typeof window.initDeepSeekHardwareSim === "function") {
-        simInstance = window.initDeepSeekHardwareSim(simRoot, allData, { lang: currentLang });
-      }
-
-      var metaDescEl = document.querySelector('meta[name="description"]');
+      var simInstance = (simRoot && typeof window.initDeepSeekHardwareSim === "function")
+        ? window.initDeepSeekHardwareSim(simRoot, allData, { lang: currentLang })
+        : null;
       var langBtns = Array.prototype.slice.call(document.querySelectorAll(".lang-btn[data-lang]"));
 
-      function renderLanguage(lang, shouldPersist) {
+      function renderLanguage(lang, persist) {
         currentLang = lang === "ko" ? "ko" : "en";
         var data = allData[currentLang] || allData.en;
         var ui = data.ui || {};
-
-        if (shouldPersist) {
-          persistLang(currentLang);
+        if (persist) {
+          try { localStorage.setItem("qb2_lang", currentLang); localStorage.setItem("chronicle_lang", currentLang); } catch (e) {}
         }
+        document.documentElement.lang = currentLang;
+        if (data.meta && data.meta.title) document.title = data.meta.title;
 
-        docEl.lang = currentLang;
-        if (data.meta && data.meta.title) {
-          document.title = data.meta.title;
-        }
-        if (metaDescEl && data.meta && data.meta.description) {
-          metaDescEl.setAttribute("content", data.meta.description);
-        }
-
-        // Update language switch buttons
         langBtns.forEach(function (btn) {
-          var active = btn.getAttribute("data-lang") === currentLang;
-          btn.setAttribute("aria-pressed", active ? "true" : "false");
+          btn.setAttribute("aria-pressed", btn.getAttribute("data-lang") === currentLang ? "true" : "false");
         });
-
-        // Update static i18n text & aria-labels
         document.querySelectorAll("[data-i18n]").forEach(function (node) {
-          var key = node.getAttribute("data-i18n");
-          if (key && ui[key] !== undefined) {
-            node.textContent = ui[key];
-          }
-        });
-        document.querySelectorAll("[data-i18n-aria]").forEach(function (node) {
-          var key = node.getAttribute("data-i18n-aria");
-          if (key && ui[key] !== undefined) {
-            node.setAttribute("aria-label", ui[key]);
-          }
+          var k = node.getAttribute("data-i18n");
+          if (k && ui[k] !== undefined) node.textContent = ui[k];
         });
 
-        // Swap bilingual SVG charts & alt text
         var memChart = document.getElementById("memory-chart-img");
-        if (memChart) {
-          memChart.setAttribute("src", memChart.getAttribute(currentLang === "ko" ? "data-svg-ko" : "data-svg-en"));
-          if (ui.memChartAlt) memChart.setAttribute("alt", ui.memChartAlt);
-        }
+        if (memChart) memChart.src = memChart.getAttribute(currentLang === "ko" ? "data-svg-ko" : "data-svg-en");
         var pptpChart = document.getElementById("pptp-chart-img");
-        if (pptpChart) {
-          pptpChart.setAttribute("src", pptpChart.getAttribute(currentLang === "ko" ? "data-svg-ko" : "data-svg-en"));
-          if (ui.pptpChartAlt) pptpChart.setAttribute("alt", ui.pptpChartAlt);
-        }
+        if (pptpChart) pptpChart.src = pptpChart.getAttribute(currentLang === "ko" ? "data-svg-ko" : "data-svg-en");
 
-        // Update simulator instantaneously without resetting stage/flow/block/playback
-        if (simInstance && typeof simInstance.setLang === "function") {
-          simInstance.setLang(currentLang);
-        }
+        if (simInstance && typeof simInstance.setLang === "function") simInstance.setLang(currentLang);
 
-        // Captions
         var memCap = document.getElementById("memory-chart-caption");
-        if (memCap && data.captions && data.captions.memoryBudget) {
-          memCap.textContent = data.captions.memoryBudget;
-        }
+        if (memCap && data.captions) memCap.textContent = data.captions.memoryBudget || "";
         var pptpCap = document.getElementById("pptp-chart-caption");
-        if (pptpCap && data.captions && data.captions.ppVsTp) {
-          pptpCap.textContent = data.captions.ppVsTp;
-        }
+        if (pptpCap && data.captions) pptpCap.textContent = data.captions.ppVsTp || "";
 
-        // Physical Hardware Anatomy Grid
         var anatomyGrid = document.getElementById("hw-anatomy-grid");
         if (anatomyGrid && Array.isArray(data.anatomy)) {
           anatomyGrid.innerHTML = "";
           data.anatomy.forEach(function (item) {
-            var card = el("article", "hw-anatomy-item");
+            var card = el("article", "flat-item");
             card.appendChild(el("h3", "", item.title));
-            card.appendChild(el("p", "hw-anatomy-spec", item.specLine));
-            card.appendChild(el("p", "hw-anatomy-desc", item.description));
-            card.appendChild(el("p", "hw-anatomy-math", item.placementMath));
+            card.appendChild(el("div", "flat-item-spec", item.specLine));
+            card.appendChild(el("p", "", item.description));
+            card.appendChild(el("p", "", item.placementMath));
             anatomyGrid.appendChild(card);
           });
         }
 
-        // Memory Partition Table
         var memTbody = document.getElementById("memory-partition-tbody");
         if (memTbody && Array.isArray(data.memoryPartitions)) {
           memTbody.innerHTML = "";
-          data.memoryPartitions.forEach(function (row) {
-            var tr = el("tr", row.rowClass || "");
-            tr.appendChild(el("td", "", row.domain));
-            tr.appendChild(el("td", "", row.contents));
-            tr.appendChild(el("td", "num", row.used));
-            tr.appendChild(el("td", "num", row.headroom));
-            tr.appendChild(el("td", "", row.note));
+          data.memoryPartitions.forEach(function (r) {
+            var tr = el("tr", r.rowClass || "");
+            tr.appendChild(el("td", "", r.domain));
+            tr.appendChild(el("td", "", r.contents));
+            tr.appendChild(el("td", "num", r.used));
+            tr.appendChild(el("td", "num", r.headroom));
+            tr.appendChild(el("td", "", r.note));
             memTbody.appendChild(tr);
           });
         }
         var memNote = document.getElementById("memory-partition-note");
-        if (memNote && data.notes && data.notes.memoryPartition) {
-          memNote.textContent = data.notes.memoryPartition;
-        }
+        if (memNote && data.notes) memNote.textContent = data.notes.memoryPartition || "";
 
-        // Hardware Subsystem Specs Table
         var hwSpecTbody = document.getElementById("hardware-spec-tbody");
         if (hwSpecTbody && Array.isArray(data.hardwareSpecs)) {
           hwSpecTbody.innerHTML = "";
-          data.hardwareSpecs.forEach(function (row) {
+          data.hardwareSpecs.forEach(function (r) {
             var tr = el("tr");
-            tr.appendChild(el("td", "", row.subsystem));
-            tr.appendChild(el("td", "", row.topology));
-            tr.appendChild(el("td", "num", row.bandwidth));
-            tr.appendChild(el("td", "", row.role));
+            tr.appendChild(el("td", "", r.subsystem));
+            tr.appendChild(el("td", "", r.topology));
+            tr.appendChild(el("td", "num", r.bandwidth));
+            tr.appendChild(el("td", "", r.role));
             hwSpecTbody.appendChild(tr);
           });
         }
 
-        // Milestone Progression Table
         var msTbody = document.getElementById("milestone-tbody");
         if (msTbody && Array.isArray(data.milestones)) {
           msTbody.innerHTML = "";
-          data.milestones.forEach(function (row) {
-            var tr = el("tr", row.rowClass || "");
-            tr.appendChild(el("td", "", row.stage));
-            tr.appendChild(el("td", "", row.architecture));
-            tr.appendChild(el("td", "num", row.decode));
-            tr.appendChild(el("td", "num", row.ttft1k));
-            tr.appendChild(el("td", "num", row.residency));
-            tr.appendChild(el("td", "", row.verdict));
+          data.milestones.forEach(function (r) {
+            var tr = el("tr", r.rowClass || "");
+            tr.appendChild(el("td", "", r.stage));
+            tr.appendChild(el("td", "", r.architecture));
+            tr.appendChild(el("td", "num", r.decode));
+            tr.appendChild(el("td", "num", r.ttft1k));
+            tr.appendChild(el("td", "num", r.residency));
+            tr.appendChild(el("td", "", r.verdict));
             msTbody.appendChild(tr);
           });
         }
         var msNote = document.getElementById("milestone-note");
-        if (msNote && data.notes && data.notes.milestones) {
-          msNote.textContent = data.notes.milestones;
-        }
+        if (msNote && data.notes) msNote.textContent = data.notes.milestones || "";
 
-        // 4-Step Expandable Autopsies (preserve open state across language toggle)
         var autopsyLedger = document.getElementById("autopsy-ledger");
         if (autopsyLedger && Array.isArray(data.autopsies)) {
-          var existingDetails = autopsyLedger.querySelectorAll("details.autopsy-details");
-          if (existingDetails.length === data.autopsies.length) {
-            existingDetails.forEach(function (d, idx) {
-              autopsyOpenState[idx] = d.open;
-            });
-          }
+          var prev = autopsyLedger.querySelectorAll("details.accordion-item");
+          if (prev.length === data.autopsies.length) prev.forEach(function (d, i) { autopsyOpenState[i] = d.open; });
           autopsyLedger.innerHTML = "";
           data.autopsies.forEach(function (item, idx) {
-            var row = el("article", "story-row");
+            var det = el("details", "accordion-item");
+            det.open = Boolean(autopsyOpenState[idx]);
+            det.addEventListener("toggle", function () { autopsyOpenState[idx] = det.open; });
+            var sum = el("summary");
+            sum.appendChild(el("span", "accordion-title-wrap", item.phase + " · " + item.title));
+            sum.appendChild(el("span", "accordion-delta", item.delta));
+            det.appendChild(sum);
 
-            var aside = el("div", "story-aside");
-            aside.appendChild(el("span", "story-date", item.phase));
-            aside.appendChild(el("span", "story-stack", item.stack));
-            aside.appendChild(el("span", "story-impact-inline", item.delta));
-            row.appendChild(aside);
-
-            var main = el("div", "story-main");
-            main.appendChild(el("h4", "", item.title));
-            main.appendChild(el("p", "story-summary", item.summary));
-
-            var details = el("details", "autopsy-details");
-            details.open = Boolean(autopsyOpenState[idx]);
-            details.addEventListener("toggle", function () {
-              autopsyOpenState[idx] = details.open;
+            var body = el("div", "accordion-body");
+            body.appendChild(el("p", "", item.summary));
+            var dl = el("dl", "autopsy-dl");
+            [
+              { k: "symptom", l: ui.autopsyStepSymptom || "Symptom", c: "step-symptom" },
+              { k: "rootCause", l: ui.autopsyStepRootCause || "Root Cause", c: "" },
+              { k: "rejected", l: ui.autopsyStepRejected || "Rejected", c: "" },
+              { k: "breakthrough", l: ui.autopsyStepBreakthrough || "Breakthrough", c: "step-impact" }
+            ].forEach(function (s) {
+              var box = el("div", s.c);
+              box.appendChild(el("dt", "", s.l));
+              box.appendChild(el("dd", "", item[s.k] || ""));
+              dl.appendChild(box);
             });
-            details.appendChild(
-              el("summary", "autopsy-summary", ui.autopsySummaryLabel || "Inspect autopsy")
-            );
-
-            var grid = el("dl", "autopsy-grid");
-            var steps = [
-              { key: "symptom", label: ui.autopsyStepSymptom, mod: "autopsy-step--symptom" },
-              { key: "rootCause", label: ui.autopsyStepRootCause, mod: "" },
-              { key: "rejected", label: ui.autopsyStepRejected, mod: "autopsy-step--rejected" },
-              { key: "breakthrough", label: ui.autopsyStepBreakthrough, mod: "autopsy-step--impact" }
-            ];
-            steps.forEach(function (step) {
-              var wrap = el("div", "autopsy-step" + (step.mod ? " " + step.mod : ""));
-              wrap.appendChild(el("dt", "", step.label));
-              wrap.appendChild(el("dd", "tabular", item[step.key]));
-              grid.appendChild(wrap);
-            });
-
-            details.appendChild(grid);
-            main.appendChild(details);
-            row.appendChild(main);
-            autopsyLedger.appendChild(row);
+            body.appendChild(dl);
+            det.appendChild(body);
+            autopsyLedger.appendChild(det);
           });
         }
 
-        // 256K Context Scaling & Verification Table
         var ctxTbody = document.getElementById("context-scaling-tbody");
         if (ctxTbody && Array.isArray(data.contextScaling)) {
           ctxTbody.innerHTML = "";
-          data.contextScaling.forEach(function (row) {
-            var tr = el("tr", row.rowClass || "");
-            tr.appendChild(el("td", "", row.workload));
-            tr.appendChild(el("td", "num", row.ttft));
-            tr.appendChild(el("td", "num", row.prefill));
-            tr.appendChild(el("td", "num", row.decode));
-            tr.appendChild(el("td", "", row.verification));
+          data.contextScaling.forEach(function (r) {
+            var tr = el("tr", r.rowClass || "");
+            tr.appendChild(el("td", "", r.workload));
+            tr.appendChild(el("td", "num", r.ttft));
+            tr.appendChild(el("td", "num", r.prefill));
+            tr.appendChild(el("td", "num", r.decode));
+            tr.appendChild(el("td", "", r.verification));
             ctxTbody.appendChild(tr);
           });
         }
 
-        // Deep Technical Kernel & Quantization Grid
         var kernelGrid = document.getElementById("kernel-grid");
         if (kernelGrid && Array.isArray(data.kernels)) {
           kernelGrid.innerHTML = "";
           data.kernels.forEach(function (item) {
-            var card = el("article", "kernel-item");
+            var card = el("article", "flat-item");
             card.appendChild(el("h3", "", item.title));
-            if (item.formula) {
-              card.appendChild(el("div", "kernel-formula", item.formula));
-            }
+            if (item.formula) card.appendChild(el("div", "flat-formula", item.formula));
             card.appendChild(el("p", "", item.explanation));
-            if (Array.isArray(item.citations) && item.citations.length > 0) {
-              var cite = el("p", "kernel-cite");
+            if (Array.isArray(item.citations) && item.citations.length) {
+              var cite = el("p");
               cite.appendChild(document.createTextNode(ui.kernelCitePrefix || "Sources: "));
               item.citations.forEach(function (c, i) {
                 if (i > 0) cite.appendChild(document.createTextNode(", "));
                 var a = el("a", "", c.label);
-                a.href = c.url;
-                a.target = "_blank";
-                a.rel = "noopener noreferrer";
+                a.href = c.url; a.target = "_blank"; a.rel = "noopener noreferrer";
                 cite.appendChild(a);
               });
               card.appendChild(cite);
@@ -567,131 +577,45 @@
           });
         }
 
-        // Industry Hardware Comparison Table
         var indTbody = document.getElementById("industry-tbody");
         if (indTbody && Array.isArray(data.industryComparison)) {
           indTbody.innerHTML = "";
-          data.industryComparison.forEach(function (row) {
-            var tr = el("tr", row.rowClass || "");
-            tr.appendChild(el("td", "", row.platform));
-            tr.appendChild(el("td", "", row.memory));
-            tr.appendChild(el("td", "num", row.bandwidth));
-            tr.appendChild(el("td", "", row.strategy));
-            var tdLink = el("td");
-            var a = el("a", "", row.sourceLabel);
-            a.href = row.sourceUrl;
-            a.target = "_blank";
-            a.rel = "noopener noreferrer";
-            tdLink.appendChild(a);
-            tr.appendChild(tdLink);
+          data.industryComparison.forEach(function (r) {
+            var tr = el("tr", r.rowClass || "");
+            tr.appendChild(el("td", "", r.platform));
+            tr.appendChild(el("td", "", r.memory));
+            tr.appendChild(el("td", "num", r.bandwidth));
+            tr.appendChild(el("td", "", r.strategy));
+            var td = el("td");
+            var a = el("a", "", r.sourceLabel);
+            a.href = r.sourceUrl; a.target = "_blank"; a.rel = "noopener noreferrer";
+            td.appendChild(a);
+            tr.appendChild(td);
             indTbody.appendChild(tr);
           });
         }
         var indNote = document.getElementById("industry-note");
-        if (indNote && data.notes && data.notes.industry) {
-          indNote.textContent = data.notes.industry;
-        }
+        if (indNote && data.notes) indNote.textContent = data.notes.industry || "";
 
-        // Footer Primary References
         var refList = document.getElementById("ds-ref-list");
         if (refList && Array.isArray(data.references)) {
           refList.innerHTML = "";
           data.references.forEach(function (ref) {
             var li = el("li");
             var a = el("a", "", ref.label);
-            a.href = ref.url;
-            a.target = "_blank";
-            a.rel = "noopener noreferrer";
+            a.href = ref.url; a.target = "_blank"; a.rel = "noopener noreferrer";
             li.appendChild(a);
             refList.appendChild(li);
           });
         }
-
-        scheduleHeader();
       }
 
-      // Wire EN / KO switcher buttons
       langBtns.forEach(function (btn) {
         btn.addEventListener("click", function () {
           var next = btn.getAttribute("data-lang");
-          if (next && next !== currentLang) {
-            renderLanguage(next, true);
-          }
+          if (next && next !== currentLang) renderLanguage(next, true);
         });
       });
-
-      // Header Scrolled Surface & Active Section Indicator + Progressive Reveal
-      var header = document.getElementById("site-header");
-      var hero = document.getElementById("hero");
-      var memorySection = document.getElementById("memory-map");
-      var navLinks = Array.prototype.slice.call(document.querySelectorAll(".site-nav a"));
-      var sections = navLinks
-        .map(function (a) {
-          var href = a.getAttribute("href");
-          return href && href.charAt(0) === "#" ? document.querySelector(href) : null;
-        })
-        .filter(Boolean);
-
-      var rafPending = false;
-      function updateHeader() {
-        rafPending = false;
-        var scrollY = window.scrollY || window.pageYOffset || 0;
-        var headerH = header ? header.offsetHeight : 64;
-        var lightStart = memorySection
-          ? memorySection.offsetTop - headerH - 12
-          : hero
-            ? hero.offsetHeight - 80
-            : 600;
-
-        if (header) {
-          var isLightZone = scrollY >= lightStart;
-          var isDarkScrolled = !isLightZone && scrollY > 40;
-          header.classList.toggle("is-scrolled", isLightZone);
-          header.classList.toggle("is-scrolled-dark", isDarkScrolled);
-        }
-
-        var currentId = "";
-        var probeY = scrollY + 140;
-        sections.forEach(function (sec) {
-          if (sec.offsetTop <= probeY) {
-            currentId = sec.id;
-          }
-        });
-        navLinks.forEach(function (link) {
-          link.classList.toggle("is-active", link.getAttribute("href") === "#" + currentId);
-        });
-      }
-
-      function scheduleHeader() {
-        if (!rafPending) {
-          rafPending = true;
-          window.requestAnimationFrame(updateHeader);
-        }
-      }
-
-      window.addEventListener("scroll", scheduleHeader, { passive: true });
-      window.addEventListener("resize", scheduleHeader, { passive: true });
-
-      if (!isReducedMotion() && "IntersectionObserver" in window) {
-        docEl.classList.add("js-ready");
-        var targets = document.querySelectorAll("[data-reveal]");
-        var observer = new IntersectionObserver(
-          function (entries) {
-            entries.forEach(function (entry) {
-              if (entry.isIntersecting) {
-                entry.target.classList.add("is-visible");
-                observer.unobserve(entry.target);
-              }
-            });
-          },
-          { rootMargin: "0px 0px -8% 0px", threshold: 0.05 }
-        );
-        targets.forEach(function (node) {
-          observer.observe(node);
-        });
-      }
-
-      // Initial render (EN default unless ?lang=ko or localStorage chronicle_lang=ko)
       renderLanguage(currentLang, false);
     })();
   </script>

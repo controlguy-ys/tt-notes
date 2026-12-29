@@ -32,18 +32,28 @@
     return (window.QB2_I18N && window.QB2_I18N[state.lang]) || window.QB2_I18N.en;
   }
 
-  function initThemeToggle() {
-    var btn = document.getElementById("theme-toggle");
-    if (!btn) return;
-    btn.addEventListener("click", function () {
-      var sys = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-      var cur = document.documentElement.getAttribute("data-theme") || sys;
-      var next = cur === "dark" ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", next);
-      var meta = document.querySelector('meta[name="color-scheme"]');
-      if (meta) meta.setAttribute("content", next);
-      try { localStorage.setItem(STORAGE_THEME, next); } catch (e) {}
-    });
+  function initTopbarAndToc() {
+    var topbar = document.getElementById("topbar");
+    if (topbar) {
+      var onScroll = function () { topbar.classList.toggle("scrolled", window.scrollY > 12); };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+    }
+    var sections = Array.from(document.querySelectorAll(".doc section[id], .doc .doc-header[id]"));
+    var tocLinks = Array.from(document.querySelectorAll(".toc a[href^='#']"));
+    if (sections.length && tocLinks.length && "IntersectionObserver" in window) {
+      var obs = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            var id = entry.target.id;
+            tocLinks.forEach(function (a) {
+              a.classList.toggle("active", a.getAttribute("href") === "#" + id);
+            });
+          }
+        });
+      }, { rootMargin: "-20% 0px -65% 0px", threshold: 0 });
+      sections.forEach(function (s) { obs.observe(s); });
+    }
   }
 
   function renderBenchmarks() {
@@ -132,8 +142,8 @@
     list.innerHTML = d.autopsy.items
       .map(function (it) {
         return (
-          '<details class="autopsy-item"><summary><span>' + it.title + '</span><span class="autopsy-delta">' + it.delta + '</span></summary>' +
-          '<div class="autopsy-body">' +
+          '<details class="accordion-item"><summary><span class="accordion-title-wrap">' + it.title + '</span><span class="accordion-delta">' + it.delta + '</span></summary>' +
+          '<div class="accordion-body">' +
           '<div><b>' + d.autopsy.lblSym + ':</b> ' + it.sym + '</div>' +
           '<div><b>' + d.autopsy.lblCause + ':</b> ' + it.cause + '</div>' +
           '<div><b>' + d.autopsy.lblFix + ':</b> ' + it.fix + '</div>' +
@@ -253,11 +263,13 @@
         '</div>';
     }
 
-    // KPI strip
+    // KPI strip (uses unified .metric-strip)
     var kpiEl = document.getElementById("sim-kpi-strip");
+    var toneMap = { blue: "accent", green: "good", warn: "warn", cyan: "accent", default: "" };
     kpiEl.innerHTML = snap.kpis
       .map(function (k) {
-        return '<div class="kpi-box"><div class="kpi-label">' + k[0] + '</div><div class="kpi-val kpi-val--' + k[2] + '">' + k[1] + '</div></div>';
+        var cls = toneMap[k[2]] || "";
+        return '<div class="metric-item"><div class="metric-label">' + k[0] + '</div><div class="metric-value ' + cls + '">' + k[1] + '</div></div>';
       })
       .join("");
 
@@ -315,7 +327,7 @@
   }
 
   function boot() {
-    initThemeToggle();
+    initTopbarAndToc();
     var canvas = document.getElementById("qb2-sim-canvas");
     var mathLab = window.createQB2MathLab();
     var sim = window.createQB2HardwareSim(canvas, {

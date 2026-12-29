@@ -781,110 +781,43 @@
       }
     }
 
-/* Unified QB2 Suite Navigation Strip */
-.qb2-suite-bar {
-  background: #0c1117;
-  border-bottom: 1px solid #253244;
-  color: #cbd5e1;
-  font-family: "Pretendard Variable", "IBM Plex Sans KR", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 12.5px;
-  line-height: 1.4;
-}
-.qb2-suite-inner {
-  max-width: 1360px;
-  margin: 0 auto;
-  padding: 7px 20px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px 16px;
-}
-.qb2-suite-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  white-space: nowrap;
-}
-.qb2-suite-brand a {
-  color: #9eb0c7;
-  text-decoration: none;
-  font-weight: 500;
-}
-.qb2-suite-brand a:hover { color: #f1f5f9; }
-.qb2-suite-brand strong a {
-  color: #f8fafc;
-  font-weight: 700;
-}
-.qb2-suite-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-}
-.qb2-suite-links a {
-  color: #9eb0c7;
-  text-decoration: none;
-  padding: 3px 10px;
-  border-radius: 999px;
-  border: 1px solid transparent;
-  font-weight: 500;
-  white-space: nowrap;
-  transition: color 0.15s, border-color 0.15s, background 0.15s;
-}
-.qb2-suite-links a:hover {
-  color: #f8fafc;
-  border-color: #364962;
-  background: rgba(99, 155, 255, 0.08);
-}
-.qb2-suite-links a.is-current {
-  color: #ffffff;
-  background: #2563eb;
-  border-color: #3b82f6;
-  font-weight: 600;
-}
-@media (max-width: 640px) {
-  .qb2-suite-inner { padding: 7px 14px; gap: 6px; }
-  .qb2-suite-links { gap: 4px; }
-  .qb2-suite-links a { padding: 3px 8px; font-size: 11.5px; }
-}
-
+    .brand-group { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; flex-shrink: 0; }
+    .brand-parent { font-size: var(--text-sm); font-weight: 500; color: var(--ink-muted); text-decoration: none; }
+    .brand-parent:hover { color: var(--ink); }
+    .brand-sep { color: var(--border-strong); font-size: var(--text-sm); }
+    .top-nav { flex: 1 1 0; justify-content: center; min-width: 0; }
+    .top-nav a[aria-current="page"] { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+    .top-actions { display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .top-gh { font-family: var(--font-mono); font-size: 0.78125rem; font-weight: 600; color: var(--ink-muted); padding: 4px 10px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); white-space: nowrap; text-decoration: none; transition: border-color 150ms var(--ease), color 150ms var(--ease); }
+    .top-gh:hover { border-color: var(--accent); color: var(--accent); }
+    .topbar { border-bottom-color: var(--border); overflow-x: clip; }
     .stage svg { max-width: 100%; height: auto; display: block; }
     .table-wrap { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-    @media (max-width: 600px) {
+    @media (max-width: 680px) {
+      .top-nav { justify-content: flex-start; }
+      .brand-parent, .brand-sep, .top-gh { display: none; }
       .code-head { flex-wrap: wrap; gap: 6px; }
       .code-head span { overflow-wrap: anywhere; }
     }
   </style>
 </head>
 <body>
-<nav class="qb2-suite-bar" aria-label="QuietBox 2 Observatory Suite">
-  <div class="qb2-suite-inner">
-    <div class="qb2-suite-brand">
-      <a href="https://tech.overtimeworks.kr/">Overtimeworks Tech</a>
-      <span aria-hidden="true" style="color:#475569">/</span>
-      <strong><a href="./index.html">QB2 Observatory</a></strong>
-    </div>
-    <div class="qb2-suite-links">
-      <a href="./index.html">Observatory (4-Zoom)</a>
-      <a href="./deepseek.html">DeepSeek 748.5B</a>
-      <a href="./qwen4-1m.html" class="is-current" aria-current="page">Qwen4 1M X-Ray</a>
-      <a href="./muse-kmmlu.html">Muse 45-Subj KMMLU</a>
-      <a href="https://github.com/controlguy-ys/tt-notes" target="_blank" rel="noopener noreferrer">tt-notes ↗</a>
-    </div>
-  </div>
-</nav>
   <header class="topbar" id="topbar">
     <div class="topbar-inner">
-      <a href="#overview" class="brand">Blackhole QB2 <span>tt-lab 1M</span></a>
-      <nav class="top-nav" aria-label="문서 섹션">
-        <a href="#overview">개요</a>
-        <a href="#bottleneck">병목 해부</a>
-        <a href="#firmware">펌웨어 최적화</a>
-        <a href="#prefix-cache">프리픽스 캐시</a>
-        <a href="#benchmarks">실측 벤치마크</a>
-        <a href="#operations">배포 및 운용</a>
+      <div class="brand-group">
+        <a class="brand-parent" href="https://tech.overtimeworks.kr/">Overtimeworks Tech</a>
+        <span class="brand-sep" aria-hidden="true">/</span>
+        <a class="brand" href="./index.html">Blackhole <span>QB2</span></a>
+      </div>
+      <nav class="top-nav" aria-label="QuietBox 2 technical suite">
+        <a href="./index.html">Observatory</a>
+        <a href="./deepseek.html">DeepSeek 748.5B</a>
+        <a href="./qwen4-1m.html" aria-current="page">Qwen4 1M</a>
+        <a href="./muse-kmmlu.html">Muse KMMLU</a>
       </nav>
+      <div class="top-actions">
+        <a class="top-gh" href="https://github.com/controlguy-ys/tt-notes" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
     </div>
   </header>
 
@@ -1727,7 +1660,7 @@ cd ~/tt-lab-1m-opt && ./make.py :build --env X86_64_V4=1
 
       /* Active TOC & topnav highlight */
       const sections = Array.from(document.querySelectorAll("section[id], div[id='overview']"));
-      const navLinks = Array.from(document.querySelectorAll(".toc a, .top-nav a"));
+      const navLinks = Array.from(document.querySelectorAll(".toc a"));
       const observer = new IntersectionObserver(
         (entries) => {
           for (const entry of entries) {

@@ -1,159 +1,142 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="light dark">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tenstorrent QuietBox Blackhole (QB2) — Hardware Teardown &amp; Interactive Silicon Observatory</title>
-  <meta name="description" content="Complete 6-layer hardware teardown, 4-level zoom 60fps canvas simulator (Chassis to 5-RISC-V Tensix core), Roofline &amp; 1M context math lab, and verified silicon receipts for Tenstorrent QuietBox Blackhole (QB2 — 2x Blackhole P300c, 480 Tensix cores, 128 GB GDDR6).">
-  <link rel="canonical" href="https://tech.overtimeworks.kr/qb2/">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Tenstorrent QuietBox Blackhole (QB2) Interactive Silicon Observatory">
-  <meta property="og:description" content="4-level interactive hardware simulator, 4-model QB2 benchmarks (Muse-Glimmer, DeepSeek 748.5B, Qwen4, MiniMax-H3), and bare-metal math lab in EN/KO/JA/ZH.">
-  <meta property="og:url" content="https://tech.overtimeworks.kr/qb2/">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230C1117'/%3E%3Crect x='6' y='6' width='8' height='8' rx='1.5' fill='%23639BFF'/%3E%3Crect x='18' y='6' width='8' height='8' rx='1.5' fill='%2338BDF8'/%3E%3Crect x='6' y='18' width='8' height='8' rx='1.5' fill='%2338BDF8'/%3E%3Crect x='18' y='18' width='8' height='8' rx='1.5' fill='%23639BFF'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
-  <link rel="stylesheet" href="./assets/qb2.css">
-  <script>
-    (function () {
-      try {
-        var s = localStorage.getItem("color-scheme");
-        if (s === "light" || s === "dark") {
-          document.documentElement.setAttribute("data-theme", s);
-          var m = document.querySelector('meta[name="color-scheme"]');
-          if (m) m.setAttribute("content", s);
-        }
-      } catch (e) {}
-    })();
-  </script>
+  <meta name="description" content="Complete 6-layer hardware teardown, 4-level zoom 60fps canvas simulator (Chassis to 5-RISC-V Tensix core), embedded 6-stage DeepSeek 748.5B simulator, Roofline &amp; 1M context math lab, and verified silicon receipts for Tenstorrent QuietBox Blackhole (QB2)." />
+  <link rel="canonical" href="https://tech.overtimeworks.kr/qb2/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Tenstorrent QuietBox Blackhole (QB2) Interactive Silicon Observatory" />
+  <meta property="og:description" content="Unified technical observatory for Tenstorrent QuietBox 2 (2x P300c, 480 Tensix cores, 128 GB GDDR6) covering Muse-Glimmer, DeepSeek 748.5B, Qwen4 1M, and MiniMax-H3." />
+  <meta property="og:url" content="https://tech.overtimeworks.kr/qb2/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230F1722'/%3E%3Crect x='6' y='6' width='8' height='8' rx='1.5' fill='%230052CC'/%3E%3Crect x='18' y='6' width='8' height='8' rx='1.5' fill='%2338BDF8'/%3E%3Crect x='6' y='18' width='8' height='8' rx='1.5' fill='%2338BDF8'/%3E%3Crect x='18' y='18' width='8' height='8' rx='1.5' fill='%230052CC'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" />
+  <link rel="stylesheet" href="./assets/qb2-unified.css" />
 </head>
 <body>
   <a class="skip-link" href="#observatory" data-i18n="skip">Skip to simulator</a>
 
-  <header class="site-header" id="site-header">
-    <div class="container header-inner">
-      <div class="brand-cluster">
-        <a class="brand-parent" href="https://tech.overtimeworks.kr/" title="Overtimeworks Tech">Overtimeworks Tech</a>
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a class="brand-parent" href="https://tech.overtimeworks.kr/">Overtimeworks Tech</a>
         <span class="brand-sep" aria-hidden="true">/</span>
-        <a class="brand-mark" href="#observatory">QB2 Observatory</a>
+        <a class="brand" href="./index.html">Blackhole <span>QB2</span></a>
       </div>
 
-      <nav class="site-nav" aria-label="Primary navigation">
-        <a href="#observatory" data-i18n="nav.observatory">Simulator</a>
-        <a href="#hardware" data-i18n="nav.hardware">Hardware</a>
-        <a href="#deep-dives" data-i18n="nav.deepDives">Reports &amp; SVGs</a>
-        <a href="#math-lab" data-i18n="nav.mathLab">Math Lab</a>
-        <a href="#benchmarks" data-i18n="nav.benchmarks">Benchmarks</a>
-        <a href="#autopsies" data-i18n="nav.autopsies">Autopsies</a>
+      <nav class="top-nav" aria-label="QuietBox 2 technical suite">
+        <a href="./index.html" aria-current="page" data-i18n="suite.overview">Observatory</a>
+        <a href="./deepseek.html">DeepSeek 748.5B</a>
+        <a href="./qwen4-1m.html">Qwen4 1M</a>
+        <a href="./muse-kmmlu.html">Muse KMMLU</a>
       </nav>
 
-      <div class="header-controls">
+      <div class="top-actions">
         <div class="lang-switch" role="group" aria-label="Language selector">
           <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
           <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">KO</button>
           <button type="button" class="lang-btn" data-lang="ja" aria-pressed="false">JA</button>
           <button type="button" class="lang-btn" data-lang="zh" aria-pressed="false">ZH</button>
         </div>
-        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle light or dark theme" title="Toggle theme">
-          <svg class="icon-sun" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
-            <circle cx="10" cy="10" r="3.6"></circle>
-            <path d="M10 2.2v1.8M10 16v1.8M2.2 10H4M16 10h1.8M4.5 4.5l1.3 1.3M14.2 14.2l1.3 1.3M15.5 4.5l-1.3 1.3M5.8 14.2l-1.3 1.3"></path>
-          </svg>
-          <svg class="icon-moon" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M16.4 11.9A6.8 6.8 0 0 1 8.1 3.6a6.8 6.8 0 1 0 8.3 8.3Z"></path>
-          </svg>
-        </button>
-        <a class="header-gh" href="https://github.com/controlguy-ys/tt-notes" target="_blank" rel="noopener noreferrer" aria-label="tt-notes on GitHub" title="tt-notes GitHub">GitHub</a>
+        <a class="top-gh" href="https://github.com/controlguy-ys/tt-notes" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       </div>
     </div>
   </header>
 
-  <main>
-    <!-- Unified 4-Page QB2 Interactive Suite Switcher -->
-    <nav class="suite-strip" aria-label="QB2 Interactive Report Suite">
-      <div class="container suite-strip-inner">
-        <a class="suite-pill is-active" href="./index.html" aria-current="page" data-i18n="suite.overview">Observatory (4-Zoom)</a>
-        <a class="suite-pill" href="./deepseek.html" data-i18n="suite.deepseek">DeepSeek 748.5B Sim ↗</a>
-        <a class="suite-pill" href="./qwen4-1m.html" data-i18n="suite.qwen4">Qwen4 1M X-Ray ↗</a>
-        <a class="suite-pill" href="./muse-kmmlu.html" data-i18n="suite.muse">Muse 45-Subj KMMLU ↗</a>
+  <div class="shell">
+    <aside class="toc" aria-label="Section index">
+      <p class="toc-title">QB2 Observatory</p>
+      <ul>
+        <li><a href="#observatory" class="active" data-i18n="nav.observatory">Simulator</a></li>
+        <li><a href="#hardware" data-i18n="nav.hardware">Hardware</a></li>
+        <li><a href="#deep-dives" data-i18n="nav.deepDives">Reports &amp; SVGs</a></li>
+        <li><a href="#math-lab" data-i18n="nav.mathLab">Math Lab</a></li>
+        <li><a href="#benchmarks" data-i18n="nav.benchmarks">Benchmarks</a></li>
+        <li><a href="#autopsies" data-i18n="nav.autopsies">Autopsies</a></li>
+      </ul>
+      <div class="toc-meta">
+        <strong>Verified Silicon System</strong>
+        TT-QuietBox 2 (4× Blackhole P300c)<br />
+        480 Tensix · 128 GB GDDR6<br />
+        Ryzen 7 9700X · 256 GB DDR5<br />
+        <span id="receipt-count-pill">38 JSON receipts</span>
       </div>
-    </nav>
+    </aside>
 
-    <!-- Primary Stage: 4-Level Interactive Silicon Observatory + Embedded DeepSeek 6-Stage Sim -->
-    <section class="obs-stage" id="observatory" aria-labelledby="obs-heading">
-      <div class="container">
-        <div class="obs-topbar">
-          <div class="obs-title-wrap">
-            <h1 id="obs-heading" data-i18n="obs.title">Tenstorrent QuietBox Blackhole (QB2)</h1>
-            <span class="mono-pill" id="obs-hw-badge">2× P300c · 4 ASIC · 480 Tensix · 128 GB GDDR6 · 256 GB DDR5</span>
-          </div>
-          <div class="obs-doc-links">
-            <a id="link-hw-doc" class="ghost-link" href="https://github.com/controlguy-ys/tt-notes/blob/main/hardware/qb2-complete-hardware-analysis.md" target="_blank" rel="noopener noreferrer" data-i18n="obs.hwDocLink">6-Layer Hardware MD ↗</a>
-            <a id="link-math-doc" class="ghost-link" href="https://github.com/controlguy-ys/tt-notes/blob/main/docs/math_and_engineering_guide.md" target="_blank" rel="noopener noreferrer" data-i18n="obs.mathDocLink">Math &amp; Engineering MD ↗</a>
-          </div>
+    <main class="doc">
+      <div class="doc-header" id="observatory">
+        <h1 data-i18n="obs.title">Tenstorrent QuietBox Blackhole (QB2)</h1>
+        <div class="doc-meta-line">
+          <span><strong>Hardware</strong> 2× Blackhole P300c (4 ASIC · 480 Tensix · 128 GB GDDR6)</span>
+          <span><strong>Host</strong> Ryzen 7 9700X · 256 GB DDR5 · 4× Switchless PCIe Gen4 ×4</span>
+          <span><strong>Fabric</strong> 8-Link 400G ETH Ring (0.62 µs · 787 GB/s)</span>
         </div>
-
-        <!-- Zoom Level Tabs + Transport -->
-        <div class="sim-toolbar">
-          <div class="zoom-tabs" role="tablist" aria-label="Hardware zoom level" id="zoom-tabs">
-            <button type="button" class="zoom-tab" role="tab" data-zoom="0" aria-selected="false" data-i18n="zoom.z0">L0 · Chassis &amp; Thermal</button>
-            <button type="button" class="zoom-tab" role="tab" data-zoom="1" aria-selected="true" data-i18n="zoom.z1">L1 · 4-Die &amp; 4-Model Flow</button>
-            <button type="button" class="zoom-tab" role="tab" data-zoom="2" aria-selected="false" data-i18n="zoom.z2">L2 · 17×12 NoC Die</button>
-            <button type="button" class="zoom-tab" role="tab" data-zoom="3" aria-selected="false" data-i18n="zoom.z3">L3 · Tensix 5-RISC-V</button>
-            <button type="button" class="zoom-tab zoom-tab--ds" role="tab" data-zoom="ds" aria-selected="false" data-i18n="zoom.ds">DS 748.5B · 6-Stage Sim</button>
-          </div>
-
-          <div class="transport-bar" id="sim-transport-bar" role="group" aria-label="Animation playback controls">
-            <button type="button" class="ctrl-btn" id="sim-play-btn" aria-pressed="true" data-i18n="ctrl.pause">Pause</button>
-            <button type="button" class="ctrl-btn" id="sim-step-btn" data-i18n="ctrl.step">+1 Step</button>
-            <div class="speed-group" role="group" aria-label="Speed">
-              <button type="button" class="speed-btn" data-speed="0.5" aria-pressed="false">0.5×</button>
-              <button type="button" class="speed-btn" data-speed="1" aria-pressed="true">1×</button>
-              <button type="button" class="speed-btn" data-speed="2" aria-pressed="false">2×</button>
-            </div>
-          </div>
-        </div>
-
-        <div id="zoom-stage-wrap">
-          <!-- Contextual Sub-controls (dynamically updated per zoom level) -->
-          <div class="sub-toolbar" id="sim-subtoolbar"></div>
-
-          <!-- Live Telemetry KPI Strip -->
-          <div class="kpi-strip" id="sim-kpi-strip" aria-live="polite"></div>
-
-          <!-- Main Split: 60fps Canvas + Interactive Silicon Inspector -->
-          <div class="obs-grid">
-            <div class="canvas-shell">
-              <canvas id="qb2-sim-canvas" width="960" height="600" role="img" aria-label="Interactive QuietBox Blackhole hardware simulation"></canvas>
-              <div class="canvas-hint" id="canvas-hint" data-i18n="obs.canvasHint">Click any hardware block on the canvas to inspect specs and equations.</div>
-            </div>
-
-            <aside class="inspector-panel" id="sim-inspector" aria-live="polite"></aside>
-          </div>
-        </div>
-
-        <!-- Embedded DeepSeek 748.5B 6-Stage Hardware Simulator (reuses full 2,038-line deepseek-hardware-sim.js) -->
-        <div id="ds-sim-panel" class="ds-sim-panel" hidden>
-          <div class="ds-sim-panel-bar">
-            <span class="mono-pill">DeepSeek-V4.1-Flash 748.5B · 6 Stages (CPU → M12 v4.2 1M) · 4 Flows · 7 Silicon Blocks</span>
-            <a class="ghost-link" href="./deepseek.html" data-i18n="obs.openFullDs">Open Full DeepSeek Report →</a>
-          </div>
-          <div id="embedded-ds-sim-root" class="sim-root"></div>
+        <div class="doc-header-links">
+          <a id="link-hw-doc" class="pill-link" href="https://github.com/controlguy-ys/tt-notes/blob/main/hardware/qb2-complete-hardware-analysis.md" target="_blank" rel="noopener noreferrer" data-i18n="obs.hwDocLink">6-Layer Hardware MD ↗</a>
+          <a id="link-math-doc" class="pill-link" href="https://github.com/controlguy-ys/tt-notes/blob/main/docs/math_and_engineering_guide.md" target="_blank" rel="noopener noreferrer" data-i18n="obs.mathDocLink">Math &amp; Engineering MD ↗</a>
+          <a class="pill-link" href="./deepseek.html">DeepSeek 748.5B Report →</a>
+          <a class="pill-link" href="./qwen4-1m.html">Qwen4 1M X-Ray →</a>
+          <a class="pill-link" href="./muse-kmmlu.html">Muse 45-Subj KMMLU →</a>
         </div>
       </div>
-    </section>
 
-    <!-- Section 2: 6-Layer Complete Hardware Teardown -->
-    <section class="page-section" id="hardware" aria-labelledby="hw-heading">
-      <div class="container">
+      <!-- Opening Interactive Hardware Workbench -->
+      <section aria-label="Interactive Silicon Simulator">
+        <div class="stage">
+          <div class="sim-toolbar">
+            <div class="segmented" role="tablist" aria-label="Hardware zoom level" id="zoom-tabs">
+              <button type="button" class="zoom-tab" role="tab" data-zoom="0" aria-selected="false" data-i18n="zoom.z0">L0 · Chassis &amp; Thermal</button>
+              <button type="button" class="zoom-tab" role="tab" data-zoom="1" aria-selected="true" data-i18n="zoom.z1">L1 · 4-Die &amp; 4-Model</button>
+              <button type="button" class="zoom-tab" role="tab" data-zoom="2" aria-selected="false" data-i18n="zoom.z2">L2 · 17×12 NoC</button>
+              <button type="button" class="zoom-tab" role="tab" data-zoom="3" aria-selected="false" data-i18n="zoom.z3">L3 · Tensix 5-RISC-V</button>
+              <button type="button" class="zoom-tab" role="tab" data-zoom="ds" aria-selected="false" data-i18n="zoom.ds">DS 748.5B · 6-Stage</button>
+            </div>
+
+            <div class="transport-bar" id="sim-transport-bar" role="group" aria-label="Animation playback controls">
+              <button type="button" class="ctrl-btn" id="sim-play-btn" aria-pressed="true" data-i18n="ctrl.pause">Pause</button>
+              <button type="button" class="ctrl-btn" id="sim-step-btn" data-i18n="ctrl.step">+1 Step</button>
+              <div class="segmented speed-group" role="group" aria-label="Speed">
+                <button type="button" class="speed-btn" data-speed="0.5" aria-pressed="false">0.5×</button>
+                <button type="button" class="speed-btn" data-speed="1" aria-pressed="true">1×</button>
+                <button type="button" class="speed-btn" data-speed="2" aria-pressed="false">2×</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="zoom-stage-wrap">
+            <div class="sub-toolbar" id="sim-subtoolbar"></div>
+            <div class="metric-strip" id="sim-kpi-strip" aria-live="polite"></div>
+
+            <div class="obs-grid">
+              <div class="canvas-shell">
+                <canvas id="qb2-sim-canvas" width="960" height="600" role="img" aria-label="Interactive QuietBox Blackhole hardware simulation"></canvas>
+                <div class="canvas-hint" id="canvas-hint" data-i18n="obs.canvasHint">Click any hardware block on the canvas to inspect specs and equations.</div>
+              </div>
+              <aside class="inspector-panel" id="sim-inspector" aria-live="polite"></aside>
+            </div>
+          </div>
+
+          <!-- Embedded 2,038-line DeepSeek 6-Stage Hardware Simulator -->
+          <div id="ds-sim-panel" hidden>
+            <div class="stage-head" style="margin-bottom: 12px;">
+              <p class="stage-note" style="margin: 0;">DeepSeek-V4.1-Flash 748.5B · 6 Stages (CPU → M12 v4.2 1M) · 4 Flows · 7 Silicon Blocks</p>
+              <a class="pill-link" href="./deepseek.html" data-i18n="obs.openFullDs">Open Full DeepSeek Report →</a>
+            </div>
+            <div id="embedded-ds-sim-root" class="sim-root"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: 6-Layer Complete Hardware Teardown -->
+      <section id="hardware" aria-labelledby="hw-heading">
         <div class="section-head">
           <h2 id="hw-heading" data-i18n="hw.heading">6-Layer Physical Hardware Anatomy</h2>
-          <div class="tag-legend">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
             <span class="badge badge-measured" data-i18n="badge.measured">Measured</span>
             <span class="badge badge-spec" data-i18n="badge.spec">Official Spec</span>
             <span class="badge badge-derived" data-i18n="badge.derived">Derived</span>
@@ -162,37 +145,33 @@
 
         <div class="layer-grid" id="hw-layer-grid"></div>
 
-        <div class="ledger-wrap">
-          <h3 data-i18n="hw.ledgerTitle">Verified Subsystem Specification &amp; Bottleneck Ledger</h3>
-          <div class="table-scroll">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th scope="col" data-i18n="hw.thLayer">Layer / Subsystem</th>
-                  <th scope="col" data-i18n="hw.thSpec">Physical Specification</th>
-                  <th scope="col" class="num" data-i18n="hw.thMeasured">Measured Ceiling</th>
-                  <th scope="col" data-i18n="hw.thImpact">Bare-Metal Engineering Impact</th>
-                </tr>
-              </thead>
-              <tbody id="hw-ledger-tbody"></tbody>
-            </table>
-          </div>
+        <h3 data-i18n="hw.ledgerTitle">Verified Subsystem Specification &amp; Bottleneck Ledger</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col" data-i18n="hw.thLayer">Layer / Subsystem</th>
+                <th scope="col" data-i18n="hw.thSpec">Physical Specification</th>
+                <th scope="col" class="num" data-i18n="hw.thMeasured">Measured Ceiling</th>
+                <th scope="col" data-i18n="hw.thImpact">Bare-Metal Engineering Impact</th>
+              </tr>
+            </thead>
+            <tbody id="hw-ledger-tbody"></tbody>
+          </table>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Section 2.5: Interactive Deep-Dive Reports & Bespoke SVG Architecture Charts -->
-    <section class="page-section page-section--alt" id="deep-dives" aria-labelledby="dd-heading">
-      <div class="container">
+      <!-- Section 3: Interactive Deep-Dive Reports & Bilingual SVG Diagrams -->
+      <section id="deep-dives" aria-labelledby="dd-heading">
         <div class="section-head">
           <h2 id="dd-heading" data-i18n="dd.heading">Interactive Deep-Dive Reports &amp; Silicon SVG Diagrams</h2>
-          <span class="mono-pill mono-pill--light">3 Standalone Interactive Reports · 4 Bilingual SVGs</span>
+          <span class="badge badge-neutral">3 Technical Reports · 4 Bilingual SVGs</span>
         </div>
 
         <div class="dd-cards-grid">
           <a class="dd-card" href="./deepseek.html">
             <div class="dd-card-media">
-              <img src="./assets/media/era_silicon_longcontext.jpg" alt="748.5B DeepSeek on four Blackhole chips" loading="lazy" width="672" height="378">
+              <img src="./assets/media/era_silicon_longcontext.jpg" alt="748.5B DeepSeek on four Blackhole chips" loading="lazy" width="672" height="378" />
               <span class="dd-badge">EN / KO</span>
             </div>
             <div class="dd-card-body">
@@ -204,15 +183,15 @@
           </a>
 
           <a class="dd-card" href="./qwen4-1m.html">
-            <div class="dd-card-media dd-card-media--qwen">
+            <div class="dd-card-media dd-card-media--bars">
               <div class="dd-mini-diagram" aria-hidden="true">
-                <div class="dd-mini-row"><span>--fast (base)</span><div class="dd-mini-bar"><i style="width:100%;background:#c83e2b"></i></div><b>166.5 s</b></div>
-                <div class="dd-mini-row"><span>Min-Heap</span><div class="dd-mini-bar"><i style="width:74%;background:#5f738c"></i></div><b>122.9 s</b></div>
-                <div class="dd-mini-row"><span>Exact F5</span><div class="dd-mini-bar"><i style="width:52%;background:#2d3f54"></i></div><b>85.9 s</b></div>
-                <div class="dd-mini-row"><span>Ultra blk4</span><div class="dd-mini-bar"><i style="width:38%;background:#38bdf8"></i></div><b>63.1 s</b></div>
-                <div class="dd-mini-row"><span>RAM Cache</span><div class="dd-mini-bar"><i style="width:4%;background:#10b981"></i></div><b>3.4 s</b></div>
+                <div class="dd-mini-row"><span>--fast</span><div class="dd-mini-bar"><i style="width:100%;background:#C83E2B"></i></div><b>166.5 s</b></div>
+                <div class="dd-mini-row"><span>Min-Heap</span><div class="dd-mini-bar"><i style="width:74%;background:#5F738C"></i></div><b>122.9 s</b></div>
+                <div class="dd-mini-row"><span>Exact F5</span><div class="dd-mini-bar"><i style="width:52%;background:#2D3F54"></i></div><b>85.9 s</b></div>
+                <div class="dd-mini-row"><span>Ultra blk4</span><div class="dd-mini-bar"><i style="width:38%;background:#0052CC"></i></div><b>63.1 s</b></div>
+                <div class="dd-mini-row"><span>RAM Cache</span><div class="dd-mini-bar"><i style="width:5%;background:#0E7C5B"></i></div><b>3.4 s</b></div>
               </div>
-              <span class="dd-badge">4 Inline SVGs · KO</span>
+              <span class="dd-badge">4 Inline SVGs</span>
             </div>
             <div class="dd-card-body">
               <h3 data-i18n="dd.qwenTitle">Qwen4-35B-A3B tt-lab 1M Prefill X-Ray</h3>
@@ -223,15 +202,15 @@
           </a>
 
           <a class="dd-card" href="./muse-kmmlu.html">
-            <div class="dd-card-media dd-card-media--muse">
+            <div class="dd-card-media dd-card-media--bars">
               <div class="dd-mini-diagram" aria-hidden="true">
-                <div class="dd-mini-row"><span>orig_rco_hq</span><div class="dd-mini-bar"><i style="width:78%;background:#a855f7"></i></div><b>77.78%</b></div>
-                <div class="dd-mini-row"><span>lm_head BFP8</span><div class="dd-mini-bar"><i style="width:77.5%;background:#639bff"></i></div><b>77.56%</b></div>
-                <div class="dd-mini-row"><span>orig_bf16</span><div class="dd-mini-bar"><i style="width:76%;background:#22c55e"></i></div><b>76.00%</b></div>
-                <div class="dd-mini-row"><span>orig_bfp4</span><div class="dd-mini-bar"><i style="width:73%;background:#38bdf8"></i></div><b>73.11%</b></div>
-                <div class="dd-mini-row"><span>B=2 Peak</span><div class="dd-mini-bar"><i style="width:100%;background:#f59e0b"></i></div><b>1,078 t/s</b></div>
+                <div class="dd-mini-row"><span>orig_rco_hq</span><div class="dd-mini-bar"><i style="width:78%;background:#0052CC"></i></div><b>77.78%</b></div>
+                <div class="dd-mini-row"><span>lm_head BFP8</span><div class="dd-mini-bar"><i style="width:77.5%;background:#2D3F54"></i></div><b>77.56%</b></div>
+                <div class="dd-mini-row"><span>orig_bf16</span><div class="dd-mini-bar"><i style="width:76%;background:#0E7C5B"></i></div><b>76.00%</b></div>
+                <div class="dd-mini-row"><span>orig_bfp4</span><div class="dd-mini-bar"><i style="width:73%;background:#5F738C"></i></div><b>73.11%</b></div>
+                <div class="dd-mini-row"><span>B=2 Peak</span><div class="dd-mini-bar"><i style="width:100%;background:#B26A00"></i></div><b>1,078 t/s</b></div>
               </div>
-              <span class="dd-badge">45 Subjects · KO</span>
+              <span class="dd-badge">45 Subjects</span>
             </div>
             <div class="dd-card-body">
               <h3 data-i18n="dd.museTitle">Muse-Glimmer-1.5 45-Subject KMMLU Matrix</h3>
@@ -242,65 +221,60 @@
           </a>
         </div>
 
-        <h3 class="sub-heading" data-i18n="dd.svgGalleryTitle">Verified Architecture &amp; Scaling SVG Charts (Auto EN / KO)</h3>
+        <h3 data-i18n="dd.svgGalleryTitle">Verified Architecture &amp; Scaling SVG Charts (Auto EN / KO)</h3>
         <div class="svg-gallery-grid" id="svg-gallery-grid">
           <figure class="svg-card">
             <div class="svg-canvas-box">
-              <img class="bilingual-svg" src="./assets/charts/chart_deepseek_memory_budget.svg" data-svg-en="./assets/charts/chart_deepseek_memory_budget.svg" data-svg-ko="./assets/charts/ko/chart_deepseek_memory_budget.svg" alt="DeepSeek 748.5B Memory Budget across 128 GiB GDDR6 and 256 GB Host DDR5" loading="lazy" width="960" height="560">
+              <img class="bilingual-svg" src="./assets/charts/chart_deepseek_memory_budget.svg" data-svg-en="./assets/charts/chart_deepseek_memory_budget.svg" data-svg-ko="./assets/charts/ko/chart_deepseek_memory_budget.svg" alt="DeepSeek 748.5B Memory Budget across 128 GiB GDDR6 and 256 GB Host DDR5" loading="lazy" width="960" height="560" />
             </div>
             <figcaption data-i18n="dd.svg1">128 GiB GDDR6 + 256 GB DDR5 Residency Map (15,744 Experts, 0 CPU Offload)</figcaption>
           </figure>
           <figure class="svg-card">
             <div class="svg-canvas-box">
-              <img class="bilingual-svg" src="./assets/charts/chart_deepseek_pp_vs_tp.svg" data-svg-en="./assets/charts/chart_deepseek_pp_vs_tp.svg" data-svg-ko="./assets/charts/ko/chart_deepseek_pp_vs_tp.svg" alt="Serial PP=4 Bubbles vs Virtual 1-GPU TP=4 Scaling" loading="lazy" width="960" height="540">
+              <img class="bilingual-svg" src="./assets/charts/chart_deepseek_pp_vs_tp.svg" data-svg-en="./assets/charts/chart_deepseek_pp_vs_tp.svg" data-svg-ko="./assets/charts/ko/chart_deepseek_pp_vs_tp.svg" alt="Serial PP=4 Bubbles vs Virtual 1-GPU TP=4 Scaling" loading="lazy" width="960" height="540" />
             </div>
             <figcaption data-i18n="dd.svg2">Serial PP=4 Bubbles (14.85 tok/s) vs Virtual 1-GPU TP=4 (116.2 / 150.9 tok/s)</figcaption>
           </figure>
           <figure class="svg-card">
             <div class="svg-canvas-box">
-              <img class="bilingual-svg" src="./assets/charts/chart_context_throughput.svg" data-svg-en="./assets/charts/chart_context_throughput.svg" data-svg-ko="./assets/charts/ko/chart_context_throughput.svg" alt="Long Context Throughput and Latency Scaling" loading="lazy" width="960" height="540">
+              <img class="bilingual-svg" src="./assets/charts/chart_context_throughput.svg" data-svg-en="./assets/charts/chart_context_throughput.svg" data-svg-ko="./assets/charts/ko/chart_context_throughput.svg" alt="Long Context Throughput and Latency Scaling" loading="lazy" width="960" height="540" />
             </div>
             <figcaption data-i18n="dd.svg3">1K → 1M Long-Context Prefill &amp; Decode Scaling Trajectory</figcaption>
           </figure>
           <figure class="svg-card">
             <div class="svg-canvas-box">
-              <img class="bilingual-svg" src="./assets/charts/chart_trial_breakthrough.svg" data-svg-en="./assets/charts/chart_trial_breakthrough.svg" data-svg-ko="./assets/charts/ko/chart_trial_breakthrough.svg" alt="Engineering Trial-to-Breakthrough Curve" loading="lazy" width="960" height="540">
+              <img class="bilingual-svg" src="./assets/charts/chart_trial_breakthrough.svg" data-svg-en="./assets/charts/chart_trial_breakthrough.svg" data-svg-ko="./assets/charts/ko/chart_trial_breakthrough.svg" alt="Engineering Trial-to-Breakthrough Curve" loading="lazy" width="960" height="540" />
             </div>
             <figcaption data-i18n="dd.svg4">Trial-to-Breakthrough Progression Across Bare-Metal Milestones</figcaption>
           </figure>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Section 3: Interactive Math, Roofline & 1M Context Lab -->
-    <section class="page-section" id="math-lab" aria-labelledby="math-heading">
-      <div class="container">
+      <!-- Section 4: Interactive Math, Roofline & 1M Context Lab -->
+      <section id="math-lab" aria-labelledby="math-heading">
         <div class="section-head">
           <h2 id="math-heading" data-i18n="math.heading">Interactive Roofline, Speculative &amp; 1M Indexer Lab</h2>
-          <a id="math-guide-cta" class="ghost-link ghost-link--surface" href="https://github.com/controlguy-ys/tt-notes/blob/main/docs/math_and_engineering_guide.md" target="_blank" rel="noopener noreferrer" data-i18n="math.fullGuide">All 24 Derivations (MD) ↗</a>
+          <a id="math-guide-cta" class="pill-link" href="https://github.com/controlguy-ys/tt-notes/blob/main/docs/math_and_engineering_guide.md" target="_blank" rel="noopener noreferrer" data-i18n="math.fullGuide">All 24 Derivations (MD) ↗</a>
         </div>
 
         <div class="math-grid">
-          <!-- Lab A: Roofline & Speculative Decoding -->
           <article class="lab-card">
             <div class="lab-card-head">
               <h3 data-i18n="math.rooflineTitle">Blackhole Roofline &amp; Batch-2 Speculative Decode</h3>
-              <span class="mono-tag">M_ridge ≈ 80–96</span>
+              <span class="badge badge-spec">M_ridge ≈ 80–96</span>
             </div>
-
             <div class="lab-canvas-wrap">
               <canvas id="roofline-canvas" width="580" height="300" aria-label="Interactive Roofline curve for QuietBox Blackhole"></canvas>
             </div>
-
             <div class="slider-grid">
               <label class="slider-item">
                 <span><span data-i18n="math.lblBpw">Precision (bpw)</span> <strong class="mono-val" id="val-bpw">4.50</strong></span>
-                <input type="range" id="sl-bpw" min="0" max="5" step="1" value="3">
+                <input type="range" id="sl-bpw" min="0" max="5" step="1" value="3" />
                 <span class="slider-ticks"><span>1.75</span><span>2.5</span><span>3.5</span><span>4.5</span><span>8.5</span><span>16</span></span>
               </label>
               <label class="slider-item">
                 <span><span data-i18n="math.lblTopo">Parallelism</span> <strong class="mono-val" id="val-topo">TP=4</strong></span>
-                <select id="sel-topo" class="compact-select">
+                <select id="sel-topo" class="field-select">
                   <option value="tp4">TP=4 (4 dies/req)</option>
                   <option value="dp2tp2">DP=2 × TP=2 (2 dies/req)</option>
                   <option value="dp4">DP=4 (1 die/req)</option>
@@ -308,33 +282,29 @@
               </label>
               <label class="slider-item">
                 <span><span data-i18n="math.lblBatch">Batch (B)</span> <strong class="mono-val" id="val-batch">2</strong></span>
-                <input type="range" id="sl-batch" min="1" max="8" step="1" value="2">
+                <input type="range" id="sl-batch" min="1" max="8" step="1" value="2" />
               </label>
               <label class="slider-item">
                 <span><span data-i18n="math.lblDraft">Draft Length (K)</span> <strong class="mono-val" id="val-draft">24</strong></span>
-                <input type="range" id="sl-draft" min="1" max="48" step="1" value="24">
+                <input type="range" id="sl-draft" min="1" max="48" step="1" value="24" />
               </label>
               <label class="slider-item slider-item--wide">
                 <span><span data-i18n="math.lblGamma">Acceptance Rate (γ)</span> <strong class="mono-val" id="val-gamma">0.88</strong></span>
-                <input type="range" id="sl-gamma" min="0.50" max="0.97" step="0.01" value="0.88">
+                <input type="range" id="sl-gamma" min="0.50" max="0.97" step="0.01" value="0.88" />
               </label>
             </div>
-
             <div class="lab-readout" id="roofline-readout"></div>
             <div class="formula-box" id="roofline-formula"></div>
           </article>
 
-          <!-- Lab B: 1M Context O(T^2) Indexer & Prefix Cache -->
           <article class="lab-card">
             <div class="lab-card-head">
               <h3 data-i18n="math.indexerTitle">1M Context O(T²) Indexer &amp; Prefix Cache Scaling</h3>
-              <span class="mono-tag">1K → 1,048,576</span>
+              <span class="badge badge-spec">1K → 1,048,576</span>
             </div>
-
             <div class="lab-canvas-wrap">
               <canvas id="indexer-canvas" width="580" height="300" aria-label="1M Context TTFT scaling curves across optimization regimes"></canvas>
             </div>
-
             <div class="toggle-chip-row" id="indexer-toggles">
               <button type="button" class="toggle-chip" data-curve="cpu" aria-pressed="true">CPU O(T²)</button>
               <button type="button" class="toggle-chip" data-curve="m9" aria-pressed="true">DS M9a</button>
@@ -342,44 +312,37 @@
               <button type="button" class="toggle-chip" data-curve="qwen" aria-pressed="true">Qwen4 tt-lab</button>
               <button type="button" class="toggle-chip" data-curve="warm" aria-pressed="true">RAM Warm</button>
             </div>
-
             <label class="slider-item slider-item--wide">
               <span><span data-i18n="math.lblCtx">Prompt Context Length</span> <strong class="mono-val" id="val-ctx">1M (1,048,576)</strong></span>
-              <input type="range" id="sl-ctx" min="0" max="5" step="1" value="5">
+              <input type="range" id="sl-ctx" min="0" max="5" step="1" value="5" />
               <span class="slider-ticks"><span>1K</span><span>16K</span><span>64K</span><span>256K</span><span>512K</span><span>1M</span></span>
             </label>
-
             <div class="lab-readout" id="indexer-readout"></div>
             <div class="formula-box" id="indexer-formula"></div>
           </article>
         </div>
 
-        <!-- Expandable Core Equations Drawer -->
-        <details class="eq-drawer">
-          <summary data-i18n="math.eqDrawer">Inspect core equations (BFP, GSQ-RCO, Rejection Sampling, Online Softmax, GDN, Ring AR)</summary>
+        <details class="accordion-item">
+          <summary><span class="accordion-title-wrap" data-i18n="math.eqDrawer">Inspect core equations (BFP, GSQ-RCO, Rejection Sampling, Online Softmax, GDN, Ring AR)</span></summary>
           <div class="eq-grid" id="core-equations-grid"></div>
         </details>
-      </div>
-    </section>
+      </section>
 
-    <!-- Section 4: Receipt-Verified Multi-Model Benchmarks & HF Catalog -->
-    <section class="page-section" id="benchmarks" aria-labelledby="bench-heading">
-      <div class="container">
+      <!-- Section 5: Receipt-Verified Multi-Model Benchmarks & HF Catalog -->
+      <section id="benchmarks" aria-labelledby="bench-heading">
         <div class="section-head">
           <h2 id="bench-heading" data-i18n="bench.heading">Verified Silicon Benchmarks &amp; Hugging Face Catalog</h2>
-          <span class="mono-pill mono-pill--light" id="receipt-count-pill">38 JSON receipts</span>
+          <div class="segmented" id="model-filter-bar" role="tablist" aria-label="Filter by model family">
+            <button type="button" class="filter-pill" data-model="all" aria-selected="true" data-i18n="bench.all">All Models</button>
+            <button type="button" class="filter-pill" data-model="muse" aria-selected="false">Muse-Glimmer</button>
+            <button type="button" class="filter-pill" data-model="deepseek" aria-selected="false">DeepSeek 748.5B</button>
+            <button type="button" class="filter-pill" data-model="qwen4" aria-selected="false">Qwen4-35B</button>
+            <button type="button" class="filter-pill" data-model="minimax" aria-selected="false">MiniMax-H3</button>
+          </div>
         </div>
 
-        <div class="filter-bar" id="model-filter-bar" role="tablist" aria-label="Filter by model family">
-          <button type="button" class="filter-pill" data-model="all" aria-selected="true" data-i18n="bench.all">All Models</button>
-          <button type="button" class="filter-pill" data-model="muse" aria-selected="false">Muse-Glimmer-1.5</button>
-          <button type="button" class="filter-pill" data-model="deepseek" aria-selected="false">DeepSeek 748.5B</button>
-          <button type="button" class="filter-pill" data-model="qwen4" aria-selected="false">Qwen4-35B-A3B</button>
-          <button type="button" class="filter-pill" data-model="minimax" aria-selected="false">MiniMax-H3 DiT</button>
-        </div>
-
-        <div class="table-scroll">
-          <table class="data-table">
+        <div class="table-wrap">
+          <table>
             <thead>
               <tr>
                 <th scope="col" data-i18n="bench.thModel">Model</th>
@@ -394,39 +357,32 @@
           </table>
         </div>
 
-        <h3 class="sub-heading" data-i18n="bench.hfHeading">8 Public QB2 Packages (huggingface.co/yunsooJ)</h3>
+        <h3 data-i18n="bench.hfHeading">8 Public QB2 Packages (huggingface.co/yunsooJ)</h3>
         <div class="hf-grid" id="hf-catalog-grid"></div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Section 5: Failure Autopsies & Bare-Metal Safety Invariants -->
-    <section class="page-section page-section--alt" id="autopsies" aria-labelledby="autopsy-heading">
-      <div class="container">
+      <!-- Section 6: Failure Autopsies & Bare-Metal Safety Invariants -->
+      <section id="autopsies" aria-labelledby="autopsy-heading">
         <div class="section-head">
           <h2 id="autopsy-heading" data-i18n="autopsy.heading">Silicon Failure Autopsies &amp; Safety Invariants</h2>
-          <span class="mono-pill mono-pill--light">0/480 Canaries · 0 ETH Retrains</span>
+          <span class="badge badge-measured">0/480 Canaries · 0 ETH Retrains</span>
         </div>
 
-        <div class="autopsy-list" id="autopsy-list"></div>
+        <div class="accordion-list" id="autopsy-list"></div>
 
-        <h3 class="sub-heading" data-i18n="autopsy.gatesHeading">7 Mandatory Bare-Metal Firmware Safety Gates</h3>
+        <h3 data-i18n="autopsy.gatesHeading">7 Mandatory Bare-Metal Firmware Safety Gates</h3>
         <div class="gates-grid" id="safety-gates-grid"></div>
-      </div>
-    </section>
-  </main>
+      </section>
+    </main>
+  </div>
 
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <div class="footer-col">
-        <strong class="footer-brand">Tenstorrent QuietBox Blackhole (QB2) Observatory</strong>
-        <p class="footer-note" data-i18n="footer.license">Notes, simulator code &amp; receipts: Apache-2.0. Referenced models follow their respective upstream licenses.</p>
-      </div>
-      <div class="footer-links">
-        <a href="https://github.com/controlguy-ys/tt-notes" target="_blank" rel="noopener noreferrer">tt-notes (GitHub)</a>
-        <a href="https://huggingface.co/yunsooJ" target="_blank" rel="noopener noreferrer">yunsooJ (Hugging Face)</a>
-        <a href="https://tech.overtimeworks.kr/" target="_blank" rel="noopener noreferrer">Overtimeworks Tech</a>
-        <a href="https://controlguy-ys.github.io/ai-journey-chronicle/" target="_blank" rel="noopener noreferrer">AI Infra Chronicle</a>
-      </div>
+    <span>Tenstorrent QuietBox Blackhole (QB2) Technical Observatory · <span data-i18n="footer.license">Apache-2.0 notes, simulator &amp; receipts; referenced models follow upstream licenses.</span></span>
+    <div class="footer-links">
+      <a href="https://github.com/controlguy-ys/tt-notes" target="_blank" rel="noopener noreferrer">tt-notes (GitHub)</a>
+      <a href="https://huggingface.co/yunsooJ" target="_blank" rel="noopener noreferrer">yunsooJ (HF)</a>
+      <a href="https://tech.overtimeworks.kr/" target="_blank" rel="noopener noreferrer">Overtimeworks Tech</a>
+      <a href="https://controlguy-ys.github.io/ai-journey-chronicle/" target="_blank" rel="noopener noreferrer">AI Infra Chronicle</a>
     </div>
   </footer>
 

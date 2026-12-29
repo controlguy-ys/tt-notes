@@ -8,11 +8,11 @@
 
   // Verified QB2 TTFT progression arrays (seconds) across [1K, 16K, 64K, 256K, 512K, 1M]
   var CURVES = {
-    cpu:  { label: "CPU O(T²)",     color: "#E05D34", vals: [3.59, 34.0, 125.46, 636.65, 1637.12, 4600.0] },
-    m9:   { label: "DS M9a",        color: "#F59E0B", vals: [3.24, 24.5, 96.45, 405.82, 768.24, 1567.37] },
-    m12:  { label: "DS M12 v4.2",   color: "#639BFF", vals: [2.43, 17.46, 61.99, 247.11, 518.96, 1121.67] },
-    qwen: { label: "Qwen4 tt-lab",  color: "#38BDF8", vals: [0.09, 0.95, 1.88, 14.73, 29.8, 58.35] },
-    warm: { label: "RAM Warm",      color: "#10B981", vals: [0.05, 0.08, 0.15, 0.32, 0.45, 0.129] }
+    cpu:  { label: "CPU O(T²)",     color: "#C83E2B", vals: [3.59, 34.0, 125.46, 636.65, 1637.12, 4600.0] },
+    m9:   { label: "DS M9a",        color: "#B26A00", vals: [3.24, 24.5, 96.45, 405.82, 768.24, 1567.37] },
+    m12:  { label: "DS M12 v4.2",   color: "#0052CC", vals: [2.43, 17.46, 61.99, 247.11, 518.96, 1121.67] },
+    qwen: { label: "Qwen4 tt-lab",  color: "#2D3F54", vals: [0.09, 0.95, 1.88, 14.73, 29.8, 58.35] },
+    warm: { label: "RAM Warm",      color: "#0E7C5B", vals: [0.05, 0.08, 0.15, 0.32, 0.45, 0.129] }
   };
 
   var FONT_MONO = '"JetBrains Mono", ui-monospace, monospace';
@@ -92,8 +92,8 @@
       var tpsUser = (1000 * tau) / tStepMs;
       var tpsAgg = tpsUser * B * (4 / diesPerReq);
 
-      // Draw log-log Roofline plot
-      rfCtx.fillStyle = "#0C1117";
+      // Draw light scientific log-log Roofline plot (matches qwen4-1m SVG style)
+      rfCtx.fillStyle = "#FFFFFF";
       rfCtx.fillRect(0, 0, W, H);
       var pad = { l: 54, r: 20, t: 22, b: 38 };
       var pw = W - pad.l - pad.r;
@@ -112,23 +112,23 @@
       }
 
       // Grid lines
-      rfCtx.strokeStyle = "#1E2A3A";
+      rfCtx.strokeStyle = "#E3E9F0";
       rfCtx.lineWidth = 1;
       [1, 10, 100, 1000].forEach(function (v) {
         var x = tx(v);
         rfCtx.beginPath(); rfCtx.moveTo(x, pad.t); rfCtx.lineTo(x, pad.t + ph); rfCtx.stroke();
-        rfCtx.fillStyle = "#6F839D"; rfCtx.font = "500 10px " + FONT_MONO;
+        rfCtx.fillStyle = "#475467"; rfCtx.font = "500 10px " + FONT_MONO;
         rfCtx.fillText(String(v), x - 8, pad.t + ph + 16);
       });
       [10, 100, 1000].forEach(function (v) {
         var y = ty(v);
         rfCtx.beginPath(); rfCtx.moveTo(pad.l, y); rfCtx.lineTo(pad.l + pw, y); rfCtx.stroke();
-        rfCtx.fillStyle = "#6F839D"; rfCtx.font = "500 10px " + FONT_MONO;
+        rfCtx.fillStyle = "#475467"; rfCtx.font = "500 10px " + FONT_MONO;
         rfCtx.fillText(v + " TF", 6, y + 3);
       });
 
       // Roofline curve
-      rfCtx.strokeStyle = "#639BFF";
+      rfCtx.strokeStyle = "#0052CC";
       rfCtx.lineWidth = 2.5;
       rfCtx.beginPath();
       for (var i = 0; i <= 120; i++) {
@@ -143,17 +143,17 @@
       // Ridge dashed line
       var rx = tx(aiRidge);
       rfCtx.setLineDash([4, 4]);
-      rfCtx.strokeStyle = "#38BDF8";
-      rfCtx.lineWidth = 1;
+      rfCtx.strokeStyle = "#5F738C";
+      rfCtx.lineWidth = 1.2;
       rfCtx.beginPath(); rfCtx.moveTo(rx, pad.t); rfCtx.lineTo(rx, pad.t + ph); rfCtx.stroke();
       rfCtx.setLineDash([]);
-      rfCtx.fillStyle = "#38BDF8"; rfCtx.font = "600 10px " + FONT_MONO;
+      rfCtx.fillStyle = "#2D3F54"; rfCtx.font = "600 10px " + FONT_MONO;
       rfCtx.fillText("M_ridge≈" + Math.round(mRidge), Math.min(rx + 4, W - 92), pad.t + 14);
 
       // Verified QB2 measured markers (Muse orig_rco_hq & orig_bfp4) with disjoint offsets
       var markers = [
-        { lbl: "orig_rco_hq", ai: (16 * 48) / 5.9, col: "#F59E0B", dx: -74, dy: -10 },
-        { lbl: "orig_bfp4",   ai: (16 * 48) / 4.5, col: "#10B981", dx: 8,   dy: 14 }
+        { lbl: "orig_rco_hq", ai: (16 * 48) / 5.9, col: "#B26A00", dx: -74, dy: -10 },
+        { lbl: "orig_bfp4",   ai: (16 * 48) / 4.5, col: "#0E7C5B", dx: 8,   dy: 14 }
       ];
       markers.forEach(function (mk) {
         var mp = Math.min(peakTf, (mk.ai * bwEff) / 1000);
@@ -167,13 +167,13 @@
       // Live operating point
       var curP = Math.min(peakTf, (ai * bwEff) / 1000);
       var ox = tx(ai), oy = ty(curP);
-      rfCtx.fillStyle = "rgba(99,155,255,0.28)";
+      rfCtx.fillStyle = "rgba(0,82,204,0.18)";
       rfCtx.beginPath(); rfCtx.arc(ox, oy, 11, 0, Math.PI * 2); rfCtx.fill();
-      rfCtx.fillStyle = "#FFFFFF";
+      rfCtx.fillStyle = "#0052CC";
       rfCtx.beginPath(); rfCtx.arc(ox, oy, 5, 0, Math.PI * 2); rfCtx.fill();
 
       // Axis caption
-      rfCtx.fillStyle = "#9FB2C9"; rfCtx.font = "500 10px " + FONT_MONO;
+      rfCtx.fillStyle = "#475467"; rfCtx.font = "500 10px " + FONT_MONO;
       rfCtx.fillText("Arithmetic Intensity I(M) = 16M / b_eff  [FLOPs/Byte]", pad.l + 96, H - 6);
 
       // Update readout cells & KaTeX
@@ -196,7 +196,7 @@
       var cIdx = Number(slCtx.value);
       document.getElementById("val-ctx").textContent = CTX_LABELS[cIdx] + " (" + CTX_TOKENS[cIdx].toLocaleString() + ")";
 
-      ixCtx.fillStyle = "#0C1117";
+      ixCtx.fillStyle = "#FFFFFF";
       ixCtx.fillRect(0, 0, W, H);
       var pad = { l: 54, r: 20, t: 22, b: 36 };
       var pw = W - pad.l - pad.r;
@@ -210,24 +210,24 @@
       }
 
       // Grid
-      ixCtx.strokeStyle = "#1E2A3A";
+      ixCtx.strokeStyle = "#E3E9F0";
       ixCtx.lineWidth = 1;
       [0.1, 1, 10, 100, 1000].forEach(function (s) {
         var y = ty(s);
         ixCtx.beginPath(); ixCtx.moveTo(pad.l, y); ixCtx.lineTo(pad.l + pw, y); ixCtx.stroke();
-        ixCtx.fillStyle = "#6F839D"; ixCtx.font = "500 10px " + FONT_MONO;
+        ixCtx.fillStyle = "#475467"; ixCtx.font = "500 10px " + FONT_MONO;
         ixCtx.fillText(s < 1 ? (s * 1000) + "ms" : s + "s", 6, y + 3);
       });
       CTX_LABELS.forEach(function (lbl, idx) {
         var x = tx(idx);
         ixCtx.beginPath(); ixCtx.moveTo(x, pad.t); ixCtx.lineTo(x, pad.t + ph); ixCtx.stroke();
-        ixCtx.fillStyle = idx === cIdx ? "#F1F5F9" : "#6F839D";
+        ixCtx.fillStyle = idx === cIdx ? "#0052CC" : "#475467";
         ixCtx.font = (idx === cIdx ? "700 " : "500 ") + "10px " + FONT_MONO;
         ixCtx.fillText(lbl, x - 10, pad.t + ph + 16);
       });
 
       // Vertical cursor line
-      ixCtx.strokeStyle = "rgba(241,245,249,0.35)";
+      ixCtx.strokeStyle = "rgba(0,82,204,0.35)";
       ixCtx.setLineDash([3, 3]);
       ixCtx.beginPath(); ixCtx.moveTo(tx(cIdx), pad.t); ixCtx.lineTo(tx(cIdx), pad.t + ph); ixCtx.stroke();
       ixCtx.setLineDash([]);
