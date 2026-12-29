@@ -40,7 +40,7 @@ Same-protocol 4× Blackhole P300c silicon benchmarks (`KMMLU CoT`: 45 subjects �
 
 ## Logs, Reports & Receipts
 
-- **Interactive Report**: [reports/muse_glimmer_15_qb2_benchmark_report.html](./reports/muse_glimmer_15_qb2_benchmark_report.html)
+- **Detailed 45-Subject Report**: [reports/muse_glimmer_15_qb2_benchmark_report.md](./reports/muse_glimmer_15_qb2_benchmark_report.md)
 - **Engineering Logs**:
   1. [logs/01_b2_1k_plan.md](./logs/01_b2_1k_plan.md) — Batch-2 1,000 tok/s architecture plan
   2. [logs/02_zero_pcie_500tps_plan.md](./logs/02_zero_pcie_500tps_plan.md) — Zero-PCIe 4-die Blackhole engine plan (M0–M5)

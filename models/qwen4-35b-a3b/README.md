@@ -26,7 +26,7 @@
 
 ## Reports & Receipts
 
-- **Interactive Report**: [reports/Tenstorrent_QB2_tt-lab_1M_Prefill_Optimization.html](./reports/Tenstorrent_QB2_tt-lab_1M_Prefill_Optimization.html)
+- **Detailed 1M Prefill Report**: [reports/tt_lab_1m_prefill_optimization.md](./reports/tt_lab_1m_prefill_optimization.md)
 - **Raw Silicon Receipts (`receipts/`, 12 JSON files)**:
   - `b1_extreme_multiuser_3b8cc5d.json`, `bf16_f3_dflash16_live_receipt.json`
   - `s1_base_F5_4096_1100.json`, `s3b_heap512_slab56_F5_4096.json`, `s3c_F5_7680_1100.json`
