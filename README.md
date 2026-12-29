@@ -62,3 +62,11 @@ Full cross-model breakdown: [benchmarks/QB2_Unified_Benchmark_Report_2026-12-29.
 1. Copy [`models/_template/`](./models/_template/README.md) to `models/<new-model-slug>/`.
 2. Add `README.md` (with Hugging Face link, runtime/preset specs, and silicon table), plus `logs/`, `reports/`, and sanitized JSON files in `receipts/`.
 3. Add one route row to the **Model Router** and **Hugging Face Catalog** tables in this `README.md`.
+
+---
+
+## License
+
+- **Repository notes, setup guides, benchmark logs & receipts**: Licensed under the **Apache License 2.0** (see [LICENSE](./LICENSE)), matching the Tenstorrent `tt-metal` / `tt-model-manager` ecosystem.
+- **Referenced models, weights & Hugging Face packages**: No model weights are redistributed in this repository. Each referenced model and Hugging Face runtime package follows its **respective upstream model license** (e.g., Muse-Glimmer / Meta, DeepSeek, Qwen, MiniMax, ISTA-DASLab).
+
