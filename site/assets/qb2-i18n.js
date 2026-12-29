@@ -10,7 +10,7 @@
       docMath: DOC_BASE + "docs/math_and_engineering_guide.md",
       skip: "Skip to simulator",
       nav: { observatory: "Simulator", hardware: "Hardware", deepDives: "Reports & SVGs", mathLab: "Math Lab", benchmarks: "Benchmarks", autopsies: "Autopsies" },
-      suite: { overview: "Observatory (4-Zoom)", deepseek: "DeepSeek 748.5B Sim ↗", qwen4: "Qwen4 1M X-Ray ↗", muse: "Muse 45-Subj KMMLU ↗" },
+      suite: { overview: "Observatory", deepseek: "DeepSeek 748.5B Sim ↗", qwen4: "Qwen4 1M X-Ray ↗", muse: "Muse 45-Subj KMMLU ↗" },
       obs: {
         title: "Tenstorrent QuietBox Blackhole (QB2)",
         tocMetaTitle: "Verified Silicon System",
@@ -136,7 +136,7 @@
       docMath: DOC_BASE + "i18n/ko/math_and_engineering_guide.md",
       skip: "시뮬레이터로 건너뛰기",
       nav: { observatory: "시뮬레이터", hardware: "하드웨어", deepDives: "상세 리포트 · SVG", mathLab: "성능 모델링", benchmarks: "벤치마크", autopsies: "장애·병목 분석" },
-      suite: { overview: "통합 대시보드", deepseek: "DeepSeek 748.5B ↗", qwen4: "Qwen4 1M ↗", muse: "Muse 45과목 KMMLU ↗" },
+      suite: { overview: "대시보드", deepseek: "DeepSeek 748.5B ↗", qwen4: "Qwen4 1M ↗", muse: "Muse 45과목 KMMLU ↗" },
       obs: {
         title: "Tenstorrent QuietBox Blackhole (QB2)",
         tocMetaTitle: "실측 대상 시스템",
@@ -262,7 +262,7 @@
       docMath: DOC_BASE + "i18n/ja/math_and_engineering_guide.md",
       skip: "シミュレータへ移動",
       nav: { observatory: "シミュレータ", hardware: "ハードウェア", deepDives: "詳細レポート・SVG", mathLab: "数式ラボ", benchmarks: "ベンチマーク", autopsies: "失敗解剖" },
-      suite: { overview: "統合観測所 (4-Zoom)", deepseek: "DeepSeek 748.5B シミュ ↗", qwen4: "Qwen4 1M X-Ray ↗", muse: "Muse 45科目 KMMLU ↗" },
+      suite: { overview: "統合観測所", deepseek: "DeepSeek 748.5B シミュ ↗", qwen4: "Qwen4 1M X-Ray ↗", muse: "Muse 45科目 KMMLU ↗" },
       obs: {
         title: "Tenstorrent QuietBox Blackhole (QB2)",
         tocMetaTitle: "検証済みシリコン構成",
@@ -388,7 +388,7 @@
       docMath: DOC_BASE + "i18n/zh/math_and_engineering_guide.md",
       skip: "跳转到仿真器",
       nav: { observatory: "仿真器", hardware: "硬件解剖", deepDives: "深度报告 · SVG", mathLab: "数学实验室", benchmarks: "基准测试", autopsies: "故障复盘" },
-      suite: { overview: "综合观测台 (4-Zoom)", deepseek: "DeepSeek 748.5B 仿真 ↗", qwen4: "Qwen4 1M X-Ray ↗", muse: "Muse 45科 KMMLU ↗" },
+      suite: { overview: "综合观测台", deepseek: "DeepSeek 748.5B 仿真 ↗", qwen4: "Qwen4 1M X-Ray ↗", muse: "Muse 45科 KMMLU ↗" },
       obs: {
         title: "Tenstorrent QuietBox Blackhole (QB2)",
         tocMetaTitle: "已验证硅片系统",
