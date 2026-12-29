@@ -4,7 +4,7 @@
     "file": "index.html",
     "isHub": true,
     "date": "2026-12-29",
-    "category": "QuietBox 2",
+    "category": "AI",
     "tags": ["QuietBox 2", "Blackhole", "480 Tensix", "Simulator", "Roofline"],
     "shortTitle": {
       "en": "QuietBox 2 Hub",
@@ -26,7 +26,7 @@
     "file": "deepseek.html",
     "isHub": false,
     "date": "2026-12-29",
-    "category": "QuietBox 2",
+    "category": "AI",
     "tags": ["DeepSeek 748.5B", "TP=4", "Zero-PCIe", "1M Context", "SmartQueue"],
     "shortTitle": {
       "en": "DeepSeek 748.5B",
@@ -48,7 +48,7 @@
     "file": "qwen4-1m.html",
     "isHub": false,
     "date": "2026-12-29",
-    "category": "QuietBox 2",
+    "category": "AI",
     "tags": ["Qwen4 1M", "tt-lab", "RISC-V", "Min-Heap", "Prefix Cache"],
     "shortTitle": {
       "en": "Qwen4 1M Prefill",
@@ -70,7 +70,7 @@
     "file": "muse-kmmlu.html",
     "isHub": false,
     "date": "2026-12-29",
-    "category": "QuietBox 2",
+    "category": "AI",
     "tags": ["Muse-Glimmer", "KMMLU", "GSQ-RCO", "Zero-PCIe", "45 Subjects"],
     "shortTitle": {
       "en": "Muse 45-Subj KMMLU",

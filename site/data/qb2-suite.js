@@ -6,7 +6,7 @@ window.QB2_SUITE = [
     "file": "index.html",
     "isHub": true,
     "date": "2026-12-29",
-    "category": "QuietBox 2",
+    "category": "AI",
     "tags": [
       "QuietBox 2",
       "Blackhole",
@@ -34,7 +34,7 @@ window.QB2_SUITE = [
     "file": "deepseek.html",
     "isHub": false,
     "date": "2026-12-29",
-    "category": "QuietBox 2",
+    "category": "AI",
     "tags": [
       "DeepSeek 748.5B",
       "TP=4",
@@ -62,7 +62,7 @@ window.QB2_SUITE = [
     "file": "qwen4-1m.html",
     "isHub": false,
     "date": "2026-12-29",
-    "category": "QuietBox 2",
+    "category": "AI",
     "tags": [
       "Qwen4 1M",
       "tt-lab",
@@ -90,7 +90,7 @@ window.QB2_SUITE = [
     "file": "muse-kmmlu.html",
     "isHub": false,
     "date": "2026-12-29",
-    "category": "QuietBox 2",
+    "category": "AI",
     "tags": [
       "Muse-Glimmer",
       "KMMLU",

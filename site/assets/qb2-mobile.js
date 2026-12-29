@@ -23,6 +23,13 @@
       prev: "Previous",
       next: "Next",
       allNotes: "Browse all articles",
+      loopTitle: "Explore the Overtimeworks Ecosystem",
+      loopDesc: "Try the live games, hardware R&D, and AI products built alongside these engineering reports.",
+      loopCards: [
+        { id: "oddbout", eyebrow: "Web & iOS Games", title: "ODDBOUT", desc: "Instant WebGPU ray-traced games (RATTLER, Tori), Legendary Forge, and Pudding Escape.", cta: "Play now ↗", href: "https://oddbout.com/home/en/" },
+        { id: "lab", eyebrow: "Hardware R&D", title: "Overtimeworks Lab", desc: "Industrial 24/7 closed-loop regulation and conformal PCB design in GeckoApartment.", cta: "Explore Lab ↗", href: "https://lab.overtimeworks.kr/en/" },
+        { id: "overtimeworks", eyebrow: "AI Products", title: "Overtimeworks", desc: "Try Oddbout Studio SNS automation and distraction-free Oddbout Study.", cta: "View products ↗", href: "https://overtimeworks.kr/en/" }
+      ],
       zoomHint: "Tap diagram to zoom",
       close: "Close",
       expand: "Expand ⤢",
@@ -41,6 +48,13 @@
       prev: "이전 리포트",
       next: "다음 리포트",
       allNotes: "모든 기술 노트 보기",
+      loopTitle: "Overtimeworks 생태계 · 바로 체험하기",
+      loopDesc: "이 기술 리포트와 함께 만들고 있는 웹·iOS 게임, 하드웨어 R&D, AI 자동화 제품을 바로 확인해 보세요.",
+      loopCards: [
+        { id: "oddbout", eyebrow: "웹 · iOS 게임", title: "ODDBOUT", desc: "WebGPU 레이트레이싱(RATTLER·토리), 머지 대장간, 푸딩 탈출 무료 플레이.", cta: "바로 플레이 ↗", href: "https://oddbout.com/" },
+        { id: "lab", eyebrow: "하드웨어 R&D", title: "Overtimeworks Lab", desc: "24/7 산업용 폐루프 제어와 방습 PCB를 적용한 GeckoApartment 스마트 모듈.", cta: "하드웨어 보기 ↗", href: "https://lab.overtimeworks.kr/" },
+        { id: "overtimeworks", eyebrow: "AI 소프트웨어 제품", title: "Overtimeworks", desc: "SNS 자동화 Oddbout Studio와 딴짓 0% 자기주도 학습 Oddbout Study 무료 체험.", cta: "제품 둘러보기 ↗", href: "https://overtimeworks.kr/" }
+      ],
       zoomHint: "다이어그램 탭하여 확대",
       close: "닫기",
       expand: "전체 화면 ⤢",
@@ -232,10 +246,29 @@
     update();
   }
 
-  /* 3. Fixed Global Site Nav, Breadcrumb, Series Sidebar & Prev/Next (.post-nav) */
+  /* 3. Fixed Global Site Nav, Breadcrumb, Series Sidebar, Ecosystem Cards & Prev/Next */
   var breadcrumbEl = null;
   var tocSeriesEl = null;
+  var loopBoxEl = null;
   var postNavEl = null;
+
+  function withLoopUtm(baseUrl, campaign) {
+    var sep = baseUrl.indexOf("?") === -1 ? "?" : "&";
+    return baseUrl + sep + "utm_source=overtimeworks_tech&utm_medium=qb2_loop&utm_campaign=" + encodeURIComponent(campaign);
+  }
+
+  function trackGa4(eventName, params) {
+    if (typeof window.gtag !== "function") return;
+    var payload = {
+      site_section: "qb2",
+      page_lang: getLangCode(),
+      page_path: window.location.pathname
+    };
+    if (params) {
+      Object.keys(params).forEach(function (k) { payload[k] = params[k]; });
+    }
+    window.gtag("event", eventName, payload);
+  }
 
   function syncGlobalNavAndLinks() {
     var L = getLabels();
@@ -323,6 +356,26 @@
       tocSeriesEl.appendChild(ul);
     }
 
+    /* Post-Read 3-Card Ecosystem Box (matching tech.overtimeworks.kr/posts/*) */
+    if (loopBoxEl) {
+      var loopCards = L.loopCards || LABELS.en.loopCards;
+      var campaign = (curItem && curItem.id) || getCurrentFile().replace(/\.html$/, "");
+      loopBoxEl.setAttribute("aria-label", L.loopTitle || LABELS.en.loopTitle);
+      loopBoxEl.innerHTML =
+        '<p class="article-loop-title">' + (L.loopTitle || LABELS.en.loopTitle) + "</p>" +
+        '<p class="article-loop-desc">' + (L.loopDesc || LABELS.en.loopDesc) + "</p>" +
+        '<div class="loop-cards">' +
+        loopCards.map(function (c) {
+          return '<a class="loop-card" href="' + withLoopUtm(c.href, campaign) + '" target="_blank" rel="noopener noreferrer" data-track-group="qb2_loop" data-track-label="' + c.id + '">' +
+            '<span class="loop-card-eyebrow">' + c.eyebrow + "</span>" +
+            '<span class="loop-card-title">' + c.title + "</span>" +
+            '<span class="loop-card-desc">' + c.desc + "</span>" +
+            '<span class="loop-card-cta">' + c.cta + "</span>" +
+            "</a>";
+        }).join("") +
+        "</div>";
+    }
+
     /* Bottom Prev / Next .post-nav (matching tech.overtimeworks.kr/posts/*) */
     if (postNavEl && suite.length) {
       postNavEl.innerHTML = "";
@@ -386,6 +439,11 @@
     }
 
     var docMain = document.querySelector("main.doc");
+    if (docMain && !docMain.querySelector(".article-loop-box")) {
+      loopBoxEl = document.createElement("aside");
+      loopBoxEl.className = "article-loop-box";
+      docMain.appendChild(loopBoxEl);
+    }
     if (docMain && !docMain.querySelector(".post-nav") && getSuiteList().length) {
       postNavEl = document.createElement("nav");
       postNavEl.className = "post-nav";
@@ -535,6 +593,7 @@
     lightbox.hidden = false;
     document.body.style.overflow = "hidden";
     lightboxCloseBtn.focus();
+    trackGa4("qb2_interaction", { interaction_type: "diagram_zoom", target_label: (titleText || "").slice(0, 64) });
   }
 
   function initDiagramZoom() {
@@ -600,6 +659,7 @@
         stage.classList.toggle("is-sim-expanded", next);
         document.body.style.overflow = next ? "hidden" : "";
         syncExpandBtns();
+        trackGa4("qb2_interaction", { interaction_type: next ? "sim_expand" : "sim_collapse" });
       });
       bar.appendChild(btn);
       expandBtns.push({ btn: btn, stage: stage });
@@ -652,6 +712,57 @@
     });
   }
 
+  /* 8. GA4 Event Instrumentation (Outbound Clicks, 75% Scroll Depth, Controls) */
+  function initAnalytics() {
+    document.addEventListener("click", function (ev) {
+      var tracked = ev.target.closest("a[data-track-group]");
+      if (tracked) {
+        trackGa4("ecosystem_click", {
+          link_group: tracked.getAttribute("data-track-group") || "qb2_loop",
+          link_label: tracked.getAttribute("data-track-label") || (tracked.textContent || "").trim().slice(0, 48),
+          link_url: tracked.href
+        });
+        return;
+      }
+      var seriesLink = ev.target.closest(".toc-series a, .post-nav a");
+      if (seriesLink) {
+        trackGa4("qb2_navigation", {
+          nav_surface: seriesLink.closest(".toc-series") ? "toc_series" : "post_nav",
+          link_label: (seriesLink.textContent || "").trim().slice(0, 48),
+          link_url: seriesLink.href
+        });
+        return;
+      }
+      var simTab = ev.target.closest("#zoom-tabs button, .hw-sim-tab");
+      if (simTab) {
+        trackGa4("qb2_interaction", {
+          interaction_type: "sim_tab",
+          target_label: (simTab.textContent || "").trim().slice(0, 48)
+        });
+        return;
+      }
+      var langBtn = ev.target.closest(".lang-btn[data-lang]");
+      if (langBtn) {
+        trackGa4("qb2_interaction", {
+          interaction_type: "lang_switch",
+          target_label: langBtn.getAttribute("data-lang") || ""
+        });
+      }
+    });
+
+    var sentRead = false;
+    var onScrollRead = function () {
+      if (sentRead) return;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      if (max > 0 && window.scrollY / max >= 0.75) {
+        sentRead = true;
+        trackGa4("article_read_75", { article_title: document.title, page_type: "qb2_report" });
+        window.removeEventListener("scroll", onScrollRead);
+      }
+    };
+    window.addEventListener("scroll", onScrollRead, { passive: true });
+  }
+
   function boot() {
     initThemeToggle();
     initScrollProgress();
@@ -659,6 +770,7 @@
     initMobileToc();
     initDiagramZoom();
     initSimExpand();
+    initAnalytics();
     updateTableHints();
     observeLangChanges();
     window.addEventListener("resize", updateTableHints, { passive: true });

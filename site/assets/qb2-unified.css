@@ -2269,6 +2269,74 @@ details.accordion-item[open] summary::before {
   overflow-wrap: anywhere;
 }
 
+/* Post-Read Ecosystem Cards & Post Pagination (Identical to tech.overtimeworks.kr/posts/*) */
+.article-loop-box {
+  margin-top: 2.5rem;
+  padding: 1.35rem 1.45rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface-panel);
+}
+.article-loop-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.article-loop-desc {
+  margin: 0.3rem 0 0;
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+  max-width: none;
+}
+.loop-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+.loop-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.28rem;
+  padding: 0.95rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  text-decoration: none;
+  transition: border-color 180ms ease, transform 200ms var(--ease);
+}
+.loop-card:hover {
+  border-color: var(--ink);
+  transform: translateY(-2px);
+  text-decoration: none;
+}
+.loop-card-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.loop-card-title {
+  font-size: 0.96875rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.loop-card-desc {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+  flex-grow: 1;
+}
+.loop-card-cta {
+  margin-top: 0.4rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
 /* Post Pagination (Prev / Next Report — Identical to tech.overtimeworks.kr/posts/*) */
 .post-nav {
   display: grid;
@@ -2536,7 +2604,8 @@ a, button, summary, label, input, select {
   .eq-grid,
   .profile-detail,
   .inspector-panel,
-  .hw-sim-spec-list {
+  .hw-sim-spec-list,
+  .loop-cards {
     grid-template-columns: minmax(0, 1fr);
   }
   .metric-strip {
