@@ -1,45 +1,207 @@
-/* Shared Mobile Ergonomics Controller for all 4 QB2 Technical Pages
+/* Shared Shell, Theme Sync & Mobile Ergonomics Controller for all 4 QB2 Pages
+ * Modeled directly on tech.overtimeworks.kr (/posts/*):
+ * - Light / Dark mode toggle synced via localStorage("color-scheme")
+ * - Topbar scroll reading progress bar (.scroll-progress)
+ * - Language-synced breadcrumb + Overtimeworks Tech parent links (/ vs /en/)
  * - Collapsible Mobile Section TOC (<details class="mobile-toc">) mirrored from .toc
  * - Tap-to-Expand Fullscreen Lightbox for all SVG charts & inline diagrams
  * - Mobile table horizontal-swipe hint indicator
- * Syncs automatically with EN / KO / JA / ZH language changes.
  */
 (function () {
   "use strict";
 
+  var THEME_KEY = "color-scheme";
+
   var LABELS = {
     en: {
-      tocTitle: "Jump to Section",
+      home: "Home",
+      notes: "Articles",
+      suite: "QuietBox 2",
+      tocTitle: "On this page",
       zoomHint: "Tap diagram to zoom",
       close: "Close",
-      swipe: "Swipe table horizontally →"
+      swipe: "Swipe table horizontally →",
+      themeLabel: "Toggle light or dark theme"
     },
     ko: {
-      tocTitle: "섹션 바로가기",
+      home: "홈",
+      notes: "기술 노트",
+      suite: "QuietBox 2",
+      tocTitle: "목차",
       zoomHint: "다이어그램 탭하여 확대",
       close: "닫기",
-      swipe: "표를 좌우로 밀어 보기 →"
+      swipe: "표를 좌우로 밀어 보기 →",
+      themeLabel: "라이트·다크 모드 전환"
     },
     ja: {
-      tocTitle: "セクションへ移動",
+      home: "ホーム",
+      notes: "技術ノート",
+      suite: "QuietBox 2",
+      tocTitle: "目次",
       zoomHint: "タップして図を拡大",
       close: "閉じる",
-      swipe: "表を横にスクロール →"
+      swipe: "表を横にスクロール →",
+      themeLabel: "テーマ切替"
     },
     zh: {
-      tocTitle: "跳转章节",
+      home: "首页",
+      notes: "技术笔记",
+      suite: "QuietBox 2",
+      tocTitle: "目录",
       zoomHint: "点击图表放大查看",
       close: "关闭",
-      swipe: "左右滑动查看表格 →"
+      swipe: "左右滑动查看表格 →",
+      themeLabel: "切换明暗主题"
     }
   };
 
-  function getLabels() {
-    var lang = (document.documentElement.lang || "en").toLowerCase().slice(0, 2);
-    return LABELS[lang] || LABELS.en;
+  function getLangCode() {
+    return (document.documentElement.lang || "en").toLowerCase().slice(0, 2);
   }
 
-  /* 1. Collapsible Mobile Section TOC */
+  function getLabels() {
+    return LABELS[getLangCode()] || LABELS.en;
+  }
+
+  function getParentBaseUrl() {
+    return getLangCode() === "ko"
+      ? "https://tech.overtimeworks.kr/"
+      : "https://tech.overtimeworks.kr/en/";
+  }
+
+  /* 1. Light / Dark Theme Toggle (Shared with tech.overtimeworks.kr) */
+  function getSystemScheme() {
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+      ? "dark"
+      : "light";
+  }
+
+  function getStoredScheme() {
+    try {
+      var val = localStorage.getItem(THEME_KEY);
+      return val === "light" || val === "dark" ? val : null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function applySchemeMeta(scheme) {
+    var meta = document.querySelector('meta[name="color-scheme"]');
+    if (!meta) {
+      meta = document.createElement("meta");
+      meta.setAttribute("name", "color-scheme");
+      document.head.appendChild(meta);
+    }
+    meta.setAttribute("content", scheme || "light dark");
+  }
+
+  var themeBtnEl = null;
+
+  function initThemeToggle() {
+    var stored = getStoredScheme();
+    if (stored) applySchemeMeta(stored);
+
+    var actions = document.querySelector(".top-actions");
+    if (!actions || document.getElementById("qb2-theme-toggle")) return;
+
+    themeBtnEl = document.createElement("button");
+    themeBtnEl.type = "button";
+    themeBtnEl.id = "qb2-theme-toggle";
+    themeBtnEl.className = "qb2-theme-toggle";
+    themeBtnEl.setAttribute("aria-label", getLabels().themeLabel);
+    themeBtnEl.innerHTML =
+      '<span class="icon-moon" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></span>' +
+      '<span class="icon-sun" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></span>';
+
+    themeBtnEl.addEventListener("click", function () {
+      var curStored = getStoredScheme();
+      var system = getSystemScheme();
+      var rendered = curStored || system;
+      var target = rendered === "dark" ? "light" : "dark";
+      try {
+        if (target === system) {
+          localStorage.removeItem(THEME_KEY);
+          applySchemeMeta(null);
+        } else {
+          localStorage.setItem(THEME_KEY, target);
+          applySchemeMeta(target);
+        }
+      } catch (e) {
+        applySchemeMeta(target === system ? null : target);
+      }
+    });
+
+    window.addEventListener("storage", function (ev) {
+      if (ev.key === THEME_KEY) applySchemeMeta(getStoredScheme());
+    });
+
+    var ghLink = actions.querySelector(".top-gh");
+    if (ghLink) {
+      actions.insertBefore(themeBtnEl, ghLink);
+    } else {
+      actions.appendChild(themeBtnEl);
+    }
+  }
+
+  /* 2. Topbar Scroll Progress Bar */
+  function initScrollProgress() {
+    var topbar = document.getElementById("topbar");
+    if (!topbar || topbar.querySelector(".scroll-progress")) return;
+    var bar = document.createElement("span");
+    bar.className = "scroll-progress";
+    bar.setAttribute("aria-hidden", "true");
+    topbar.appendChild(bar);
+
+    var update = function () {
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      bar.style.transform = "scaleX(" + ratio.toFixed(4) + ")";
+    };
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update, { passive: true });
+    update();
+  }
+
+  /* 3. Article Breadcrumb & Language-Synced Parent Links */
+  var breadcrumbEl = null;
+
+  function syncBreadcrumbAndParentLinks() {
+    var L = getLabels();
+    var base = getParentBaseUrl();
+
+    document.querySelectorAll(".brand-parent").forEach(function (a) {
+      a.setAttribute("href", base);
+    });
+    document.querySelectorAll('footer a[href^="https://tech.overtimeworks.kr/"]').forEach(function (a) {
+      var href = a.getAttribute("href") || "";
+      if (href === "https://tech.overtimeworks.kr/" || href === "https://tech.overtimeworks.kr/en/") {
+        a.setAttribute("href", base);
+      }
+    });
+    if (themeBtnEl) {
+      themeBtnEl.setAttribute("aria-label", L.themeLabel);
+    }
+
+    if (!breadcrumbEl) return;
+    breadcrumbEl.innerHTML =
+      '<a href="' + base + '">' + L.home + "</a>" +
+      '<span aria-hidden="true">/</span>' +
+      '<a href="' + base + '#articles">' + L.notes + "</a>" +
+      '<span aria-hidden="true">/</span>' +
+      '<span aria-current="page">' + L.suite + "</span>";
+  }
+
+  function initBreadcrumb() {
+    var docHeader = document.querySelector(".doc .doc-header");
+    if (!docHeader || docHeader.querySelector(".qb2-breadcrumb")) return;
+    breadcrumbEl = document.createElement("nav");
+    breadcrumbEl.className = "qb2-breadcrumb";
+    breadcrumbEl.setAttribute("aria-label", "Breadcrumb");
+    docHeader.insertAdjacentElement("afterbegin", breadcrumbEl);
+    syncBreadcrumbAndParentLinks();
+  }
+
+  /* 4. Collapsible Mobile Section TOC */
   var mobileTocEl = null;
   var mobileTocSummary = null;
   var mobileTocList = null;
@@ -77,7 +239,7 @@
     syncMobileToc();
   }
 
-  /* 2. Fullscreen Tap-to-Zoom Lightbox for SVGs & Charts */
+  /* 5. Fullscreen Tap-to-Zoom Lightbox for SVGs & Charts */
   var lightbox = null;
   var lightboxBody = null;
   var lightboxCloseBtn = null;
@@ -188,7 +350,7 @@
     });
   }
 
-  /* 3. Horizontal Table Swipe Hint on Narrow Viewports */
+  /* 6. Horizontal Table Swipe Hint on Narrow Viewports */
   function updateTableHints() {
     var swipeText = getLabels().swipe;
     document.querySelectorAll(".table-wrap").forEach(function (wrap) {
@@ -202,19 +364,19 @@
     });
   }
 
-  /* React automatically to language switches */
   function observeLangChanges() {
     var mo = new MutationObserver(function () {
+      syncBreadcrumbAndParentLinks();
       syncMobileToc();
       updateZoomHints();
       updateTableHints();
     });
     mo.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 
-    // Also sync TOC after delayed DOM i18n renders on lang button clicks
     document.querySelectorAll(".lang-btn[data-lang]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         setTimeout(function () {
+          syncBreadcrumbAndParentLinks();
           syncMobileToc();
           updateZoomHints();
           updateTableHints();
@@ -224,12 +386,16 @@
   }
 
   function boot() {
+    initThemeToggle();
+    initScrollProgress();
+    initBreadcrumb();
     initMobileToc();
     initDiagramZoom();
     updateTableHints();
     observeLangChanges();
     window.addEventListener("resize", updateTableHints, { passive: true });
     window.addEventListener("load", function () {
+      syncBreadcrumbAndParentLinks();
       syncMobileToc();
       updateTableHints();
     });
