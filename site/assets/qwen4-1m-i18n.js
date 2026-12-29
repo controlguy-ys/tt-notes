@@ -10,7 +10,7 @@
     "기술문서 목차": "Technical Contents",
     "1M 프리필 최적화 요약": "1M Prefill Optimization Summary",
     "하드웨어 및 런타임 구조": "Hardware & Runtime Architecture",
-    "실리콘 X-Ray 병목 해부": "Silicon X-Ray Bottleneck Dissection",
+    "실리콘 프로파일링 병목 분석": "Silicon Profiling Bottleneck Analysis",
     "펌웨어 및 스케줄링 최적화": "Firmware & Scheduling Optimization",
     "호스트 프리픽스 상태 캐시": "Host Prefix State Cache",
     "전체 벤치마크 및 검증": "Benchmarks & Verification",
@@ -84,8 +84,8 @@
     "<code>~440 tok/s</code> (동일 디코드 이미지 유지)": "<code>~440 tok/s</code> (identical decode image preserved)",
     "멀티유저 / 멀티모달 적합성": "Multi-User / Multimodal Fit",
     "강점 (vLLM 배치, 비전/DiT)": "Strong (vLLM batching, Vision / DiT)",
-    "1유저 직렬 큐, 텍스트 전용": "Single-user serial queue, text only",
-    "1유저 직렬 큐 + 다중 1M 문서 고속 스위칭": "Single-user serial queue + fast multi-1M document switching",
+    "단일 사용자 직렬 큐, 텍스트 전용": "Single-user serial queue, text only",
+    "단일 사용자 직렬 큐 + 다중 1M 문서 고속 스위칭": "Single-user serial queue + fast multi-1M document switching",
 
     // Section: Bottleneck
     "실리콘 사이클 계측으로 드러난 진짜 병목": "True Bottleneck Exposed by On-Chip Cycle Profiling",
@@ -95,22 +95,22 @@
       "<strong>Neither DRAM nor FPU was the bottleneck</strong>: At 1M tokens, <code>idx_k</code> DRAM reads + multicast (<code>dram_mcast</code>) took only <code>2.68 s</code> and 3-TRISC FPU matmuls (<code>fpu_mm</code>) took just <code>10.63 s</code>.",
     "<strong>43.85초가 순수 배리어 대기로 증발</strong>: 120코어 중 가장 느린 단일 코어의 총 작업량 합(<code>max_core_work</code>)은 <code>23.30 s</code>였는데, 실제 배리어 대기(<code>sync_bar</code>)만 <code>43.85 s</code>가 찍혔습니다.":
       "<strong>43.85 s vanished in pure barrier stalls</strong>: The slowest single core's total work sum (<code>max_core_work</code>) was <code>23.30 s</code>, yet measured barrier wait (<code>sync_bar</code>) alone hit <code>43.85 s</code>.",
-    "<strong>480-스레드 Jensen 불평등 직렬화</strong>: 코어당 4개 RV32 CPU(BRISC + TRISC 0/1/2)가 각자 후보 버퍼가 1,024개에 찰 때마다 <code>quickselect(1024)</code>(~90 µs)를 호출했습니다. 개별 토큰의 호출 확률이 낮더라도 480개 스레드가 매 32-스트립 슬랩마다 <code>pf_sync_chip()</code>으로 동기화되면 어느 한 스레드가 스파이크를 일으킬 확률이 <code>1 - (1 - p)^480 ≈ 100%</code>가 되어 65만 회의 슬랩마다 최악 지연이 누적되었습니다.":
-      "<strong>480-Thread Jensen Inequality Serialization</strong>: Four RV32 CPUs per core (BRISC + TRISC 0/1/2) invoked <code>quickselect(1024)</code> (~90 µs) whenever their candidate buffer hit 1,024 entries. Even with low per-token trigger probability, synchronizing 480 threads at every 32-strip slab via <code>pf_sync_chip()</code> drove the chance of at least one straggler to <code>1 - (1 - p)^480 ≈ 100%</code>, accumulating worst-case spikes across 650K slabs.",
-    "<strong>역순 스캔의 0점 폭주와 불필요한 Tap 덮어쓰기</strong>: ReLU 이후 0.0f 점수가 많은 토큰은 역순 스캔 시 <code>b &lt; min_b</code> 조건을 매번 통과해 <code>quickselect</code>를 매 슬랩 호출했고, DFlash2 <code>tap</code> 링(최근 2,240토큰만 보관)을 256개 전 청크에 걸쳐 반복 기록하느라 <code>2.52 s</code>를 낭비하고 있었습니다.":
-      "<strong>Zero-Score Flood &amp; Redundant Tap Overwrites</strong>: Tokens with many post-ReLU 0.0f scores satisfied <code>b &lt; min_b</code> on reverse scans and triggered <code>quickselect</code> on every slab, while rewriting the DFlash2 <code>tap</code> ring (which retains only the last 2,240 tokens) across all 256 chunks wasted another <code>2.52 s</code>.",
-    "퍼-슬랩 동기화 스파이크 직렬화 vs 512 Min-Heap 균일 실행":
-      "Per-Slab Sync Spike Serialization vs Uniform 512 Min-Heap Execution",
-    "매 32-스트립 슬랩마다 발생하던 랜덤 quickselect 지연을 상수 시간 힙 갱신과 SFPU 스트립 최댓값 스킵으로 제거한 구조 비교":
-      "Eliminating random quickselect stalls at every 32-strip barrier using bounded-time Min-Heap updates and SFPU strip-max skipping.",
+    "<strong>480스레드 동기화 병목 (Jensen 부등식)</strong>: 코어당 4개 RV32 CPU(BRISC + TRISC 0/1/2)가 각자 후보 버퍼가 1,024개에 찰 때마다 <code>quickselect(1024)</code>(~90 µs)를 호출했습니다. 개별 토큰의 호출 확률이 낮더라도 480개 스레드가 매 32-스트립 슬랩마다 <code>pf_sync_chip()</code>으로 동기화되면 어느 한 스레드가 지연을 일으킬 확률이 <code>1 - (1 - p)^480 ≈ 100%</code>가 되어 65만 회의 슬랩마다 최악 지연이 누적되었습니다.":
+      "<strong>480-Thread Synchronization Bottleneck (Jensen's Inequality)</strong>: Four RV32 CPUs per core (BRISC + TRISC 0/1/2) invoked <code>quickselect(1024)</code> (~90 µs) whenever their candidate buffer hit 1,024 entries. Even with low per-token trigger probability, synchronizing 480 threads at every 32-strip slab via <code>pf_sync_chip()</code> drove the chance of at least one straggler to <code>1 - (1 - p)^480 ≈ 100%</code>, accumulating worst-case delays across 650K slabs.",
+    "<strong>역순 스캔의 0점 후보 과다 유입과 불필요한 Tap 덮어쓰기</strong>: ReLU 이후 0.0f 점수가 많은 토큰은 역순 스캔 시 <code>b &lt; min_b</code> 조건을 매번 통과해 <code>quickselect</code>를 매 슬랩 호출했고, DFlash2 <code>tap</code> 링(최근 2,240토큰만 보관)을 256개 전 청크에 걸쳐 반복 기록하느라 <code>2.52 s</code>를 낭비하고 있었습니다.":
+      "<strong>Zero-Score Candidate Flood &amp; Redundant Tap Overwrites</strong>: Tokens with many post-ReLU 0.0f scores satisfied <code>b &lt; min_b</code> on reverse scans and triggered <code>quickselect</code> on every slab, while rewriting the DFlash2 <code>tap</code> ring (which retains only the last 2,240 tokens) across all 256 chunks wasted another <code>2.52 s</code>.",
+    "슬랩별 동기화 지연 vs 512 Min-Heap 균일 실행":
+      "Per-Slab Sync Delay vs Uniform 512 Min-Heap Execution",
+    "매 32-스트립 슬랩마다 발생하던 불규칙한 quickselect 지연을 상수 시간 힙 갱신과 SFPU 스트립 최댓값 스킵으로 제거한 구조 비교":
+      "Eliminating irregular quickselect stalls at every 32-strip barrier using bounded-time Min-Heap updates and SFPU strip-max skipping.",
 
     // Section: Firmware
     "펌웨어 알고리즘, 120코어 균등 배치, 클럭 제어":
       "Firmware Algorithms, 120-Core Load Balancing & Clock Control",
-    "네 가지 직교하는 펌웨어 및 런타임 최적화를 결합해 1M 콜드 프리필을 166.45초에서 Exact 모드 85.96초, Block-4 코얼레싱 모드 63.09초로 단축했습니다.":
+    "서로 독립적인 네 가지 펌웨어·런타임 최적화를 결합해 1M 콜드 프리필을 166.45초에서 Exact 모드 85.96초, Block-4 코얼레싱 모드 63.09초로 단축했습니다.":
       "Combining four orthogonal firmware and runtime optimizations cut 1M cold prefill from 166.45 s to 85.96 s (Exact) and 63.09 s (Block-4 coalesced).",
     "SFPU 스트립 최댓값 스킵과 512 Binary Min-Heap": "SFPU Strip-Max Skipping & 512 Binary Min-Heap",
-    "<code>run_qsa_idx_trisc1</code>에서 ReLU와 4-헤드 합산 직후 이미 <code>Dst</code> 레지스터에 올라와 있는 16개 블록 점수를 <code>trisc_qsa_hmax8()</code>로 즉시 환원해 스트립당 1개의 최댓값(<code>sc_max_l1</code>)을 함께 패킹합니다. BRISC와 TRISC 0/1/2 필터는 호이스팅된 3명령어 루프(<code>if (*mp &lt; thresh) continue</code>)로 1M 기준 89.6% 이상의 스트립을 1회 로드로 건너뛰며, 살아남은 후보만 512-원소 Binary Min-Heap의 루트와 비교해 <code>sift_down</code>(최대 9단계)으로 갱신합니다. 또한 점수 0.0f 블록은 스캔 중 절대 삽입하지 않고, 종료 시점에만 512개 미만인 토큰에 한해 가장 작은 미사용 블록 ID로 채워 수학적으로 100% 동일한 Top-512를 보장합니다.":
+    "<code>run_qsa_idx_trisc1</code>에서 ReLU와 4-헤드 합산 직후 이미 <code>Dst</code> 레지스터에 올라와 있는 16개 블록 점수를 <code>trisc_qsa_hmax8()</code>로 즉시 축약(reduce)해 스트립당 1개의 최댓값(<code>sc_max_l1</code>)을 함께 패킹합니다. BRISC와 TRISC 0/1/2 필터는 루프 밖으로 끌어올린(hoisted) 3명령어 루프(<code>if (*mp &lt; thresh) continue</code>)로 1M 기준 89.6% 이상의 스트립을 1회 로드로 건너뛰며, 살아남은 후보만 512-원소 Binary Min-Heap의 루트와 비교해 <code>sift_down</code>(최대 9단계)으로 갱신합니다. 또한 점수 0.0f 블록은 스캔 중 절대 삽입하지 않고, 종료 시점에만 512개 미만인 토큰에 한해 가장 작은 미사용 블록 ID로 채워 수학적으로 100% 동일한 Top-512를 보장합니다.":
       "Inside <code>run_qsa_idx_trisc1</code>, immediately after ReLU and 4-head summation, <code>trisc_qsa_hmax8()</code> reduces the 16 block scores already resident in <code>Dst</code> into a single per-strip maximum (<code>sc_max_l1</code>). The BRISC and TRISC 0/1/2 filters execute a hoisted 3-instruction check (<code>if (*mp &lt; thresh) continue</code>) that skips &gt;89.6% of strips at 1M in one load, updating a 512-element Binary Min-Heap via <code>sift_down</code> (&le;9 steps) only for survivors. Zero-score blocks are never inserted during scanning and are backfilled at completion with the lowest unused block IDs when fewer than 512 positives exist, guaranteeing bit-exact Top-512 equivalence.",
     "전 코어 100% 균등 배치를 위한 청크 7,680 확장": "Chunk-7,680 Expansion for 100% Uniform 120-Core Balance",
     "기존 <code>--pf-chunk 4096</code>은 칩당 256개의 4-토큰 쿼리 그룹(<code>qb4</code>)을 120코어에 나누어 16개 코어는 3배치(12쿼리), 104개 코어는 2배치(8쿼리)만 처리하는 1.5배 불균형이 발생했습니다. <code>TT_PF_MAX_TOKENS</code>를 7,680(<code>30 × 256</code>)으로 확장하고 <code>trisc_qsa.h</code>의 32슬롯 리플레이 버퍼를 <code>8 + 8 + 16</code>으로 재배치해 <code>n_my = 4</code>(<code>m_rows = 64</code>)를 수용함으로써 칩당 480개 <code>qb4</code>를 <strong>120코어 × 4배치로 100% 균등 분배</strong>했습니다.":
@@ -121,13 +121,13 @@
       "Eliminating idle core slots while reducing total 1M chunks by 46.5% (256 → 137).",
     "클럭 튜닝, LoFi 어텐션, 그리고 Block-4 쿼리 코얼레싱":
       "Clock Tuning, LoFi Attention & Block-4 Query Coalescing",
-    "<strong>DVFS 1,300 MHz 안정점 확보</strong>: <code>1,350 MHz</code>(uncapped)는 P300c 보드의 120코어 FPU 순간 전력 강하로 hang이 발생했으나, 명시적 상한인 <code>--pf-aiclk 1300</code>은 1M 프롬프트 3회 연속(314만 토큰) 실행 중 최고 49.8°C, 1,293~1,300 MHz 무스로틀링으로 완전히 안정 동작하며 전 구간을 일괄 14% 가속했습니다.":
+    "<strong>DVFS 1,300 MHz 안정점 확보</strong>: <code>1,350 MHz</code>(uncapped)는 P300c 보드의 120코어 FPU 순간 전력 강하로 응답 정지(hang)가 발생했으나, 명시적 상한인 <code>--pf-aiclk 1300</code>은 1M 프롬프트 3회 연속(314만 토큰) 실행 중 최고 49.8°C, 1,293~1,300 MHz 무스로틀링으로 완전히 안정 동작하며 전 구간을 일괄 14% 가속했습니다.":
       "<strong>1,300 MHz DVFS Sweet Spot</strong>: Uncapped <code>1,350 MHz</code> triggered P300c 120-core FPU power-droop hangs, whereas capping at <code>--pf-aiclk 1300</code> ran 3 consecutive 1M prompts (3.14M tokens) at peak 49.8 °C and 1,293–1,300 MHz with zero throttling, delivering a uniform 14% speedup.",
     "<strong>F7 LoFi 확장</strong>: <code>q4_pf_qsa_flash.h</code>의 <code>Q@K^T</code>와 <code>P@V</code>(이미 7비트 가수부 BFP8 KV 캐시 기반)가 <code>ld.dense_phases</code>를 따르도록 연결해 <code>F7</code>에서 <code>qsa_flash</code>를 추가 단축했습니다.":
       "<strong>F7 LoFi Extension</strong>: Wired <code>Q@K^T</code> and <code>P@V</code> inside <code>q4_pf_qsa_flash.h</code> (already backed by 7-bit mantissa BFP8 KV) to follow <code>ld.dense_phases</code>, further trimming <code>qsa_flash</code> under <code>F7</code>.",
     "<strong>옵션 <code>--pf-idx-blk4</code></strong>: Qwen4의 키 인덱서가 이미 4토큰 블록 단위로 압축된다는 구조적 대칭을 활용해, 동일 4토큰 블록(<code>qb4</code>)의 쿼리 4개를 평균 풀링해 하나의 대표 <code>Idx_Q</code>(<code>n_eff = 1</code>)로 Top-512를 선택합니다. 이로써 <code>qsa_idx</code>가 <strong>20.95 s → 8.23 s</strong>로 줄고, 인접 16토큰의 선택 블록 합집합(<code>n_u</code>) 크기까지 줄어들어 <code>qsa_flash</code>도 <strong>19.15 s → 8.84 s</strong>로 동반 가속됩니다.":
       "<strong>Opt-in <code>--pf-idx-blk4</code></strong>: Exploiting symmetry with Qwen4's 4-token block key compression, averaging the 4 queries within each <code>qb4</code> into one representative <code>Idx_Q</code> (<code>n_eff = 1</code>) cuts <code>qsa_idx</code> from <strong>20.95 s → 8.23 s</strong> and shrinks the union block set (<code>n_u</code>) across 16 neighboring tokens, simultaneously accelerating <code>qsa_flash</code> from <strong>19.15 s → 8.84 s</strong>.",
-    "<strong>운용 시 정밀도 선택 기준</strong>: <code>--pf-idx-blk4</code>는 1M Needle(깊이 0.1 / 0.5 / 0.9) 3/3 통과 및 GSM8K-200 195/200(97.5%)으로 실사용 정확도를 유지하지만, 개별 토큰 단위 Top-512 선택이 반드시 필요한 검증 워크로드에서는 플래그를 뺀 <code>1m-exact-F5-pc</code>(100% 엄밀 HiFi2, 88.75 s)로 즉시 전환할 수 있습니다.":
+    "<strong>운용 시 정밀도 선택 기준</strong>: <code>--pf-idx-blk4</code>는 1M Needle(깊이 0.1 / 0.5 / 0.9) 3/3 통과 및 GSM8K-200 195/200(97.5%)으로 실사용 정확도를 유지하지만, 개별 토큰 단위 Top-512 선택이 반드시 필요한 검증 워크로드에서는 플래그를 뺀 <code>1m-exact-F5-pc</code>(100% 정밀 HiFi2, 88.75 s)로 즉시 전환할 수 있습니다.":
       "<strong>Precision Selection Policy</strong>: <code>--pf-idx-blk4</code> passes 3/3 1M Needles (depths 0.1 / 0.5 / 0.9) and GSM8K-200 195/200 (97.5%); for validation workloads requiring strict per-token Top-512 selection, switch instantly to <code>1m-exact-F5-pc</code> (100% exact HiFi2, 88.75 s).",
 
     // Section: Prefix Cache
@@ -137,9 +137,9 @@
       "Even at 63 s cold prefill, repeated queries over codebases, manuals, or long documents should never recompute 1M tokens. Stock <code>tt-lab</code> retained only a single prompt in device DRAM, evicting everything on any cross-document request. We built <code>Q4PrefixCache</code> (<code>src/q4_prefix_cache.h</code>) to tier full 1M state across QB2's 249 GiB Host DDR5 RAM and NVMe.",
     "1M 상태 중복 제거 저장(3.80 s) 및 온디바이스 복원(2.78 s) 데이터플로우":
       "1M Deduplicated State Save (3.80 s) & On-Device Restore (2.78 s) Dataflow",
-    "GQA 2-way와 인덱서 4-way 중복 제거로 1M 상태를 11.31 GiB로 압축하고, 64 MiB 핀드 PCIe DMA로 45배 빠른 저장 달성":
+    "GQA 2-way와 인덱서 4-way 중복 제거로 1M 상태를 11.31 GiB로 압축하고, 64 MiB 고정(pinned) PCIe DMA로 45배 빠른 저장 달성":
       "2-way GQA + 4-way indexer deduplication compresses 1M state to 11.31 GiB; 64 MiB pinned PCIe DMA speeds saves by 45×.",
-    "<strong>PCIe 읽기/쓰기 비대칭 해결</strong>: 호스트에서 BAR0 MMIO로 칩 DRAM을 읽으면 비게시(non-posted) 8바이트 트랜잭션으로 직렬화되어 <code>67 MB/s</code>(11.31 GiB에 171.5초)밖에 나오지 않았습니다. <code>TENSTORRENT_IOCTL_PIN_PAGES</code>로 칩당 64 MiB 버퍼를 고정하고 8개 코어가 각자 DRAM 채널을 읽어 PCIe 타일(<code>19, 24</code>)로 직접 DMA 쓰기하는 <code>TT_PF_OP_DMA_OUT</code>을 추가해 저장 시간을 <strong>3.80초(45배 단축)</strong>로 끌어내렸습니다.":
+    "<strong>PCIe 읽기/쓰기 비대칭 해결</strong>: 호스트에서 BAR0 MMIO로 칩 DRAM을 읽으면 non-posted(응답 대기형) 8바이트 트랜잭션으로 직렬화되어 <code>67 MB/s</code>(11.31 GiB에 171.5초)밖에 나오지 않았습니다. <code>TENSTORRENT_IOCTL_PIN_PAGES</code>로 칩당 64 MiB 버퍼를 고정하고 8개 코어가 각자 DRAM 채널을 읽어 PCIe 타일(<code>19, 24</code>)로 직접 DMA 쓰기하는 <code>TT_PF_OP_DMA_OUT</code>을 추가해 저장 시간을 <strong>3.80초(45배 단축)</strong>로 끌어내렸습니다.":
       "<strong>Solving PCIe Read/Write Asymmetry</strong>: Host BAR0 MMIO reads serialize into non-posted 8-byte transactions at just <code>67 MB/s</code> (171.5 s for 11.31 GiB). Pinning a 64 MiB buffer per die via <code>TENSTORRENT_IOCTL_PIN_PAGES</code> and adding <code>TT_PF_OP_DMA_OUT</code>—where 8 cores stream DRAM channels directly into PCIe tile (<code>19, 24</code>) as posted DMA writes—cut save latency to <strong>3.80 s (45× faster)</strong>.",
     "<strong>자동 시스템/문서 경계 캐싱</strong>: OpenAI API 요청에 메시지가 2개 이상(<code>system</code> 문서 + <code>user</code> 질문, 또는 멀티턴 대화)이면 마지막 메시지의 내용을 비운 스텁 렌더링과 최장 공통 프리픽스를 계산해 질문 직전의 32-토큰 경계에서 자동 스냅샷합니다. 또한 <code>job.image_end - job.prefix_reused &gt;= min_tokens</code> 조건을 두어 32토큰 질문 때문에 11.31 GiB를 중복 저장하지 않도록 보호했습니다.":
       "<strong>Automatic System/Document Boundary Caching</strong>: For multi-message OpenAI requests (e.g., <code>system</code> document + <code>user</code> question), stub-rendering an empty final turn locates the exact 32-token boundary right before the question for automatic snapshotting, guarded by <code>job.image_end - job.prefix_reused &gt;= min_tokens</code> to avoid redundant 11.31 GiB saves on short follow-ups.",
@@ -193,10 +193,10 @@
     "1,300 MHz (배포 채택)": "1,300 MHz (Production)",
     '<span class="status-pass">안정</span>': '<span class="status-pass">Stable</span>',
     '<span class="status-pass">3× 1M 연속 무스로틀링</span>': '<span class="status-pass">3× 1M Back-to-Back, Zero Throttle</span>',
-    '<span class="status-warn">부적합 (P300c 전력 강하 hang)</span>': '<span class="status-warn">Unsafe (P300c Power-Droop Hang)</span>',
+    '<span class="status-warn">부적합 (전력 강하로 응답 정지)</span>': '<span class="status-warn">Unsafe (P300c Power-Droop Hang)</span>',
 
     // Section: Operations
-    "실서버 배포 구성 및 원커맨드 프로파일 전환": "Deployment Configuration & One-Command Profile Switching",
+    "실서버 배포 구성 및 단일 명령 프로파일 전환": "Deployment Configuration & One-Command Profile Switching",
     "최적화 바이너리는 기존 원본 바이너리(<code>tt-lab-x86-64-v4</code>)를 덮어쓰지 않고 <code>~/qwen4-p300x2/bin/tt-lab-1m-opt-x86-64-v4</code>에 병렬 배치했습니다. QB2 로컬 <code>0.0.0.0:8000</code>에는 <code>sc117</code> 체크포인트 기반의 <code>1m-fast-blk4-pc</code> 프로파일이 OpenAI 호환 엔드포인트로 배포되어 있으며, 0-VRAM CPU 비전 라우터와 정상 연동됩니다.":
       "The optimized binary is installed side-by-side at <code>~/qwen4-p300x2/bin/tt-lab-1m-opt-x86-64-v4</code> without overwriting stock <code>tt-lab-x86-64-v4</code>. The <code>1m-fast-blk4-pc</code> profile (<code>sc117</code> checkpoint) serves locally on QB2 <code>0.0.0.0:8000</code> as an OpenAI-compatible endpoint alongside the 0-VRAM CPU vision router.",
     "배포 프로파일 명세 및 전환 명령": "Deployment Profile Specification & Switch Command",
@@ -244,16 +244,16 @@
     "저장 경로 (Save): 최초 1M 프리필 직후 시스템/문서 경계에서 자동 저장 (3.80 s RAM / 5.53 s NVMe 포함)":
       "Save Path: Auto-Snapshot at System/Doc Boundary After Cold 1M Prefill (3.80 s RAM / 5.53 s incl. NVMe)",
     "TT_PF_OP_DMA_OUT (8채널 병렬)": "TT_PF_OP_DMA_OUT (8-Ch Parallel)",
-    "칩당 64 MiB 핀드 호스트 버퍼": "64 MiB Pinned Host Buffer / Die",
+    "칩당 64 MiB 고정 호스트 버퍼": "64 MiB Pinned Host Buffer / Die",
     "디바이스 주도 PCIe 쓰기 (~3 GB/s)": "Device-Initiated PCIe Writes (~3 GB/s)",
     "MMIO 읽기 171.5 s → 3.80 s (45×)": "MMIO Read 171.5 s → 3.80 s (45×)",
-    "Host DDR5 LRU + NVMe 영속화": "Host DDR5 LRU + NVMe Persistence",
+    "Host DDR5 LRU + NVMe 영구 저장": "Host DDR5 LRU + NVMe Persistence",
     "RAM 64 GiB: 1M 문서 5개 동시 상주": "64 GiB RAM: 5× 1M Docs Resident",
     "총 크기 11.31 GiB / 1M": "Total Size 11.31 GiB / 1M",
-    "복원 경로 (Restore): 타 문서로 칩 전체가 덮어써진 뒤에도 최장 공통 프리픽스 자동 복구 (2.78 s RAM / 5.73 s NVMe)":
+    "복원 경로 (Restore): 타 문서로 칩 전체가 덮어쓰인 뒤에도 최장 공통 프리픽스 자동 복구 (2.78 s RAM / 5.73 s NVMe)":
       "Restore Path: Automatic Longest-Prefix Recovery After Full-Chip Eviction (2.78 s RAM / 5.73 s NVMe)",
     "최장 프리픽스 매칭": "Longest-Prefix Match",
-    "1) 인-DRAM 단일 스냅샷 (<1 ms)": "1) In-DRAM Snapshot (<1 ms)",
+    "1) 칩 DRAM 내 단일 스냅샷 (<1 ms)": "1) In-DRAM Snapshot (<1 ms)",
     "3) NVMe 디스크 로드 (2.92 s)": "3) NVMe Disk Load (2.92 s)",
     "4-스레드 병렬 PCIe 업로드": "4-Thread Parallel PCIe Upload",
     "24.3 GiB Write-Combining 전송": "24.3 GiB Write-Combining Transfer",

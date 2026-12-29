@@ -835,7 +835,7 @@
       <ul>
         <li><a href="#overview">1M 프리필 최적화 요약</a></li>
         <li><a href="#architecture">하드웨어 및 런타임 구조</a></li>
-        <li><a href="#bottleneck">실리콘 X-Ray 병목 해부</a></li>
+        <li><a href="#bottleneck">실리콘 프로파일링 병목 분석</a></li>
         <li><a href="#firmware">펌웨어 및 스케줄링 최적화</a></li>
         <li><a href="#prefix-cache">호스트 프리픽스 상태 캐시</a></li>
         <li><a href="#benchmarks">전체 벤치마크 및 검증</a></li>
@@ -893,7 +893,7 @@
             <div class="metric-item">
               <div class="metric-label">1M TTFT (클라이언트)</div>
               <div class="metric-value accent" id="kpi-ttft">63.09 s</div>
-              <div class="metric-sub" id="kpi-ttft-sub">서버 런 62.63 s</div>
+              <div class="metric-sub" id="kpi-ttft-sub">서버 실행 62.63 s</div>
             </div>
             <div class="metric-item">
               <div class="metric-label">유효 프리필 속도</div>
@@ -990,8 +990,8 @@
               <tr>
                 <td>멀티유저 / 멀티모달 적합성</td>
                 <td>강점 (vLLM 배치, 비전/DiT)</td>
-                <td>1유저 직렬 큐, 텍스트 전용</td>
-                <td>1유저 직렬 큐 + 다중 1M 문서 고속 스위칭</td>
+                <td>단일 사용자 직렬 큐, 텍스트 전용</td>
+                <td>단일 사용자 직렬 큐 + 다중 1M 문서 고속 스위칭</td>
               </tr>
             </tbody>
           </table>
@@ -1010,15 +1010,15 @@
         <ul>
           <li><strong>DRAM과 FPU는 병목이 아니었다</strong>: 1M 기준 <code>idx_k</code> DRAM 읽기 및 멀티캐스트 대기(<code>dram_mcast</code>)는 <code>2.68 s</code>, 3-TRISC FPU 행렬곱(<code>fpu_mm</code>)은 <code>10.63 s</code>에 불과했습니다.</li>
           <li><strong>43.85초가 순수 배리어 대기로 증발</strong>: 120코어 중 가장 느린 단일 코어의 총 작업량 합(<code>max_core_work</code>)은 <code>23.30 s</code>였는데, 실제 배리어 대기(<code>sync_bar</code>)만 <code>43.85 s</code>가 찍혔습니다.</li>
-          <li><strong>480-스레드 Jensen 불평등 직렬화</strong>: 코어당 4개 RV32 CPU(BRISC + TRISC 0/1/2)가 각자 후보 버퍼가 1,024개에 찰 때마다 <code>quickselect(1024)</code>(~90 µs)를 호출했습니다. 개별 토큰의 호출 확률이 낮더라도 480개 스레드가 매 32-스트립 슬랩마다 <code>pf_sync_chip()</code>으로 동기화되면 어느 한 스레드가 스파이크를 일으킬 확률이 <code>1 - (1 - p)^480 ≈ 100%</code>가 되어 65만 회의 슬랩마다 최악 지연이 누적되었습니다.</li>
-          <li><strong>역순 스캔의 0점 폭주와 불필요한 Tap 덮어쓰기</strong>: ReLU 이후 0.0f 점수가 많은 토큰은 역순 스캔 시 <code>b &lt; min_b</code> 조건을 매번 통과해 <code>quickselect</code>를 매 슬랩 호출했고, DFlash2 <code>tap</code> 링(최근 2,240토큰만 보관)을 256개 전 청크에 걸쳐 반복 기록하느라 <code>2.52 s</code>를 낭비하고 있었습니다.</li>
+          <li><strong>480스레드 동기화 병목 (Jensen 부등식)</strong>: 코어당 4개 RV32 CPU(BRISC + TRISC 0/1/2)가 각자 후보 버퍼가 1,024개에 찰 때마다 <code>quickselect(1024)</code>(~90 µs)를 호출했습니다. 개별 토큰의 호출 확률이 낮더라도 480개 스레드가 매 32-스트립 슬랩마다 <code>pf_sync_chip()</code>으로 동기화되면 어느 한 스레드가 지연을 일으킬 확률이 <code>1 - (1 - p)^480 ≈ 100%</code>가 되어 65만 회의 슬랩마다 최악 지연이 누적되었습니다.</li>
+          <li><strong>역순 스캔의 0점 후보 과다 유입과 불필요한 Tap 덮어쓰기</strong>: ReLU 이후 0.0f 점수가 많은 토큰은 역순 스캔 시 <code>b &lt; min_b</code> 조건을 매번 통과해 <code>quickselect</code>를 매 슬랩 호출했고, DFlash2 <code>tap</code> 링(최근 2,240토큰만 보관)을 256개 전 청크에 걸쳐 반복 기록하느라 <code>2.52 s</code>를 낭비하고 있었습니다.</li>
         </ul>
 
         <div class="stage">
           <div class="stage-head">
             <div>
-              <h3 style="margin: 0;">퍼-슬랩 동기화 스파이크 직렬화 vs 512 Min-Heap 균일 실행</h3>
-              <p class="stage-note">매 32-스트립 슬랩마다 발생하던 랜덤 quickselect 지연을 상수 시간 힙 갱신과 SFPU 스트립 최댓값 스킵으로 제거한 구조 비교</p>
+              <h3 style="margin: 0;">슬랩별 동기화 지연 vs 512 Min-Heap 균일 실행</h3>
+              <p class="stage-note">매 32-스트립 슬랩마다 발생하던 불규칙한 quickselect 지연을 상수 시간 힙 갱신과 SFPU 스트립 최댓값 스킵으로 제거한 구조 비교</p>
             </div>
           </div>
 
@@ -1129,15 +1129,15 @@
       <section id="firmware">
         <h2>펌웨어 알고리즘, 120코어 균등 배치, 클럭 제어</h2>
         <p>
-          네 가지 직교하는 펌웨어 및 런타임 최적화를 결합해 1M 콜드 프리필을 166.45초에서 Exact 모드 85.96초,
+          서로 독립적인 네 가지 펌웨어·런타임 최적화를 결합해 1M 콜드 프리필을 166.45초에서 Exact 모드 85.96초,
           Block-4 코얼레싱 모드 63.09초로 단축했습니다.
         </p>
 
         <h3>SFPU 스트립 최댓값 스킵과 512 Binary Min-Heap</h3>
         <p>
           <code>run_qsa_idx_trisc1</code>에서 ReLU와 4-헤드 합산 직후 이미 <code>Dst</code> 레지스터에 올라와 있는
-          16개 블록 점수를 <code>trisc_qsa_hmax8()</code>로 즉시 환원해 스트립당 1개의 최댓값(<code>sc_max_l1</code>)을
-          함께 패킹합니다. BRISC와 TRISC 0/1/2 필터는 호이스팅된 3명령어 루프(<code>if (*mp &lt; thresh) continue</code>)로
+          16개 블록 점수를 <code>trisc_qsa_hmax8()</code>로 즉시 축약(reduce)해 스트립당 1개의 최댓값(<code>sc_max_l1</code>)을
+          함께 패킹합니다. BRISC와 TRISC 0/1/2 필터는 루프 밖으로 끌어올린(hoisted) 3명령어 루프(<code>if (*mp &lt; thresh) continue</code>)로
           1M 기준 89.6% 이상의 스트립을 1회 로드로 건너뛰며, 살아남은 후보만 512-원소 Binary Min-Heap의 루트와 비교해
           <code>sift_down</code>(최대 9단계)으로 갱신합니다. 또한 점수 0.0f 블록은 스캔 중 절대 삽입하지 않고,
           종료 시점에만 512개 미만인 토큰에 한해 가장 작은 미사용 블록 ID로 채워 수학적으로 100% 동일한 Top-512를 보장합니다.
@@ -1190,7 +1190,7 @@
 
         <h3>클럭 튜닝, LoFi 어텐션, 그리고 Block-4 쿼리 코얼레싱</h3>
         <ul>
-          <li><strong>DVFS 1,300 MHz 안정점 확보</strong>: <code>1,350 MHz</code>(uncapped)는 P300c 보드의 120코어 FPU 순간 전력 강하로 hang이 발생했으나, 명시적 상한인 <code>--pf-aiclk 1300</code>은 1M 프롬프트 3회 연속(314만 토큰) 실행 중 최고 49.8°C, 1,293~1,300 MHz 무스로틀링으로 완전히 안정 동작하며 전 구간을 일괄 14% 가속했습니다.</li>
+          <li><strong>DVFS 1,300 MHz 안정점 확보</strong>: <code>1,350 MHz</code>(uncapped)는 P300c 보드의 120코어 FPU 순간 전력 강하로 응답 정지(hang)가 발생했으나, 명시적 상한인 <code>--pf-aiclk 1300</code>은 1M 프롬프트 3회 연속(314만 토큰) 실행 중 최고 49.8°C, 1,293~1,300 MHz 무스로틀링으로 완전히 안정 동작하며 전 구간을 일괄 14% 가속했습니다.</li>
           <li><strong>F7 LoFi 확장</strong>: <code>q4_pf_qsa_flash.h</code>의 <code>Q@K^T</code>와 <code>P@V</code>(이미 7비트 가수부 BFP8 KV 캐시 기반)가 <code>ld.dense_phases</code>를 따르도록 연결해 <code>F7</code>에서 <code>qsa_flash</code>를 추가 단축했습니다.</li>
           <li><strong>옵션 <code>--pf-idx-blk4</code></strong>: Qwen4의 키 인덱서가 이미 4토큰 블록 단위로 압축된다는 구조적 대칭을 활용해, 동일 4토큰 블록(<code>qb4</code>)의 쿼리 4개를 평균 풀링해 하나의 대표 <code>Idx_Q</code>(<code>n_eff = 1</code>)로 Top-512를 선택합니다. 이로써 <code>qsa_idx</code>가 <strong>20.95 s → 8.23 s</strong>로 줄고, 인접 16토큰의 선택 블록 합집합(<code>n_u</code>) 크기까지 줄어들어 <code>qsa_flash</code>도 <strong>19.15 s → 8.84 s</strong>로 동반 가속됩니다.</li>
         </ul>
@@ -1199,7 +1199,7 @@
           <p>
             <strong>운용 시 정밀도 선택 기준</strong>: <code>--pf-idx-blk4</code>는 1M Needle(깊이 0.1 / 0.5 / 0.9) 3/3 통과 및
             GSM8K-200 195/200(97.5%)으로 실사용 정확도를 유지하지만, 개별 토큰 단위 Top-512 선택이 반드시 필요한
-            검증 워크로드에서는 플래그를 뺀 <code>1m-exact-F5-pc</code>(100% 엄밀 HiFi2, 88.75 s)로 즉시 전환할 수 있습니다.
+            검증 워크로드에서는 플래그를 뺀 <code>1m-exact-F5-pc</code>(100% 정밀 HiFi2, 88.75 s)로 즉시 전환할 수 있습니다.
           </p>
         </div>
       </section>
@@ -1218,7 +1218,7 @@
           <div class="stage-head">
             <div>
               <h3 style="margin: 0;">1M 상태 중복 제거 저장(3.80 s) 및 온디바이스 복원(2.78 s) 데이터플로우</h3>
-              <p class="stage-note">GQA 2-way와 인덱서 4-way 중복 제거로 1M 상태를 11.31 GiB로 압축하고, 64 MiB 핀드 PCIe DMA로 45배 빠른 저장 달성</p>
+              <p class="stage-note">GQA 2-way와 인덱서 4-way 중복 제거로 1M 상태를 11.31 GiB로 압축하고, 64 MiB 고정(pinned) PCIe DMA로 45배 빠른 저장 달성</p>
             </div>
           </div>
 
@@ -1246,14 +1246,14 @@
 
             <rect x="298" y="34" width="248" height="84" rx="5" fill="#E8F0FE" stroke="#0052CC" />
             <text x="312" y="56" font-family="IBM Plex Sans KR, sans-serif" font-size="13" font-weight="700" fill="#003A94">TT_PF_OP_DMA_OUT (8채널 병렬)</text>
-            <text x="312" y="76" font-family="IBM Plex Sans KR, sans-serif" font-size="12" fill="#0F1722">칩당 64 MiB 핀드 호스트 버퍼</text>
+            <text x="312" y="76" font-family="IBM Plex Sans KR, sans-serif" font-size="12" fill="#0F1722">칩당 64 MiB 고정 호스트 버퍼</text>
             <text x="312" y="94" font-family="IBM Plex Sans KR, sans-serif" font-size="12" fill="#0F1722">디바이스 주도 PCIe 쓰기 (~3 GB/s)</text>
             <text x="312" y="111" font-family="JetBrains Mono, monospace" font-size="11" fill="#0052CC">MMIO 읽기 171.5 s → 3.80 s (45×)</text>
 
             <line x1="546" y1="76" x2="612" y2="76" stroke="#0052CC" stroke-width="2" marker-end="url(#arr-blue)" />
 
             <rect x="618" y="34" width="250" height="84" rx="5" fill="#FFFFFF" stroke="#B4C1D3" />
-            <text x="632" y="56" font-family="IBM Plex Sans KR, sans-serif" font-size="13" font-weight="700" fill="#0F1722">Host DDR5 LRU + NVMe 영속화</text>
+            <text x="632" y="56" font-family="IBM Plex Sans KR, sans-serif" font-size="13" font-weight="700" fill="#0F1722">Host DDR5 LRU + NVMe 영구 저장</text>
             <text x="632" y="76" font-family="IBM Plex Sans KR, sans-serif" font-size="12" fill="#475467">RAM 64 GiB: 1M 문서 5개 동시 상주</text>
             <text x="632" y="94" font-family="IBM Plex Sans KR, sans-serif" font-size="12" fill="#475467">NVMe: pc_&lt;pos&gt;_&lt;hash&gt;.q4pc (1.73 s)</text>
             <text x="632" y="111" font-family="JetBrains Mono, monospace" font-size="11" fill="#0E7C5B">총 크기 11.31 GiB / 1M</text>
@@ -1262,11 +1262,11 @@
             <line x1="12" y1="142" x2="868" y2="142" stroke="#D4DCE7" />
 
             <!-- Restore path -->
-            <text x="12" y="168" font-family="IBM Plex Sans KR, sans-serif" font-size="14" font-weight="700" fill="#0F1722">복원 경로 (Restore): 타 문서로 칩 전체가 덮어써진 뒤에도 최장 공통 프리픽스 자동 복구 (2.78 s RAM / 5.73 s NVMe)</text>
+            <text x="12" y="168" font-family="IBM Plex Sans KR, sans-serif" font-size="14" font-weight="700" fill="#0F1722">복원 경로 (Restore): 타 문서로 칩 전체가 덮어쓰인 뒤에도 최장 공통 프리픽스 자동 복구 (2.78 s RAM / 5.73 s NVMe)</text>
 
             <rect x="12" y="180" width="210" height="88" rx="5" fill="#FFFFFF" stroke="#B4C1D3" />
             <text x="26" y="202" font-family="IBM Plex Sans KR, sans-serif" font-size="13" font-weight="700" fill="#0F1722">최장 프리픽스 매칭</text>
-            <text x="26" y="222" font-family="IBM Plex Sans KR, sans-serif" font-size="12" fill="#475467">1) 인-DRAM 단일 스냅샷 (&lt;1 ms)</text>
+            <text x="26" y="222" font-family="IBM Plex Sans KR, sans-serif" font-size="12" fill="#475467">1) 칩 DRAM 내 단일 스냅샷 (&lt;1 ms)</text>
             <text x="26" y="240" font-family="IBM Plex Sans KR, sans-serif" font-size="12" fill="#475467">2) Host RAM LRU (0.00 s)</text>
             <text x="26" y="258" font-family="IBM Plex Sans KR, sans-serif" font-size="12" fill="#475467">3) NVMe 디스크 로드 (2.92 s)</text>
 
@@ -1291,7 +1291,7 @@
         </div>
 
         <ul>
-          <li><strong>PCIe 읽기/쓰기 비대칭 해결</strong>: 호스트에서 BAR0 MMIO로 칩 DRAM을 읽으면 비게시(non-posted) 8바이트 트랜잭션으로 직렬화되어 <code>67 MB/s</code>(11.31 GiB에 171.5초)밖에 나오지 않았습니다. <code>TENSTORRENT_IOCTL_PIN_PAGES</code>로 칩당 64 MiB 버퍼를 고정하고 8개 코어가 각자 DRAM 채널을 읽어 PCIe 타일(<code>19, 24</code>)로 직접 DMA 쓰기하는 <code>TT_PF_OP_DMA_OUT</code>을 추가해 저장 시간을 <strong>3.80초(45배 단축)</strong>로 끌어내렸습니다.</li>
+          <li><strong>PCIe 읽기/쓰기 비대칭 해결</strong>: 호스트에서 BAR0 MMIO로 칩 DRAM을 읽으면 non-posted(응답 대기형) 8바이트 트랜잭션으로 직렬화되어 <code>67 MB/s</code>(11.31 GiB에 171.5초)밖에 나오지 않았습니다. <code>TENSTORRENT_IOCTL_PIN_PAGES</code>로 칩당 64 MiB 버퍼를 고정하고 8개 코어가 각자 DRAM 채널을 읽어 PCIe 타일(<code>19, 24</code>)로 직접 DMA 쓰기하는 <code>TT_PF_OP_DMA_OUT</code>을 추가해 저장 시간을 <strong>3.80초(45배 단축)</strong>로 끌어내렸습니다.</li>
           <li><strong>자동 시스템/문서 경계 캐싱</strong>: OpenAI API 요청에 메시지가 2개 이상(<code>system</code> 문서 + <code>user</code> 질문, 또는 멀티턴 대화)이면 마지막 메시지의 내용을 비운 스텁 렌더링과 최장 공통 프리픽스를 계산해 질문 직전의 32-토큰 경계에서 자동 스냅샷합니다. 또한 <code>job.image_end - job.prefix_reused &gt;= min_tokens</code> 조건을 두어 32토큰 질문 때문에 11.31 GiB를 중복 저장하지 않도록 보호했습니다.</li>
           <li><strong>DFlash2 무손실 교차 복원</strong>: 다른 문서에서 돌아올 때는 <code>d_.device().clear_ring()</code>으로 구 문서의 드래프터 컨텍스트 링을 비우고 위치를 동기화해, 타깃 모델 검증과 100% 일치하는 무손실 추론을 보장합니다.</li>
         </ul>
@@ -1574,7 +1574,7 @@
                 <td class="num">N/A</td>
                 <td class="num">Timeout</td>
                 <td class="num">Timeout</td>
-                <td><span class="status-warn">부적합 (P300c 전력 강하 hang)</span></td>
+                <td><span class="status-warn">부적합 (전력 강하로 응답 정지)</span></td>
               </tr>
             </tbody>
           </table>
@@ -1583,7 +1583,7 @@
 
       <!-- Section: Deployment & Operations -->
       <section id="operations">
-        <h2>실서버 배포 구성 및 원커맨드 프로파일 전환</h2>
+        <h2>실서버 배포 구성 및 단일 명령 프로파일 전환</h2>
         <p>
           최적화 바이너리는 기존 원본 바이너리(<code>tt-lab-x86-64-v4</code>)를 덮어쓰지 않고
           <code>~/qwen4-p300x2/bin/tt-lab-1m-opt-x86-64-v4</code>에 병렬 배치했습니다.
@@ -1698,26 +1698,26 @@ cd ~/tt-lab-1m-opt && ./make.py :build --env X86_64_V4=1
       const MODES = {
         base: {
           ttft: "166.45 s",
-          ttftSub: "서버 런 165.96 s (chunk 4,096)",
+          ttftSub: "서버 실행 165.96 s (chunk 4,096)",
           tps: "6,313 tok/s",
           tpsSub: "F5 HiFi2 · 1,100 MHz",
           speedup: "1.38×",
           speedupSub: "원본 --fast 기준선 (1.00×)",
           acc: "97.5%",
           accSub: "1M Needle PASS · GSM8K 195/200",
-          desc: "기준선(--fast)에서는 10개 QSA 레이어의 Sparse Indexer(82.13 s)가 전체 시간의 49.5%를 차지하며, 그중 43.85 s가 quickselect(1024)에 의한 480-스레드 배리어 대기입니다.",
+          desc: "기준선(--fast)에서는 10개 QSA 레이어의 Sparse Indexer(82.13 s)가 전체 시간의 49.5%를 차지하며, 그중 43.85 s가 quickselect(1024) 때문에 발생하는 480스레드 배리어 대기입니다.",
           segs: [
             { key: "idx", label: "QSA Indexer", val: 82.13 },
             { key: "flash", label: "QSA Flash SDPA", val: 25.50 },
             { key: "moe", label: "MoE (256 experts)", val: 25.74 },
             { key: "gdn", label: "GDN (30L)", val: 12.83 },
             { key: "gr", label: "Gated Residual", val: 12.07 },
-            { key: "other", label: "QSA기타·PLE·Tap", val: 7.69 }
+            { key: "other", label: "QSA 기타·PLE·Tap", val: 7.69 }
           ]
         },
         heap: {
           ttft: "108.62 s",
-          ttftSub: "서버 런 108.12 s (chunk 4,096)",
+          ttftSub: "서버 실행 108.12 s (chunk 4,096)",
           tps: "9,688 tok/s",
           tpsSub: "F5 HiFi2 · 1,100 MHz · Min-Heap",
           speedup: "2.11×",
@@ -1731,12 +1731,12 @@ cd ~/tt-lab-1m-opt && ./make.py :build --env X86_64_V4=1
             { key: "moe", label: "MoE (256 experts)", val: 26.03 },
             { key: "gdn", label: "GDN (30L)", val: 12.84 },
             { key: "gr", label: "Gated Residual", val: 12.08 },
-            { key: "other", label: "QSA기타·PLE·Tap", val: 5.18 }
+            { key: "other", label: "QSA 기타·PLE·Tap", val: 5.18 }
           ]
         },
         exact: {
           ttft: "85.96 s",
-          ttftSub: "서버 런 85.47 s (chunk 7,680)",
+          ttftSub: "서버 실행 85.47 s (chunk 7,680)",
           tps: "12,255 tok/s",
           tpsSub: "F7 LoFi · 1,300 MHz · Exact Top-512",
           speedup: "2.66×",
@@ -1750,12 +1750,12 @@ cd ~/tt-lab-1m-opt && ./make.py :build --env X86_64_V4=1
             { key: "moe", label: "MoE (256 experts)", val: 22.82 },
             { key: "gdn", label: "GDN (30L)", val: 9.31 },
             { key: "gr", label: "Gated Residual", val: 9.55 },
-            { key: "other", label: "QSA기타·PLE·Tap", val: 3.69 }
+            { key: "other", label: "QSA 기타·PLE·Tap", val: 3.69 }
           ]
         },
         blk4: {
           ttft: "63.09 s",
-          ttftSub: "서버 런 62.63 s (chunk 7,680)",
+          ttftSub: "서버 실행 62.63 s (chunk 7,680)",
           tps: "16,732 tok/s",
           tpsSub: "F7 LoFi · 1,300 MHz · --pf-idx-blk4",
           speedup: "3.63×",
@@ -1769,7 +1769,7 @@ cd ~/tt-lab-1m-opt && ./make.py :build --env X86_64_V4=1
             { key: "moe", label: "MoE (256 experts)", val: 22.96 },
             { key: "gdn", label: "GDN (30L)", val: 9.32 },
             { key: "gr", label: "Gated Residual", val: 9.55 },
-            { key: "other", label: "QSA기타·PLE·Tap", val: 3.70 }
+            { key: "other", label: "QSA 기타·PLE·Tap", val: 3.70 }
           ]
         },
         cache: {
@@ -1781,7 +1781,7 @@ cd ~/tt-lab-1m-opt && ./make.py :build --env X86_64_V4=1
           speedupSub: "ttnn rc5(497.6 s) 대비 162×",
           acc: "PASS",
           accSub: "Doc B 덮어쓰기 후 Doc A Q2 정확 응답",
-          desc: "다른 문서로 4개 칩 DRAM이 완전히 덮어써진 상태에서도 Host DDR5에서 4스레드 병렬 PCIe 업로드(1.37 s)와 480코어 EXPORT_QSA(1.41 s)로 1M 상태를 복구해 3초대에 응답합니다.",
+          desc: "다른 문서로 4개 칩 DRAM이 완전히 덮어쓰인 상태에서도 Host DDR5에서 4스레드 병렬 PCIe 업로드(1.37 s)와 480코어 EXPORT_QSA(1.41 s)로 1M 상태를 복구해 3초대에 응답합니다.",
           segs: [
             { key: "restore", label: "4칩 병렬 PCIe 업로드", val: 1.37 },
             { key: "flash", label: "480코어 EXPORT_QSA", val: 1.41 },
@@ -1947,7 +1947,7 @@ cd ~/tt-lab-1m-opt && ./make.py :build --env X86_64_V4=1
           ctx: "1,052,672 (1M) · F5 HiFi2 · Exact Top-512",
           opt: "chunk=7680 · 1300MHz · 64GiB RAM + NVMe Cache",
           file: "~/qwen4-p300x2-sc117/profiles/1m-exact-F5-pc.env",
-          cmd: `# 100% 엄밀 Exact 인덱싱 + HiFi2 프로파일로 전환 (1M 88.75s / 캐시 3.4s)
+          cmd: `# 100% 정밀 Exact 인덱싱 + HiFi2 프로파일로 전환 (1M 88.75s / 캐시 3.4s)
 ~/qwen4-p300x2-sc117/switch-profile.sh 1m-exact-F5-pc`
         },
         prev: {
@@ -1955,7 +1955,7 @@ cd ~/tt-lab-1m-opt && ./make.py :build --env X86_64_V4=1
           ctx: "266,240 (256K) · F3 기본 정밀도",
           opt: "chunk=2048 · 1100MHz · 원본 가중치 캐시 유지",
           file: "~/qwen4-p300x2-sc117/profiles/prev-256k-F3-orig.env",
-          cmd: `# 이전 256K 원본 운영 프로파일로 원커맨드 롤백
+          cmd: `# 이전 256K 원본 운영 프로파일로 단일 명령 롤백
 ~/qwen4-p300x2-sc117/switch-profile.sh prev-256k-F3-orig`
         }
       };

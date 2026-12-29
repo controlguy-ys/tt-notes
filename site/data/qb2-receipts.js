@@ -2,7 +2,7 @@
 // Do not edit manually.
 window.QB2_RECEIPTS = {
   "schemaVersion": "1.0.0",
-  "generatedUtc": "2026-12-29T07:01:15Z",
+  "generatedUtc": "2026-12-29T07:22:28Z",
   "receiptFileCount": 38,
   "hardware": {
     "system": "Tenstorrent TT-QuietBox 2 (TW-04003)",

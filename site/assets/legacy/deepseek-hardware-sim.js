@@ -153,7 +153,7 @@
         cpuSubChain: "호스트 갭 제거 (27.2x i_wproj · BH 98.2%)",
         cpuSubSlot: "SmartQueue P0-P3 · kv_only=1 · 116 ms fast_lcp",
         cpuSubTp4: "CSA2 · mHC · SmartQueue · AVX-512 AR (0.2%)",
-        cpuAuxPin: "분리피닝",
+        cpuAuxPin: "분리 고정",
 
         ddrTitle: "Host DDR5-5600 RAM (249.3 GiB 가용 · 실측 45.3 GB/s)",
         ddrSubM12: "Engram 103G · 1M KV ~47G · 80G/64-슬롯 풀 · 여유 94-98 GiB",
@@ -172,11 +172,11 @@
         pcieSlotM12: "SmartQueue P0-P3 · 129 ms 1M 웜 / 599 ms 0.98G 복원",
         pcieSlotLegacy: "Host DDR5 0.24 s 슬롯 복원 (PCIe 최소 부하)",
         pcieVision: "비전 임베딩만 4칩 주입 (1.80 s · GDDR6 0 MiB)",
-        pcieTp4: "Zero-Copy 핀드 DMA + AVX-512 4-way AR (11.3 ms = 0.2%)",
+        pcieTp4: "Zero-Copy 고정 DMA + AVX-512 4-way AR (11.3 ms = 0.2%)",
 
         ethBadge: "400G ETH · 787 GB/s (OCP 대기)",
         l1M12Chain: "13.56 ms/L 온칩",
-        l1M12: "98.2% · 영속 L1",
+        l1M12: "98.2% · 상주 L1",
         l1M82: "896K 3-배치 핑퐁",
         l1M72: "448K 슈퍼웨이브",
         l1Active: "5-RISC-V 언팩",
@@ -187,7 +187,7 @@
         gddrCpu: "0.00 / 127.50 GiB (미사용)",
         gddrHybrid: "~15 GiB Dense만 적재 · 라우팅 전문가 0%",
         gddrPp4: "127.40 GiB 상주 · 1칩(512 GB/s) 순차 읽기",
-        gddrM12: "127.40 / 127.50 GiB (99.92%) · 무재패킹 · 비전 0 MiB",
+        gddrM12: "127.40 / 127.50 GiB (99.92%) · 재패킹 불필요 · 비전 0 MiB",
         gddrTp4: "127.40 / 127.50 GiB (99.92%) · 비전 0 MiB",
         legCold: "COLD BH-TQ1_75 (23.40G/칩 · 12,916 exp)",
         legHot: "HOT BFP2_b (7.28G/칩 · 2,828 exp)",
@@ -495,9 +495,9 @@
           tokAvg: "116.20",
           tokPeak: "150.86",
           activeCores: "480 / 480 (98.2% 활용)",
-          gddrResidency: "100% (15,744 · 무재패킹)",
+          gddrResidency: "100% (15,744 · 재패킹 불필요)",
           pcieState: "Zero-PCIe 온칩 13.56 ms/L",
-          bottleneck: "연산 포화 98.2% 활용률 (0/480 카나리아)",
+          bottleneck: "연산 포화 98.2% 활용률 (스택 오류 0/480)",
           summary: "Zero-PCIe 온칩 wq_b -> SA -> wo_chain(13.56 ms/L, 3.05배) + M10c 73.3 TFLOP/s 인덱서 + >1,050 t/s 무손실 프리필 + 1M + SmartQueue."
         }
       ],
@@ -528,7 +528,7 @@
           label: "0-VRAM Zen 5 고정 CPU 비전",
           shortLabel: "0-VRAM CPU 비전",
           metric: "이미지 TTFT 1.80 s / 직후 텍스트 143.66 t/s / GDDR6 0 MiB",
-          pathNote: "672x378 이미지 -> DDR5 mmproj-Q8_0 (494 MiB) -> Zen 5 코어 0..7 -> 비전 임베딩만 4칩 TP=4 주입(GDDR6 퇴거 0건)"
+          pathNote: "672x378 이미지 -> DDR5 mmproj-Q8_0 (494 MiB) -> Zen 5 코어 0..7 -> 비전 임베딩만 4칩 TP=4 주입(GDDR6 축출 0건)"
         }
       ],
       components: {
@@ -553,26 +553,26 @@
           shortLabel: "Host DDR5",
           role: "Engram 103.00 GiB · 1M KV(~47 GiB) · 80 GiB / 64-슬롯 풀 · 0-VRAM 비전",
           specs: "256 GB 명목 / 249.3 GiB 가용, 이론 89.6 GB/s, 실측 45.3 GB/s.",
-          memoryMath: "Engram 103.00 GiB + 1M 런타임/KV/DMA ~47 GiB + 지연 80 GiB/64-슬롯(0.98 GB/1M) + 16 GiB 프리픽스 -> 94.27-98.0 GiB 여유.",
+          memoryMath: "Engram 103.00 GiB + 1M 런타임/KV/DMA ~47 GiB + 지연 할당 80 GiB/64-슬롯(0.98 GB/1M) + 16 GiB 프리픽스 -> 94.27-98.0 GiB 여유.",
           stageRoles: {
             cpu: "748.5B 전체 가중치를 DDR5에서 스트리밍하며 45.3 GB/s 한계에 직면.",
             hybrid: "희소 전문가 15,360개와 Engram 보관.",
             pp4: "Engram 103 GiB와 활성 KV를 맡아 GDDR6를 전문가에 양보.",
-            tp4_m72: "Engram mmap + 칩당 40 MiB 핀드 DMA 버퍼 제공.",
+            tp4_m72: "Engram mmap + 칩당 40 MiB 고정 DMA 버퍼 제공.",
             tp4_m82: "256K KV + 4슬롯/16 GiB 풀 + 494 MiB 비전 유지 후 101.86 GiB 여유.",
-            tp4_m12: "1M KV + 지연 80 GiB / 64-슬롯 풀(0.98 GB/슬롯, 599 ms 복원) 유지 후 94.27-98.0 GiB 여유."
+            tp4_m12: "1M KV + 지연 할당 80 GiB / 64-슬롯 풀(0.98 GB/슬롯, 599 ms 복원) 유지 후 94.27-98.0 GiB 여유."
           },
           bottleneck: "45.3 GB/s는 밀집 디코드에는 좁으나 Engram 1행 조회와 0.98 GB 1M 슬롯 복원에는 충분."
         },
         pcie: {
           title: "4x 무스위치 PCIe Gen4 x4 루트 포트 DMA",
           shortLabel: "PCIe DMA",
-          role: "Zero-Copy 핀드 DMA · M12 v4.2 온칩 어텐션 체인으로 프리필 우회",
+          role: "Zero-Copy 고정 DMA · M12 v4.2 온칩 어텐션 체인으로 프리필 우회",
           specs: "무스위치 4x 독립 CPU 루트 포트 PCIe Gen4 x4 (~6.0 GB/s/칩, 합산 ~24 GB/s), BAR4=32 GiB.",
           memoryMath: "M12 v4.2가 wq_b -> SA -> wo_chain을 온칩 처리(어텐션 PCIe 왕복 0회); Zero-Copy PREFILL_MOE DMA + BH_PF_DETILE_AR=1; 디코드 AR 0.2%.",
           stageRoles: {
             cpu: "PCIe DMA 레인 유휴.",
-            hybrid: "동적 BAR4 미스당 18 ms 스톨; CPU BAR4 MMIO 읽기는 50-150 MB/s로 붕괴.",
+            hybrid: "동적 BAR4 미스당 18 ms 스톨; CPU BAR4 MMIO 읽기는 50-150 MB/s로 급락.",
             pp4: "BH0 -> BH1 -> BH2 -> BH3 직렬 전달.",
             tp4_m72: "4포트 병렬 DMA(~24 GB/s) + 디바이스 주도 noc_write_wide_bulk 쓰기.",
             tp4_m82: "디코드 PCIe 0.2% 달성, 단 프리필 어텐션은 호스트 경유 왕복 잔존.",
@@ -585,7 +585,7 @@
           shortLabel: "480 Tensix",
           role: "Zero-PCIe 체인(SFPU O_ACC) · M10c 73.3 TFLOP/s 인덱서 · 98.2% BH 활용",
           specs: "2x P300c (BH0..BH3), 1,350 MHz AICLK, 480 Tensix x 5 RISC-V = 2,400 코어, ~331.6 TFLOPS.",
-          memoryMath: "M12 v4.2 13.56 ms/L (3.05배, cos=0.9999974); M10c 73.3 TFLOP/s(26.4배); DSPARK 461.0 us; 0/480 카나리아.",
+          memoryMath: "M12 v4.2 13.56 ms/L (3.05배, cos=0.9999974); M10c 73.3 TFLOP/s(26.4배); DSPARK 461.0 us; 스택 오류 0/480.",
           stageRoles: {
             cpu: "480 Tensix 코어 전체 유휴 (0 / 480).",
             hybrid: "Dense/LM Head 구간만 간헐 가동.",
@@ -594,23 +594,23 @@
             tp4_m82: "480코어 락스텝 + DSpark-3 + 스트리밍 Dense (116.66 / 153.43 tok/s).",
             tp4_m12: "480타일 융합 Zero-PCIe 어텐션 + M10c 인덱서 98.2% 활용(>1,050 t/s 프리필, 116.20 / 150.86 tok/s)."
           },
-          bottleneck: "1M 프리필 98.2% BH 활용률 달성, 0/480 카나리아 통과."
+          bottleneck: "1M 프리필 98.2% BH 활용률 달성, 스택 오류 0/480 통과."
         },
         l1noc: {
           title: "720 MiB 온칩 L1 SRAM & Dual 2D Torus NoC",
           shortLabel: "L1 / NoC",
-          role: "영속 L1 가중치 캐시 · DIST_A|DIRECT_DMA · Zero-PCIe 온칩 스테이징",
+          role: "L1 상주 가중치 캐시 · DIST_A|DIRECT_DMA · Zero-PCIe 온칩 스테이징",
           specs: "타일당 1.5 MiB L1 (칩당 180 MiB, 4칩 720 MiB), 하드웨어 캐시 없음, Dual 2D Torus NoC.",
-          memoryMath: "영속 L1 캐시 + DIST_A|DIRECT_DMA로 wq_b -> SA -> wo_chain 온칩 13.56 ms/L (3.05배).",
+          memoryMath: "L1 상주 캐시 + DIST_A|DIRECT_DMA로 wq_b -> SA -> wo_chain 온칩 13.56 ms/L (3.05배).",
           stageRoles: {
             cpu: "온칩 L1 SRAM 및 2D NoC 미사용.",
             hybrid: "Dense BFP8_b 타일 적재에 제한적 사용.",
             pp4: "1칩만 활성, 3칩 540 MiB L1 유휴.",
             tp4_m72: "NoC0 2D 멀티캐스트 + 448 KiB 슈퍼웨이브 + Direct-in-Dst.",
             tp4_m82: "M8d-v2 896 KiB 3-배치 핑퐁으로 프리필 Dense 33.8% 단축.",
-            tp4_m12: "영속 L1 가중치 캐시 + DIST_A|DIRECT_DMA로 wq_b -> SA -> wo_chain 100% 온칩 처리."
+            tp4_m12: "L1 상주 가중치 캐시 + DIST_A|DIRECT_DMA로 wq_b -> SA -> wo_chain 100% 온칩 처리."
           },
-          bottleneck: "소프트웨어 영속 L1 + DIST_A|DIRECT_DMA로 타일당 1.5 MiB를 Zero-PCIe 어텐션 파이프라인으로 전환."
+          bottleneck: "소프트웨어 상주 L1 + DIST_A|DIRECT_DMA로 타일당 1.5 MiB를 Zero-PCIe 어텐션 파이프라인으로 전환."
         },
         eth: {
           title: "400G 이더넷 링 패브릭 (0-1-2-3-0)",
@@ -626,12 +626,12 @@
             tp4_m82: "787 GB/s 백본 보존, OCP 대기.",
             tp4_m12: "98.2% 1M BH 활용률에서도 칩별 Zero-PCIe + 0.2% 호스트 AR로 안전하게 OCP 대기."
           },
-          bottleneck: "98.2% 전-그리드 연산과 400G ETH 중첩 시 OCP 트립 위험; 호스트 AR(0.2%)이 최적."
+          bottleneck: "98.2% 전체 480코어 연산과 400G ETH 중첩 시 OCP 트립 위험; 호스트 AR(0.2%)이 최적."
         },
         gddr6: {
           title: "128 GiB GDDR6 Memory Castle (2,048 GB/s)",
           shortLabel: "GDDR6 Castle",
-          role: "전문가 15,744개 100% 상주 (99.92% 가용 · v6.2 무재패킹)",
+          role: "전문가 15,744개 100% 상주 (99.92% 가용 · v6.2 재패킹 불필요)",
           specs: "4x 32 GiB (127.50 GiB 가용), 512 GB/s/칩 (합산 2,048 GB/s; BFP2_b 유효 9.87 TB/s).",
           memoryMath: "v5.1..v6.2 동일(해시 48b0214aee3a2673): Dense 1.10 GiB + 스크래치 0.06 GiB + HOT 7.28 GiB + COLD 23.40 GiB = 31.85 / 31.875 GiB (비전 0 MiB).",
           stageRoles: {
@@ -640,7 +640,7 @@
             pp4: "전문가 100% 상주, 단 직렬 실행으로 1칩 512 GB/s만 활용.",
             tp4_m72: "대칭 TP=4 배치로 4칩 2,048 GB/s 동시 스트리밍.",
             tp4_m82: "127.40 / 127.50 GiB (99.92%) + 8 MiB/ch 스크래치 + 비전 VRAM 0 MiB.",
-            tp4_m12: "NVMe 캐시 무재패킹(해시 48b0214aee3a2673, ~25 s 재적재); 동일 127.40 GiB로 1M 프리필 및 116.20 / 150.86 tok/s 공급."
+            tp4_m12: "NVMe 캐시 재패킹 불필요(해시 48b0214aee3a2673, ~25 s 재적재); 동일 127.40 GiB로 1M 프리필 및 116.20 / 150.86 tok/s 공급."
           },
           bottleneck: "여유 0.27 MiB/ch뿐이므로 1M KV(0.98 GB), Engram(103 GiB), 비전(494 MiB)을 DDR5에 격리."
         }

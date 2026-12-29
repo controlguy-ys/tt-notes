@@ -1432,7 +1432,7 @@ details.accordion-item[open] summary::before {
 }
 .dd-card-media {
   position: relative;
-  height: 136px;
+  height: 152px;
   background: var(--surface-alt);
   border-bottom: 1px solid var(--border);
   overflow: hidden;
@@ -1444,10 +1444,14 @@ details.accordion-item[open] summary::before {
   display: block;
 }
 .dd-card-media--bars {
-  padding: 12px 14px;
+  padding: 36px 14px 12px;
+  height: auto;
+  min-height: 156px;
   background: var(--surface);
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: stretch;
 }
 .dd-mini-diagram {
   width: 100%;
@@ -1457,12 +1461,17 @@ details.accordion-item[open] summary::before {
 }
 .dd-mini-row {
   display: grid;
-  grid-template-columns: 78px minmax(0, 1fr) 52px;
+  grid-template-columns: 88px minmax(0, 1fr) 54px;
   align-items: center;
   gap: 8px;
   font-family: var(--font-mono);
   font-size: 0.72rem;
   color: var(--ink-muted);
+}
+.dd-mini-row span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 .dd-mini-row b { text-align: right; color: var(--ink); font-weight: 700; }
 .dd-mini-bar { height: 7px; background: var(--surface-alt); border-radius: 3px; overflow: hidden; }

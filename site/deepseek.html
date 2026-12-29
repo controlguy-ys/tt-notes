@@ -457,18 +457,18 @@
             tocOverview: "개요",
             tocCtx: "1M 컨텍스트 스케일링",
             tocRefs: "1차 출처 및 논문",
-            metaTitle: "검증 릴리스",
-            metaModel: "<strong>모델</strong> DeepSeek-V4.1-Flash-1214 (748.5B MoE · 15,744 전문가)",
+            metaTitle: "배포 버전",
+            metaModel: "<strong>모델</strong> DeepSeek-V4.1-Flash-1214 (748.5B MoE · 전문가 15,744개)",
             metaRuntime: "<strong>런타임</strong> bh-gsq-tp4 v6.2 (M12 v4.2 Zero-PCIe + SmartQueue)",
-            metaRes: "<strong>상주율</strong> 127.40 / 127.50 GiB GDDR6 · CPU 오프로드 0",
-            kpi1Lbl: "디코드 (평균 / 피크)",
-            kpi1Sub: "tok/s · Virtual 1-GPU TP=4",
+            metaRes: "<strong>메모리 배치</strong> 127.40 / 127.50 GiB GDDR6 · CPU 오프로드 없음",
+            kpi1Lbl: "디코드 (평균 / 최대)",
+            kpi1Sub: "tok/s · 가상 1-GPU TP=4",
             kpi2Lbl: "1M 무손실 / 고속",
-            kpi2Sub: "BH 가동률 98.2% · 7/7 니들",
-            kpi3Lbl: "1M 웜 복원 지연",
+            kpi2Sub: "칩 활용률 98.2% · Needle 7/7 통과",
+            kpi3Lbl: "1M 웜 캐시 복원",
             kpi3Sub: "RAM 599 ms · KV 0.98 GB",
-            kpi4Lbl: "GDDR6 상주 전문가",
-            kpi4Sub: "100% 온칩 상주 · CPU 0"
+            kpi4Lbl: "GDDR6 적재 전문가",
+            kpi4Sub: "전량 GDDR6 적재 · CPU 미사용"
           }
         };
         var sh = SHELL_I18N[currentLang] || SHELL_I18N.en;

@@ -1093,7 +1093,7 @@ window.DEEPSEEK_QB2_DATA = {
       langSwitchAria: "언어 선택",
       navSimulator: "시뮬레이터",
       navMemory: "메모리 배치",
-      navAutopsy: "장애 부검",
+      navAutopsy: "장애 분석",
       navKernels: "커널·양자화",
       navChronicle: "전체 연대기",
 
@@ -1117,7 +1117,7 @@ window.DEEPSEEK_QB2_DATA = {
 
       memTableHeading: "칩별 GDDR6 (BH0..BH3) 및 Host DDR5 메모리 배치표",
       memTableIntro:
-        "전문가 15,744개 전체를 128 GiB GDDR6에 무재패킹(zero repack) 상주시키고, 256 GB DDR5(가용 249.3 GiB)에 1M 컨텍스트와 80 GiB / 64-슬롯 풀을 배치한 v6.2(M12 v4.2) 최종 구성입니다.",
+        "전문가 15,744개 전체를 128 GiB GDDR6에 재패킹 없이(zero repack) 상주시키고, 256 GB DDR5(가용 249.3 GiB)에 1M 컨텍스트와 80 GiB / 64-슬롯 풀을 배치한 v6.2(M12 v4.2) 최종 구성입니다.",
       memThDomain: "메모리 계층 / 영역",
       memThContents: "배치 대상 및 양자화 포맷",
       memThUsed: "실측 점유",
@@ -1132,9 +1132,9 @@ window.DEEPSEEK_QB2_DATA = {
       hwThBw: "대역폭 / 용량",
       hwThRole: "DeepSeek-V4.1-Flash v6.2 추론 역할",
 
-      autopsyHeading: "0.92 tok/s에서 1M Zero-PCIe M12 v4.2까지의 장애 부검",
+      autopsyHeading: "0.92 tok/s에서 1M Zero-PCIe M12 v4.2까지의 병목·장애 분석",
       autopsyIntro:
-        "초기 스핀 붕괴(0.92 tok/s)와 PP=4 파이프라인 버블(14.85 tok/s), M8.2-v3 256K를 넘어 v6.2 M12 v4.2의 1M 컨텍스트, 98.2% 활용률 >1,050 tok/s 무손실 프리필, 4-레인 SmartQueue에 도달한 전 과정입니다.",
+        "초기 스핀 락 병목(0.92 tok/s)과 PP=4 파이프라인 유휴(14.85 tok/s), M8.2-v3 256K를 거쳐 v6.2 M12 v4.2의 1M 컨텍스트, 98.2% 활용률 >1,050 tok/s 무손실 프리필, 4-레인 SmartQueue에 도달한 과정입니다.",
       pptpChartAlt:
         "PP=4 직렬 파이프라인 75% 유휴 버블(14.85 tok/s, 1K TTFT 143.09 s)과 가상 1-GPU 대칭 TP=4가 M7.2·M8.2-v3를 거쳐 v6.2 M12 v4.2 1M Zero-PCIe(116.20 avg / 150.86 peak tok/s, 1K TTFT 2.43 s, BH 활용률 98.2%)로 진화한 실측 비교 차트",
 
@@ -1146,20 +1146,20 @@ window.DEEPSEEK_QB2_DATA = {
       msThDecode: "디코드 (평균 / 피크)",
       msThTtft: "1K TTFT",
       msThRes: "GDDR6 전문가",
-      msThVerdict: "핵심 병목 또는 돌파 내용",
+      msThVerdict: "핵심 병목 또는 해결 내용",
 
-      autopsyLedgerHeading: "핵심 장애-돌파 7단계 기술 부검",
+      autopsyLedgerHeading: "핵심 병목·장애 해결 사례 7선",
       autopsyLedgerIntro:
-        "각 항목을 펼치면 v1부터 v6.2까지의 증상, 하드웨어·커널 근본 원인, 기각한 시도(Hybrid CLS-v2 포함), 최종 해법과 실측 결과를 확인할 수 있습니다.",
-      autopsySummaryLabel: "기술 부검 펼치기 (증상 -> 원인 -> 기각 시도 -> 해법 및 실측)",
-      autopsyStepSymptom: "증상",
-      autopsyStepRootCause: "하드웨어·커널 원인",
+        "각 항목을 펼치면 v1부터 v6.2까지의 현상, 하드웨어·커널 원인, 기각한 시도(Hybrid CLS-v2 포함), 최종 해결 방법과 실측 결과를 확인할 수 있습니다.",
+      autopsySummaryLabel: "상세 분석 보기 (현상 → 원인 → 기각한 시도 → 해결 및 실측)",
+      autopsyStepSymptom: "현상",
+      autopsyStepRootCause: "원인 분석",
       autopsyStepRejected: "기각한 시도",
-      autopsyStepBreakthrough: "해법 및 실측 결과",
+      autopsyStepBreakthrough: "해결 및 실측 결과",
 
       ctxTableHeading: "1M 컨텍스트 스케일링(무손실 · M11 Fast), 실측 1M 웜, SmartQueue 및 0-VRAM 비전",
       ctxTableIntro:
-        "v6.2 M12 v4.2(--experts 6, 7/7 Needle PASS)의 1K~1M 무손실 구간, 옵트인 M11 Fast(3/3 PASS), 실측 1M 웜(129 ms / 599 ms 복원), SmartQueue S4a 4-way 혼합, 1.80 s 0-VRAM 비전 실측표입니다.",
+        "v6.2 M12 v4.2(--experts 6, 7/7 Needle PASS)의 1K~1M 무손실 구간, 선택형(opt-in) M11 Fast(3/3 PASS), 실측 1M 웜(129 ms / 599 ms 복원), SmartQueue S4a 4-way 혼합, 1.80 s 0-VRAM 비전 실측표입니다.",
       ctxThWorkload: "검증 구간 / 워크로드",
       ctxThTtft: "콜드 TTFT / 지연",
       ctxThPrefill: "프리필 / 복원",
@@ -1182,7 +1182,7 @@ window.DEEPSEEK_QB2_DATA = {
 
       ctaHeading: "Apache-2.0 베어메탈 커널, SmartQueue 및 v6.2 실리콘 평가 기록",
       ctaDesc:
-        "v6.2 M12 v4.2 펌웨어, SmartQueue 4-레인 서버, 1M 무손실·M11 Fast Needle 로그, 0/480 카나리아 검증, 무재패킹 배포 스크립트 전체가 공개 저장소에 올라가 있습니다.",
+        "v6.2 M12 v4.2 펌웨어, SmartQueue 4-레인 서버, 1M 무손실·M11 Fast Needle 로그, 스택 오류 0/480 검증, 재패킹 없는 배포 스크립트 전체가 공개 저장소에 올라가 있습니다.",
       ctaBtn: "Hugging Face 공개 저장소 열기",
 
       footerRefsHeading: "1차 출처 및 핵심 기술 문헌",
@@ -1196,7 +1196,7 @@ window.DEEPSEEK_QB2_DATA = {
 
     captions: {
       memoryBudget:
-        "v6.2 실측 메모리 예산: 748.5B DeepSeek-V4.1-Flash(BF16 환산 ~1,497 GB)를 4x Blackhole GDDR6(127.40 / 127.50 GiB, 전문가 15,744개 100%, 비전 0 MiB, 무재패킹)와 256 GB Host DDR5(Engram 103.00 GiB + 1M KV/런타임/DMA ~47 GiB + 지연 80 GiB/64-슬롯 풀 + 16 GiB 프리픽스 + 494 MiB 비전 -> 1M 직후 94.27-98.0 GiB 여유, 스왑 0.01 GiB)에 분리 배치.",
+        "v6.2 실측 메모리 예산: 748.5B DeepSeek-V4.1-Flash(BF16 환산 ~1,497 GB)를 4x Blackhole GDDR6(127.40 / 127.50 GiB, 전문가 15,744개 100%, 비전 0 MiB, 재패킹 불필요)와 256 GB Host DDR5(Engram 103.00 GiB + 1M KV/런타임/DMA ~47 GiB + 지연 할당 80 GiB/64-슬롯 풀 + 16 GiB 프리픽스 + 494 MiB 비전 -> 1M 직후 94.27-98.0 GiB 여유, 스왑 0.01 GiB)에 분리 배치.",
       ppVsTp:
         "PP=4 직렬 파이프라인(75% 버블, 14.85 avg / 18.03 peak tok/s, 1K TTFT 143.09 s) 대비 가상 1-GPU 대칭 TP=4의 M7.2(85.10 tok/s, 4.85 s), M8.2-v3 256K(116.66 / 153.43 tok/s, 3.59 s), v6.2 M12 v4.2 1M Zero-PCIe(116.20 avg / 150.86 peak tok/s, 1K TTFT 2.43 s, >1,050 t/s 무손실 프리필, BH 활용률 98.2%) 진화 비교."
     },
@@ -1275,11 +1275,11 @@ window.DEEPSEEK_QB2_DATA = {
           tokAvg: "116.20",
           tokPeak: "150.86",
           activeCores: "480 / 480 (98.2% 활용)",
-          gddrResidency: "100% (15,744 · 무재패킹)",
+          gddrResidency: "100% (15,744 · 재패킹 불필요)",
           pcieState: "Zero-PCIe 온칩 13.56 ms/L",
-          bottleneck: "연산 포화 98.2% 활용률 (0/480 카나리아)",
+          bottleneck: "연산 포화 98.2% 활용률 (스택 오류 0/480)",
           summary:
-            "v6.2는 wq_b -> SPARSE_ATTN(SFPU O_ACC + 4코어 BFP8_KV + 영속 L1) -> wo_chain을 온칩 13.56 ms/L(3.05배)로 융합하고 M10c 73.3 TFLOP/s 인덱서를 결합해 >1,050 t/s 무손실 프리필, 1M 컨텍스트(18m 42s / Fast 15m 54s), 129 ms 웜/599 ms 복원, 4-레인 SmartQueue를 완성했습니다."
+            "v6.2는 wq_b -> SPARSE_ATTN(SFPU O_ACC + 4코어 BFP8_KV + 상주 L1) -> wo_chain을 온칩 13.56 ms/L(3.05배)로 융합하고 M10c 73.3 TFLOP/s 인덱서를 결합해 >1,050 t/s 무손실 프리필, 1M 컨텍스트(18m 42s / Fast 15m 54s), 129 ms 웜/599 ms 복원, 4-레인 SmartQueue를 완성했습니다."
         }
       ],
 
@@ -1298,7 +1298,7 @@ window.DEEPSEEK_QB2_DATA = {
           shortLabel: "1M 온칩 체인",
           metric: "13.56 ms/L (3.05배) · 98.2% 활용 · >1,050 t/s 무손실",
           pathNote:
-            "M10c 73.3 TFLOP/s BFP8_K INDEX_TOPK(1M 30.01 ms, 26.4배) 중첩 실행 -> Q/K/V가 PCIe를 타지 않고 480 Tensix + L1 SRAM 내부 상주: wq_b -> SPARSE_ATTN(SFPU O_ACC + 4코어 BFP8_KV + 영속 L1) -> wo_chain (cos=0.9999974)"
+            "M10c 73.3 TFLOP/s BFP8_K INDEX_TOPK(1M 30.01 ms, 26.4배) 중첩 실행 -> Q/K/V가 PCIe를 타지 않고 480 Tensix + L1 SRAM 내부 상주: wq_b -> SPARSE_ATTN(SFPU O_ACC + 4코어 BFP8_KV + 상주 L1) -> wo_chain (cos=0.9999974)"
         },
         {
           id: "slot",
@@ -1314,7 +1314,7 @@ window.DEEPSEEK_QB2_DATA = {
           shortLabel: "0-VRAM CPU 비전",
           metric: "이미지 TTFT 1.80 s / 직후 텍스트 143.66 t/s / GDDR6 0 MiB",
           pathNote:
-            "672x378 이미지 -> Host DDR5(mmproj-Q8_0 494 MiB) -> Zen 5 물리코어 0..7 고정 실행 -> 비전 임베딩만 4칩 TP=4 프리필 주입(TTFT 1.80 s, 99.8 t/s, 직후 텍스트 143.66 t/s, GDDR6 퇴거 0건)"
+            "672x378 이미지 -> Host DDR5(mmproj-Q8_0 494 MiB) -> Zen 5 물리코어 0..7 고정 실행 -> 비전 임베딩만 4칩 TP=4 프리필 주입(TTFT 1.80 s, 99.8 t/s, 직후 텍스트 143.66 t/s, GDDR6 축출 0건)"
         }
       ],
 
@@ -1345,14 +1345,14 @@ window.DEEPSEEK_QB2_DATA = {
           specs:
             "256 GB 명목 / 249.3 GiB OS 가용, 듀얼채널 이론 89.6 GB/s, QB2 8스레드 STREAM 실측 읽기 45.3 GB/s.",
           memoryMath:
-            "Engram-IQ4_NL 103.00 GiB + 1M 런타임/활성 KV/DMA ~47 GiB(총 ~150 GiB) + 지연 80 GiB / 64-슬롯 FastSlotBuf(1M 슬롯=0.98 GB) + 16 GiB 프리픽스 + 494 MiB ViT -> 1M 직후 94.27-98.0 GiB 여유(스왑 0.01 GiB).",
+            "Engram-IQ4_NL 103.00 GiB + 1M 런타임/활성 KV/DMA ~47 GiB(총 ~150 GiB) + 지연 할당 80 GiB / 64-슬롯 FastSlotBuf(1M 슬롯=0.98 GB) + 16 GiB 프리픽스 + 494 MiB ViT -> 1M 직후 94.27-98.0 GiB 여유(스왑 0.01 GiB).",
           stageRoles: {
             cpu: "모델 가중치와 KV 전체를 DDR5에서 읽어 옵니다. 45.3 GB/s 읽기 한계가 3.49 tok/s를 직접 제한합니다.",
             hybrid: "희소 전문가 15,360개와 Engram 테이블을 보관하며 CPU 레인이 매 토큰 6개 전문가를 읽어 옵니다.",
             pp4: "Engram 103.00 GiB와 활성 KV를 맡아 GDDR6 127.50 GiB 전체를 MoE 전문가에 비워 줍니다.",
-            tp4_m72: "Engram mmap과 칩당 40 MiB 핀드 PCIe DMA 스테이징 버퍼를 제공하며 8K 구간까지 운영합니다.",
+            tp4_m72: "Engram mmap과 칩당 40 MiB 고정 메모리(pinned) PCIe DMA 스테이징 버퍼를 제공하며 8K 구간까지 운영합니다.",
             tp4_m82: "256K 활성 KV, 4슬롯/16 GiB Slot-Parking(0.24 s 복원), 494 MiB 비전을 올리고도 101.86 GiB 여유를 남깁니다.",
-            tp4_m12: "1M 활성 KV와 지연 80 GiB / 64-슬롯 FastSlotBuf(무손실 1M 슬롯 0.98 GB, 저장 0.1 s / 복원 599 ms)를 수용하면서도 94.27-98.0 GiB 여유와 스왑 0.01 GiB를 유지합니다."
+            tp4_m12: "1M 활성 KV와 지연 할당 80 GiB / 64-슬롯 FastSlotBuf(무손실 1M 슬롯 0.98 GB, 저장 0.1 s / 복원 599 ms)를 수용하면서도 94.27-98.0 GiB 여유와 스왑 0.01 GiB를 유지합니다."
           },
           bottleneck:
             "45.3 GB/s는 밀집 디코드에는 좁지만, 토큰당 1행 Engram 조회와 0.98 GB 압축 1M 슬롯 복원에는 넉넉합니다."
@@ -1360,16 +1360,16 @@ window.DEEPSEEK_QB2_DATA = {
         pcie: {
           title: "4x 무스위치 PCIe Gen4 x4 루트 포트 DMA",
           shortLabel: "PCIe DMA",
-          role: "Zero-Copy 핀드 DMA · M12 v4.2 온칩 어텐션 체인으로 프리필 우회",
+          role: "Zero-Copy 고정 메모리(pinned) DMA · M12 v4.2 온칩 어텐션 체인으로 프리필 우회",
           specs:
             "Blackhole 실리콘 PCIe Gen5 지원 / QB2 실측 무스위치 4x 독립 CPU 루트 포트 PCIe Gen4 x4 (16 GT/s x4), 칩당 ~6.0 GB/s (합산 ~24 GB/s), BAR4=32 GiB.",
           memoryMath:
             "M12 v4.2가 wq_b -> SPARSE_ATTN -> wo_chain을 100% 온칩 처리(어텐션 PCIe 왕복 0회) + Zero-Copy PREFILL_MOE DMA + BH_PF_DETILE_AR=1; 디코드 AllReduce는 0.2%(11.3 ms/40L).",
           stageRoles: {
             cpu: "가속기 미사용으로 PCIe 데이터 트래픽이 없습니다.",
-            hybrid: "동적 BAR4 승격 시 콜드 미스마다 18 ms 업로드 스톨이 발생해 0.92 tok/s까지 추락했습니다.",
+            hybrid: "동적 BAR4 승격 시 콜드 미스마다 18 ms 업로드 스톨이 발생해 0.92 tok/s까지 급락했습니다.",
             pp4: "레이어 경계 활성화 벡터를 BH0 -> BH1 -> BH2 -> BH3 순으로 직렬 전달합니다.",
-            tp4_m72: "4개 독립 루트 포트 병렬 핀드 DMA(~24 GB/s)를 열고 디바이스 주도 noc_write_wide_bulk 쓰기를 사용합니다.",
+            tp4_m72: "4개 독립 루트 포트 병렬 고정 메모리(pinned) DMA(~24 GB/s)를 열고 디바이스 주도 noc_write_wide_bulk 쓰기를 사용합니다.",
             tp4_m82: "M8d-v2 스트리밍 콜백으로 디코드 PCIe를 0.2%로 억제했으나 프리필 어텐션은 여전히 호스트를 왕복했습니다.",
             tp4_m12: "M12 v4.2 Zero-PCIe 온칩 체인이 프리필 어텐션 PCIe 왕복을 제거(41.4 -> 13.56 ms/L, 3.05배)하고 Zero-Copy PREFILL_MOE DMA 및 BH_PF_DETILE_AR=1을 결합했습니다."
           },
@@ -1383,36 +1383,36 @@ window.DEEPSEEK_QB2_DATA = {
           specs:
             "2x P300c 듀얼 ASIC 카드 (Board 0: BH0+BH1, Board 1: BH2+BH3), 1,350 MHz AICLK, 480 Tensix x 5 RISC-V (총 2,400), FPU ~331.6 TFLOPS.",
           memoryMath:
-            "M12 v4.2 융합 wq_b -> SA(SFPU O_ACC + 4코어 BFP8_KV) -> wo_chain = 13.56 ms/L (3.05배, cos=0.9999974); M10c INDEX_TOPK = 73.3 TFLOP/s (1M 30.01 ms, 26.4배); DSPARK = 461.0 us; 0/480 카나리아.",
+            "M12 v4.2 융합 wq_b -> SA(SFPU O_ACC + 4코어 BFP8_KV) -> wo_chain = 13.56 ms/L (3.05배, cos=0.9999974); M10c INDEX_TOPK = 73.3 TFLOP/s (1M 30.01 ms, 26.4배); DSPARK = 461.0 us; 스택 오류 0/480.",
           stageRoles: {
             cpu: "480개 Tensix 코어 전체가 유휴 상태입니다 (0 / 480 활성).",
             hybrid: "Dense와 LM Head 구간에서만 짧게 가동한 뒤 CPU 희소 전문가가 끝나기를 기다립니다.",
             pp4: "레이어 파이프라인 직렬 실행 탓에 매 순간 1칩 120코어만 일하고 3칩 360코어(75%)가 놉니다.",
             tp4_m72: "480코어 전체가 동시 가동됩니다. 5코어 NCRISC 언팩과 36타일 분산 SFPU SwiGLU로 85.10 / 112.47 tok/s를 열었습니다.",
-            tp4_m82: "M8d-v2 스트리밍 Dense와 DSpark-3 통합 풀로 116.66 / 153.43 tok/s(0/480 카나리아)를 유지했습니다.",
+            tp4_m82: "M8d-v2 스트리밍 Dense와 DSpark-3 통합 풀로 116.66 / 153.43 tok/s(스택 오류 0/480)를 유지했습니다.",
             tp4_m12: "480타일 전체가 융합 Zero-PCIe 희소 어텐션(SFPU O_ACC + 4코어 BFP8_KV)과 M10c 73.3 TFLOP/s 인덱서를 92.4%-98.2% 활용률로 구동해 >1,050 t/s 무손실 프리필과 116.20 / 150.86 tok/s 디코드를 달성했습니다."
           },
           bottleneck:
-            "1M 프리필 중 98.2% BH 활용률 달성은 480코어가 완전히 연산 포화 상태임을 뜻하며, 0/480 스택 카나리아를 통과했습니다."
+            "1M 프리필 중 98.2% BH 활용률 달성은 480코어가 완전히 연산 포화 상태임을 뜻하며, 스택 오류 0/480 검증을 통과했습니다."
         },
         l1noc: {
           title: "720 MiB 온칩 L1 SRAM & Dual 2D Torus NoC",
           shortLabel: "L1 / NoC",
-          role: "영속 L1 가중치 캐시 · DIST_A|DIRECT_DMA · Zero-PCIe 온칩 스테이징",
+          role: "L1 상주 가중치 캐시 · DIST_A|DIRECT_DMA · Zero-PCIe 온칩 스테이징",
           specs:
             "타일당 1.5 MiB L1 SRAM (칩당 180 MiB, 4칩 720 MiB), 소프트웨어 관리 스크래치패드(하드웨어 캐시 없음), Dual 2D Torus NoC.",
           memoryMath:
-            "영속 L1 가중치 캐시 + DIST_A|DIRECT_DMA로 wq_b -> SA -> wo_chain 전체를 온칩 유지(13.56 ms/L vs 분리 41.4 ms/L, 3.05배) + M8d-v2 896 KiB 스트리밍 핑퐁.",
+            "L1 상주 가중치 캐시 + DIST_A|DIRECT_DMA로 wq_b -> SA -> wo_chain 전체를 온칩 유지(13.56 ms/L vs 분리 41.4 ms/L, 3.05배) + M8d-v2 896 KiB 스트리밍 핑퐁.",
           stageRoles: {
             cpu: "온칩 L1 SRAM과 2D Torus NoC를 쓰지 않습니다.",
             hybrid: "Dense BFP8_b 타일 적재에만 제한적으로 활용합니다.",
             pp4: "단일 칩 내 4코어 RISC-V 언팩 버퍼로 동작하지만 유휴 3칩의 540 MiB L1이 놀고 있습니다.",
             tp4_m72: "NoC0 하드웨어 2D 멀티캐스트(2 rects, dual_noc=1), 448 KiB 슈퍼웨이브, Direct-in-Dst를 가동합니다.",
             tp4_m82: "풀 896 KiB 3-배치 핑퐁 스트리밍(M8d-v2)으로 프리필 Dense 시간을 33.8% 줄였습니다.",
-            tp4_m12: "영속 L1 가중치 캐시 + DIST_A|DIRECT_DMA로 wq_b, 하드웨어 SFPU O_ACC 희소 어텐션, wo_chain을 PCIe 왕복 없이 720 MiB L1 안에서 완결합니다."
+            tp4_m12: "L1 상주 가중치 캐시 + DIST_A|DIRECT_DMA로 wq_b, 하드웨어 SFPU O_ACC 희소 어텐션, wo_chain을 PCIe 왕복 없이 720 MiB L1 안에서 완결합니다."
           },
           bottleneck:
-            "하드웨어 프리페처가 없는 구조에서 소프트웨어 영속 L1 + DIST_A|DIRECT_DMA로 타일당 1.5 MiB를 Zero-PCIe 어텐션 파이프라인으로 전환했습니다."
+            "하드웨어 프리페처가 없는 구조에서 소프트웨어 상주 L1 + DIST_A|DIRECT_DMA로 타일당 1.5 MiB를 Zero-PCIe 어텐션 파이프라인으로 전환했습니다."
         },
         eth: {
           title: "400G 이더넷 링 패브릭 (0-1-2-3-0)",
@@ -1431,12 +1431,12 @@ window.DEEPSEEK_QB2_DATA = {
             tp4_m12: "98.2% 1M BH 활용률에서도 칩별 Zero-PCIe 어텐션 + 0.2% 호스트 AR로 충분해 400G ETH 링을 안전하게 OCP 대기로 유지합니다."
           },
           bottleneck:
-            "98.2% 전-그리드 480코어 연산과 400G ETH 대용량 트래픽 중첩 시 OCP 트립 위험이 있어 온칩 체인 + 0.2% 호스트 AR이 안전하고 빠릅니다."
+            "98.2% 전체 480코어 연산과 400G ETH 대용량 트래픽 중첩 시 OCP 트립 위험이 있어 온칩 체인 + 0.2% 호스트 AR이 안전하고 빠릅니다."
         },
         gddr6: {
           title: "128 GiB GDDR6 Memory Castle (2,048 GB/s)",
           shortLabel: "GDDR6 Castle",
-          role: "전문가 15,744개 100% 상주 (가용 99.92% · v6.2 NVMe 무재패킹)",
+          role: "전문가 15,744개 100% 상주 (가용 99.92% · v6.2 NVMe 재패킹 불필요)",
           specs:
             "4x 32 GiB (32채널 x 4,080 MiB = 127.50 GiB 가용), 16 GT/s, 512 GB/s/칩 (4칩 2,048 GB/s; BFP2_b 유효 BF16 9.87 TB/s).",
           memoryMath:
@@ -1450,7 +1450,7 @@ window.DEEPSEEK_QB2_DATA = {
             tp4_m12: "v5.1/v6.0/v6.1에서 NVMe 캐시 재패킹 0회(해시 48b0214aee3a2673)로 업그레이드하며, 동일한 127.40 GiB 레이아웃이 >1,050 t/s 1M 프리필과 116.20 / 150.86 tok/s 디코드를 공급합니다."
           },
           bottleneck:
-            "64B 정렬 후 여유 0.27 MiB/ch뿐이므로 1M KV(0.98 GB/슬롯), Engram(103 GiB), 비전(494 MiB)을 DDR5에 격리해 GDDR6 퇴거를 0으로 유지합니다."
+            "64B 정렬 후 여유 0.27 MiB/ch뿐이므로 1M KV(0.98 GB/슬롯), Engram(103 GiB), 비전(494 MiB)을 DDR5에 격리해 GDDR6 축출을 0으로 유지합니다."
         }
       }
     },
@@ -1468,15 +1468,15 @@ window.DEEPSEEK_QB2_DATA = {
         title: "256 GB Host DDR5-5600 RAM (가용 249.3 GiB)",
         specLine: "이론 89.6 GB/s · 실측 STREAM 45.3 GB/s · 1M KV + 80 GiB / 64-슬롯 풀 · 여유 94-98 GiB",
         description:
-          "196.6B Engram-IQ4_NL(103.00 GiB)을 Host DDR5에 mmap으로 올려 128 GiB GDDR6를 온전히 MoE 전문가에 양보했습니다. v6.2에서는 DDR5가 256K를 넘어 1M 풀 컨텍스트(런타임/1M KV/DMA ~47 GiB)와 지연 할당 80 GiB / 64-슬롯 FastSlotBuf(무손실 1M 슬롯 0.98 GB, 저장 0.1 s / 복원+dT=31 599 ms), 16 GiB 프리픽스 캐시, 494 MiB ViT를 품고도 1M 직후 94.27-98.0 GiB 여유(스왑 0.01 GiB)를 남깁니다.",
+          "196.6B Engram-IQ4_NL(103.00 GiB)을 Host DDR5에 mmap으로 올려 128 GiB GDDR6를 온전히 MoE 전문가에 양보했습니다. v6.2에서는 DDR5가 256K를 넘어 1M 풀 컨텍스트(런타임/1M KV/DMA ~47 GiB)와 지연 할당 80 GiB / 64-슬롯 FastSlotBuf(무손실 1M 슬롯 0.98 GB, 저장 0.1 s / 복원+dT=31 599 ms), 16 GiB 프리픽스 캐시, 494 MiB ViT를 모두 적재하고도 1M 직후 94.27-98.0 GiB 여유(스왑 0.01 GiB)를 남깁니다.",
         placementMath:
-          "1M 직후 DDR5 분할: Engram 103.00 GiB + 1M 런타임/KV/DMA ~47 GiB(~150 GiB) + 지연 80 GiB/64-슬롯 + 16 GiB 프리픽스 -> 94.27-98.0 GiB 여유"
+          "1M 직후 DDR5 분할: Engram 103.00 GiB + 1M 런타임/KV/DMA ~47 GiB(~150 GiB) + 지연 할당 80 GiB/64-슬롯 + 16 GiB 프리픽스 -> 94.27-98.0 GiB 여유"
       },
       {
         title: "4x 무스위치 PCIe Gen4 x4 루트 포트 DMA",
         specLine: "실리콘 Gen5 지원 / QB2 실측 무스위치 4x PCIe Gen4 x4 · ~6.0 GB/s/칩 (~24 GB/s 합산)",
         description:
-          "4개 ASIC이 스위치 없이 각각 독립 CPU 루트 포트(Gen4 x4)에 직결됩니다. CPU BAR4 MMIO 읽기(50-150 MB/s)는 전면 금지하고 WC write_dram 업로드와 디바이스 주도 noc_write_wide_bulk 핀드 DMA만 허용합니다. v6.2에서는 M12 v4.2가 프리필 희소 어텐션의 PCIe 왕복을 완전히 없애고 Zero-Copy PREFILL_MOE DMA와 BH_PF_DETILE_AR=1을 추가했습니다.",
+          "4개 ASIC이 스위치 없이 각각 독립 CPU 루트 포트(Gen4 x4)에 직결됩니다. CPU BAR4 MMIO 읽기(50-150 MB/s)는 전면 금지하고 WC write_dram 업로드와 디바이스 주도 noc_write_wide_bulk 고정 메모리(pinned) DMA만 허용합니다. v6.2에서는 M12 v4.2가 프리필 희소 어텐션의 PCIe 왕복을 완전히 없애고 Zero-Copy PREFILL_MOE DMA와 BH_PF_DETILE_AR=1을 추가했습니다.",
         placementMath:
           "M12 v4.2 Zero-PCIe 체인: 어텐션 PCIe 왕복 0회(41.4 -> 13.56 ms/L, 3.05배) | 디코드 T=6 120 KiB AR = 0.2%(11.3 ms/40L)"
       },
@@ -1490,15 +1490,15 @@ window.DEEPSEEK_QB2_DATA = {
       },
       {
         title: "480 Tensix 코어 · 2,400 RISC-V · 720 MiB L1 SRAM & NoC",
-        specLine: "칩당 120 Tensix x 5 RISC-V · 1.5 MiB L1/타일 · 영속 L1 캐시 · BH 활용률 98.2%",
+        specLine: "칩당 120 Tensix x 5 RISC-V · 1.5 MiB L1/타일 · 상주 L1 캐시 · BH 활용률 98.2%",
         description:
-          "480개 타일마다 5개 Baby RISC-V 코어가 1-사이클 TCM-LUT로 1.75 bpw COLD 가중치를 실시간 언팩하고(0/480 스택 카나리아), FPU(~331.6 TFLOPS)가 Direct-in-Dst MVMUL과 36타일 SFPU SwiGLU를 수행합니다. v6.2에서는 M10c가 73.3 TFLOP/s BFP8_K Top-K 인덱싱(Zen 5 대비 26.4배)을 맡고, M12 v4.2가 wq_b -> SPARSE_ATTN(하드웨어 SFPU O_ACC + 비동기 4코어 BFP8_KV + 영속 L1 + DIST_A|DIRECT_DMA) -> wo_chain을 13.56 ms/L(cos=0.9999974)로 융합합니다.",
+          "480개 타일마다 5개 Baby RISC-V 코어가 1-사이클 TCM-LUT로 1.75 bpw COLD 가중치를 실시간 언팩하고(스택 오류 0/480), FPU(~331.6 TFLOPS)가 Direct-in-Dst MVMUL과 36타일 SFPU SwiGLU를 수행합니다. v6.2에서는 M10c가 73.3 TFLOP/s BFP8_K Top-K 인덱싱(Zen 5 대비 26.4배)을 맡고, M12 v4.2가 wq_b -> SPARSE_ATTN(하드웨어 SFPU O_ACC + 비동기 4코어 BFP8_KV + 상주 L1 + DIST_A|DIRECT_DMA) -> wo_chain을 13.56 ms/L(cos=0.9999974)로 융합합니다.",
         placementMath:
           "v6.2 온칩 가속: M12 v4.2 13.56 ms/L (41.4 ms/L 대비 3.05배) | M10c INDEX_TOPK 1M 30.01 ms (26.4배) | BH 활용률 92.4%-98.2%"
       },
       {
         title: "128 GiB GDDR6 Memory Castle (가용 127.50 GiB)",
-        specLine: "32채널 x 4,080 MiB · 합산 2,048 GB/s · BFP2_b 유효 9.87 TB/s · v6.2 NVMe 무재패킹",
+        specLine: "32채널 x 4,080 MiB · 합산 2,048 GB/s · BFP2_b 유효 9.87 TB/s · v6.2 NVMe 재패킹 불필요",
         description:
           "라우팅·드래프터 전문가 15,744개 전체(메인 15,360 + DSpark-3 384)를 CPU 폴백 없이 4칩 GDDR6에 대칭 배치했습니다. Zipf 상위 2,828 HOT 전문가는 하드웨어 BFP2_b, 나머지 12,916 COLD 전문가는 64B 정렬 BH-TQ1_75로 가용 GDDR6의 99.92%(127.40 / 127.50 GiB)를 채웠으며, v5.1/v6.0/v6.1에서 v6.2로 업그레이드할 때 NVMe 캐시 재패킹이 전혀 필요 없습니다(123 GiB, 해시 48b0214aee3a2673, ~25 s 재적재).",
         placementMath:
@@ -1537,7 +1537,7 @@ window.DEEPSEEK_QB2_DATA = {
       },
       {
         domain: "GDDR6 합계 (15,744 / 15,744 = 100%)",
-        contents: "메인 15,360 + DSpark-3 384 상주 + 비전 0 MiB (v6.2 무재패킹)",
+        contents: "메인 15,360 + DSpark-3 384 상주 + 비전 0 MiB (v6.2 재패킹 불필요)",
         used: "127.40 GiB (칩당 31.85)",
         headroom: "가용 127.50 GiB (99.92% / 명목 99.6%)",
         note: "[실측] CPU 레인 0%; 123 GiB NVMe 캐시(해시 48b0214aee3a2673, ~25 s 재적재)",
@@ -1552,9 +1552,9 @@ window.DEEPSEEK_QB2_DATA = {
       },
       {
         domain: "Host DDR5 · 1M 런타임 · KV · DMA · 비전",
-        contents: "Strata v6.2 + 1M 활성 KV + 핀드 DMA + mmproj-Q8_0(494 MiB) + 16 GiB 프리픽스",
+        contents: "Strata v6.2 + 1M 활성 KV + 고정 메모리(pinned) DMA + mmproj-Q8_0(494 MiB) + 16 GiB 프리픽스",
         used: "~47.0 GiB",
-        headroom: "지연 80 GiB / 64-슬롯 FastSlotBuf",
+        headroom: "지연 할당 80 GiB / 64-슬롯 FastSlotBuf",
         note: "[실측] 무손실 1M 슬롯 1개 = 0.98 GB (저장 0.1 s, 복원 + dT=31 599 ms)"
       },
       {
@@ -1571,7 +1571,7 @@ window.DEEPSEEK_QB2_DATA = {
       memoryPartition:
         "주: Blackhole GDDR6 가용 영역은 채널당 4,080 MiB x 8채널 x 4칩 = 127.50 GiB입니다. v5.1/v6.0/v6.1에서 v6.2(M12 v4.2)로 업그레이드할 때 123 GiB TP=4 NVMe 패킹 캐시(해시 48b0214aee3a2673, ~25 s 재적재)를 그대로 재사용하며 재패킹이 필요 없습니다.",
       milestones:
-        "주: 모든 디코드 수치는 풀 품질 --experts 6 기준 실측입니다(7/7 PASS, 0/480 스택 카나리아). v6.2(M12 v4.2)는 116.20 avg / 150.86 peak tok/s로 디코드 저하 없이 256K -> 1M 컨텍스트, 1K TTFT 3.59 -> 2.43 s, 256K 프리필 411.7 -> 1,061 t/s를 달성했습니다.",
+        "주: 모든 디코드 수치는 풀 품질 --experts 6 기준 실측입니다(7/7 PASS, 스택 오류 0/480). v6.2(M12 v4.2)는 116.20 avg / 150.86 peak tok/s로 디코드 저하 없이 256K -> 1M 컨텍스트, 1K TTFT 3.59 -> 2.43 s, 256K 프리필 411.7 -> 1,061 t/s를 달성했습니다.",
       industry:
         "주: 메모리 용량·대역폭·TDP 및 QuietBox 2 MSRP($9,999 USD)는 제조사 공식 사양이며, 데이터센터 SXM GPU와 일부 OEM 장비 시중 단가는 시장 변동에 따른 참고 범위 [추정]입니다. 실효 디코드 속도는 DRAM 리프레시·집단통신·양자화 및 투기적 디코딩 수락률에 따라 달라집니다."
     },
@@ -1587,7 +1587,7 @@ window.DEEPSEEK_QB2_DATA = {
         subsystem: "Host DDR5 RAM",
         topology: "256 GB DDR5-5600 UDIMM (OS 가용 249.3 GiB, 단일 NUMA)",
         bandwidth: "89.6 GB/s 이론 / 45.3 GB/s 실측",
-        role: "Engram-IQ4_NL(103.00 GiB) mmap, 1M 활성 KV(~47 GiB), 지연 80 GiB/64-슬롯 풀, 16 GiB 프리픽스, mmproj-Q8_0(494 MiB)"
+        role: "Engram-IQ4_NL(103.00 GiB) mmap, 1M 활성 KV(~47 GiB), 지연 할당 80 GiB/64-슬롯 풀, 16 GiB 프리픽스, mmproj-Q8_0(494 MiB)"
       },
       {
         subsystem: "PCIe DMA 버스",
@@ -1611,7 +1611,7 @@ window.DEEPSEEK_QB2_DATA = {
         subsystem: "L1 SRAM & Dual NoC",
         topology: "타일당 1.5 MiB L1 SRAM (칩당 180 MiB, 4칩 720 MiB) + Dual 2D Torus NoC",
         bandwidth: "SW 관리 스크래치패드 (캐시 없음)",
-        role: "영속 L1 가중치 캐시 + DIST_A|DIRECT_DMA Zero-PCIe 체인, NoC0 2D 멀티캐스트, M8d-v2 896 KiB 스트리밍 핑퐁"
+        role: "L1 상주 가중치 캐시 + DIST_A|DIRECT_DMA Zero-PCIe 체인, NoC0 2D 멀티캐스트, M8d-v2 896 KiB 스트리밍 핑퐁"
       },
       {
         subsystem: "400G 이더넷 링",
@@ -1623,7 +1623,7 @@ window.DEEPSEEK_QB2_DATA = {
         subsystem: "GDDR6 Memory Castle",
         topology: "4x 32 GiB (32채널 x 4,080 MiB = 127.50 GiB 가용), 16 GT/s",
         bandwidth: "2,048 GB/s 피크 / 9.87 TB/s BFP2_b 유효",
-        role: "전문가 15,744개 100% 상주(HOT 2,828 + COLD 12,916) + Dense + 스크래치; v5.1..v6.2 무재패킹"
+        role: "전문가 15,744개 100% 상주(HOT 2,828 + COLD 12,916) + Dense + 스크래치; v5.1..v6.2 재패킹 불필요"
       }
     ],
 
@@ -1683,7 +1683,7 @@ window.DEEPSEEK_QB2_DATA = {
         decode: "85.10 / 112.47 tok/s",
         ttft1k: "4.85 s",
         residency: "100% (15,744)",
-        verdict: "PP=4 대비 디코드 5.73배, 1K TTFT 29.5배 단축 (0/480 카나리아, 8K)"
+        verdict: "PP=4 대비 디코드 5.73배, 1K TTFT 29.5배 단축 (스택 오류 0/480, 8K)"
       },
       {
         stage: "Stage 5 (v5.1 M8.2-v3 · 256K)",
@@ -1697,16 +1697,16 @@ window.DEEPSEEK_QB2_DATA = {
         stage: "Stage 6 (v6.0 M10c + v6.1 SmartQueue)",
         architecture: "M10c 73.3 TFLOP/s BFP8_K 인덱서(26.4배), 1M 컨텍스트, 4-레인 P0-P3 SmartQueue",
         decode: "116.20 / 150.86 tok/s",
-        ttft1k: "2.9 s 대역",
+        ttft1k: "약 2.9 s대",
         residency: "100% (127.40 GiB)",
-        verdict: "1M 무손실 개통(1,537.39 s) + kv_only=1 선점으로 ~373 s FIFO HOL 블록 제거"
+        verdict: "1M 무손실 최초 구현(1,537.39 s) + kv_only=1 선점으로 ~373 s FIFO HOL 블록 제거"
       },
       {
         stage: "Stage 7 (v6.2 M12 v4.2 · 1M Zero-PCIe)",
         architecture: "Zero-PCIe 온칩 wq_b -> SA(SFPU O_ACC) -> wo_chain + 호스트 갭 제거 + SmartQueue",
         decode: "116.20 / 150.86 tok/s",
         ttft1k: "2.43 s (PP=4 대비 58.9배)",
-        residency: "100% (무재패킹)",
+        residency: "100% (재패킹 불필요)",
         verdict: "최종 배포판: BH 활용률 98.2%, >1,050 t/s 무손실 프리필, 1M 18m 42s(Fast 15m 54s), 129 ms 웜",
         rowClass: "ds-highlight-row"
       }
@@ -1714,26 +1714,26 @@ window.DEEPSEEK_QB2_DATA = {
 
     autopsies: [
       {
-        phase: "부검 1 · 초기 가속 퇴행",
+        phase: "사례 1 · 초기 가속 성능 저하",
         stack: "BH-IQ3 SW Dequant / BAR4 Dynamic / 72t Spin",
         delta: "0.92 -> 12.93 tok/s",
-        title: "BRISC 소프트웨어 디퀀트 참패와 동적 BAR4 승격 + 72스레드 스핀 붕괴",
+        title: "BRISC 소프트웨어 역양자화 한계와 동적 BAR4 승격 · 72스레드 스핀 락 병목",
         summary:
-          "첫 가속기 연동 시도에서 순수 CPU(3.49 tok/s)보다 3.8배 느린 0.92 tok/s까지 추락하며 소프트웨어 디퀀트와 동적 캐시 승격의 물리적 한계를 확인했습니다.",
+          "첫 가속기 연동 시도에서 순수 CPU(3.49 tok/s)보다 3.8배 느린 0.92 tok/s까지 급락하며 소프트웨어 역양자화와 동적 캐시 승격의 물리적 한계를 확인했습니다.",
         symptom:
           "BH_DS4_ACCEL=1로 동적 전문가 승격과 72스레드 Active Spin을 켜자 디코드가 0.92-3.36 tok/s로 급락했습니다. 초기 BRISC 소프트웨어 LUT 기반 BH-IQ3(3.75 bpw)도 칩당 실효 대역폭이 84.6 GB/s에 그쳤습니다.",
         rootCause:
-          "15,360개 희소 전문가가 매 토큰 콜드 미스를 내며 18 ms짜리 BAR4 업로드 스톨을 연쇄적으로 일으켰고, 8개 물리 코어에서 libgomp 72스레드가 스핀 락 경합을 벌였습니다. 또한 BRISC 소프트웨어 디퀀트(19.8 GB/s raw / 84.6 GB/s 유효 BF16)는 하드웨어 네이티브 BFP4_b(1,325 GB/s, 15.6배)와 BFP2_b(2,469 GB/s, 29.0배)와 성능 격차가 컸습니다.",
+          "15,360개 희소 전문가가 매 토큰 콜드 미스를 내며 18 ms짜리 BAR4 업로드 스톨을 연쇄적으로 일으켰고, 8개 물리 코어에서 libgomp 72스레드가 스핀 락 경합을 벌였습니다. 또한 BRISC 소프트웨어 역양자화(19.8 GB/s raw / 84.6 GB/s 유효 BF16)는 하드웨어 네이티브 BFP4_b(1,325 GB/s, 15.6배)와 BFP2_b(2,469 GB/s, 29.0배)와 성능 격차가 컸습니다.",
         rejected:
           "BRISC 소프트웨어 BH-IQ3(3.75 bpw), 동적 BAR4 전문가 승격(ACCEL=1), 균일 칩당 27 GiB 할당(칩 1-3에서 전문가 560+개 넘침으로 10.74 s 직렬 win_cpu 스톨 유발).",
         breakthrough:
           "100% 정적 사전적재 + Zipf 빈도 2계층(HOT 하드웨어 BFP2_b 55.4 us + 5코어 RISC-V COLD BH-TQ1_75 1.75 bpw)과 Passive OpenMP 분리 피닝으로 전환해 전문가 15,744개 전량을 GDDR6에 상주시켰습니다(CPU 레인 0%)."
       },
       {
-        phase: "부검 2 · PP=4 버블과 정렬 한계",
+        phase: "사례 2 · PP=4 파이프라인 유휴와 정렬 제약",
         stack: "PP=4 (14.85 tok/s) -> Virtual 1-GPU TP=4 (85.10 tok/s)",
         delta: "디코드 5.73배 / 1K TTFT 29.5배 단축",
-        title: "100% GDDR6 상주 후에도 14.85 tok/s에 갇힌 PP=4 버블과 GGUF 256-블록 제약",
+        title: "100% GDDR6 상주 후에도 14.85 tok/s에 묶인 PP=4 파이프라인 유휴와 GGUF 256-블록 제약",
         summary:
           "전문가 15,744개 전체를 128 GiB GDDR6에 올리고도 디코드가 14.85 tok/s, 1K TTFT가 143.09 s에 멈춘 원인을 규명하고 가상 1-GPU 대칭 TP=4로 5.73배 도약했습니다.",
         symptom:
@@ -1746,10 +1746,10 @@ window.DEEPSEEK_QB2_DATA = {
           "호스트가 단일 가상 GPU(BH_VRAM_GIB=140)로 인식하되 백엔드에서 16x16 타일(K-정렬 64 -> 576 = 9 x 64 나머지 0, 64B 스트립 패딩 2,016 B -> 2,048 B)로 재패킹하는 가상 1-GPU 대칭 TP=4를 구현했습니다. M7.2에서 480코어 동시 가동으로 85.10 avg / 112.47 peak tok/s, 1K TTFT 4.85 s를 달성했습니다."
       },
       {
-        phase: "부검 3 · 프리필 I/O 병목과 63K 스캔",
+        phase: "사례 3 · 프리필 I/O 병목과 63K 선형 스캔",
         stack: "Wave 3 Roofline -> M8d-v2 + IntervalSet O(log M)",
         delta: "프리필 -33.8% / 디코드 +32%",
-        title: "EXPERT_BATCH 86% PCIe+NoC I/O 병목과 63,000노드 캐시 선형 스캔 해체",
+        title: "EXPERT_BATCH 86% PCIe+NoC I/O 병목과 63,000노드 캐시 선형 스캔 제거",
         summary:
           "TP=4 전환 뒤 70 tok/s 대에서 잡힌 프리필 I/O 병목과 호스트 캐시 무효화 오버헤드를 896 KiB 스트리밍 콜백과 IntervalSet 자료구조로 해결해 116.66 / 153.43 tok/s를 열었습니다.",
         symptom:
@@ -1757,31 +1757,31 @@ window.DEEPSEEK_QB2_DATA = {
         rootCause:
           "WAVE3_ROOFLINE 프로파일링 결과 실제 Tensix 연산은 35-53 us(14%)뿐이고 216 us(86%)가 토큰당 6회 반복되는 640 KiB PCIe + Tile 0 NoC I/O였습니다. 호스트에서는 가중치 맵이 63,000개 노드를 선형 스캔하며 캐시를 무효화했고, wo_a -> wo_b 구간에서 슬랩당 64 MiB 메모리 왕복이 발생했습니다.",
         rejected:
-          "M5.1 B=32/64 SrcA 반복 재언팩(4-8배 손실), 호스트 측 FP32 전체 버퍼링 후 재전송, wo_b K-split(BH_DENSE_KSPLIT=1: PCIe AllReduce 4배 증가로 5.5 ms -> 10.1 ms 역행).",
+          "M5.1 B=32/64 SrcA 반복 재언팩(4-8배 손실), 호스트 측 FP32 전체 버퍼링 후 재전송, wo_b K-split(BH_DENSE_KSPLIT=1: PCIe AllReduce 4배 증가로 5.5 ms -> 10.1 ms로 저하).",
         breakthrough:
           "채널당 8 MiB GDDR6 스크래치 위에서 온칩 누적하는 BH_CMD_PREFILL_MOE, 풀 896 KiB 3-배치 스트리밍 Dense 콜백 M8d-v2(bh_prefill -33.8%), 4 MiB L3-hot 융합 wo_a -> BF16 -> wo_b, 그리고 63K 선형 스캔을 없앤 IntervalSet O(log M)(+32% 디코드)을 결합했습니다."
       },
       {
-        phase: "부검 4 · 예상과 달라 기각한 4가지 실험",
+        phase: "사례 4 · 실측으로 기각한 4가지 실험",
         stack: "--experts 4 / SMT Overlap / 400G Eth / GPU Vision",
-        delta: "품질 100% · 0/480 카나리아 · 비전 VRAM 0 MiB",
+        delta: "품질 100% · 스택 오류 0/480 · 비전 VRAM 0 MiB",
         title: "이론상 빨라 보였지만 실측으로 기각한 4가지 최적화 함정",
         summary:
-          "속도나 스펙만 보고 적용했다가 언어 붕괴, SMT 역행, OCP 위험, 전문가 퇴거를 실측으로 확인하고 폐기한 4건의 아키텍처 의사결정 기록입니다.",
+          "속도나 스펙만 보고 적용했다가 언어 출력 이탈, SMT 성능 저하, OCP 위험, 전문가 축출을 실측으로 확인하고 폐기한 4건의 아키텍처 의사결정 기록입니다.",
         symptom:
-          "(1) --experts 4에서 한국어 응답이 중국어로 드리프트(hangul=0), (2) BH_DEC_OVERLAP=1 활성화 시 디코드가 119.4 -> 66.1 tok/s로 45% 하락, (3) 400G Eth AllReduce의 전-그리드 MoE 중첩 OCP 위험, (4) GPU 상주 비전의 GDDR6 침식.",
+          "(1) --experts 4에서 한국어 응답이 중국어로 이탈(hangul=0), (2) BH_DEC_OVERLAP=1 활성화 시 디코드가 119.4 -> 66.1 tok/s로 45% 하락, (3) 400G Eth AllReduce의 전체 480코어 MoE 동시 실행 OCP 위험, (4) GPU 상주 비전의 GDDR6 용량 잠식.",
         rootCause:
-          "(1) 디코드 라우팅 전문가를 6개에서 4개로 줄이자 다국어 경로가 무너졌습니다. (2) Ryzen 7 9700X 8 물리코어에서 OMP_WAIT_POLICY=ACTIVE(0..7)와 활성 스핀 오버랩 스레드가 SMT 실행 유닛을 두고 충돌했습니다. (3) PCIe + AVX-512 AllReduce는 40층 전체 11.3 ms(0.2%)뿐입니다. (4) GDDR6가 99.92% 찬 상태에서 494 MiB 비전을 올리면 전문가 퇴거가 불가피합니다.",
+          "(1) 디코드 라우팅 전문가를 6개에서 4개로 줄이자 다국어 경로가 무너졌습니다. (2) Ryzen 7 9700X 8 물리코어에서 OMP_WAIT_POLICY=ACTIVE(0..7)와 활성 스핀 오버랩 스레드가 SMT 실행 유닛을 두고 충돌했습니다. (3) PCIe + AVX-512 AllReduce는 40층 전체 11.3 ms(0.2%)뿐입니다. (4) GDDR6가 99.92% 찬 상태에서 494 MiB 비전을 올리면 전문가 축출이 불가피합니다.",
         rejected:
           "전역 --experts 4 디코드 축소, BH_DEC_OVERLAP=1 활성 스핀 오버랩, 호스트 어텐션 경로의 ERISC 400G Eth AllReduce, GDDR6 상주 비전 인코더.",
         breakthrough:
-          "--experts 6 풀 품질 디코드를 지키고 BH_DEC_OVERLAP=0으로 고정했습니다. PCIe Gen4 x4 DMA + AVX-512 AllReduce(0.2%)와 400G Eth OCP 대기를 유지하고, Zen 5 코어 0..7 고정 0-VRAM 비전(v6.2 기준 1.80 s TTFT, 직후 텍스트 143.66 t/s)으로 0% 퇴행을 지켰습니다."
+          "--experts 6 풀 품질 디코드를 지키고 BH_DEC_OVERLAP=0으로 고정했습니다. PCIe Gen4 x4 DMA + AVX-512 AllReduce(0.2%)와 400G Eth OCP 대기를 유지하고, Zen 5 코어 0..7 고정 0-VRAM 비전(v6.2 기준 1.80 s TTFT, 직후 텍스트 143.66 t/s)으로 성능 저하 0%를 유지했습니다."
       },
       {
-        phase: "부검 5 · v6.0 M10c 1M 인덱서와 토크나이저",
+        phase: "사례 5 · v6.0 M10c 1M 인덱서와 토크나이저",
         stack: "M10c 73.3 TFLOP/s BFP8_K INDEX_TOPK + 증분 1M HTTP 토크나이저",
-        delta: "인덱서 26.4배 · 토크나이저 85-186배 · 1M 개통",
-        title: "1M 컨텍스트에서 터진 CPU 인덱서 포화와 수초대 HTTP 토크나이징 병목",
+        delta: "인덱서 26.4배 · 토크나이저 85-186배 · 1M 지원 달성",
+        title: "1M 컨텍스트에서 드러난 CPU 인덱서 포화와 수 초대 HTTP 토크나이징 병목",
         summary:
           "컨텍스트를 256K에서 1,048,576 토큰으로 확장하자 CPU 희소 Top-K 인덱싱과 전체 프롬프트 HTTP 재토크나이징이 새로운 벽으로 떠올랐습니다.",
         symptom:
@@ -1791,17 +1791,17 @@ window.DEEPSEEK_QB2_DATA = {
         rejected:
           "256K 이상에서 Zen 5 AVX-512 Top-K 인덱서 유지, 턴마다 전체 문자열 BPE 재토크나이징, 디코드까지 e=4/topk=256으로 영구 하향하는 방안.",
         breakthrough:
-          "Top-K 인덱서를 Blackhole 온칩 M10c BFP8_K INDEX_TOPK(73.3 TFLOP/s, 1M 기준 30.01 ms, Zen 5 대비 26.4배, 연산 중첩)로 옮기고 85x-186x 빠른 증분 1M HTTP 토크나이저(4-21 ms)를 구현했습니다. 옵트인 M11 Fast(콜드 프리필 T>=256에만 e=4/topk=256, 디코드·웜 T<256은 정밀 e=6/topk=512 유지)도 분리 제공했습니다."
+          "Top-K 인덱서를 Blackhole 온칩 M10c BFP8_K INDEX_TOPK(73.3 TFLOP/s, 1M 기준 30.01 ms, Zen 5 대비 26.4배, 연산 중첩)로 옮기고 85x-186x 빠른 증분 1M HTTP 토크나이저(4-21 ms)를 구현했습니다. 선택형(opt-in) M11 Fast(콜드 프리필 T>=256에만 e=4/topk=256, 디코드·웜 T<256은 정밀 e=6/topk=512 유지)도 분리 제공했습니다."
       },
       {
-        phase: "부검 6 · v6.1 SmartQueue 4-레인 선점",
+        phase: "사례 6 · v6.1 SmartQueue 4-레인 선점",
         stack: "4-레인 P0-P3 · 비트 일치 YOCO kv_only=1 · 더블링 청크 fast_lcp",
         delta: "~373 s HOL -> P0 10.48 s · fast_lcp 116 ms",
-        title: "~373 s FIFO 헤드-오브-라인 블록과 샘플드 프리픽스 해시 충돌 해소",
+        title: "~373 s FIFO 선두 대기 지연(HOL Blocking)과 샘플링 프리픽스 오탐 해소",
         summary:
           "단일 슬롯(--parallel 1) FIFO 서빙에서는 256K-1M 장문 프리필 하나가 짧은 대화 요청을 수 분간 막아 세웠습니다. SmartQueue는 비트 일치 청크 선점으로 이 벽을 깼습니다.",
         symptom:
-          "장문 콜드 프리필 뒤에 도착한 단문 요청이 FIFO 대기열에서 약 373 s 동안 멈췄습니다. 초기 샘플드 프리픽스 비교에서는 23번째 토큰 충돌로 오탐(false-hit)이 생겨 잘못된 KV 재사용 위험이 노출되었습니다.",
+          "장문 콜드 프리필 뒤에 도착한 단문 요청이 FIFO 대기열에서 약 373 s 동안 멈췄습니다. 초기 샘플링 기반 프리픽스 비교에서는 23번째 토큰 충돌로 오탐(false-hit)이 생겨 잘못된 KV 재사용 위험이 노출되었습니다.",
         rootCause:
           "--parallel > 1로 슬롯을 쪼개면 메모리 예산이 깨지고 단일 사용자 디코드 속도가 떨어지지만, --parallel 1 FIFO는 프리필 도중 양보할 수 없었습니다. 게다가 중간 프리필 청크마다 버려질 로짓을 위해 디코더 20개 층(L21..L39)까지 전부 계산하는 낭비가 컸습니다.",
         rejected:
@@ -1810,7 +1810,7 @@ window.DEEPSEEK_QB2_DATA = {
           "--parallel 1 디코드 속도를 보존하는 4-레인 SmartQueue(P0-P3)를 구축했습니다. 유휴 16K / 경합 8K 단위로 프리필을 자르되 비트 일치 YOCO kv_only=1(L21..L39 생략, max_diff=0.00e+00)을 적용하고, 더블링 청크 정밀 fast_lcp(99.93% 히트 116 ms, 오탐 0%)와 사용자별 DRR, SSE 2초 하트비트를 더했습니다. 실측 S4a 4-way 혼합: P0 10.48 s < P1-B 14.05 s < P1-A 17.58 s < P2 51.68 s(오류 0건)."
       },
       {
-        phase: "부검 7 · v6.2 M12 v4.2 Zero-PCIe 체인 및 Hybrid CLS-v2 기각",
+        phase: "사례 7 · v6.2 M12 v4.2 Zero-PCIe 체인 및 Hybrid CLS-v2 기각",
         stack: "Zero-PCIe wq_b -> SA -> wo_chain · BH 98.2% · Hybrid CLS-v2 기각",
         delta: "41.4 -> 13.56 ms/L (3.05배) · BH 98.2%",
         title: "프리필 어텐션 PCIe 왕복 제거와 손실형 Online-TTT LoRA 기각 결정",
@@ -1823,7 +1823,7 @@ window.DEEPSEEK_QB2_DATA = {
         rejected:
           "호스트 경유 분리 wq_b / SA / wo_chain 실행(41.4 ms/L) 및 Hybrid CLS-v2 Online-TTT LoRA 통합(이미 DeepSeek 무손실 1M MLA+YOCO KV가 0.98 GB에 불과해 도입 실익 없음).",
         breakthrough:
-          "wq_b -> SPARSE_ATTN(하드웨어 Tensix SFPU O_ACC + 비동기 4코어 BFP8_KV + 영속 L1 가중치 캐시 + DIST_A|DIRECT_DMA) -> wo_chain을 온칩 13.56 ms/L(3.05배, cos=0.9999974, 0/480 카나리아)로 융합하고 호스트 갭(27.2x i_wproj, 19.1x compress_win)을 제거했습니다. BH 활용률 92.4%-98.2%와 함께 64K/256K 무손실 프리필이 1,050 t/s를 돌파했고, 1M 무손실은 1,121.67 s(18m 42s, v6.0 M11 Fast보다도 253 s 단축), 1M M11 Fast는 953.70 s(15m 54s)까지 내려왔습니다."
+          "wq_b -> SPARSE_ATTN(하드웨어 Tensix SFPU O_ACC + 비동기 4코어 BFP8_KV + L1 상주 가중치 캐시 + DIST_A|DIRECT_DMA) -> wo_chain을 온칩 13.56 ms/L(3.05배, cos=0.9999974, 스택 오류 0/480)로 융합하고 호스트 갭(27.2x i_wproj, 19.1x compress_win)을 제거했습니다. BH 활용률 92.4%-98.2%와 함께 64K/256K 무손실 프리필이 1,050 t/s를 돌파했고, 1M 무손실은 1,121.67 s(18m 42s, v6.0 M11 Fast보다도 253 s 단축), 1M M11 Fast는 953.70 s(15m 54s)까지 내려왔습니다."
       }
     ],
 
@@ -1833,7 +1833,7 @@ window.DEEPSEEK_QB2_DATA = {
         ttft: "0.20 - 0.35 s",
         prefill: "DSPARK 461.0 us",
         decode: "116.20 avg / 150.86 peak tok/s",
-        verification: "7/7 PASS, CPU 레인 0%, 0/480 스택 카나리아, v5.1 대비 디코드 저하 0%",
+        verification: "7/7 PASS, CPU 레인 0%, 스택 오류 0/480, v5.1 대비 디코드 저하 0%",
         rowClass: "ds-highlight-row"
       },
       {
@@ -1849,7 +1849,7 @@ window.DEEPSEEK_QB2_DATA = {
         ttft: "1.80 s",
         prefill: "99.8 tok/s 비전 프리필",
         decode: "직후 텍스트 143.66 tok/s",
-        verification: "PASS, GDDR6 0 MiB (Zen 5 물리코어 0..7 고정), 텍스트 퇴행 0%"
+        verification: "PASS, GDDR6 0 MiB (Zen 5 물리코어 0..7 고정), 텍스트 성능·품질 저하 없음"
       },
       {
         workload: "1K 무손실 콜드 (M12 v4.2)",
@@ -1914,7 +1914,7 @@ window.DEEPSEEK_QB2_DATA = {
         ttft: "129 ms / 554 ms / 4.12 s",
         prefill: "증분 1M 토크나이저 4-21 ms",
         decode: "36.9 - 42.1 tok/s",
-        verification: "5/5 PASS (4/4 Needle), 1,048,576 컨텍스트에서 서브초 웜 응답"
+        verification: "5/5 PASS (4/4 Needle), 1,048,576 컨텍스트에서 1초 미만 웜 응답"
       },
       {
         workload: "실측 1M RAM 슬롯 복원 (0.98 GB 무손실)",
@@ -1943,7 +1943,7 @@ window.DEEPSEEK_QB2_DATA = {
         ]
       },
       {
-        title: "네이티브 Tensix BFP2_b / BFP4_b vs SW 디퀀트 대역폭 수학",
+        title: "네이티브 Tensix BFP2_b / BFP4_b vs 소프트웨어 역양자화 대역폭 비교",
         formula:
           "실측 칩당 유효 BF16: SW BH-IQ3 84.6 GB/s vs HW BFP4_b 1,325 GB/s (15.6x) vs HW BFP2_b 2,469 GB/s (29.0x, 4칩 9.87 TB/s)",
         explanation:
@@ -1959,9 +1959,9 @@ window.DEEPSEEK_QB2_DATA = {
       {
         title: "M12 v4.2 Zero-PCIe 온칩 희소 어텐션 체인",
         formula:
-          "wq_b -> SPARSE_ATTN (SFPU O_ACC + 4코어 BFP8_KV + 영속 L1 + DIST_A|DIRECT_DMA) -> wo_chain: 41.4 -> 13.56 ms/L (3.05배, cos=0.9999974, 활용률 98.2%)",
+          "wq_b -> SPARSE_ATTN (SFPU O_ACC + 4코어 BFP8_KV + 상주 L1 + DIST_A|DIRECT_DMA) -> wo_chain: 41.4 -> 13.56 ms/L (3.05배, cos=0.9999974, 활용률 98.2%)",
         explanation:
-          "이전 빌드에서는 장문 프리필마다 Q, K, V와 어텐션 출력이 PCIe Gen4 x4를 왕복했습니다. M12 v4.2는 하드웨어 SFPU O_ACC 누적, 비동기 4코어 BFP8_KV 공급, 영속 L1 가중치 캐시, DIST_A|DIRECT_DMA를 묶어 전체 희소 어텐션 체인을 480 Tensix 타일 온칩에서 완결합니다. 여기에 Zero-Copy PREFILL_MOE DMA, BH_PF_DETILE_AR=1, 호스트 갭 제거(27.2x i_wproj, 19.1x compress_win)를 더해 BH 활용률 92.4%-98.2%와 1,050 tok/s 돌파 무손실 프리필을 실현했습니다.",
+          "이전 빌드에서는 장문 프리필마다 Q, K, V와 어텐션 출력이 PCIe Gen4 x4를 왕복했습니다. M12 v4.2는 하드웨어 SFPU O_ACC 누적, 비동기 4코어 BFP8_KV 공급, L1 상주 가중치 캐시, DIST_A|DIRECT_DMA를 묶어 전체 희소 어텐션 체인을 480 Tensix 타일 온칩에서 완결합니다. 여기에 Zero-Copy PREFILL_MOE DMA, BH_PF_DETILE_AR=1, 호스트 갭 제거(27.2x i_wproj, 19.1x compress_win)를 더해 BH 활용률 92.4%-98.2%와 1,050 tok/s 돌파 무손실 프리필을 실현했습니다.",
         citations: [
           {
             label: "yunsooJ/DeepSeek-V4.1-Flash-1214-GSQ-RCO-QB2 v6.2",
@@ -1970,11 +1970,11 @@ window.DEEPSEEK_QB2_DATA = {
         ]
       },
       {
-        title: "M10c 73.3 TFLOP/s BFP8_K 인덱서 & 옵트인 M11 Fast",
+        title: "M10c 73.3 TFLOP/s BFP8_K 인덱서 & 선택형(opt-in) M11 Fast",
         formula:
           "M10c INDEX_TOPK: 73.3 TFLOP/s BFP8_K (1M 30.01 ms, Zen 5 대비 26.4배) | 증분 1M 토크나이저: 4-21 ms (85-186배) | M11 Fast 1M: 953.70 s (15m 54s, 1,099 t/s)",
         explanation:
-          "CSA2 희소 어텐션을 1,048,576 토큰까지 확장하면 쿼리 청크마다 최대 1M 과거 키를 채점해야 합니다. M10c는 Top-K 인덱싱을 Blackhole 온칩 BFP8_K 73.3 TFLOP/s로 오프로드해 Zen 5 대비 26.4배 가속하고 프리필과 중첩했습니다. 최대 수집 속도가 필요할 때는 옵트인 M11 Fast(tp4-1m-e6-fast)가 콜드 T>=256 청크에만 e=4/topk=256을 적용(1M 15m 54s, 3/3 Needle PASS)하면서 디코드와 웜 T<256은 정밀 e=6/topk=512를 그대로 지킵니다.",
+          "CSA2 희소 어텐션을 1,048,576 토큰까지 확장하면 쿼리 청크마다 최대 1M 과거 키를 채점해야 합니다. M10c는 Top-K 인덱싱을 Blackhole 온칩 BFP8_K 73.3 TFLOP/s로 오프로드해 Zen 5 대비 26.4배 가속하고 프리필과 중첩했습니다. 초기 프리필(입력 처리) 속도가 최우선일 때는 선택형(opt-in) M11 Fast(tp4-1m-e6-fast)가 콜드 T>=256 청크에만 e=4/topk=256을 적용(1M 15m 54s, 3/3 Needle PASS)하면서 디코드와 웜 T<256은 정밀 e=6/topk=512를 그대로 지킵니다.",
         citations: [
           {
             label: "QB2 v6.2 M10c/M11 평가 기록",
@@ -2084,7 +2084,7 @@ window.DEEPSEEK_QB2_DATA = {
       },
       {
         platform: "NVIDIA DGX Spark (GB10)",
-        memory: "128 GB 일관성 통합 LPDDR5x (256-bit, 초소형 데스크톱)",
+        memory: "128 GB 캐시 일관성 통합 LPDDR5x (256-bit, 초소형 데스크톱)",
         bandwidth: "273 GB/s",
         strategy:
           "통합 128 GB 한계로 123 GiB 백본과 103 GiB Engram 동시 RAM 상주 불가(SSD 페이징 필수). 대역폭은 QB2의 1/7.5.",
@@ -2096,7 +2096,7 @@ window.DEEPSEEK_QB2_DATA = {
         memory: "최대 512 GB 통합 LPDDR5 (저소음 데스크톱, ~$9,499+ 추정)",
         bandwidth: "819 GB/s",
         strategy:
-          "512 GB 통합 메모리에 백본과 Engram 모두 상주 가능. 단, 대역폭이 QB2(2,048 GB/s)의 40%이며 하드웨어 BFP2_b 가속 부재.",
+          "512 GB 통합 메모리에 백본과 Engram 모두 상주 가능. 단, 대역폭이 QB2(2,048 GB/s)의 40%이며 하드웨어 BFP2_b 가속 미지원.",
         sourceLabel: "Apple Mac Studio",
         sourceUrl: "https://www.apple.com/mac-studio/"
       }

@@ -19,7 +19,7 @@
     "Muse-Glimmer-1.5-30B Zero-PCIe QB2 종합 벤치마크 리포트": "Muse-Glimmer-1.5-30B Zero-PCIe QB2 Comprehensive Benchmark Report",
     "<strong>하드웨어</strong> 4× Blackhole P300c (480 Tensix · 8-Link ETH Ring)": "<strong>Hardware</strong> 4× Blackhole P300c (480 Tensix · 8-Link ETH Ring)",
     "<strong>비교군</strong> Original BF16 직접 패킹 (bfp4 · rco_hq · lmbfp8 · bf16)": "<strong>Presets</strong> Direct Original BF16 Packing (bfp4 · rco_hq · lmbfp8 · bf16)",
-    "<strong>검증 규모</strong> 21,762문항+ 실칩 무오류 · 0/480 Canary · 0 ETH Retrains": "<strong>Scope</strong> 21,762+ Silicon Prompts · 0/480 Canaries · 0 ETH Retrains",
+    "<strong>검증 규모</strong> 21,762문항+ 실제 칩 무오류 · 0/480 Canary · 0 ETH Retrains": "<strong>Scope</strong> 21,762+ Silicon Prompts · 0/480 Canaries · 0 ETH Retrains",
     "원본 BF16 가중치에서 이중 양자화 없이 직접 패킹한 Zero-PCIe 베어메탈 프리셋 4종의 KMMLU(45과목), KMMLU-HARD(전 문항), 한국어 실사용 워크로드 및 0-VRAM CPU 비전 실측 결과입니다.":
       "Live silicon evaluation of four Zero-PCIe bare-metal presets packed directly from original BF16 weights with zero double-quantization across 45-subject KMMLU, full KMMLU-HARD, Korean production workloads, and 0-VRAM CPU vision.",
 
@@ -31,8 +31,8 @@
     "tok/s (bfp4) · RCO 809.5": "tok/s (bfp4) · RCO 809.5",
     "0-VRAM CPU 비전": "0-VRAM CPU Vision",
     "4/4 PASS · 0 MiB GDDR6": "4/4 PASS · 0 MiB GDDR6",
-    "실리콘 건강도": "Silicon Health",
-    "Canary 0 · 44~53°C": "0 Canaries · 44–53°C",
+    "칩 안정성": "Silicon Health",
+    "스택 오류 0 · 44~53°C": "0 Stack Errors · 44–53°C",
 
     // Section 1
     "1. Original BF16 기반 3-Way + A/B 정밀도 비교 요약": "1. Original BF16 3-Way + A/B Precision Summary",
@@ -43,15 +43,16 @@
     "한국어 JSON B=2": "Korean JSON B=2",
     "전 레이어 BFP4_b + K/V BFP8_b": "All layers BFP4_b + K/V BFP8_b",
     "ISTA-DASLab RCO 상위 159런 BFP8_b + 하위 215런 BFP4_b + DFlash BFP8": "ISTA-DASLab RCO Top-159 runs BFP8_b + Bottom-215 BFP4_b + DFlash BFP8",
-    "orig_rco_hq + lm_head 10 샤드 BFP8_b 승격 (KO_20 16/20 · 100% 파스)": "orig_rco_hq + lm_head 10 shards promoted to BFP8_b (KO_20 16/20 · 100% parse)",
-    "전 52레이어 312런 생 BF16 + K/V BFP8 + DFlash BF16": "All 52 layers (312 runs) RAW BF16 + K/V BFP8 + DFlash BF16",
-    "<strong>핵심 발견 (Original BF16 → GSQ-RCO 패키징):</strong> 원본 BF16에서 ISTA-DASLab GSQ-RCO 민감도 맵 상위 159개 런만 0-cycle HW <code>BFP8_b</code>로 승격하고 나머지를 <code>BFP4_b</code>로 패킹한 <strong><code>orig_rco_hq</code> (5.51 GB/칩)</strong>는 생 BF16(14.15 GB/칩) 대비 메모리 <strong>2.57× 절감 · 속도 1.5–1.6× 향상</strong>을 이루면서도 <strong>KMMLU CoT 77.78% (전체 1위 · 최단 609.6초)</strong>와 <strong>KMMLU-HARD CoT 66.67% (STEM 76.32% 1위)</strong>를 달성했습니다.":
+    "orig_rco_hq + lm_head 10개 샤드 BFP8_b 상향 (KO_20 16/20 · 파싱 100%)": "orig_rco_hq + lm_head 10 shards promoted to BFP8_b (KO_20 16/20 · 100% parse)",
+    "<strong>orig_bf16 (원본 BF16)</strong>": "<strong>orig_bf16 (RAW BF16)</strong>",
+    "전체 52레이어 312런 원본 BF16 + K/V BFP8 + DFlash BF16": "All 52 layers (312 runs) RAW BF16 + K/V BFP8 + DFlash BF16",
+    "<strong>핵심 발견 (원본 BF16 → GSQ-RCO 패키징):</strong> 원본 BF16에서 ISTA-DASLab GSQ-RCO 민감도 맵 상위 159개 런만 0-사이클 HW <code>BFP8_b</code>로 올리고 나머지를 <code>BFP4_b</code>로 패킹한 <strong><code>orig_rco_hq</code> (5.51 GB/칩)</strong>는 원본 BF16(14.15 GB/칩) 대비 메모리를 <strong>2.57배 줄이고 속도를 1.5–1.6배 높이면서도</strong> <strong>KMMLU CoT 77.78% (전체 1위 · 최단 609.6초)</strong>와 <strong>KMMLU-HARD CoT 66.67% (STEM 76.32% 1위)</strong>를 달성했습니다.":
       "<strong>Key Finding (Original BF16 → GSQ-RCO Packing):</strong> Promoting only the top 159 sensitivity-ranked runs from original BF16 to 0-cycle HW <code>BFP8_b</code> while keeping the remaining runs in <code>BFP4_b</code> gives <strong><code>orig_rco_hq</code> (5.51 GB/die)</strong>: <strong>2.57× smaller memory and 1.5–1.6× higher throughput</strong> than raw BF16 (14.15 GB/die), while achieving <strong>77.78% KMMLU CoT (#1 overall, fastest 609.6 s)</strong> and <strong>66.67% KMMLU-HARD CoT (#1 STEM 76.32%)</strong>.",
 
     // Section 2-3
-    "2–3. KMMLU 정확도 및 한국어·CoT 실칩 추론 속도 비교": "2–3. KMMLU Accuracy & Live Silicon Inference Speed",
+    "2–3. KMMLU 정확도 및 한국어·CoT 실측 추론 속도 비교": "2–3. KMMLU Accuracy & Live Silicon Inference Speed",
     "KMMLU &amp; KMMLU-HARD 정확도 (45과목 Macro Avg)": "KMMLU &amp; KMMLU-HARD Accuracy (45-Subject Macro Avg)",
-    "한국어 &amp; CoT 실칩 추론 속도 (Live :8010 HTTP)": "Korean &amp; CoT Silicon Throughput (Live :8010 HTTP)",
+    "한국어 &amp; CoT 실측 추론 속도 (Live :8010 HTTP)": "Korean &amp; CoT Silicon Throughput (Live :8010 HTTP)",
     "KMMLU Direct (45과목 · 2,250문항)": "KMMLU Direct (45 Subjects · 2,250 Qs)",
     "orig_bfp4 (4.20 GB/칩)": "orig_bfp4 (4.20 GB/die)",
     "orig_rco_hq (GSQ-RCO · 5.51 GB/칩)": "orig_rco_hq (GSQ-RCO · 5.51 GB/die)",
@@ -79,15 +80,15 @@
     "한국어 지시 Python 코딩": "Korean-Instructed Python Coding",
     "영→한 기술 번역 + 3줄 요약": "EN→KO Technical Translation + 3-Line Summary",
     "한국어 JSON 운영 설정 편집 (PLD)": "Korean JSON Ops Config Edit (PLD)",
-    "한국어 DB설명 + C++20 코딩 동시 (Batch=2)": "Korean DB Explanation + C++20 Coding Concurrent (Batch=2)",
+    "한국어 DB 설명 + C++20 코딩 동시 (Batch=2)": "Korean DB Explanation + C++20 Coding Concurrent (Batch=2)",
     "한국어 알고리즘 + REST API 명세표 동시 (Batch=2)": "Korean Algorithm + REST API Spec Concurrent (Batch=2)",
     "한국어 JSON 운영 설정 편집 × 2 (PLD) (Batch=2)": "Korean JSON Ops Config Edit × 2 (PLD) (Batch=2)",
     "멀티모달 비전 검증 항목 (0 MiB GDDR6)": "Multimodal Vision Verification (0 MiB GDDR6)",
     "상태": "Status",
     "VISION-1 (560×392 도형 3종 + OCR <code>QB2-7491</code>)": "VISION-1 (560×392 3 Shapes + OCR <code>QB2-7491</code>)",
     "VISION-2 (동일 이미지 멀티턴 한국어 질의 · LRU 캐시)": "VISION-2 (Same-Image Multi-Turn Korean Query · LRU Cache)",
-    "VISION-3 (한 턴 2이미지 동시 판독 <code>QB2-7491</code> + <code>STAR-88</code>)": "VISION-3 (Single-Turn Dual-Image Read <code>QB2-7491</code> + <code>STAR-88</code>)",
-    "TEXT-ONLY 비회귀 (<code>19 + 23 = 42</code>)": "TEXT-ONLY Non-Regression (<code>19 + 23 = 42</code>)",
+    "VISION-3 (단일 턴 이미지 2장 동시 판독 <code>QB2-7491</code> + <code>STAR-88</code>)": "VISION-3 (Single-Turn Dual-Image Read <code>QB2-7491</code> + <code>STAR-88</code>)",
+    "TEXT-ONLY 회귀 없음 (<code>19 + 23 = 42</code>)": "TEXT-ONLY Non-Regression (<code>19 + 23 = 42</code>)",
 
     // Section 6
     "6. 전체 45개 과목 KMMLU &amp; KMMLU-HARD 상세 성적표 (검색 · 도메인 필터)": "6. Full 45-Subject KMMLU &amp; KMMLU-HARD Matrix (Search &amp; Filter)",

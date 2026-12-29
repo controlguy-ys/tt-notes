@@ -112,7 +112,7 @@
   <text x="146" y="297" text-anchor="middle" class="t-bar">TP2 120코어</text>
   <text x="288" y="297" text-anchor="middle" class="t-bar">SFPU O_ACC</text>
   <text x="430" y="297" text-anchor="middle" class="t-bar">NoC0 mcast</text>
-  <text x="571" y="297" text-anchor="middle" class="t-bar">0/480 카나리아</text>
+  <text x="571" y="297" text-anchor="middle" class="t-bar">스택 오류 0/480</text>
 
   <!-- BH3 TP=4 -->
   <text x="24" y="322" class="t-chip">BH3</text>

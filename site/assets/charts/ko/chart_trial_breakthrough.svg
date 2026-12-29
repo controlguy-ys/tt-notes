@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="tb-title tb-desc">
   <title id="tb-title">DeepSeek-V4.1-Flash (748.5B) 추론 처리량 단계별 도약</title>
-  <desc id="tb-desc">QB2-Node 4x Blackhole P300c에서 DeepSeek-V4.1-Flash 748.5B MoE 모델의 디코드 속도가 0.92 tok/s 스핀 경합 실패와 3.49 tok/s CPU 기준선, M8.2-v3 256K(116.66 / 153.43)를 거쳐 v6.2 M12 v4.2 1M 컨텍스트·Zero-PCIe·SmartQueue(116.20 avg / 150.86 peak tok/s, 디코드 무저하, 프리필 1,050 t/s 초과, BH 가동률 98.2%)까지 진화한 실측 차트.</desc>
+  <desc id="tb-desc">QB2-Node 4x Blackhole P300c에서 DeepSeek-V4.1-Flash 748.5B MoE 모델의 디코드 속도가 0.92 tok/s 스핀 경합 실패와 3.49 tok/s CPU 기준선, M8.2-v3 256K(116.66 / 153.43)를 거쳐 v6.2 M12 v4.2 1M 컨텍스트·Zero-PCIe·SmartQueue(116.20 avg / 150.86 peak tok/s, 디코드 저하 없음, 프리필 1,050 t/s 초과, BH 가동률 98.2%)까지 진화한 실측 차트.</desc>
   <style>
     .t-head   { font: 700 20px/1.3 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', -apple-system, sans-serif; fill: #10151C; letter-spacing: -0.02em; }
     .t-sub    { font: 400 12.5px/1.4 'Pretendard Variable', 'Pretendard', 'Noto Sans KR', 'Malgun Gothic', -apple-system, sans-serif; fill: #4A5564; }
@@ -22,7 +22,7 @@
 
   <!-- Title and Axis Subtitle -->
   <text x="24" y="32" class="t-head">DeepSeek-V4.1-Flash (748.5B) 추론 처리량 단계별 도약</text>
-  <text x="24" y="52" class="t-sub">QB2-Node (4x Blackhole P300c) 실측 디코드 속도: v6.2 M12 v4.2에서 1M 4배 확장 및 SmartQueue 추가에도 디코드 무저하</text>
+  <text x="24" y="52" class="t-sub">QB2-Node (4x Blackhole P300c) 실측 디코드 속도: v6.2 M12 v4.2에서 1M 4배 확장 및 SmartQueue 추가에도 디코드 저하 없음</text>
 
   <!-- Minimal Inline Legend -->
   <rect x="24" y="68" width="14" height="10" rx="1.5" fill="#1A56DB"/>
@@ -30,7 +30,7 @@
   <rect x="192" y="68" width="14" height="10" rx="1.5" fill="#64748B"/>
   <text x="212" y="77" class="t-leg">기준선·중간 단계</text>
   <rect x="326" y="68" width="14" height="10" rx="1.5" fill="#B8421E"/>
-  <text x="346" y="77" class="t-leg">실패·역행 실험</text>
+  <text x="346" y="77" class="t-leg">실패·성능 저하 실험</text>
   <polygon points="452,68 458,73 452,78 446,73" fill="#1A56DB"/>
   <text x="466" y="77" class="t-leg">실측 피크 속도 (peak tok/s)</text>
 
@@ -50,7 +50,7 @@
 
   <!-- Row 1: Spin Contention Fail = 0.92 tok/s -->
   <text x="286" y="111" text-anchor="end" class="t-lbl">동적 BAR4 승격 + 72스레드 스핀</text>
-  <text x="286" y="125" text-anchor="end" class="t-note">콜드 미스 18 ms 스톨, CPU 대비 역행</text>
+  <text x="286" y="125" text-anchor="end" class="t-note">콜드 미스 18 ms 스톨, CPU보다 느림</text>
   <rect x="300" y="102" width="4" height="18" rx="1.5" fill="#B8421E"/>
   <text x="314" y="115" class="t-val-f">0.92 tok/s (실패)</text>
 
@@ -110,5 +110,5 @@
   <line x1="663.1" y1="456" x2="771.4" y2="456" class="stem-a"/>
   <polygon points="771.4,449 778.4,456 771.4,463 764.4,456" fill="#1A56DB"/>
   <text x="786" y="454" class="t-val-a">116.20 avg (33.3x)</text>
-  <text x="786" y="470" class="t-note">150.86 peak · 무저하</text>
+  <text x="786" y="470" class="t-note">150.86 peak · 저하 없음</text>
 </svg>

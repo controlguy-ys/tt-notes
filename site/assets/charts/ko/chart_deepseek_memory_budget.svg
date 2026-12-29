@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-labelledby="mb-title mb-desc">
   <title id="mb-title">748.5B MoE 메모리 예산 압축 및 물리 계층 분리 (v6.2 1M)</title>
-  <desc id="mb-desc">DeepSeek-V4.1-Flash 748.5B 모델(BF16 환산 약 1,497 GB)이 GSQ-RCO IQ1_M 양자화와 Engram 호스트 DDR5 분리, 80 GiB 64슬롯 FastSlotBuf 풀, 0-VRAM CPU 비전을 통해 4칩 Blackhole GDDR6 127.40/127.50 GiB(99.92%)와 호스트 DDR5 249.3 GiB(1M 완주 후 여유 94.3-98.0 GiB, 스왑 0.01 GiB)에 안착하는 구조를 나타낸 다이어그램.</desc>
+  <desc id="mb-desc">DeepSeek-V4.1-Flash 748.5B 모델(BF16 환산 약 1,497 GB)이 GSQ-RCO IQ1_M 양자화와 Engram 호스트 DDR5 분리, 80 GiB 64슬롯 FastSlotBuf 풀, 0-VRAM CPU 비전을 통해 4칩 Blackhole GDDR6 127.40/127.50 GiB(99.92%)와 호스트 DDR5 249.3 GiB(1M 완주 후 여유 94.3-98.0 GiB, 스왑 0.01 GiB)에 적재되는 구조를 나타낸 다이어그램.</desc>
   <defs>
     <marker id="mb-arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
       <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#1A56DB"/>
@@ -29,7 +29,7 @@
 
   <!-- Title and Subtitle -->
   <text x="24" y="32" class="t-head">748.5B MoE 메모리 예산 압축 및 물리 계층 분리</text>
-  <text x="24" y="54" class="t-sub">BF16 환산 ~1,497 GB 모델과 1M 컨텍스트를 GSQ-RCO(IQ1_M, 회복률 100.2%) 및 DDR5 계층 분리로 QB2에 안착 (v6.2)</text>
+  <text x="24" y="54" class="t-sub">BF16 환산 ~1,497 GB 모델과 1M 컨텍스트를 GSQ-RCO(IQ1_M, 회복률 100.2%) 및 DDR5 계층 분리로 QB2에 적재 (v6.2)</text>
 
   <!-- Band 1: Linear Compression Funnel (y=76 to 192) -->
   <!-- Row A: BF16 Baseline (~1,497 GB -> 580 px) -->
@@ -155,7 +155,7 @@
 
   <g transform="translate(526, 380)">
     <rect x="0" y="2" width="10" height="10" rx="1.5" fill="#64748B"/>
-    <text x="16" y="11" class="t-lbl">1M 런타임 + 활성 KV + 핀드 DMA</text>
+    <text x="16" y="11" class="t-lbl">1M 런타임 + 활성 KV + 고정 DMA</text>
     <text x="410" y="11" text-anchor="end" class="t-val">~47 GiB</text>
     <text x="16" y="27" class="t-note">1M MLA+YOCO KV + 4x 40 MiB DMA 스테이징 + OS 캐시</text>
   </g>
