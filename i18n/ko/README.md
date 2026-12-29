@@ -8,8 +8,10 @@
 
 ---
 
-## 수학적·공학적 구현 레퍼런스
+## 인터랙티브 하드웨어 옵저버토리 및 심층 기술 문서
 
+- **[QuietBox 2 인터랙티브 하드웨어 · 4-모델 시뮬레이터 (라이브 웹)](https://tech.overtimeworks.kr/qb2/?lang=ko)** — 4단계 줌 애니메이션(섀시·수랭 → 4-모델 플로우 → `17×12` NoC → Tensix 5-RISC-V) 및 루프라인·1M 수식 플레이그라운드
+- **[QuietBox 2 전체 6-계층 하드웨어 심층 해부 (한국어)](./qb2-complete-hardware-analysis.md)** · [English (Default)](../../hardware/qb2-complete-hardware-analysis.md)
 - **[수학적 기초 및 베어메탈 공학 구현 가이드 (한국어)](./math_and_engineering_guide.md)** · [English (Default)](../../docs/math_and_engineering_guide.md)
   - Blackhole 루프라인 물리학 및 `TP=4` vs `DP=4` 토폴로지 증명
   - 하드웨어 네이티브 `BFP2_b`/`BFP4_b`/`BFP8_b`, 비균일 GSQ-RCO 양자화 및 0-이중양자화(Zero Double-Quantization)

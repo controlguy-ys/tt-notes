@@ -1,0 +1,353 @@
+/* Tenstorrent QuietBox Blackhole (QB2) Silicon Observatory Controller */
+(function () {
+  "use strict";
+
+  var STORAGE_LANG = "qb2_lang";
+  var STORAGE_THEME = "color-scheme";
+  var SUPPORTED_LANGS = ["en", "ko", "ja", "zh"];
+
+  var state = {
+    lang: "en",
+    modelFilter: "all"
+  };
+
+  function detectInitialLang() {
+    try {
+      var params = new URLSearchParams(window.location.search);
+      var q = (params.get("lang") || "").toLowerCase();
+      if (SUPPORTED_LANGS.indexOf(q) !== -1) return q;
+      var saved = localStorage.getItem(STORAGE_LANG);
+      if (SUPPORTED_LANGS.indexOf(saved) !== -1) return saved;
+    } catch (e) {}
+    return "en";
+  }
+
+  function getByPath(obj, path) {
+    return path.split(".").reduce(function (acc, k) { return acc && acc[k]; }, obj);
+  }
+
+  function dict() {
+    return (window.QB2_I18N && window.QB2_I18N[state.lang]) || window.QB2_I18N.en;
+  }
+
+  function initThemeToggle() {
+    var btn = document.getElementById("theme-toggle");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      var sys = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      var cur = document.documentElement.getAttribute("data-theme") || sys;
+      var next = cur === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      var meta = document.querySelector('meta[name="color-scheme"]');
+      if (meta) meta.setAttribute("content", next);
+      try { localStorage.setItem(STORAGE_THEME, next); } catch (e) {}
+    });
+  }
+
+  function renderBenchmarks() {
+    var r = window.QB2_RECEIPTS;
+    if (!r) return;
+    var d = dict();
+    var pill = document.getElementById("receipt-count-pill");
+    if (pill) pill.textContent = r.receiptFileCount + " " + d.bench.receiptsSuffix;
+
+    var rows = [
+      { m: "muse", name: "Muse-Glimmer-1.5-30B (live)", eng: "bh-muse-1k orig_rco_hq", mem: "5.51 GB", dec: "81–156 B=1 · 809.5 B=2 PLD", pf: "52.2 ms TTFT", gate: "KMMLU CoT " + r.muse.presets[0].kmmluCotPct + "% (" + r.muse.presets[0].kmmluCorrect + "/" + r.muse.presets[0].kmmluTotal + ") · KO_20 " + r.muse.presets[0].ko20Pass },
+      { m: "muse", name: "Muse-Glimmer-1.5-30B (A/B)", eng: "bh-muse-1k orig_rco_hq_lmbfp8", mem: "5.68 GB", dec: "801.4 B=2 PLD", pf: "52.2 ms TTFT", gate: "KMMLU CoT " + r.muse.presets[1].kmmluCotPct + "% (100% parse) · KO_20 " + r.muse.presets[1].ko20Pass },
+      { m: "muse", name: "Muse-Glimmer-1.5-30B (ref)", eng: "bh-muse-1k orig_bf16", mem: "14.15 GB", dec: "565.1 B=2 PLD", pf: "95.1 ms TTFT", gate: "KMMLU CoT " + r.muse.presets[2].kmmluCotPct + "% · Hard " + r.muse.presets[2].kmmluHardCotPct + "%" },
+      { m: "muse", name: "Muse-Glimmer-1.5-30B (fast)", eng: "bh-muse-1k orig_bfp4", mem: "4.20 GB", dec: "888.9 · 1,078.4 peak", pf: "~50 ms TTFT", gate: "KMMLU CoT " + r.muse.presets[3].kmmluCotPct + "% · 64/64 Lossless" },
+      { m: "muse", name: "Muse-Glimmer-1.5-30B (TTNN)", eng: "vllm-plugin 256K / 1M", mem: "14.86 GB KV", dec: "102.9–205.2 · 1,115.8 B=32", pf: "163.7 ms (13K warm)", gate: "64K Needle 100% · OpenCode 95/100 · Video 2.38 s" },
+      { m: "deepseek", name: "DeepSeek-V4.1-Flash (748.5B)", eng: "bh-gsq-tp4 v6.2 (M12 v4.2)", mem: "30.8 GB (123G)", dec: r.deepseek.decodeAvgTps.toFixed(2) + " / " + r.deepseek.decodePeakTps.toFixed(2) + " tok/s", pf: "64K 62.0s · 1M Cold 18m42s · Warm 129 ms", gate: "1M Needle 4/4 · 98.2% BH util · 0 CPU exp · SmartQueue" },
+      { m: "qwen4", name: "Qwen4-35B-A3B (SC117-RCO)", eng: "tt-lab b1-extreme IQ3_XXS", mem: "~4.5 GB exp", dec: r.qwen4.decodeAvgTps + " / " + r.qwen4.decodePeakTps + " tok/s", pf: "1M Cold " + r.qwen4.cold1mS + "s · Warm " + r.qwen4.warm1mRamS + "s", gate: "GSM8K " + r.qwen4.gsm8kV32Pct + "% · 47.9°C · 16 conc HTTP 200" },
+      { m: "qwen4", name: "Qwen4-35B-A3B (BF16-F3)", eng: "tt-lab F3 HiFi2 + DFlash-2", mem: "2.6 GB/ch", dec: r.qwen4.bf16F3DecodeTps + " tok/s (Python)", pf: "1M context resident", gate: "Lossless BF16 + P3-LoRA + 0-MiB Vision" },
+      { m: "qwen4", name: "Qwen4-35B-A3B (FP8 / vLLM)", eng: "tt-metal FP8 & vLLM GDN C++", mem: "60.2 GB FP8", dec: "121.2 (MTP-4) · 759.4 B=32", pf: "1,036.4 t/s 1M constant", gate: "96/96 BF16 bit-exact · 50% 1M Needle PASS" },
+      { m: "minimax", name: "MiniMax-H3 (Video+Audio DiT)", eng: "tt-dit Arm I (1344×768, 4-step)", mem: r.minimax.cacheGb + " GB cache", dec: "Warm " + r.minimax.warmT2vaS + "s (" + r.minimax.warmSpeedupX + "×)", pf: "Cold " + r.minimax.coldT2vaS + "s (" + r.minimax.coldSpeedupX + "×) · Boot 101.3s", gate: "PSNR " + r.minimax.fl2vaPsnrDb + " dB / PCC " + r.minimax.fl2vaPcc + " · 739f Zero-OOM" }
+    ];
+
+    var tbody = document.getElementById("bench-tbody");
+    tbody.innerHTML = rows
+      .filter(function (row) { return state.modelFilter === "all" || row.m === state.modelFilter; })
+      .map(function (row) {
+        return "<tr><td><strong>" + row.name + "</strong></td><td><code>" + row.eng + "</code></td><td class=\"num\">" + row.mem + "</td><td><strong>" + row.dec + "</strong></td><td>" + row.pf + "</td><td>" + row.gate + "</td></tr>";
+      })
+      .join("");
+
+    var hfGrid = document.getElementById("hf-catalog-grid");
+    hfGrid.innerHTML = r.hfCatalog
+      .map(function (pkg) {
+        var cmd = "tt-model serve " + pkg.id;
+        return (
+          '<article class="hf-card">' +
+          '<div class="hf-card-head"><a class="hf-id" href="https://huggingface.co/' + pkg.id + '" target="_blank" rel="noopener noreferrer">' + pkg.id + ' ↗</a><span class="hf-engine">' + pkg.engine + '</span></div>' +
+          '<div class="hf-meta">' + pkg.precision + '</div>' +
+          '<div class="hf-meta"><strong>' + pkg.highlight + '</strong></div>' +
+          '<div class="hf-cmd-row"><code>' + cmd + '</code><button type="button" class="copy-btn" data-copy="' + cmd + '">' + d.ctrl.copy + '</button></div>' +
+          '</article>'
+        );
+      })
+      .join("");
+  }
+
+  function renderHardwareSection(sim) {
+    var d = dict();
+    var grid = document.getElementById("hw-layer-grid");
+    grid.innerHTML = d.hw.layers
+      .map(function (l) {
+        var bCls = l.badge === "measured" ? "badge-measured" : (l.badge === "spec" ? "badge-spec" : "badge-derived");
+        var bTxt = d.badge[l.badge];
+        return (
+          '<button type="button" class="layer-card" data-jump-zoom="' + l.zoom + '" data-jump-block="' + l.block + '">' +
+          '<div class="layer-card-top"><span class="layer-idx">' + l.idx + '</span><span class="badge ' + bCls + '">' + bTxt + '</span></div>' +
+          '<h3>' + l.title + '</h3>' +
+          '<div class="layer-metric">' + l.metric + '</div>' +
+          '<p class="layer-desc">' + l.desc + '</p>' +
+          '<span class="layer-cta">' + d.hw.inspectCta + '</span>' +
+          '</button>'
+        );
+      })
+      .join("");
+
+    grid.querySelectorAll(".layer-card").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        sim.setZoom(Number(btn.getAttribute("data-jump-zoom")), btn.getAttribute("data-jump-block"));
+        document.getElementById("observatory").scrollIntoView({ behavior: "smooth" });
+      });
+    });
+
+    var tbody = document.getElementById("hw-ledger-tbody");
+    tbody.innerHTML = d.hw.ledger
+      .map(function (row) {
+        return "<tr><td><strong>" + row[0] + "</strong></td><td>" + row[1] + "</td><td class=\"num\"><strong>" + row[2] + "</strong></td><td>" + row[3] + "</td></tr>";
+      })
+      .join("");
+  }
+
+  function renderAutopsiesAndEquations(mathLab) {
+    var d = dict();
+    var list = document.getElementById("autopsy-list");
+    list.innerHTML = d.autopsy.items
+      .map(function (it) {
+        return (
+          '<details class="autopsy-item"><summary><span>' + it.title + '</span><span class="autopsy-delta">' + it.delta + '</span></summary>' +
+          '<div class="autopsy-body">' +
+          '<div><b>' + d.autopsy.lblSym + ':</b> ' + it.sym + '</div>' +
+          '<div><b>' + d.autopsy.lblCause + ':</b> ' + it.cause + '</div>' +
+          '<div><b>' + d.autopsy.lblFix + ':</b> ' + it.fix + '</div>' +
+          '</div></details>'
+        );
+      })
+      .join("");
+
+    var gates = document.getElementById("safety-gates-grid");
+    gates.innerHTML = d.autopsy.gates
+      .map(function (g) {
+        return '<div class="gate-card"><code>' + g[0] + '</code><p>' + g[1] + '</p></div>';
+      })
+      .join("");
+
+    var eqGrid = document.getElementById("core-equations-grid");
+    eqGrid.innerHTML = d.math.equations
+      .map(function (eq, idx) {
+        return '<div class="eq-card"><h4>' + eq[0] + '</h4><div id="core-eq-' + idx + '"></div></div>';
+      })
+      .join("");
+    d.math.equations.forEach(function (eq, idx) {
+      mathLab.renderTex(document.getElementById("core-eq-" + idx), eq[1]);
+    });
+  }
+
+  function renderSimChrome(snap, sim) {
+    var d = dict();
+
+    // Update Zoom tab selected states
+    document.querySelectorAll(".zoom-tab").forEach(function (t) {
+      t.setAttribute("aria-selected", String(Number(t.getAttribute("data-zoom")) === snap.zoom));
+    });
+
+    // Update play button label
+    var playBtn = document.getElementById("sim-play-btn");
+    if (playBtn) {
+      playBtn.setAttribute("aria-pressed", String(snap.playing));
+      playBtn.textContent = snap.playing ? d.ctrl.pause : d.ctrl.play;
+    }
+
+    // Speed buttons
+    document.querySelectorAll(".speed-btn").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(Number(b.getAttribute("data-speed")) === snap.speed));
+    });
+
+    // Contextual sub-toolbar per zoom level
+    var sub = document.getElementById("sim-subtoolbar");
+    if (snap.zoom === 0) {
+      sub.innerHTML =
+        '<div class="sub-group"><span class="sub-label">' + d.ctrl.dvfs + '</span>' +
+        snap.dvfsProfiles.map(function (dv, idx) {
+          var cls = dv.droop ? "sub-pill sub-pill--warn" : "sub-pill";
+          return '<button type="button" class="' + cls + '" data-dvfs="' + idx + '" aria-pressed="' + (idx === snap.dvfsIdx) + '">' + dv.mhz + ' MHz' + (dv.droop ? ' ⚠' : '') + '</button>';
+        }).join("") +
+        '</div>';
+    } else if (snap.zoom === 1) {
+      var curM = snap.models[snap.model];
+      sub.innerHTML =
+        '<div class="sub-group"><span class="sub-label">' + d.ctrl.model + '</span>' +
+        Object.keys(snap.models).map(function (mk) {
+          return '<button type="button" class="sub-pill" data-sim-model="' + mk + '" aria-pressed="' + (mk === snap.model) + '">' + snap.models[mk].name.split(" ")[0] + '</button>';
+        }).join("") +
+        '</div><span class="sub-divider"></span><div class="sub-group"><span class="sub-label">' + d.ctrl.stage + '</span>' +
+        curM.modes.map(function (md, idx) {
+          return '<button type="button" class="sub-pill" data-sim-mode="' + idx + '" aria-pressed="' + (idx === snap.modeIdx) + '">' + md.label + '</button>';
+        }).join("") +
+        '</div>';
+    } else if (snap.zoom === 2) {
+      var dieBlocks = ["tensix", "gddr6", "eth", "x280", "pcie"];
+      sub.innerHTML =
+        '<div class="sub-group"><span class="sub-label">17×12 NoC Tiles</span>' +
+        dieBlocks.map(function (bk) {
+          return '<button type="button" class="sub-pill" data-sim-block="' + bk + '" aria-pressed="' + (bk === snap.selectedBlock) + '">' + bk.toUpperCase() + '</button>';
+        }).join("") +
+        '</div>';
+    } else {
+      sub.innerHTML =
+        '<div class="sub-group"><span class="sub-label">' + d.ctrl.format + '</span>' +
+        snap.formatProfiles.map(function (fm, idx) {
+          return '<button type="button" class="sub-pill" data-sim-fmt="' + idx + '" aria-pressed="' + (idx === snap.fmtIdx) + '">' + fm.id + ' (' + fm.bpw + ')</button>';
+        }).join("") +
+        '</div>';
+    }
+
+    // KPI strip
+    var kpiEl = document.getElementById("sim-kpi-strip");
+    kpiEl.innerHTML = snap.kpis
+      .map(function (k) {
+        return '<div class="kpi-box"><div class="kpi-label">' + k[0] + '</div><div class="kpi-val kpi-val--' + k[2] + '">' + k[1] + '</div></div>';
+      })
+      .join("");
+
+    // Inspector panel
+    var info = snap.blockInfo;
+    var insp = document.getElementById("sim-inspector");
+    insp.innerHTML =
+      '<div class="insp-head"><div class="insp-title">' + info.title + '</div><span class="insp-tag">' + info.tag + '</span></div>' +
+      '<div class="insp-sec"><span class="insp-key">' + d.insp.spec + '</span><div class="insp-val">' + info.spec + '</div></div>' +
+      '<div class="insp-sec"><span class="insp-key">' + d.insp.math + '</span><div class="insp-code">' + info.math + '</div></div>' +
+      '<div class="insp-sec"><span class="insp-key">' + d.insp.note + '</span><div class="insp-val">' + info.note + '</div></div>' +
+      '<div class="insp-quick-blocks">' +
+      ["thermal", "psu", "cpu", "ddr5", "pcie", "eth", "tensix", "gddr6", "x280", "l1", "fpu"].map(function (bid) {
+        return '<button type="button" class="block-chip" data-insp-block="' + bid + '" aria-pressed="' + (bid === snap.selectedBlock) + '">' + bid + '</button>';
+      }).join("") +
+      '</div>';
+  }
+
+  function applyLanguage(lang, sim, mathLab) {
+    state.lang = SUPPORTED_LANGS.indexOf(lang) !== -1 ? lang : "en";
+    document.documentElement.lang = state.lang;
+    try { localStorage.setItem(STORAGE_LANG, state.lang); } catch (e) {}
+
+    var d = dict();
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      var val = getByPath(d, el.getAttribute("data-i18n"));
+      if (typeof val === "string") el.textContent = val;
+    });
+    document.querySelectorAll(".lang-btn").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === state.lang));
+    });
+
+    var hwLink = document.getElementById("link-hw-doc");
+    var mathLink = document.getElementById("link-math-doc");
+    var mathCta = document.getElementById("math-guide-cta");
+    if (hwLink) hwLink.href = d.docHw;
+    if (mathLink) mathLink.href = d.docMath;
+    if (mathCta) mathCta.href = d.docMath;
+
+    renderHardwareSection(sim);
+    renderBenchmarks();
+    renderAutopsiesAndEquations(mathLab);
+    renderSimChrome(sim.getSnapshot(), sim);
+    mathLab.refresh();
+  }
+
+  function boot() {
+    initThemeToggle();
+    var canvas = document.getElementById("qb2-sim-canvas");
+    var mathLab = window.createQB2MathLab();
+    var sim = window.createQB2HardwareSim(canvas, {
+      onChange: function (snap) {
+        renderSimChrome(snap, sim);
+      }
+    });
+
+    // Zoom tabs
+    document.getElementById("zoom-tabs").addEventListener("click", function (e) {
+      var btn = e.target.closest(".zoom-tab");
+      if (btn) sim.setZoom(Number(btn.getAttribute("data-zoom")));
+    });
+
+    // Transport controls
+    document.getElementById("sim-play-btn").addEventListener("click", function () { sim.togglePlay(); });
+    document.getElementById("sim-step-btn").addEventListener("click", function () { sim.step(); });
+    document.querySelector(".speed-group").addEventListener("click", function (e) {
+      var btn = e.target.closest(".speed-btn");
+      if (btn) sim.setSpeed(Number(btn.getAttribute("data-speed")));
+    });
+
+    // Contextual sub-toolbar delegation
+    document.getElementById("sim-subtoolbar").addEventListener("click", function (e) {
+      var btn = e.target.closest("button");
+      if (!btn) return;
+      if (btn.hasAttribute("data-dvfs")) sim.setDvfs(btn.getAttribute("data-dvfs"));
+      else if (btn.hasAttribute("data-sim-model")) sim.setModel(btn.getAttribute("data-sim-model"));
+      else if (btn.hasAttribute("data-sim-mode")) sim.setMode(btn.getAttribute("data-sim-mode"));
+      else if (btn.hasAttribute("data-sim-block")) sim.setBlock(btn.getAttribute("data-sim-block"));
+      else if (btn.hasAttribute("data-sim-fmt")) sim.setFormat(btn.getAttribute("data-sim-fmt"));
+    });
+
+    // Inspector quick blocks
+    document.getElementById("sim-inspector").addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-insp-block]");
+      if (btn) sim.setBlock(btn.getAttribute("data-insp-block"));
+    });
+
+    // Model benchmark filter pills
+    document.getElementById("model-filter-bar").addEventListener("click", function (e) {
+      var btn = e.target.closest(".filter-pill");
+      if (!btn) return;
+      state.modelFilter = btn.getAttribute("data-model");
+      document.querySelectorAll(".filter-pill").forEach(function (p) {
+        p.setAttribute("aria-selected", String(p === btn));
+      });
+      renderBenchmarks();
+    });
+
+    // Copy HF serve command buttons
+    document.getElementById("hf-catalog-grid").addEventListener("click", function (e) {
+      var btn = e.target.closest(".copy-btn");
+      if (!btn) return;
+      var txt = btn.getAttribute("data-copy");
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).catch(function () {});
+      }
+      var d = dict();
+      btn.textContent = d.ctrl.copied;
+      setTimeout(function () { btn.textContent = d.ctrl.copy; }, 1400);
+    });
+
+    // Language switcher
+    document.querySelector(".lang-switch").addEventListener("click", function (e) {
+      var btn = e.target.closest(".lang-btn");
+      if (btn) applyLanguage(btn.getAttribute("data-lang"), sim, mathLab);
+    });
+
+    // Initial render + KaTeX delayed refresh once defer script finishes
+    applyLanguage(detectInitialLang(), sim, mathLab);
+    window.addEventListener("load", function () {
+      mathLab.refresh();
+      renderAutopsiesAndEquations(mathLab);
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+})();

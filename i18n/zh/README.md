@@ -8,8 +8,10 @@
 
 ---
 
-## 数学原理与裸机工程实现指南
+## 交互式硬件观测台与深度技术指南
 
+- **[QuietBox 2 交互式硬件与 4 模型仿真观测台（在线体验）](https://tech.overtimeworks.kr/qb2/?lang=zh)** — 4 级缩放动画（机箱液冷 → 4 模型数据流 → `17×12` NoC → Tensix 5-RISC-V）与 Roofline / 1M 数学实验室
+- **[QuietBox 2 全栈 6 层硬件深度解剖（中文）](./qb2-complete-hardware-analysis.md)** · [English (Default)](../../hardware/qb2-complete-hardware-analysis.md)
 - **[数学基础与裸机工程实现指南（中文）](./math_and_engineering_guide.md)** · [English (Default)](../../docs/math_and_engineering_guide.md)
   - Blackhole Roofline 物理边界与 `TP=4` 对比 `DP=4` 并行拓扑证明
   - 硬件原生 `BFP2_b`/`BFP4_b`/`BFP8_b`、非均匀 GSQ-RCO 量化及零双重量化（Zero Double-Quantization）

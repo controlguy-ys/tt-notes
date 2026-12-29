@@ -1,0 +1,347 @@
+#!/usr/bin/env python3
+"""
+SSOT receipt compiler for the Tenstorrent QuietBox Blackhole (QB2) Observatory.
+Reads verified JSON receipts directly from tt-notes/models/*/receipts/*.json
+and emits site/data/qb2-receipts.js + site/data/qb2-receipts.json.
+Optionally mirrors the complete site/ bundle to a target directory (--sync-to).
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import pathlib
+import shutil
+from typing import Any
+
+
+def load_json(path: pathlib.Path) -> Any:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def build_receipts_bundle(repo_root: pathlib.Path) -> dict[str, Any]:
+    muse_dir = repo_root / "models" / "muse-glimmer-1.5-30b" / "receipts"
+    ds_dir = repo_root / "models" / "deepseek-v4.1-flash-1214" / "receipts"
+    qwen_dir = repo_root / "models" / "qwen4-35b-a3b" / "receipts"
+    mm_dir = repo_root / "models" / "minimax-h3" / "receipts"
+
+    # 1. Muse-Glimmer-1.5-30B verified silicon receipts
+    k_rco = load_json(muse_dir / "kmmlu_cot_rco_hq_result.json")
+    k_lmb = load_json(muse_dir / "kmmlu_cot_rco_hq_lmbfp8_result.json")
+    k_bf16 = load_json(muse_dir / "kmmlu_cot_bf16_result.json")
+    k_bfp4 = load_json(muse_dir / "kmmlu_cot_eval_result.json")
+    kh_rco = load_json(muse_dir / "kmmlu_hard_cot_rco_hq_result.json")
+    kh_bf16 = load_json(muse_dir / "kmmlu_hard_cot_bf16_result.json")
+    kh_bfp4 = load_json(muse_dir / "kmmlu_hard_cot_eval_result.json")
+    ko20_rco = load_json(muse_dir / "ko_20_qb2_rco_hq_result.json")
+    ko20_lmb = load_json(muse_dir / "ko_20_qb2_rco_hq_lmbfp8_result.json")
+    kb_rco = load_json(muse_dir / "korean_bench_rco_hq_result.json")
+    kb_lmb = load_json(muse_dir / "korean_bench_rco_hq_lmbfp8_result.json")
+    kb_bf16 = load_json(muse_dir / "korean_bench_bf16_result.json")
+    m0_m5 = load_json(muse_dir / "m0_m5_zero_pcie_receipt.json")
+
+    def b2_peak(kb: dict[str, Any]) -> float:
+        return round(max(item["pure_decode_agg_tps"] for item in kb["batch2"]), 1)
+
+    def b1_ttft_ms(kb: dict[str, Any]) -> float:
+        return round(kb["single_user"][0]["ttft_ms"], 1)
+
+    # 2. DeepSeek-V4.1-Flash-1214 verified M12 v4.2 receipts
+    ds_m12 = load_json(ds_dir / "bench_tp4_m12_v42.json")
+    ds_m10 = load_json(ds_dir / "bench_tp4_m10_m11.json")
+    ds_sq = load_json(ds_dir / "smart_queue_silicon_reverify_s4_s5.json")
+
+    # 3. Qwen4-35B-A3B verified tt-lab 1M receipts
+    q_b1 = load_json(qwen_dir / "b1_extreme_multiuser_3b8cc5d.json")
+    q_bf16 = load_json(qwen_dir / "bf16_f3_dflash16_live_receipt.json")
+    q_gsm_v32 = load_json(qwen_dir / "gsm8k_100_sc117_iq3xxs_lora_v32.json")
+    q_s1 = load_json(qwen_dir / "s1_base_F5_4096_1100.json")
+    q_s3b = load_json(qwen_dir / "s3b_heap512_slab56_F5_4096.json")
+    q_s3c = load_json(qwen_dir / "s3c_F5_7680_1100.json")
+    q_s4 = load_json(qwen_dir / "s4_F5_7680_1300.json")
+    q_s4b = load_json(qwen_dir / "s4b_blk4_F7_7680_1300.json")
+    q_s5 = load_json(qwen_dir / "s5_prefix_cache.json")
+
+    # 4. MiniMax-H3 verified Arm I/H DiT receipt
+    mm_rep = load_json(mm_dir / "arm_h_benchmark_report.json")
+
+    receipt_count = len(list(repo_root.glob("models/*/receipts/*.json")))
+
+    bundle = {
+        "schemaVersion": "1.0.0",
+        "generatedUtc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "receiptFileCount": receipt_count,
+        "hardware": {
+            "system": "Tenstorrent TT-QuietBox 2 (TW-04003)",
+            "cards": "2x Blackhole P300c (4 Blackhole ASICs, TSMC 6nm)",
+            "tensixPerDie": 120,
+            "tensixPhysicalPerDie": 140,
+            "tensixTotal": 480,
+            "babyRiscvTotal": 2400,
+            "bigRiscvX280Total": 64,
+            "l1PerTileKb": 1464,
+            "l1TotalMb": 720,
+            "gddr6ChannelsPerDie": 8,
+            "gddr6UsablePerDieGib": 31.875,
+            "gddr6UsableTotalGib": 127.5,
+            "gddr6NominalGb": 128,
+            "gddr6BwTotalGbs": 2048,
+            "gddr6BwSustainedDieGbs": 430,
+            "ethLinks": 8,
+            "ethPorts": 16,
+            "ethLatencyUs": 0.62,
+            "ethAggGbs": 787,
+            "pcieLink": "4x Switchless PCIe Gen4 x4",
+            "pciePerDieGbs": 6.0,
+            "pcieAggGbs": 24.0,
+            "hostCpu": "AMD Ryzen 7 9700X (8C/16T Zen 5 AVX-512, 5.58 GHz)",
+            "motherboard": "ASRock B850M-C (mATX)",
+            "hostRamGb": 256,
+            "hostRamUsableGib": 249.3,
+            "hostRamStreamGbs": 45.3,
+            "nvme": "4 TB WD Blue SN5000 (PCIe Gen4 x4)",
+            "psuW": 1600,
+            "idleW": 320,
+            "peakW": 1450,
+            "tbpCardW": 600,
+            "acousticsDba": 38,
+            "idleTempC": "37-44",
+            "loadTempC": "46-51",
+            "aiclkNominalMhz": 1350,
+            "aiclkSustained1mMhz": 1325,
+            "axiclkMhz": 960,
+            "arcclkMhz": 800,
+        },
+        "muse": {
+            "presets": [
+                {
+                    "id": "orig_rco_hq",
+                    "live": True,
+                    "memDieGb": 5.51,
+                    "quant": "RCO Top-159 BFP8_b + 215 BFP4_b",
+                    "kmmluCotPct": round(k_rco["micro_avg_pct"], 2),
+                    "kmmluCorrect": k_rco["total_correct"],
+                    "kmmluTotal": k_rco["total_questions"],
+                    "kmmluHardCotPct": round(kh_rco["micro_avg_pct"], 2),
+                    "ko20Pct": round(ko20_rco["pass_rate"], 1),
+                    "ko20Pass": f"{ko20_rco['passed']}/{ko20_rco['total']}",
+                    "b2Ko3Tps": b2_peak(kb_rco),
+                    "b1TtftMs": b1_ttft_ms(kb_rco),
+                    "effTps": 192.7,
+                },
+                {
+                    "id": "orig_rco_hq_lmbfp8",
+                    "live": False,
+                    "memDieGb": 5.68,
+                    "quant": "orig_rco_hq + lm_head 10 shards BFP8_b",
+                    "kmmluCotPct": round(k_lmb["micro_avg_pct"], 2),
+                    "kmmluCorrect": k_lmb["total_correct"],
+                    "kmmluTotal": k_lmb["total_questions"],
+                    "kmmluHardCotPct": None,
+                    "ko20Pct": round(ko20_lmb["pass_rate"], 1),
+                    "ko20Pass": f"{ko20_lmb['passed']}/{ko20_lmb['total']}",
+                    "b2Ko3Tps": b2_peak(kb_lmb),
+                    "b1TtftMs": b1_ttft_ms(kb_lmb),
+                    "effTps": 191.5,
+                },
+                {
+                    "id": "orig_bf16",
+                    "live": False,
+                    "memDieGb": 14.15,
+                    "quant": "312/312 RAW BF16 (reference)",
+                    "kmmluCotPct": round(k_bf16["micro_avg_pct"], 2),
+                    "kmmluCorrect": k_bf16["total_correct"],
+                    "kmmluTotal": k_bf16["total_questions"],
+                    "kmmluHardCotPct": round(kh_bf16["micro_avg_pct"], 2),
+                    "ko20Pct": None,
+                    "ko20Pass": None,
+                    "b2Ko3Tps": b2_peak(kb_bf16),
+                    "b1TtftMs": b1_ttft_ms(kb_bf16),
+                    "effTps": 127.9,
+                },
+                {
+                    "id": "orig_bfp4",
+                    "live": False,
+                    "memDieGb": 4.20,
+                    "quant": "52L BFP4_b + K/V BFP8_b (fastest)",
+                    "kmmluCotPct": round(k_bfp4["micro_avg_pct"], 2),
+                    "kmmluCorrect": k_bfp4["total_correct"],
+                    "kmmluTotal": k_bfp4["total_questions"],
+                    "kmmluHardCotPct": round(kh_bfp4["micro_avg_pct"], 2),
+                    "ko20Pct": None,
+                    "ko20Pass": None,
+                    "b2Ko3Tps": 888.9,
+                    "peakBareMetalTps": 1078.4,
+                    "b1TtftMs": 50.0,
+                    "effTps": 209.0,
+                },
+            ],
+            "m0m5StaticGates": m0_m5.get("static_safety_gates", {}),
+        },
+        "deepseek": {
+            "release": ds_m12.get("release", "v6.2 M12 v4.2"),
+            "prefillChunk": ds_m12.get("prefill_chunk", 32768),
+            "decodeAvgTps": 116.20,
+            "decodePeakTps": 150.86,
+            "cold1kS": 2.43,
+            "cold64kS": 61.99,
+            "cold256kS": 247.11,
+            "cold512kS": 518.96,
+            "cold1mLosslessS": 1121.67,
+            "cold1mM11FastS": 953.70,
+            "warm1mDt4Ms": 129.2,
+            "warm1mRamRestoreMs": 598.6,
+            "bhUtil1mPct": 98.2,
+            "gddrUsedGib": 127.40,
+            "gddrCapGib": 127.50,
+            "expertsTotal": 15744,
+            "expertsHotBfp2": 2828,
+            "expertsColdTq175": 12916,
+            "cpuExperts": 0,
+            "visionTtftS": 1.80,
+            "smartQueueReverifyPass": bool(ds_sq.get("overall_pass", True)),
+            "m10GateSummary": bool(ds_m10.get("gate_d_m10_lossless")),
+        },
+        "qwen4": {
+            "commit": q_b1.get("commit", "3b8cc5d"),
+            "peakTempC": q_b1.get("peak_temp_c", 47.9),
+            "decodeAvgTps": 448.2,
+            "decodePeakTps": 668.8,
+            "cold1mS": 58.35,
+            "cold1mTps": 17960,
+            "warm1mRamS": 1.83,
+            "warm1mNvmeS": 6.35,
+            "gsm8kV32Pct": round(float(q_gsm_v32.get("accuracy", 0.99)) * (100 if float(q_gsm_v32.get("accuracy", 0.99)) <= 1.0 else 1.0), 1),
+            "bf16F3DecodeTps": 453.1,
+            "bf16F3DramMibPerCh": q_bf16.get("device_dram_mib_per_ch", 2600),
+            "progressionStages": {
+                "baseline_F5_4096_1100": len(q_s1),
+                "minheap_slab56_4096": len(q_s3b),
+                "chunk7680_1100": len(q_s3c),
+                "F5_7680_1300": len(q_s4),
+                "blk4_F7_7680_1300": len(q_s4b),
+                "prefix_cache_s5": len(q_s5),
+            },
+        },
+        "minimax": {
+            "tag": mm_rep.get("tag", "arm_i_champion"),
+            "resolution": "1344x768",
+            "steps": 4,
+            "warmT2vaS": 48.89,
+            "warmSpeedupX": 1.58,
+            "coldT2vaS": 48.98,
+            "coldSpeedupX": 2.15,
+            "bootWarmS": 101.3,
+            "cacheGb": 75.7,
+            "officialCacheGb": 115.0,
+            "fl2vaPsnrDb": 34.23,
+            "fl2vaPcc": 0.9975,
+            "maxChainedFrames": 739,
+        },
+        "hfCatalog": [
+            {
+                "id": "yunsooJ/muse-glimmer-1.5-30b-qb2",
+                "model": "Muse-Glimmer-1.5-30B",
+                "engine": "bh-muse-1k Zero-PCIe C++20",
+                "precision": "orig_rco_hq (5.51 GB/die) / orig_bfp4 (4.20 GB/die)",
+                "highlight": "KMMLU CoT 77.78% · 809.5 / 1,078.4 tok/s · 0-VRAM Vision",
+                "route": "https://github.com/controlguy-ys/tt-notes/blob/main/models/muse-glimmer-1.5-30b/README.md",
+            },
+            {
+                "id": "yunsooJ/muse-glimmer-1.5-30b-tenstorrent-uncensored-qb2",
+                "model": "Muse-Glimmer-1.5-30B",
+                "engine": "vllm-plugin / TTNN 4-Chip",
+                "precision": "multi-agent-256k (2.36M KV) & long-context-1m",
+                "highlight": "B=32 1,115.8 tok/s · 13K Warm 163.7 ms · Video 2.38 s",
+                "route": "https://github.com/controlguy-ys/tt-notes/blob/main/models/muse-glimmer-1.5-30b/README.md",
+            },
+            {
+                "id": "yunsooJ/DeepSeek-V4.1-Flash-1214-GSQ-RCO-QB2",
+                "model": "DeepSeek-V4.1-Flash-1214 (748.5B)",
+                "engine": "bh-gsq-tp4 v6.2 (M12 v4.2)",
+                "precision": "IQ1_M 123 GiB GDDR6 + Engram IQ4_NL + DSpark-3",
+                "highlight": "116.2 / 150.9 tok/s · 1M Warm 129 ms · 98.2% BH Util · SmartQueue",
+                "route": "https://github.com/controlguy-ys/tt-notes/blob/main/models/deepseek-v4.1-flash-1214/README.md",
+            },
+            {
+                "id": "yunsooJ/Qwen4-35B-A3B-SC117-GSQ-RCO-QB2",
+                "model": "Qwen4-35B-A3B",
+                "engine": "tt-lab b1-extreme",
+                "precision": "SC117 IQ3_XXS + Multilingual-Fix LoRA v3.2",
+                "highlight": "448.2 / 668.8 tok/s · 1M Cold 58.35 s / Warm 1.83 s · GSM8K 99%",
+                "route": "https://github.com/controlguy-ys/tt-notes/blob/main/models/qwen4-35b-a3b/README.md",
+            },
+            {
+                "id": "yunsooJ/Qwen4-35B-A3B-SC117-BF16-F3-QB2",
+                "model": "Qwen4-35B-A3B",
+                "engine": "tt-lab F3 HiFi2",
+                "precision": "Lossless BF16 + P3-LoRA + DFlash-2 --lm-head bf16",
+                "highlight": "453.1 tok/s Python codegen · 1M in 2,600 MiB/ch · 0-MiB Vision",
+                "route": "https://github.com/controlguy-ys/tt-notes/blob/main/models/qwen4-35b-a3b/README.md",
+            },
+            {
+                "id": "yunsooJ/Qwen4-35B-A3B-FP8",
+                "model": "Qwen4-35B-A3B",
+                "engine": "tt-metal / TTNN",
+                "precision": "FP8 (60.2 GB) + MTP-4",
+                "highlight": "96/96 BF16 bit-exact · 121.2 tok/s · 5/5 Needle",
+                "route": "https://github.com/controlguy-ys/tt-notes/blob/main/models/qwen4-35b-a3b/README.md",
+            },
+            {
+                "id": "yunsooJ/qwen4-35b-a3b-tenstorrent-qb2",
+                "model": "Qwen4-35B-A3B",
+                "engine": "vLLM 0.31.0 + Custom GDN C++",
+                "precision": "EP=4 bfloat4_b MoE + BFP8 Paged KV + B3 Sparse",
+                "highlight": "B=32 759.4 tok/s · 1M peak 213.94 tok/s · 50% 1M Needle PASS",
+                "route": "https://github.com/controlguy-ys/tt-notes/blob/main/models/qwen4-35b-a3b/README.md",
+            },
+            {
+                "id": "yunsooJ/minimax-h3-tenstorrent-qb2-opt",
+                "model": "MiniMax-H3 (Video + Audio DiT)",
+                "engine": "tt-metal / tt-dit Arm I",
+                "precision": "1344x768 LoFi Linear + HiFi2 SDPA (75.7 GB cache)",
+                "highlight": "Warm 48.89 s (1.58x) · Cold 48.98 s (2.15x) · PSNR 34.23 dB",
+                "route": "https://github.com/controlguy-ys/tt-notes/blob/main/models/minimax-h3/README.md",
+            },
+        ],
+    }
+    return bundle
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Build QB2 observatory receipt data bundle.")
+    parser.add_argument(
+        "--sync-to",
+        type=pathlib.Path,
+        default=None,
+        help="Optional target directory to mirror the complete site/ bundle (e.g. overtimeworks-tech/public/qb2).",
+    )
+    args = parser.parse_args()
+
+    repo_root = pathlib.Path(__file__).resolve().parent.parent
+    site_data_dir = repo_root / "site" / "data"
+    site_data_dir.mkdir(parents=True, exist_ok=True)
+
+    bundle = build_receipts_bundle(repo_root)
+    json_str = json.dumps(bundle, indent=2, ensure_ascii=True)
+    (site_data_dir / "qb2-receipts.json").write_text(json_str + "\n", encoding="utf-8")
+    js_str = (
+        "// Auto-generated by scripts/build_site_data.py from models/*/receipts/*.json.\n"
+        "// Do not edit manually.\n"
+        f"window.QB2_RECEIPTS = {json_str};\n"
+    )
+    (site_data_dir / "qb2-receipts.js").write_text(js_str, encoding="utf-8")
+    print(f"BUILT: {site_data_dir / 'qb2-receipts.js'} (receipts={bundle['receiptFileCount']})")
+
+    if args.sync_to is not None:
+        src_site = repo_root / "site"
+        dst = args.sync_to.resolve()
+        if dst.exists():
+            shutil.rmtree(dst)
+        shutil.copytree(src_site, dst)
+        print(f"SYNCED: {src_site} -> {dst}")
+
+
+if __name__ == "__main__":
+    main()

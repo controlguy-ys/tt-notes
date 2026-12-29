@@ -1,6 +1,6 @@
 # Tenstorrent QuietBox Blackhole (QB2) Hardware & Operations Guide
 
-[← Back to Root Router](../README.md) · [Mathematical & Bare-Metal Engineering Guide](../docs/math_and_engineering_guide.md)
+[← Back to Root Router](../README.md) · [Complete 6-Layer Hardware Teardown](./qb2-complete-hardware-analysis.md) · [Mathematical & Bare-Metal Engineering Guide](../docs/math_and_engineering_guide.md) · [Live Interactive Observatory](https://tech.overtimeworks.kr/qb2/)
 
 ## Hardware Topology
 

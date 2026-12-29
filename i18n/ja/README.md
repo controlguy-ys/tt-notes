@@ -8,8 +8,10 @@
 
 ---
 
-## 数学的基礎・ベアメタル工学実装リファレンス
+## インタラクティブ・ハードウェア観測所 & 技術リファレンス
 
+- **[QuietBox 2 インタラクティブ・ハードウェア＆4 モデルシミュレータ（ライブ Web）](https://tech.overtimeworks.kr/qb2/?lang=ja)** — 4 段階ズームアニメーション（シャーシ・液冷 → 4 モデルフロー → `17×12` NoC → Tensix 5-RISC-V）とルーフライン・1M プレイグラウンド
+- **[QuietBox 2 完全 6 層ハードウェア徹底解剖（日本語）](./qb2-complete-hardware-analysis.md)** · [English (Default)](../../hardware/qb2-complete-hardware-analysis.md)
 - **[数学的基礎およびベアメタル工学実装ガイド（日本語）](./math_and_engineering_guide.md)** · [English (Default)](../../docs/math_and_engineering_guide.md)
   - Blackhole ルーフライン物理モデルと `TP=4` 対 `DP=4` トポロジ証明
   - ハードウェアネイティブ `BFP2_b`/`BFP4_b`/`BFP8_b`、非一様 GSQ-RCO 量子化およびゼロ二重量子化（Zero Double-Quantization）

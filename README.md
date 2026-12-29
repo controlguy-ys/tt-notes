@@ -8,8 +8,10 @@ This repository is organized by **model route (`models/<model>/`)** so every new
 
 ---
 
-## Mathematical & Bare-Metal Engineering Guide
+## Interactive Hardware Observatory & Technical Guides
 
+- **[Interactive QB2 Hardware & 4-Model Observatory (Live Web)](https://tech.overtimeworks.kr/qb2/)** — 4-level zoom animated hardware simulator (Chassis/Thermal → 4-Model Flow → `17×12` NoC Floorplan → Tensix 5-RISC-V Pipeline), Roofline & 1M Indexer Playground, `EN / KO / JA / ZH` (source in [`site/`](./site/index.html))
+- **[Complete 6-Layer QB2 Hardware Teardown (English — Default)](./hardware/qb2-complete-hardware-analysis.md)** · [한국어](./i18n/ko/qb2-complete-hardware-analysis.md) · [日本語](./i18n/ja/qb2-complete-hardware-analysis.md) · [中文](./i18n/zh/qb2-complete-hardware-analysis.md)
 - **[Mathematical Foundations & Bare-Metal Engineering Guide (English — Default)](./docs/math_and_engineering_guide.md)** · [한국어](./i18n/ko/math_and_engineering_guide.md) · [日本語](./i18n/ja/math_and_engineering_guide.md) · [中文](./i18n/zh/math_and_engineering_guide.md)
   - Blackhole Roofline physics & `TP=4` vs `DP=4` parallelism proofs
   - Hardware-native `BFP2_b`/`BFP4_b`/`BFP8_b`, non-uniform GSQ-RCO quantization, and Zero Double-Quantization
