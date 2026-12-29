@@ -107,8 +107,8 @@
   --text-sm: 0.875rem;
   --text-table: 0.875rem;
 
-  --max-width: 68rem;
-  --gutter: clamp(1.25rem, 3.8vw, 2.75rem);
+  --max-width: 82rem;
+  --gutter: clamp(1.25rem, 3vw, 2.25rem);
   --radius: 1rem;
   --radius-sm: 0.625rem;
   --radius-pill: 999px;
@@ -492,10 +492,10 @@ button {
 .shell {
   width: min(calc(var(--max-width) + var(--gutter) * 2), 100%);
   margin: 0 auto;
-  padding: clamp(2rem, 4vw, 3.25rem) var(--gutter) clamp(3.5rem, 6vw, 5.5rem);
+  padding: clamp(2rem, 3.5vw, 3rem) var(--gutter) clamp(3.5rem, 6vw, 5.5rem);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 15.5rem;
-  gap: clamp(2rem, 4.5vw, 3.75rem);
+  grid-template-columns: minmax(0, 1fr) 13.75rem;
+  gap: clamp(1.75rem, 3vw, 2.75rem);
   align-items: start;
 }
 
@@ -1350,10 +1350,11 @@ details.accordion-item[open] summary::before {
   background: var(--border);
 }
 
+/* Full-width simulator canvas on top + 3-column horizontal inspector below */
 .obs-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(250px, 0.9fr);
-  gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
   align-items: start;
 }
 
@@ -1378,14 +1379,17 @@ details.accordion-item[open] summary::before {
 }
 
 .inspector-panel {
-  border-left: 1px solid var(--border);
-  padding-left: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+  border-left: 0;
+  border-top: 1px solid var(--border);
+  padding: 16px 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 18px;
+  align-items: start;
   min-width: 0;
 }
 .insp-head {
+  grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -1396,7 +1400,7 @@ details.accordion-item[open] summary::before {
 }
 .insp-title {
   font-weight: 700;
-  font-size: 0.96875rem;
+  font-size: 1.03125rem;
   color: var(--ink);
 }
 .insp-tag {
@@ -1412,7 +1416,8 @@ details.accordion-item[open] summary::before {
 .insp-sec {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 4px;
+  min-width: 0;
 }
 .insp-key {
   font-family: var(--font-mono);
@@ -1436,11 +1441,31 @@ details.accordion-item[open] summary::before {
   overflow-wrap: anywhere;
 }
 .insp-quick-blocks {
+  grid-column: 1 / -1;
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
+  gap: 6px;
   padding-top: 10px;
   border-top: 1px solid var(--border);
+}
+
+/* Optional Live Simulator Fullscreen Expand Mode */
+.stage.is-sim-expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 850;
+  margin: 0;
+  max-width: none;
+  border: 0;
+  border-radius: 0;
+  padding: 20px 28px;
+  overflow: auto;
+  box-shadow: none;
+}
+.stage.is-sim-expanded #qb2-sim-canvas,
+.stage.is-sim-expanded .hw-sim-canvas {
+  max-width: 1320px;
+  margin: 0 auto;
 }
 .block-chip {
   font-family: var(--font-mono);
@@ -1613,8 +1638,8 @@ details.accordion-item[open] summary::before {
 
 .hw-sim-stage {
   display: grid;
-  grid-template-columns: minmax(0, 1.6fr) minmax(250px, 0.9fr);
-  gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
   align-items: start;
 }
 .hw-sim-canvas-wrap {
@@ -1625,7 +1650,7 @@ details.accordion-item[open] summary::before {
 .hw-sim-block-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
+  gap: 6px;
   margin-top: 10px;
   padding-top: 10px;
   border-top: 1px solid var(--border);
@@ -1650,8 +1675,9 @@ details.accordion-item[open] summary::before {
   color: var(--cta-ink);
 }
 .hw-sim-inspector {
-  border-left: 1px solid var(--border);
-  padding-left: 18px;
+  border-left: 0;
+  border-top: 1px solid var(--border);
+  padding: 16px 0 0;
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -1662,7 +1688,7 @@ details.accordion-item[open] summary::before {
 }
 .hw-sim-inspector-title {
   margin: 0;
-  font-size: 0.96875rem;
+  font-size: 1.03125rem;
   font-weight: 700;
   color: var(--ink);
 }
@@ -1672,12 +1698,18 @@ details.accordion-item[open] summary::before {
   color: var(--ink-muted);
   font-weight: 500;
 }
-.hw-sim-spec-list { margin: 0; padding: 0; }
-.hw-sim-spec-list > div {
-  padding: 9px 0;
-  border-bottom: 1px solid var(--border);
+.hw-sim-spec-list {
+  margin: 0;
+  padding: 12px 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px 20px;
 }
-.hw-sim-spec-list > div:last-child { border-bottom: 0; padding-bottom: 0; }
+.hw-sim-spec-list > div {
+  padding: 0;
+  border-bottom: 0;
+  min-width: 0;
+}
 .hw-sim-spec-list dt {
   font-family: var(--font-mono);
   font-size: 0.75rem;
@@ -2401,18 +2433,9 @@ a, button, summary, label, input, select {
  * Responsive Breakpoints (Tablet <= 980px, Mobile <= 760px, Narrow <= 400px)
  * ========================================================================== */
 @media (max-width: 1080px) {
-  .obs-grid,
-  .hw-sim-stage,
   .math-grid,
   .dd-cards-grid {
     grid-template-columns: 1fr;
-  }
-  .inspector-panel,
-  .hw-sim-inspector {
-    border-left: 0;
-    border-top: 1px solid var(--border);
-    padding-left: 0;
-    padding-top: 16px;
   }
   .hw-sim-stage-tabs {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2448,7 +2471,9 @@ a, button, summary, label, input, select {
   .hf-grid,
   .flat-grid-2,
   .eq-grid,
-  .profile-detail {
+  .profile-detail,
+  .inspector-panel,
+  .hw-sim-spec-list {
     grid-template-columns: minmax(0, 1fr);
   }
   .metric-strip {

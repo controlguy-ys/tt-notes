@@ -20,6 +20,8 @@
       tocTitle: "On this page",
       zoomHint: "Tap diagram to zoom",
       close: "Close",
+      expand: "Expand ⤢",
+      collapse: "Exit ✕",
       swipe: "Swipe table horizontally →",
       themeLabel: "Toggle light or dark theme"
     },
@@ -30,6 +32,8 @@
       tocTitle: "목차",
       zoomHint: "다이어그램 탭하여 확대",
       close: "닫기",
+      expand: "전체 화면 ⤢",
+      collapse: "닫기 ✕",
       swipe: "표를 좌우로 밀어 보기 →",
       themeLabel: "라이트·다크 모드 전환"
     },
@@ -40,6 +44,8 @@
       tocTitle: "目次",
       zoomHint: "タップして図を拡大",
       close: "閉じる",
+      expand: "拡大 ⤢",
+      collapse: "閉じる ✕",
       swipe: "表を横にスクロール →",
       themeLabel: "テーマ切替"
     },
@@ -50,6 +56,8 @@
       tocTitle: "目录",
       zoomHint: "点击图表放大查看",
       close: "关闭",
+      expand: "全屏放大 ⤢",
+      collapse: "关闭 ✕",
       swipe: "左右滑动查看表格 →",
       themeLabel: "切换明暗主题"
     }
@@ -350,7 +358,53 @@
     });
   }
 
-  /* 6. Horizontal Table Swipe Hint on Narrow Viewports */
+  /* 6. Live Simulator Fullscreen Expand Button */
+  var expandBtns = [];
+
+  function syncExpandBtns() {
+    var L = getLabels();
+    expandBtns.forEach(function (pair) {
+      var expanded = pair.stage.classList.contains("is-sim-expanded");
+      pair.btn.textContent = expanded ? L.collapse : L.expand;
+      pair.btn.setAttribute("aria-pressed", String(expanded));
+    });
+  }
+
+  function initSimExpand() {
+    var bars = document.querySelectorAll("#sim-transport-bar, .hw-sim-playback");
+    bars.forEach(function (bar) {
+      if (bar.querySelector(".qb2-sim-expand-btn")) return;
+      var stage = bar.closest(".stage");
+      if (!stage) return;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "ctrl-btn qb2-sim-expand-btn";
+      btn.setAttribute("aria-pressed", "false");
+      btn.addEventListener("click", function () {
+        var next = !stage.classList.contains("is-sim-expanded");
+        stage.classList.toggle("is-sim-expanded", next);
+        document.body.style.overflow = next ? "hidden" : "";
+        syncExpandBtns();
+      });
+      bar.appendChild(btn);
+      expandBtns.push({ btn: btn, stage: stage });
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key !== "Escape") return;
+      expandBtns.forEach(function (pair) {
+        if (pair.stage.classList.contains("is-sim-expanded")) {
+          pair.stage.classList.remove("is-sim-expanded");
+          document.body.style.overflow = "";
+        }
+      });
+      syncExpandBtns();
+    });
+
+    syncExpandBtns();
+  }
+
+  /* 7. Horizontal Table Swipe Hint on Narrow Viewports */
   function updateTableHints() {
     var swipeText = getLabels().swipe;
     document.querySelectorAll(".table-wrap").forEach(function (wrap) {
@@ -368,6 +422,7 @@
     var mo = new MutationObserver(function () {
       syncBreadcrumbAndParentLinks();
       syncMobileToc();
+      syncExpandBtns();
       updateZoomHints();
       updateTableHints();
     });
@@ -378,6 +433,7 @@
         setTimeout(function () {
           syncBreadcrumbAndParentLinks();
           syncMobileToc();
+          syncExpandBtns();
           updateZoomHints();
           updateTableHints();
         }, 40);
@@ -391,12 +447,14 @@
     initBreadcrumb();
     initMobileToc();
     initDiagramZoom();
+    initSimExpand();
     updateTableHints();
     observeLangChanges();
     window.addEventListener("resize", updateTableHints, { passive: true });
     window.addEventListener("load", function () {
       syncBreadcrumbAndParentLinks();
       syncMobileToc();
+      syncExpandBtns();
       updateTableHints();
     });
   }
