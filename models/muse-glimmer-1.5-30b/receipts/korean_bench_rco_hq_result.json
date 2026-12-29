@@ -14,8 +14,7 @@
       "usage_chunk_ok": true,
       "finish_reason": "length",
       "utf8_bad": false,
-      "rep_loop": false,
-      "preview": "LLM 추론은 크게 **프롬프트 처리(Prefill)** 와 **토큰 생성(Decode)** 으로 나뉩니다. 두 기법은 이 두 단계에서 서로 다른 병목을 해결합니다.\n\n### 1. KV 캐시 (KV Cache)\n\n**핵심 아이디어:** 이미 계산한 과거 토큰의 Key와 Value를 저장해두고, 매번 다시 계산하지 않는다.\n\n**왜 느려지는가?**\nLLM은 자기회귀(autoregressive) 방식으로 한 번에 토큰 하나씩 생성합니다. 각 토큰을 생성할 때, 모델은 이전 모든 토큰과의 어텐션을 계산해야 합니다. 캐시가 없으면 매 단계마다 전체 시퀀스를 처음부터 다시 계산해야 해서 $O(n^2)$ 시간 복잡도가 됩니다.\n\n**어떻게 동작하는가?**\n1.  **Prefill 단계:** 프롬프트의 모든 토큰을 한 "
+      "rep_loop": false
     },
     {
       "id": "KO-2_math",
@@ -30,8 +29,7 @@
       "wall_ms": 2992.2759819892235,
       "finish_reason": "length",
       "utf8_bad": false,
-      "rep_loop": false,
-      "preview": "### 1) 사과와 배의 가격 구하기\n\n**단계 1: 변수 설정**\n사과 1개의 가격을 $x$원, 배 1개의 가격을 $y$원이라고 하자.\n\n**단계 2: 연립방정식 세우기**\n주어진 조건을 식으로 나타내면 다음과 같다.\n$$ 3x + 2y = 13,000 \\quad \\cdots (1) $$\n$$ 2x + 4y = 18,000 \\quad \\cdots (2) $$\n\n**단계 3: 연립방정식 풀기**\n(1)식을 2배 하면 $6x + 4y = 26,000$ 이다.\n이 식에서 (2)식을 빼면:\n$$ (6x + 4y) - (2x + 4y) = 26,000 - 18,000 $$\n$$ 4x = 8,000 $$\n$$ x = 2,000 $$\n\n$x = 2,000$을 (1)식에 대입하면:\n$$ 3(2,000) + 2y = 13"
+      "rep_loop": false
     },
     {
       "id": "KO-3_coding",
@@ -45,8 +43,7 @@
       "wall_ms": 2262.287951016333,
       "finish_reason": "length",
       "utf8_bad": false,
-      "rep_loop": false,
-      "preview": "```python\nimport threading\nimport time\nfrom typing import Optional\n\n\nclass TokenBucketRateLimiter:\n    \"\"\"\n    스레드 안전한 토큰 버킷 방식의 Rate Limiter.\n\n    토큰이 일정 속도로 버킷에 쌓이고, 요청 시 토큰을 소비하는 방식으로\n    요청 속도를 제한합니다. 버킷이 가득 차면 추가 토큰은 버려집니다.\n\n    Args:\n        capacity: 버킷의 최대 토큰 수 (버스트 허용량)\n        refill_rate: 초당 토큰 생성 속도\n    \"\"\"\n\n    def __init__(self, capacity: int, refill_rate: float):\n        if capacity"
+      "rep_loop": false
     },
     {
       "id": "KO-4_translate",
@@ -60,8 +57,7 @@
       "wall_ms": 1729.434503999073,
       "finish_reason": "stop",
       "utf8_bad": false,
-      "rep_loop": false,
-      "preview": "호스트 PCIe 왕복을 모든 52개 트랜스포머 레이어에서 제거하고, 8링크 이더넷 링 위에서 하드웨어 Bfp8 all-reduce를 실행함으로써, 네 개의 Blackhole 다이(Die)는 손실 없는 추측적 검증(speulative verification)을 유지하면서 GDDR6 대역폭 활용률의 97%를 달성합니다.\n\n*   **호스트 PCIe 왕복 제거:** 모든 52개 트랜스포머 레이어에서 호스트 PCIe 왕복을 제거하여 오버헤드를 줄였습니다.\n*   **하드웨어 Bfp8 all-reduce:** 8링크 이더넷 링 위에서 하드웨어 Bfp8 all-reduce를 실행했습니다.\n*   **높은 대역폭 활용률:** 네 개의 Blackhole 다이는 손실 없는 추측적 검증을 유지하면서 GDDR6 대역폭 활용률의"
+      "rep_loop": false
     },
     {
       "id": "KO-5_json_pld",
@@ -76,13 +72,12 @@
       "wall_ms": 738.2542280247435,
       "finish_reason": "stop",
       "utf8_bad": false,
-      "rep_loop": false,
-      "preview": "```json\n{\n  \"service_name\": \"뮤즈-글리머-한국어-추론엔진\",\n  \"environment\": \"프로덕션\",\n  \"description\": \"Blackhole P300c 4다이 Zero-PCIe 온칩 추론 클러스터 운영 설정\",\n  \"replicas\": 8,\n  \"nodes\": [\n    {\"id\": \"노드-0\", \"host\": \"<lan-ip>\", \"port\": 8020, \"region\": \"서울-리전-A\", \"role\": \"프라이머리\"},\n    {\"id\": \"노드-1\", \"host\": \"<lan-ip>\", \"port\": 8020, \"region\": \"서울-리전-A\", \"role\": \"레플리카\"},\n    {\"id\": \"노드-2\", \"host\": \"<lan-ip>"
+      "rep_loop": false
     }
   ],
   "batch2": [
     {
-      "name": "B2-KO-1 한국어 기술설명 + 한국어 코딩 동시",
+      "name": "B2-KO-1 Korean Technical Explanation + Korean Coding (Concurrent)",
       "user0": {
         "prompt_tokens": 47,
         "completion_tokens": 240,
@@ -109,15 +104,13 @@
         "utf8_bad": false,
         "rep_loop": false
       },
-      "user0_preview": "PostgreSQL과 Redis는 둘 다 데이터 저장소이지만, **목적과 아키텍처가 완전히 다릅니다.** PostgreSQL은 영속적인 원본 데이터 저장소, Redis는 휘발성 메모리 기반의 고속 캐시/데이터 구조 저장소입니다.\n\n---\n\n### 1. 아키텍처 차이\n\n| 구분 | PostgreSQL | Redis |\n| :--- | :--- | :--- |\n| **저장 방식** | 디스크 기반 (Disk-based) | 메모리 기반 (In-memory) |\n| **데이터 모델** | 관계형 (Relational) - 테이블, 행, ",
-      "user1_preview": "```cpp\n#include <vector>\n#include <stdexcept>\n#include <cstddef>\n\n// 고정 크기 링 버퍼 템플릿 클래스\n// - 최대 용량이 고정되어 있으며, 버퍼가 가득 차면 가장 오래된 데이터를 덮어씁니다.\n// - C++20의 std::vector를 내부 저장소로 사용합니다.\ntemplate <typename T>\nclass RingBuffer {\nprivate:\n    std::vector<T> buffer_; // 데이터를 저장하는 내부 배열\n    std::size_t capacity",
       "pure_decode_agg_tps": 174.8,
       "avg_per_user_decode_tps": 87.4,
       "e2e_agg_tps": 164.4,
       "wall_ms": 2919.9
     },
     {
-      "name": "B2-KO-2 한국어 알고리즘 분석 + 한국어 API 명세서 동시",
+      "name": "B2-KO-2 Korean Algorithm Analysis + Korean API Spec (Concurrent)",
       "user0": {
         "prompt_tokens": 51,
         "completion_tokens": 240,
@@ -144,15 +137,13 @@
         "utf8_bad": false,
         "rep_loop": false
       },
-      "user0_preview": "다익스트라(Dijkstra)와 A*는 둘 다 **가중치가 있는 그래프에서 최단 경로를 찾는 알고리즘**입니다. 차이점은 A*가 휴리스틱(추정값)을 사용해 더 빠르게 목표에 도달한다는 점입니다.\n\n### 1. 다익스트라 알고리즘\n\n**원리:** 시작점에서 가장 가까운 정점부터 차례대로 확정합니다. 휴리스틱 없이 오직 실제 거리(비용)만 사용합니다.\n\n**시간복잡도:**\n*   **일반 구현 (우선순위 큐 사용):** $O((V + E) \\log V)$\n    *   $V$: 정점의 개수, $E$: 간선의 개수\n*   **최악의 경우 ",
-      "user1_preview": "# 온라인 서점 주문 서비스 REST API 설계 명세서\n\n## 1. 개요\n\n| 항목 | 내용 |\n|---|---|\n| 서비스명 | 온라인 서점 주문 서비스 |\n| Base URL | `https://api.bookstore.example.com/v1` |\n| 인증 방식 | Bearer Token (JWT) |\n| 데이터 형식 | JSON (UTF-8) |\n| 공통 응답 구조 | `{ \"success\": true, \"data\": ..., \"error\": null }` |\n\n## 2. 도서 조회 API\n\n| 메서드 | 엔드포인트 | ",
       "pure_decode_agg_tps": 186.6,
       "avg_per_user_decode_tps": 93.3,
       "e2e_agg_tps": 146.8,
       "wall_ms": 3269.5
     },
     {
-      "name": "B2-KO-3 한국어 JSON 운영 설정 편집 x 2 (PLD 동시 가속)",
+      "name": "B2-KO-3 Korean JSON Config Edit x 2 (Concurrent PLD)",
       "user0": {
         "prompt_tokens": 343,
         "completion_tokens": 266,
@@ -179,8 +170,6 @@
         "utf8_bad": false,
         "rep_loop": false
       },
-      "user0_preview": "```json\n{\n  \"service_name\": \"뮤즈-글리머-한국어-추론엔진\",\n  \"environment\": \"프로덕션\",\n  \"description\": \"Blackhole P300c 4다이 Zero-PCIe 온칩 추론 클러스터 운영 설정\",\n  \"replicas\": 8,\n  \"nodes\": [\n    {\"id\": \"노드-0\", \"host\": \"<lan-ip>\", \"port\": 8020, \"region\": \"서울-리전-A\", \"role\": \"프라이머리\"},\n    {\"id\": \"노드-1\", \"host\": \"192.168",
-      "user1_preview": "```json\n{\n  \"service_name\": \"뮤즈-글리머-한국어-추론엔진\",\n  \"environment\": \"프로덕션\",\n  \"description\": \"Blackhole P300c 4다이 Zero-PCIe 온칩 추론 클러스터 운영 설정\",\n  \"replicas\": 8,\n  \"nodes\": [\n    {\"id\": \"노드-0\", \"host\": \"<lan-ip>\", \"port\": 8020, \"region\": \"서울-리전-A\", \"role\": \"프라이머리\"},\n    {\"id\": \"노드-1\", \"host\": \"192.168",
       "pure_decode_agg_tps": 809.5,
       "avg_per_user_decode_tps": 404.8,
       "e2e_agg_tps": 469.4,
