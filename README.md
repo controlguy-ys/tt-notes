@@ -21,6 +21,7 @@ This repository is organized by **model route (`models/<model>/`)** so every new
   - Hierarchical Prefix KV cache, preemptive `SmartScheduler`, 0-VRAM CPU Vision, DiT mixed-precision & silicon safety invariants
 
 - **[Blackhole-Native GSQ-RCO Principles & 100% QB2-Standalone Cross-Architecture Validation](./models/minicpm5-15b-a2.5b/reports/minicpm5_standalone_qb2_gsq_rco_report.md)** — Mathematical Rate-Distortion + MCKP foundations (zero RL, zero ISTA, zero NVIDIA GPU), `Qwen4-35B-A3B` vs `MiniCPM5-15B-A2.5B` causal Hyper-Connection ablation, and real 4× Blackhole P300c silicon validation (`PPL R² = 0.99992`, `KL R² = 0.99984`).
+- **[Automatic Blackhole-Native GSQ-RCO Finder (`tools/blackhole-gsq-rco-auto/`)](./tools/blackhole-gsq-rco-auto/README.md)** — Standalone, model-agnostic CLI (`bh-rco-auto`) + bit-exact OpenMP C++20 6-format Blackhole quantizer (`0%` NVIDIA required, optional Triton CUDA), silicon-anchored 4× P300c latency model, exact Rate-Distortion MCKP solver, and verified Qwen4 / MiniCPM5 allocation presets.
 
 ---
 

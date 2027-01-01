@@ -21,6 +21,7 @@
   - 계층적 Prefix KV 캐시, 선점형 `SmartScheduler`, 0-VRAM CPU Vision 사이드카, DiT 정밀도 최적화 및 실리콘 안전 불변량
 
 - **[Blackhole 네이티브 GSQ-RCO 수학·하드웨어 원리 및 100% QB2 단독 교차-아키텍처 실리콘 검증 (English)](../../models/minicpm5-15b-a2.5b/reports/minicpm5_standalone_qb2_gsq_rco_report.md)** — RL 없는 Rate-Distortion + MCKP 원리(NVIDIA GPU·ISTA 미사용), `Qwen4-35B-A3B` 대 `MiniCPM5-15B-A2.5B` Hyper-Connections 인과 검증 및 4× Blackhole P300c 실리콘 검증(`PPL R² = 0.99992`, `KL R² = 0.99984`).
+- **[자동 Blackhole 네이티브 GSQ-RCO 탐색기 (`tools/blackhole-gsq-rco-auto/`)](../../tools/blackhole-gsq-rco-auto/README.md)** — 임의의 Hugging Face 모델용 설치형 CLI(`bh-rco-auto`), bit-exact OpenMP C++20 6-포맷 Blackhole 양자화기(NVIDIA GPU 불필요, Triton CUDA 선택), 실리콘 보정 지연 모델, 정확 Rate-Distortion MCKP 솔버 및 검증된 Qwen4·MiniCPM5 할당 프리셋.
 
 ---
 

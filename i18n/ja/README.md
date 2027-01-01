@@ -21,6 +21,7 @@
   - 階層的 Prefix KV キャッシュ、プリエンプティブ `SmartScheduler`、0-VRAM CPU Vision サイドカー、DiT 精度最適化、シリコン安全不変条件
 
 - **[Blackhole ネイティブ GSQ-RCO の数理・ハードウェア原理および 100% QB2 単独クロスアーキテクチャ検証 (English)](../../models/minicpm5-15b-a2.5b/reports/minicpm5_standalone_qb2_gsq_rco_report.md)** — RL 不使用の Rate-Distortion + MCKP 原理（NVIDIA GPU・ISTA 不使用）、`Qwen4-35B-A3B` 対 `MiniCPM5-15B-A2.5B` 因果比較、および 4× Blackhole P300c 実シリコン検証（`PPL R² = 0.99992`、`KL R² = 0.99984`）。
+- **[自動 Blackhole ネイティブ GSQ-RCO 探索ツール (`tools/blackhole-gsq-rco-auto/`)](../../tools/blackhole-gsq-rco-auto/README.md)** — 任意の Hugging Face モデル向けインストール可能 CLI（`bh-rco-auto`）、bit-exact OpenMP C++20 6 フォーマット Blackhole 量子化器（NVIDIA 不要・Triton CUDA 任意）、実シリコン校正レイテンシモデル、厳密 Rate-Distortion MCKP ソルバおよび検証済み Qwen4 / MiniCPM5 割り当てプリセット。
 
 ---
 

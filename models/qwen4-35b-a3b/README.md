@@ -46,8 +46,9 @@ Key architectural & real-silicon discoveries:
 
 ---
 
-## Reports & Receipts
+## Reports, Toolkit & Receipts
 
+- **Automatic Blackhole GSQ-RCO Finder**: [`tools/blackhole-gsq-rco-auto/`](../../tools/blackhole-gsq-rco-auto/README.md) — Installable CLI (`bh-rco-auto`) with bit-exact OpenMP C++20 quantizer, MCKP solver, and ready-to-pack Qwen4 Phase C allocation presets under `allocations/qwen4-35b-a3b/`
 - **Detailed Reports (`reports/`)**:
   1. [reports/blackhole_native_gsq_rco_sensitivity_study.md](./reports/blackhole_native_gsq_rco_sensitivity_study.md) — Pure BF16 Blackhole-Native GSQ-RCO Sensitivity, Pareto & Phase C Real-Silicon Validation (`1,218` swaps + `30`-config Pareto + `7`-config live 4× P300c validation)
   2. [reports/tt_lab_1m_prefill_optimization.md](./reports/tt_lab_1m_prefill_optimization.md) — 1M Context Prefill Optimization on `tt-lab`

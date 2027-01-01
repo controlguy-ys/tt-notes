@@ -1,0 +1,51 @@
+# SPDX-License-Identifier: Apache-2.0
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "blackhole-gsq-rco-auto"
+version = "0.1.0"
+description = "Model-agnostic Automatic Blackhole-Native GSQ-RCO Mixed-Precision Quantization Finder for Tenstorrent QuietBox Blackhole"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.9"
+keywords = [
+    "tenstorrent",
+    "blackhole",
+    "quantization",
+    "gsq-rco",
+    "mixed-precision",
+    "moe",
+    "rate-distortion",
+    "mckp",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "numpy>=1.24",
+    "torch>=2.1",
+    "transformers>=4.40",
+    "safetensors>=0.4",
+]
+
+[project.optional-dependencies]
+cuda = ["triton>=2.2"]
+hf = ["datasets>=2.18"]
+dev = ["pytest>=7.0"]
+
+[project.scripts]
+bh-rco-auto = "bh_gsq_rco.auto_scanner:main"
+
+[project.urls]
+Homepage = "https://github.com/controlguy-ys/tt-notes"
+Repository = "https://github.com/controlguy-ys/tt-notes"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["bh_gsq_rco*"]

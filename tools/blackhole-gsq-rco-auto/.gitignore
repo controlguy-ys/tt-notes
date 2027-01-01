@@ -1,0 +1,19 @@
+# Compiled shared libraries and object files
+*.so
+*.o
+*.a
+csrc/libbh_gsq_quant.so
+
+# Python build & cache artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+
+# Scanner runtime outputs / temporary checkpoints
+rco_out/
+*.fp16.bin
+*.pt
+.DS_Store

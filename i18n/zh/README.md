@@ -21,6 +21,7 @@
   - 分级 Prefix KV 缓存、抢占式 `SmartScheduler`、0-VRAM CPU 视觉旁路、DiT 混合精度优化与硅片安全不变量
 
 - **[Blackhole 原生 GSQ-RCO 数学与硬件原理及 100% QB2 独立跨架构验证 (English)](../../models/minicpm5-15b-a2.5b/reports/minicpm5_standalone_qb2_gsq_rco_report.md)** — 无 RL 的 Rate-Distortion + MCKP 理论（零 NVIDIA GPU、零 ISTA）、`Qwen4-35B-A3B` 与 `MiniCPM5-15B-A2.5B` 因果消融及 4× Blackhole P300c 实测验证（`PPL R² = 0.99992`、`KL R² = 0.99984`）。
+- **[自动 Blackhole 原生 GSQ-RCO 混合精度探索工具 (`tools/blackhole-gsq-rco-auto/`)](../../tools/blackhole-gsq-rco-auto/README.md)** — 面向任意 Hugging Face 模型的可安装 CLI（`bh-rco-auto`）、逐位精确 OpenMP C++20 6 格式 Blackhole 量化器（零 NVIDIA 依赖、可选 Triton CUDA）、硅片标定延迟模型、精确 Rate-Distortion MCKP 求解器及经验证的 Qwen4 / MiniCPM5 分配预设。
 
 ---
 

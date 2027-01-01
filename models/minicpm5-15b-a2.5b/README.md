@@ -32,8 +32,9 @@ This route documents our **100% QB2-Standalone, Zero-External-Dependency Validat
 
 ---
 
-## Comprehensive Report & Sanitized Receipts
+## Comprehensive Report, Toolkit & Sanitized Receipts
 
+- **Automatic Blackhole GSQ-RCO Finder**: [`tools/blackhole-gsq-rco-auto/`](../../tools/blackhole-gsq-rco-auto/README.md) — Installable model-agnostic CLI (`bh-rco-auto`, `0%` NVIDIA required) with bundled verified MiniCPM5 allocations & scale-coupled IQ3 codebook under `allocations/minicpm5-15b-a2.5b/`
 - **Deep-Research Principles & Validation Report**: [reports/minicpm5_standalone_qb2_gsq_rco_report.md](./reports/minicpm5_standalone_qb2_gsq_rco_report.md)
 - **Sanitized Receipts (`receipts/`, 9 JSON files)**:
   - **Silicon Validation & Offline Parity**: `minicpm5_silicon_validation.json`, `runner_cpu_proxy_parity.json`
