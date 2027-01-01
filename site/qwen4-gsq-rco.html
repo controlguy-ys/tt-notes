@@ -327,6 +327,7 @@
         <li><a href="#overview" data-toc="overview">Overview &amp; Findings</a></li>
         <li><a href="#heatmap" data-toc="heatmap">40L Sensitivity Heatmap</a></li>
         <li><a href="#pareto" data-toc="pareto">30-Config Pareto Workbench</a></li>
+        <li><a href="#phase-c-silicon" data-toc="phase-c-silicon">Phase C Real Silicon</a></li>
         <li><a href="#theory" data-toc="theory">Math &amp; Architecture Insights</a></li>
         <li><a href="#matrix" data-toc="matrix">Full 30-Config Matrix</a></li>
         <li><a href="#phase-c" data-toc="phase-c">Phase C Recommendations</a></li>
@@ -474,6 +475,49 @@
         </figure>
       </section>
 
+      <section id="phase-c-silicon">
+        <div class="section-head">
+          <h2 id="sec-phasec-si">Phase C: Real 4x Blackhole P300c Silicon Validation</h2>
+        </div>
+        <p class="prose-wide" id="phasec-si-intro"></p>
+
+        <div class="metric-strip" id="phasec-si-kpis"></div>
+
+        <figure class="svg-figure">
+          <div class="svg-figure-canvas">
+            <img
+              id="svg-phasec-si"
+              src="./assets/charts/chart_qwen4_phase_c_silicon.svg"
+              data-svg-en="./assets/charts/chart_qwen4_phase_c_silicon.svg"
+              data-svg-ko="./assets/charts/ko/chart_qwen4_phase_c_silicon.svg"
+              alt="Phase C real 4x Blackhole P300c simulator vs silicon parity and microbench chart"
+              loading="lazy"
+            >
+          </div>
+          <figcaption id="svg-phasec-si-cap"></figcaption>
+        </figure>
+
+        <h3 id="phasec-si-runs-title">7-Configuration Real 4x P300c Parity, Throughput &amp; GDDR6 Matrix</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr id="phasec-runs-thead"></tr></thead>
+            <tbody id="phasec-runs-tbody"></tbody>
+          </table>
+        </div>
+        <p class="table-note" id="phasec-runs-note"></p>
+
+        <h3 id="phasec-si-mb-title">Real Chip-0 5-Format Silicon Microbench (Qwen4 Shapes)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr id="phasec-mb-thead"></tr></thead>
+            <tbody id="phasec-mb-tbody"></tbody>
+          </table>
+        </div>
+        <p class="table-note" id="phasec-mb-note"></p>
+
+        <div class="flat-grid-2" id="phasec-si-discoveries"></div>
+      </section>
+
       <section id="theory">
         <h2 id="sec-theory">Mathematical Foundations &amp; Core Architecture Discoveries</h2>
         <div class="flat-grid-2" id="theory-grid"></div>
@@ -544,10 +588,10 @@
           h1: "Qwen4-35B-A3B Blackhole-Native GSQ-RCO Study",
           subtitle: "First pure-BF16, hardware-native rate-distortion study across all 203 parameter groups and 6 Blackhole quantization formats (1,218 exact suffix-KL swaps + 30 full-model disjoint evaluations).",
           meta: [
-            "Teacher BF16: Calib PPL 4.3041 · Disjoint Eval PPL 4.3037",
+            "Teacher BF16: Calib PPL 4.3041 · Eval PPL 4.3037 · 8x512 PPL 3.9684",
             "Swaps: 203 groups x 6 formats = 1,218 exact suffix-KL measurements",
-            "Sweet Spot: bh_hw_4.8 (19.26 GiB · PPL 4.349 · 297.2 DFlash tok/s)",
-            "Standalone QB2: 0 double-quant · 100% 0-cycle HW UNPACR options"
+            "Phase C Silicon: R^2 = 0.9995 KL · bh_hw_4.8 511.7 tok/s peak DFlash-2",
+            "Thermal & Native: Peak 38.80°C (<= 85°C) · Native 0-cyc BFP8C/BFP4C/BFP2C"
           ],
           links: {
             hub: "QuietBox 2 Observatory",
@@ -559,6 +603,7 @@
             overview: "Overview & Findings",
             heatmap: "40L Sensitivity Heatmap",
             pareto: "30-Config Pareto Workbench",
+            "phase-c-silicon": "Phase C Real Silicon",
             theory: "Math & Architecture Insights",
             matrix: "Full 30-Config Matrix",
             "phase-c": "Phase C Recommendations"
@@ -567,14 +612,14 @@
           tocMeta: [
             "Model: Qwen/Qwen4-35B-A3B (34.67B total, 3.0B active)",
             "Hybrid 40L: 30 Linear GDN + 10 Full Sparse Attn",
-            "Evaluated: 30 disjoint eval_32x1024 full-model runs",
-            "Exact Suffix Parity: max diff 0.000000"
+            "Phase C Silicon: 7 live 4x P300c runs (R^2=0.9995 KL)",
+            "Peak Speed: 511.7 tok/s DFlash-2 · 38.80°C peak"
           ],
           kpis: [
-            { label: "vs ISTA-RCO @ 4.0 bpw", value: "-38.5% KL", tone: "good", sub: "bh_mem_4.0 KL 0.1553 vs ISTA 0.2523 (-26.5% at 3.5 bpw)" },
-            { label: "4.8 bpw Production King", value: "PPL 4.349 · 297 tok/s", tone: "good", sub: "bh_hw_4.8: 19.26 GiB (4.82 GiB/chip), 100% 0-cyc HW UNPACR" },
-            { label: "Exact Suffix-KL Audit", value: "1,218 Swaps", tone: "accent", sub: "203 groups x 6 BH formats · 0.000000 exact suffix diff" },
-            { label: "Hyper-Conn Bottleneck", value: "370x / param", tone: "warn", sub: "L01.hc (8.39M params) is #2 overall in BFP2 excess KL" }
+            { label: "Phase C Sim-to-Silicon", value: "R² = 0.9995", tone: "good", sub: "KL_top64 r=0.9998, rho=1.000 across 5 BFP8-backbone RCO configs" },
+            { label: "4.8 bpw Live Silicon King", value: "511.7 tok/s · PPL 3.979", tone: "good", sub: "bh_hw_4.8: 280.1 B1 / 321.0 avg / 511.7 peak DFlash-2 · 24.78 GiB" },
+            { label: "Real KL vs ISTA @ 3.5 bpw", value: "-27.36% KL · 0 Hanzi", tone: "accent", sub: "bh_mem_3.5 stays fluent Korean while ista_3.5 leaks 72 Hanzi chars" },
+            { label: "1-Phase HiFi2 FPU Discovery", value: "+0.105 KL Penalty", tone: "warn", sub: "4.0b bh_hw_4.0 & 3.5b bh_mem_3.5 beat 4.5b uniform BFP4 on silicon" }
           ],
           overviewProse: [
             "Standard mixed-precision recipes mapped from CUDA/GGUF rankings (such as ISTA-RCO) misallocate bits on Tenstorrent Blackhole silicon for two structural reasons: they optimize for non-native bit-packed formats that stall Tensix RV32IM unpackers, and they underestimate how violently Hyper-Connections (hc), Per-Layer Embedding projections (ple_proj), and Top-8 MoE routing amplify local quantization errors.",
@@ -583,9 +628,38 @@
           sec: {
             heatmap: "Interactive 40-Layer x 5-Module Sensitivity Heatmap",
             pareto: "Interactive 30-Configuration Budget & Pareto Workbench",
+            phasecSi: "Phase C: Real 4x Blackhole P300c Silicon Validation",
             theory: "Mathematical Foundations & Core Architecture Discoveries",
             matrix: "Complete 30-Configuration Disjoint Evaluation Matrix",
             phasec: "Top Phase C QuietBox 2 Recommendations & Primary Sources"
+          },
+          phasecSi: {
+            intro: "All 7 candidate allocations were compiled with native per-layer/per-module Blackhole firmware (adding 0-cycle HW BFP2C = 15u alongside BFP8C and BFP4C) and executed live on 4x Blackhole P300c (AICLK 1,350 MHz, peak 38.80°C <= 85°C) with pure BF16 Qwen/Qwen4-35B-A3B and RadixArk/Qwen4-35B-A3B-Dflash2.",
+            kpis: [
+              { label: "Sim-to-Silicon Fidelity", value: "R² = 0.9995", tone: "good", sub: "KL_top64 r=0.9998 · rho=1.000 · MAE 0.0137 (5 BFP8-backbone RCOs)" },
+              { label: "bh_hw_4.8 Peak Speed", value: "511.7 tok/s", tone: "good", sub: "280.1 B1 · 321.0 avg / 511.7 peak DFlash-2 (tau 3.99) · 24.78 GiB" },
+              { label: "bh_mem_3.5 vs ista_3.5", value: "-27.36% Real KL", tone: "accent", sub: "KL 0.2909 vs 0.4004 (+3.15 pp Top-1) · 0 Hanzi vs 72 Hanzi leak" },
+              { label: "Hardware-Only Finding", value: "+0.105 KL (1-Ph)", tone: "warn", sub: "1-phase HiFi2 FPU compounding pushes 4.5b uniform BFP4 behind 4.0b & 3.5b" }
+            ],
+            svgCap: "Phase C real 4x P300c validation: Simulator vs Silicon KL_top64 parity showing R^2 = 0.9995 and the +0.105 KL 1-phase FPU outlier (left); live B=1 / DFlash-2 throughput and Chip-0 5-format microbench latencies (right).",
+            runsTitle: "7-Configuration Real 4x P300c Parity, Throughput & GDDR6 Matrix",
+            runsHeaders: ["Config", "Budget", "Si PPL", "Sim PPL", "Si KL_t64", "Sim KL_t64", "Si Top-1", "Sim Top-1", "Real B=1", "DFlash-2 Avg / Peak", "GDDR6 (4-chip)", "Peak °C"],
+            runsNote: "Evaluated on silicon_eval_8x512 (4,088 targets across 2 KO + 2 EN + 2 Code + 2 Math; BF16 Teacher PPL = 3.9684). *bh_mem_3.5 & ista_3.5 embed BH-IQ3 bit-exact inside BFP8C for exact 40L Tensix FPU accuracy; real BH-IQ3 kernel latency is 13.3x-16.0x slower per the Chip-0 microbench below.",
+            mbTitle: "Real Chip-0 5-Format Silicon Microbench (Qwen4 Tensor Shapes)",
+            mbHeaders: ["Tensor Shape", "BFP2_gsq (B1 / B8)", "BFP4_gsq (B1 / B8)", "BFP8 (B1 / B8)", "TQ1_75 (B1 / B8)", "BH-IQ3 (B1 / B8)", "TQ1 vs BFP8", "IQ3 vs BFP4"],
+            mbNote: "Measured directly on Blackhole P300c Chip 0 (60 iters, dequant cosine 0.999995-0.999996 across all 5 formats). Confirms 0-cycle HW BFP2/BFP4/BFP8 dominate SFPU LUT formats on Qwen4 MoE shapes.",
+            discoveries: [
+              {
+                title: "1-Phase HiFi2 FPU Compounding Penalty (+0.105 KL)",
+                spec: "uniform_BFP4_gsq: 0.2091 sim -> 0.3178 silicon (+0.1087 KL) · 316.1 vs 316.1 tok/s",
+                body: "Dropping Hyper-Connections, Attention, PLE, and Shared Experts from 2-phase BFP8C to 1-phase BFP4C incurs an extra +0.105 KL hardware-only FPU accumulation penalty across 40 layers. As a result, BOTH 4.0 bpw bh_hw_4.0 (native BFP2C, KL 0.2889, 501.4 tok/s peak) and 3.5 bpw bh_mem_3.5 (KL 0.2909) beat 4.5 bpw uniform BFP4 on actual Blackhole silicon while using 0.5-1.0 fewer bits per weight."
+              },
+              {
+                title: "Live Korean Collapse A/B Proof on Real Silicon (KO_HIST)",
+                spec: "ista_3.5: 72 Simplified Chinese chars vs bh_mem_3.5 & bh_hw_4.0: 0 Hanzi (100% fluent Korean)",
+                body: "On the Hunminjeongeum history prompt (KO_HIST), ista_3.5 collapsed mid-sentence into Simplified Chinese ('백성의 easy한 생활을 쉽게 알리려고做出了它。훈민정음은 28个子母组成...'), confirming our Pass 2 RQ1 Korean-first failure prediction directly on Blackhole silicon. Both bh_mem_3.5 (0 Hanzi, 7/8 matching anchor_BFP8) and native BFP2C bh_hw_4.0 (0 Hanzi, 501.4 tok/s peak DFlash-2) generated clean Korean throughout."
+              }
+            ]
           },
           hm: {
             intro: "Every cell below holds a real single-group swap from Pass 2 (1,218 exact suffix-KL runs). Bold column labels (L03, L07, ..., L39) mark the 10 Full Sparse Attention layers; all other 30 layers use Linear Gated Delta Net (GDN). Click any cell or global module to inspect its exact KL, domain breakdown, and why local weight-cosine proxies fail.",
@@ -691,10 +765,10 @@
           h1: "Qwen4-35B-A3B Blackhole 네이티브 GSQ-RCO 연구",
           subtitle: "순수 BF16 원본에서 출발해 203개 파라미터 그룹 전체와 6가지 Blackhole 양자화 포맷을 전수 실측한 최초의 하드웨어 네이티브 율-왜곡(Rate-Distortion) 연구입니다(1,218회 정확 접미사 KL 스왑 + 30개 독립 전체 모델 평가).",
           meta: [
-            "BF16 교사 모델: 보정 PPL 4.3041 · 독립 평가 PPL 4.3037",
+            "BF16 교사 모델: 보정 PPL 4.3041 · 평가 PPL 4.3037 · 8x512 PPL 3.9684",
             "민감도 전수 실측: 203그룹 x 6포맷 = 1,218회 정확 접미사 KL",
-            "최적 스위트스폿: bh_hw_4.8 (19.26 GiB · PPL 4.349 · 297.2 DFlash tok/s)",
-            "단독 QB2 운용: 이중 양자화 0% · 100% 0-사이클 하드웨어 UNPACR"
+            "Phase C 실리콘 실측: R^2 = 0.9995 KL · bh_hw_4.8 최고 511.7 tok/s DFlash-2",
+            "열·네이티브 검증: 최고 38.80°C (<= 85°C) · 0-사이클 BFP8C/BFP4C/BFP2C"
           ],
           links: {
             hub: "QuietBox 2 대시보드",
@@ -706,6 +780,7 @@
             overview: "개요 및 핵심 발견",
             heatmap: "40층 민감도 히트맵",
             pareto: "30개 구성 파레토 워크벤치",
+            "phase-c-silicon": "Phase C 실리콘 실측",
             theory: "수식 및 아키텍처 발견",
             matrix: "30개 전체 평가 매트릭스",
             "phase-c": "Phase C 추천 프로필"
@@ -714,14 +789,14 @@
           tocMeta: [
             "모델: Qwen/Qwen4-35B-A3B (총 34.67B · 활성 3.0B)",
             "하이브리드 40층: 선형 GDN 30층 + 전체 희소 어텐션 10층",
-            "검증: 독립 eval_32x1024 전체 모델 평가 30건",
-            "정확 접미사 일치도: 최대 오차 0.000000"
+            "Phase C 실리콘: 4x P300c 7종 실측 (KL R^2=0.9995)",
+            "최고 속도: DFlash-2 511.7 tok/s · 최고 38.80°C"
           ],
           kpis: [
-            { label: "4.0 bpw ISTA-RCO 대비", value: "KL -38.5%", tone: "good", sub: "bh_mem_4.0 KL 0.1553 vs ISTA 0.2523 (3.5 bpw -26.5%)" },
-            { label: "4.8 bpw 프로덕션 킹", value: "PPL 4.349 · 297 tok/s", tone: "good", sub: "bh_hw_4.8: 19.26 GiB (칩당 4.82 GiB), 100% 0-사이클 HW" },
-            { label: "정확 접미사 KL 전수 감사", value: "1,218회 스왑", tone: "accent", sub: "203그룹 x 6 BH 포맷 · 접미사 최대 오차 0.000000" },
-            { label: "Hyper-Conn 병목 집중도", value: "파라미터당 370배", tone: "warn", sub: "L01.hc(8.39M)가 BFP2 초과 KL 전체 2위" }
+            { label: "Phase C 시뮬-실리콘 일치", value: "R² = 0.9995", tone: "good", sub: "5개 BFP8 백본 RCO 기준 KL_top64 r=0.9998 · rho=1.000" },
+            { label: "4.8 bpw 실리콘 킹 실측", value: "511.7 tok/s · PPL 3.979", tone: "good", sub: "bh_hw_4.8: B1 280.1 / 평균 321.0 / 최고 511.7 DFlash-2 · 24.78 GiB" },
+            { label: "3.5 bpw 실리콘 ISTA 대비", value: "KL -27.36% · 한자 0자", tone: "accent", sub: "bh_mem_3.5 한국어 정상 유지 vs ista_3.5 간체자 72자 붕괴" },
+            { label: "1-Phase HiFi2 FPU 발견", value: "+0.105 KL 페널티", tone: "warn", sub: "실제 실리콘에서 4.0b·3.5b RCO가 4.5b 균일 BFP4를 역전" }
           ],
           overviewProse: [
             "CUDA/GGUF 기준 순위(예: ISTA-RCO)를 Tenstorrent Blackhole 실리콘에 그대로 매핑하면 두 가지 구조적 이유로 비트가 낭비됩니다. 첫째, Tensix RV32IM 언패커를 지연시키는 비네이티브 비트 패킹을 선호하고, 둘째, Hyper-Connections(hc), 레이어별 임베딩 투영(ple_proj), Top-8 MoE 라우터가 국소 양자화 오차를 얼마나 크게 증폭시키는지 반영하지 못합니다.",
@@ -730,9 +805,38 @@
           sec: {
             heatmap: "인터랙티브 40층 x 5모듈 민감도 히트맵",
             pareto: "인터랙티브 30개 구성 비트 예산 및 파레토 워크벤치",
+            phasecSi: "Phase C: 실제 4x Blackhole P300c 실리콘 실측 검증",
             theory: "수학적 정식화 및 핵심 아키텍처 발견",
             matrix: "전체 30개 구성 독립 평가(eval_32x1024) 매트릭스",
             phasec: "Phase C QuietBox 2 추천 프로필 및 1차 출처"
+          },
+          phasecSi: {
+            intro: "7종 후보 배분표 전체를 레이어·모듈별 혼합 Blackhole 네이티브 펌웨어(BFP8C, BFP4C에 0-사이클 하드웨어 BFP2C = 15u 추가)로 컴파일해 순수 BF16 Qwen/Qwen4-35B-A3B 및 RadixArk/Qwen4-35B-A3B-Dflash2와 함께 실제 4x Blackhole P300c(AICLK 1,350 MHz, 최고 온도 38.80°C <= 85°C)에서 실측했습니다.",
+            kpis: [
+              { label: "시뮬레이터-실리콘 정합성", value: "R² = 0.9995", tone: "good", sub: "5개 BFP8 백본 RCO 기준 KL_top64 r=0.9998 · rho=1.000 · MAE 0.0137" },
+              { label: "bh_hw_4.8 최고 실측 속도", value: "511.7 tok/s", tone: "good", sub: "B1 280.1 · DFlash-2 평균 321.0 / 최고 511.7 (tau 3.99) · 24.78 GiB" },
+              { label: "bh_mem_3.5 vs ista_3.5", value: "실리콘 KL -27.36%", tone: "accent", sub: "KL 0.2909 vs 0.4004 (Top-1 +3.15 pp) · 한자 0자 vs 간체자 72자" },
+              { label: "신규 하드웨어 현상 발견", value: "+0.105 KL (1-Ph)", tone: "warn", sub: "1-Phase HiFi2 FPU 누적 오차로 4.0b·3.5b RCO가 4.5b 균일 BFP4 추월" }
+            ],
+            svgCap: "Phase C 4x P300c 실리콘 실측: 시뮬레이터 vs 실리콘 KL_top64 산점도(R^2 = 0.9995 및 1-Phase FPU +0.105 KL 이탈 강조, 좌) 및 실제 B=1/DFlash-2 처리량과 Chip-0 5-포맷 마이크로벤치 지연(우).",
+            runsTitle: "7개 구성 실제 4x P300c 정합성 · 속도 · GDDR6 실측표",
+            runsHeaders: ["구성", "비트 예산", "실리콘 PPL", "시뮬 PPL", "실리콘 KL_t64", "시뮬 KL_t64", "실리콘 Top-1", "시뮬 Top-1", "실측 B=1", "DFlash-2 평균 / 최고", "GDDR6 (4칩)", "최고 °C"],
+            runsNote: "silicon_eval_8x512(한국어 2 + 영어 2 + 코드 2 + 수학 2 = 4,088 토큰; BF16 교사 PPL = 3.9684) 기준 실측. *bh_mem_3.5와 ista_3.5는 정확한 40층 Tensix FPU 정확도 검증을 위해 BH-IQ3를 BFP8C에 비트 일치 임베딩했으며, 실제 BH-IQ3 커널 지연은 아래 Chip-0 마이크로벤치 기준 13.3-16.0배 느립니다.",
+            mbTitle: "실제 Chip-0 5-포맷 실리콘 마이크로벤치 (Qwen4 텐서 형상)",
+            mbHeaders: ["텐서 형상", "BFP2_gsq (B1 / B8)", "BFP4_gsq (B1 / B8)", "BFP8 (B1 / B8)", "TQ1_75 (B1 / B8)", "BH-IQ3 (B1 / B8)", "TQ1 vs BFP8", "IQ3 vs BFP4"],
+            mbNote: "Blackhole P300c Chip 0 직접 실측(60회 반복, 5개 포맷 모두 복원 코사인 0.999995-0.999996). Qwen4 MoE 형상에서 0-사이클 하드웨어 BFP2/BFP4/BFP8가 SFPU LUT 포맷을 압도함을 하드웨어로 확증했습니다.",
+            discoveries: [
+              {
+                title: "1-Phase HiFi2 FPU 누적 페널티 (+0.105 KL) 발견",
+                spec: "uniform_BFP4_gsq: 시뮬 0.2091 -> 실리콘 0.3178 (+0.1087 KL) · 316.1 vs 316.1 tok/s",
+                body: "Hyper-Connections, 어텐션, PLE, 공유 전문가를 2-phase BFP8C에서 1-phase BFP4C로 낮추면 40개 층을 거치며 하드웨어 고유 FPU 누적 오차(+0.105 KL)가 발생합니다. 그 결과 실제 Blackhole 실리콘에서는 4.0 bpw 네이티브 BFP2C(bh_hw_4.0, KL 0.2889, 최고 501.4 tok/s)와 3.5 bpw bh_mem_3.5(KL 0.2909) 모두 4.5 bpw 균일 BFP4를 더 적은 비트로 앞섭니다."
+              },
+              {
+                title: "실제 실리콘 한국어 붕괴 A/B 실증 (KO_HIST)",
+                spec: "ista_3.5: 중국어 간체자 72자 붕괴 vs bh_mem_3.5 · bh_hw_4.0: 한자 0자 유창한 한국어",
+                body: "훈민정음 역사 프롬프트(KO_HIST)에서 ista_3.5는 문장 도중 중국어 간체자로 붕괴('백성의 easy한 생활을 쉽게 알리려고做出了它。훈민정음은 28个子母组成...')하며 RQ1의 한국어 최우선 붕괴 예측을 실리콘에서 그대로 입증했습니다. 반면 bh_mem_3.5(한자 0자, anchor_BFP8과 7/8 동률)와 네이티브 BFP2C bh_hw_4.0(한자 0자, 최고 501.4 tok/s)는 처음부터 끝까지 자연스러운 한국어를 유지했습니다."
+              }
+            ]
           },
           hm: {
             intro: "아래 모든 셀은 Pass 2의 실제 단일 그룹 스왑 실측값(총 1,218회)입니다. 굵은 열 번호(L03, L07, ..., L39)는 10개 전체 희소 어텐션(Full Sparse Attn) 층이며, 나머지 30층은 선형 Gated Delta Net(GDN)입니다. 원하는 셀이나 전역 모듈을 클릭해 정확한 KL, 도메인별 민감도, 국소 가중치 코사인 프록시의 순위 오류를 확인하세요.",
@@ -1184,6 +1288,107 @@
         });
       }
 
+      function renderPhaseCSilicon() {
+        var c = COPY[currentLang];
+        var pc = DATA.phase_c;
+        if (!pc || !c.phasecSi) return;
+        var ui = c.phasecSi;
+
+        document.getElementById("sec-phasec-si").textContent = c.sec.phasecSi;
+        document.getElementById("phasec-si-intro").textContent = ui.intro;
+        document.getElementById("svg-phasec-si-cap").textContent = ui.svgCap;
+
+        var kWrap = document.getElementById("phasec-si-kpis");
+        kWrap.innerHTML = "";
+        ui.kpis.forEach(function (k) {
+          var item = el("div", "metric-item");
+          item.appendChild(el("div", "metric-label", k.label));
+          item.appendChild(el("div", "metric-value " + k.tone, k.value));
+          item.appendChild(el("div", "metric-sub", k.sub));
+          kWrap.appendChild(item);
+        });
+
+        document.getElementById("phasec-si-runs-title").textContent = ui.runsTitle;
+        document.getElementById("phasec-runs-note").textContent = ui.runsNote;
+        var rTh = document.getElementById("phasec-runs-thead");
+        var rTb = document.getElementById("phasec-runs-tbody");
+        rTh.innerHTML = "";
+        ui.runsHeaders.forEach(function (h, i) {
+          rTh.appendChild(el("th", i >= 2 ? "num" : "", h));
+        });
+        rTb.innerHTML = "";
+        pc.runs.forEach(function (r) {
+          var tr = document.createElement("tr");
+          if (r.run_id === "bh_hw_4.8" || r.run_id === "anchor_BFP8") tr.className = "hit-row";
+          else if (r.run_id === "ista_3.5") tr.className = "ds-fail-row";
+          var dfStr = r.dflash_avg !== null
+            ? (r.dflash_avg.toFixed(1) + " / " + r.dflash_peak.toFixed(1) + (r.native_speed ? "" : "*"))
+            : "n/a";
+          var vals = [
+            r.id,
+            r.tag,
+            r.si_ppl.toFixed(4),
+            r.sim_ppl.toFixed(4),
+            r.si_kl.toFixed(4),
+            r.sim_kl.toFixed(4),
+            r.si_top1.toFixed(2) + "%",
+            r.sim_top1.toFixed(2) + "%",
+            r.b1_tps.toFixed(1) + " t/s" + (r.native_speed ? "" : "*"),
+            dfStr,
+            r.gddr6_gib.toFixed(2) + " GiB" + (r.native_speed ? "" : "*"),
+            r.peak_temp_c.toFixed(1) + "°C"
+          ];
+          vals.forEach(function (v, idx) {
+            var td = el("td", idx >= 2 ? "num" : "");
+            if (idx === 0) td.appendChild(el("strong", "", v));
+            else td.textContent = v;
+            tr.appendChild(td);
+          });
+          rTb.appendChild(tr);
+        });
+
+        document.getElementById("phasec-si-mb-title").textContent = ui.mbTitle;
+        document.getElementById("phasec-mb-note").textContent = ui.mbNote;
+        var mTh = document.getElementById("phasec-mb-thead");
+        var mTb = document.getElementById("phasec-mb-tbody");
+        mTh.innerHTML = "";
+        ui.mbHeaders.forEach(function (h, i) {
+          mTh.appendChild(el("th", i >= 1 ? "num" : "", h));
+        });
+        mTb.innerHTML = "";
+        pc.microbench.forEach(function (row) {
+          var tr = document.createElement("tr");
+          var vals = [
+            row.shape,
+            row.BFP2_gsq.b1_us.toFixed(2) + " / " + row.BFP2_gsq.b8_us.toFixed(2) + " µs",
+            row.BFP4_gsq.b1_us.toFixed(2) + " / " + row.BFP4_gsq.b8_us.toFixed(2) + " µs",
+            row.BFP8.b1_us.toFixed(2) + " / " + row.BFP8.b8_us.toFixed(2) + " µs",
+            row.TQ1_75.b1_us.toFixed(2) + " / " + row.TQ1_75.b8_us.toFixed(2) + " µs",
+            row["BH-IQ3"].b1_us.toFixed(2) + " / " + row["BH-IQ3"].b8_us.toFixed(2) + " µs",
+            row.tq1_vs_bfp8_x.toFixed(2) + "x",
+            row.iq3_vs_bfp4_x.toFixed(1) + "x"
+          ];
+          vals.forEach(function (v, idx) {
+            var td = el("td", idx >= 1 ? "num" : "");
+            if (idx === 0) td.appendChild(el("strong", "", v));
+            else if (idx === 7) td.appendChild(el("span", "status-warn", v));
+            else td.textContent = v;
+            tr.appendChild(td);
+          });
+          mTb.appendChild(tr);
+        });
+
+        var dWrap = document.getElementById("phasec-si-discoveries");
+        dWrap.innerHTML = "";
+        ui.discoveries.forEach(function (dc) {
+          var card = el("div", "flat-item");
+          card.appendChild(el("h3", "", dc.title));
+          card.appendChild(el("p", "flat-item-spec", dc.spec));
+          card.appendChild(el("p", "", dc.body));
+          dWrap.appendChild(card);
+        });
+      }
+
       function renderLanguage(lang, persist) {
         currentLang = lang === "ko" ? "ko" : "en";
         var c = COPY[currentLang];
@@ -1307,6 +1512,7 @@
 
         renderHeatmap();
         renderPareto();
+        renderPhaseCSilicon();
         renderMatrix();
       }
 

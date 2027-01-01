@@ -2,11 +2,11 @@
 
 [← Back to Qwen4-35B-A3B Hub](../README.md) · [Back to Root Router](../../../README.md)
 
-We measured exact full-vocabulary KL divergence (`delta_KL`) across all `203` quantizable parameter groups and `6` Blackhole-native weight formats (`1,218` leave-one-group suffix swaps) on pure BF16 `Qwen/Qwen4-35B-A3B`, then validated `30` full-model mixed-precision allocations on a strictly disjoint 4-domain evaluation set (`32×1024`: Korean, English, Code, Math). Our Blackhole-Native Rate-Distortion Multiple-Choice Knapsack solver reduces KL divergence by **`-18.5%` to `-38.5%`** relative to mapped ISTA-DASLab RCO allocations across `2.5–4.0 bpw` and identifies a `100%` 0-cycle hardware-native `4.8 bpw` production sweet spot (`19.26 GiB`, `D_KL = 0.0792`, `PPL = 4.349` vs BF16 `4.304`, projected `297.2 tok/s` DFlash-2 on QuietBox 2).
+We measured exact full-vocabulary KL divergence (`delta_KL`) across all `203` quantizable parameter groups and `6` Blackhole-native weight formats (`1,218` leave-one-group suffix swaps) on pure BF16 `Qwen/Qwen4-35B-A3B`, validated `30` full-model allocations on disjoint `eval_32x1024`, and then verified `7` representative allocations plus a 5-format kernel microbench live on real 4× Blackhole P300c silicon (Phase C). Across the `5` `BFP8`-backbone RCO configurations, real Blackhole silicon matches offline simulator `KL_top64` with **$R^2 = 0.9995$ ($r = 0.9998$, $\rho = 1.000$)**, confirming `bh_hw_4.8` at **`511.71 tok/s` peak DFlash-2** (`PPL = 3.9785` vs BF16 `3.9684`), `bh_mem_3.5` beating `ista_3.5` by **`-27.36%` real KL** (preventing a 72-character Chinese code-switching collapse on Korean history), and uncovering a novel **`+0.105 KL` 1-phase HiFi2 FPU compounding penalty** on uniform `BFP4C` backbones.
 
-> **Model Architecture**: `Qwen/Qwen4-35B-A3B` — 40-layer hybrid backbone (`30×` Gated DeltaNet Linear Attn + `10×` Full Sparse Attn, `256E` Top-8 MoE, 4-stream Hyper-Connections, L1 PLE N-gram table; `34.500B` quantizable backbone params = `64.26 GiB` BF16 + `41.0 GB` host-RAM `mmap` PLE)
-> **Bit-Exact Quantizer & Hardware Model**: Bit-exact Blackhole format simulator (`0.000e+00` max diff vs C++ `libbh_gsq_quant.so`) paired with a silicon-anchored 4× Blackhole P300c latency model ([`bh_latency_model.json`](../receipts/bh_latency_model.json))
-> **Primary Receipts**: [`pass0_teacher.json`](../receipts/pass0_teacher.json), [`pass1_proxies.json`](../receipts/pass1_proxies.json), [`pass2_sensitivity.json`](../receipts/pass2_sensitivity.json), [`pass3_pareto.json`](../receipts/pass3_pareto.json), [`qwen4_iq3_codebook.json`](../receipts/qwen4_iq3_codebook.json), and [`alloc_phase_c_*.json`](../receipts/)
+> **Model Architecture**: `Qwen/Qwen4-35B-A3B` — 40-layer hybrid backbone (`30×` Gated DeltaNet Linear Attn + `10×` Full Sparse Attn, `256E` Top-8 MoE, 4-stream Hyper-Connections, L1 PLE N-gram table; `34.500B` quantizable backbone params = `64.26 GiB` BF16 + `41.0 GB` host-RAM `mmap` PLE) + `RadixArk/Qwen4-35B-A3B-Dflash2`
+> **Bit-Exact Quantizer & Hardware Model**: Bit-exact Blackhole format simulator (`0.000e+00` max diff vs C++ `libbh_gsq_quant.so`) paired with a silicon-anchored 4× Blackhole P300c latency model ([`bh_latency_model.json`](../receipts/bh_latency_model.json)) and verified on live QuietBox 2 hardware (`AICLK 1350 MHz`, peak `38.80°C <= 85°C`)
+> **Primary Receipts**: [`pass0_teacher.json`](../receipts/pass0_teacher.json), [`pass1_proxies.json`](../receipts/pass1_proxies.json), [`pass2_sensitivity.json`](../receipts/pass2_sensitivity.json), [`pass3_pareto.json`](../receipts/pass3_pareto.json), [`qwen4_iq3_codebook.json`](../receipts/qwen4_iq3_codebook.json), [`alloc_phase_c_*.json`](../receipts/), [`phase_c_format_microbench.json`](../receipts/phase_c_format_microbench.json), [`phase_c_silicon_validation.json`](../receipts/phase_c_silicon_validation.json), and [`phase_c_gen_quality.json`](../receipts/phase_c_gen_quality.json)
 
 ---
 
@@ -143,7 +143,50 @@ Comparing Pass 1 local metrics (`1 - Weight_Cos`, `Weight_MSE`, `Act_MSE`, `Act_
 
 ---
 
-## 5. Unresolved Items & Phase C Silicon Validation Next Steps
+## 5. Phase C — Real 4× Blackhole P300c Silicon Validation
 
-- **Silicon Confirmation of Projected Speeds**: `bh_latency_model.json` is calibrated against real 4× P300c `bh-hy4` and `bh-muse-1k` microbenches, but end-to-end `Qwen4-35B-A3B` wall throughput and downstream GSM8K/KMMLU accuracy for `alloc_phase_c_prod_king_4.8bpw.json` and `alloc_phase_c_lossless_8.5bpw.json` await Phase C bare-metal packing and live silicon runs on QuietBox 2.
-- **5-Core Parallel `BH-IQ3` Unpacker**: Current `BH-IQ3` latency reflects 1-core BRISC LUT unpacking (`17.69×` penalty); upgrading to a 5-core TCM LUT (`5.64×` projected in `bh_latency_model.json`) would improve sub-`3.5 bpw` latency, though `4.8–8.5 bpw` 0-cycle HW-native allocations still dominate on 128 GiB QuietBox 2.
+![Qwen4-35B-A3B Phase C Real 4x Blackhole P300c Silicon Validation](../../../site/assets/charts/chart_qwen4_phase_c_silicon.svg)
+
+*Sources: [`phase_c_format_microbench.json`](../receipts/phase_c_format_microbench.json), [`phase_c_silicon_validation.json`](../receipts/phase_c_silicon_validation.json), and [`phase_c_gen_quality.json`](../receipts/phase_c_gen_quality.json).*
+
+To verify our offline simulator, latency model, and sensitivity rankings on live silicon without any LoRA compensation (`Qwen/Qwen4-35B-A3B` Pure BF16 + `RadixArk/Qwen4-35B-A3B-Dflash2`), we extended our bare-metal Blackhole engine with native 0-cycle `BFP2C = 15` (`DataFormat::BFP2`, `5*k B/strip`) and per-layer/per-module `Q4LayerDesc` format descriptors (`0` forbidden FP instructions, `0/32,768` bit-exact `BFP2C` strip verification), pre-packed all 7 comparison configurations directly from BF16, and executed three hardware tests on QuietBox 2 (`4× Blackhole P300c @ 1350 MHz AICLK`, worst-case peak die temp **`38.80°C`** across `[34.51, 38.80, 34.83, 38.16]°C <= 85.0°C`).
+
+### Test 1 — Real 5-Format Chip-0 Qwen4 Silicon Microbench (`phase_c_format_microbench.json`)
+Measured directly on Blackhole Chip 0 across four real `Qwen4-35B-A3B` matrix shapes (`cos_vs_deq_ref = 0.999995–0.999996` across all 20 kernel runs):
+
+| Qwen4 Matrix Shape | `BFP2_gsq` (`2.5b`, 0-cyc HW) | `BFP4_gsq` (`4.5b`, 0-cyc HW) | `BFP8` (`8.5b`, 0-cyc HW) | `TQ1_75` (`1.75b`, SW 5-core) | `BH-IQ3` (`3.75b`, SW 1-core) | Hardware Speedup (`BFP4_gsq` vs `BH-IQ3` / `BFP2` vs `TQ1_75`) |
+|---|---:|---:|---:|---:|---:|---|
+| **`moe_gate_up [256, 2048]`** (`B1 / B8`) | **`7.77 / 15.58 us`** | **`7.90 / 15.94 us`** | `8.81 / 16.57 us` | `15.64 / 23.59 us` | `105.30 / 113.11 us` | `BH-IQ3` **`13.3×` slower** · `TQ1_75` **`2.01×` slower** than `BFP2` (`1.78×` vs `BFP8`) |
+| **`moe_down [2048, 128]`** (`B1 / B8`) | **`7.87 / 21.52 us`** | **`8.04 / 21.45 us`** | `8.41 / 21.80 us` | `9.89 / 23.37 us` | `20.46 / 33.78 us` | `BH-IQ3` `2.55×` slower · `TQ1_75` `1.26×` slower |
+| **`dense [2048, 2048]`** (`B1 / B8`) | **`11.69 / 29.83 us`** | **`13.59 / 31.23 us`** | `19.06 / 35.79 us` | `27.29 / 44.96 us` | `207.68 / 225.47 us` | `BH-IQ3` **`15.3×` slower** · `TQ1_75` **`1.43×` slower** than `BFP8` |
+| **`attn_in [8192, 2048]`** (`B1 / B8`) | **`24.01 / 70.25 us`** | **`31.90 / 77.95 us`** | `49.92 / 95.70 us` | `59.01 / 105.15 us` | `510.10 / 555.91 us` | `BH-IQ3` **`16.0×` slower** · `TQ1_75` **`1.18×` slower** than `BFP8` |
+
+### Test 2 — All 7 Configurations on Live 4× Blackhole P300c Silicon (`8×512` Parity vs BF16 Teacher `PPL = 3.9684`)
+Evaluated on deterministic 4-domain `silicon_eval_8x512` (`4,088` targets: 2 KO + 2 EN + 2 Code + 2 Math) alongside live `B=1` and `RadixArk/Qwen4-35B-A3B-Dflash2` throughput:
+
+| Config | Si `PPL` | Sim `PPL` | Si `KL_t64` | Sim `KL_t64` | Si `Top-1` | Sim `Top-1` | Real `B=1` | Real `GDDR6` (4-chip) | Test 3 DFlash-2 Avg / Peak (`tau`) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| **`anchor_BFP8`** (`8.5b`, 0-cyc HW) | **`3.9004`** | `3.9701` | **`0.0566`** | `0.0208` | **`92.42%`** | `95.55%` | `262.7 tok/s` | `39.66 GiB` | `324.9 / 474.6 tok/s` (`4.29`) |
+| **`bh_hw_4.8`** (`4.8b`, **Prod King**) | **`3.9785`** | `4.0703` | **`0.1057`** | `0.0825` | **`89.70%`** | `90.85%` | **`280.1 tok/s`** | **`24.78 GiB`** | **`321.0 / 511.71 tok/s` (`3.99`)** |
+| **`bh_hw_4.0`** (`4.0b`, native `BFP2C`) | **`4.3413`** | `4.3699` | **`0.2889`** | `0.2869` | **`82.93%`** | `82.93%` | **`297.3 tok/s`** | **`21.57 GiB`** | **`306.3 / 501.35 tok/s` (`3.68`)** |
+| `uniform_BFP4_round` (`4.5b`, 1-phase) | `4.4170` | `4.3364` | `0.3149` | `0.2106` | `81.70%` | `84.37%` | `316.1 tok/s` | `23.03 GiB` | — |
+| `uniform_BFP4_gsq` (`4.5b`, 1-phase) | `4.5184` | `4.3735` | `0.3178` | `0.2091` | `81.68%` | `85.25%` | `316.1 tok/s` | `23.03 GiB` | — |
+| **`bh_mem_3.5`** (`3.5b` BH-Native RCO) | **`4.2663`** | `4.3720` | **`0.2909`** | `0.2876` | **`83.02%`** | `83.12%` | `281.8 tok/s`* | `33.74 GiB`* | `311.0 / 457.2 tok/s` (`3.96`)* |
+| `ista_3.5` (`3.5b` ISTA-RCO Mapped) | `4.6008` | `4.6912` | `0.4004` | `0.4046` | `79.87%` | `79.89%` | `283.4 tok/s`* | `29.02 GiB`* | `312.9 / 519.3 tok/s` (`3.92`)* |
+
+*\*Note:* `bh_mem_3.5` and `ista_3.5` embedded decoded `BH-IQ3`/`TQ1_75` weights losslessly (`exact == true`) into `BFP8C` for 100% bit-exact 40-layer Tensix FPU accuracy evaluation; real `BH-IQ3` kernel latency is `13.3×–16.0×` slower per Test 1.
+
+### Four Headline Real-Silicon Findings
+1. **Simulator-to-Silicon Fidelity ($R^2 = 0.9995$)**: Across all **5 `BFP8`-backbone RCO configurations** (`anchor_BFP8`, `bh_hw_4.8`, `bh_hw_4.0`, `bh_mem_3.5`, `ista_3.5`), live 4× P300c silicon matches offline simulator predictions with **`KL_top64` $r = 0.9998$, $R^2 = 0.9995$, $\rho = 1.000$** (`MAE = 0.0137`; `bh_hw_4.0` reproduced `82.93%` vs `82.93%` Top-1 identically!), **`Top-1` $r = 0.9963$, $R^2 = 0.9927$, $\rho = 1.000$**, and **`PPL` $r = 0.9944$, $R^2 = 0.9889$** (across all 7 configs including 1-phase uniform `BFP4C`: `Top-1 R^2 = 0.9220`, `KL R^2 = 0.8642`).
+2. **Real-Silicon Proof That `BH-Native RCO` Crushes `ISTA-RCO` (`-27.36%` KL)**: At identical `3.5 bpw`, `bh_mem_3.5` (`KL = 0.2909`, `PPL = 4.2663`, `Top-1 = 83.02%`) outperforms `ista_3.5` (`KL = 0.4004`, `PPL = 4.6008`, `Top-1 = 79.87%`) by **`-27.36%` real-silicon KL** and **`+3.15 pp` Top-1 agreement**.
+3. **Novel Hardware-Only Discovery — 1-Phase HiFi2 FPU `+0.105 KL` Compounding Penalty**: Dropping `HC / Attn / PLE / Shared` layers from 2-phase `BFP8C` to 1-phase `BFP4C` in `uniform_BFP4_{round,gsq}` triggers an extra **`+0.105 KL`** hardware FPU accumulation penalty (`0.210` simulated -> `0.315–0.318` on live silicon) that FP32/BF16 GPU simulators cannot observe. As a result, **BOTH `bh_hw_4.0` (`4.0 bpw`, `KL = 0.2889`, `-9.1%` KL) AND `bh_mem_3.5` (`3.5 bpw`, `KL = 0.2909`) beat `4.5 bpw` uniform BFP4 on actual Blackhole silicon using `0.5–1.0` fewer bits per weight!** Meanwhile, `uniform_BFP4_round` vs `uniform_BFP4_gsq` confirmed exact `0.0 tok/s` wire-speed equivalence (`316.1` vs `316.1 tok/s`).
+4. **Test 3 Live Korean Collapse Proof (`phase_c_gen_quality.json`, 40 runs, `0` repetition loops, peak `38.55°C`)**:
+   - On Korean history (`KO_HIST`), **`ista_3.5` collapsed into `72` Simplified Chinese characters** (`"백성의 easy한 생활을 쉽게 알리려고做出了它。훈민정음은 28个子母组成，简单又科学，让普通百姓也能快速学会读写。..."`), validating our RQ1 Korean-first collapse prediction **live on Blackhole silicon**.
+   - **`bh_mem_3.5` (`0` Hanzi, `7/8` matching `anchor_BFP8`)** and **`bh_hw_4.0` (`0` Hanzi, native 0-cycle `BFP2C`, `501.35 tok/s` peak DFlash-2)** remained 100% fluent Korean, while **`bh_hw_4.8`** delivered **`511.71 tok/s` peak DFlash-2** (`tau = 6.421`, `12.55 ms/pass`) in `24.78 GiB` total 4-chip GDDR6 (`PPL = 3.9785`).
+
+---
+
+## 6. Unresolved Items & Future Work
+
+- **Standalone `tt-model-manager` Packaging of `bh_hw_4.8`**: Phase C verified `bh_hw_4.8` (`24.78 GiB`, `511.7 tok/s` peak DFlash-2, `PPL = 3.9785`) and `anchor_BFP8` (`39.66 GiB`, `474.6 tok/s`, `PPL = 3.9004`) on live 4× P300c silicon; packaging pure-BF16 `bh_hw_4.8` as a standalone `tt-model` container alongside full KMMLU/GSM8K downstream evaluation is the natural next release step.
+- **5-Core Parallel `BH-IQ3` Unpacker**: Real Chip-0 microbenching confirmed 1-core BRISC `BH-IQ3` is `13.3×–16.0×` slower than `BFP4_gsq`; a 5-core TCM LUT unpacker would improve sub-`3.5 bpw` throughput for single-chip P300c deployments, though `4.0–8.5 bpw` 0-cycle HW-native allocations (`bh_hw_4.0`, `bh_hw_4.8`, `anchor_BFP8`) already dominate 128 GiB QuietBox 2.

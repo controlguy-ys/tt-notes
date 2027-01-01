@@ -2,8 +2,8 @@
 // Do not edit manually.
 window.QB2_RECEIPTS = {
   "schemaVersion": "1.0.0",
-  "generatedUtc": "2027-01-01T10:02:43Z",
-  "receiptFileCount": 75,
+  "generatedUtc": "2027-01-01T11:48:14Z",
+  "receiptFileCount": 78,
   "hardware": {
     "system": "Tenstorrent TT-QuietBox 2 (TW-04003)",
     "cards": "2x Blackhole P300c (4 Blackhole ASICs, TSMC 6nm)",
@@ -179,6 +179,24 @@ window.QB2_RECEIPTS = {
       "bfp8EvalPpl": 4.3006,
       "bfp8DflashTps": 266.4,
       "klReductionVsIsta4Pct": 38.5
+    },
+    "phaseC": {
+      "rco5KlR2": 0.9995,
+      "rco5Top1R2": 0.9927,
+      "rco5PplR2": 0.9889,
+      "bhVsIstaSiKlPct": -27.36,
+      "kingSiPpl": 3.9785,
+      "kingSiKl": 0.1057,
+      "kingB1Tps": 280.1,
+      "kingDflashAvgTps": 321.0,
+      "kingDflashPeakTps": 511.7,
+      "kingGddr6Gib": 24.78,
+      "hw4B1Tps": 297.3,
+      "hw4DflashPeakTps": 501.4,
+      "hw4Gddr6Gib": 21.57,
+      "peakTempC": 38.8,
+      "microbenchMoeIq3VsBfp4X": 13.3,
+      "microbenchMoeTq1VsBfp8X": 1.78
     }
   },
   "hy4": {

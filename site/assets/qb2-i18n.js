@@ -44,7 +44,7 @@
         qwenTitle: "Qwen4-35B-A3B tt-lab 1M Prefill X-Ray",
         qwenDesc: "Interactive 1M stage breakdown workbench, linear/log context scaling SVG, SFPU strip_max + 512 Min-Heap firmware diagrams, and profile selector.",
         qwenGsqTitle: "Qwen4-35B-A3B Blackhole GSQ-RCO Study",
-        qwenGsqDesc: "Interactive 40-layer x 5-module suffix-KL sensitivity heatmap, 30-config disjoint Pareto workbench, proxy misranking proofs, and Phase C allocations.",
+        qwenGsqDesc: "Interactive 40-layer x 5-module sensitivity heatmap, 30-config Pareto workbench, and Phase C 4x P300c silicon validation with 1-phase FPU & live Korean collapse proof.",
         museTitle: "Muse-Glimmer-1.5 45-Subject KMMLU Matrix",
         museDesc: "Original BF16 vs GSQ-RCO vs lm_head BFP8 vs BFP4 accuracy & speed charts, 4-domain breakdown, and searchable 45-subject KMMLU & HARD table.",
         svgGalleryTitle: "Verified Architecture & Scaling SVG Charts (Auto EN / KO)",
@@ -55,7 +55,8 @@
         svg5: "Hy4.1-flash 220B Zero-BFP2 Memory Budget (114.42 / 115 GiB GDDR6 + 63.5B DDR5 Engram)",
         svg6: "Hy4.1-flash Matched-32K (100% AIME25 / 96% GPQA) & Korean KMMLU vs Muse",
         svg7: "Qwen4-35B-A3B 40-Layer Pure-BF16 Sensitivity & Proxy Failure Map",
-        svg8: "Qwen4-35B-A3B Quality vs Bitwidth & DFlash Throughput Pareto Frontier"
+        svg8: "Qwen4-35B-A3B Quality vs Bitwidth & DFlash Throughput Pareto Frontier",
+        svg9: "Phase C Real 4x P300c Validation (R²=0.9995 KL, 511.7 tok/s DFlash-2, 1-Phase FPU & Chip-0 Microbench)"
       },
       ctrl: { play: "Play", pause: "Pause", step: "+1 Step", model: "Model", stage: "Mode", dvfs: "AICLK DVFS", format: "Format", copy: "Copy", copied: "Copied" },
       badge: { measured: "Measured", spec: "Official Spec", derived: "Derived" },
@@ -180,7 +181,7 @@
         qwenTitle: "Qwen4-35B-A3B tt-lab 1M 프리필 최적화",
         qwenDesc: "1M 구간별 실측 프로파일 탐색기, 선형·로그 스케일링 차트, SFPU strip_max·512 최소 힙 구조도와 프로파일 전환 명령.",
         qwenGsqTitle: "Qwen4-35B-A3B Blackhole GSQ-RCO 연구",
-        qwenGsqDesc: "40층 x 5모듈 접미사 KL 민감도 히트맵, 30개 독립 파레토 워크벤치, 프록시 순위 실패 입증 및 Phase C 추천 배분표.",
+        qwenGsqDesc: "40층 x 5모듈 민감도 히트맵, 30개 파레토 워크벤치, Phase C 4x P300c 실리콘 실측(R²=0.9995, 511.7 tok/s, 1-Phase FPU 및 한국어 붕괴 실증).",
         museTitle: "Muse-Glimmer-1.5 45과목 KMMLU 벤치마크",
         museDesc: "원본 BF16 · GSQ-RCO · lm_head BFP8 · BFP4 정확도와 속도 비교 차트, 4대 도메인 요약, 45과목 검색·필터 표.",
         svgGalleryTitle: "실측 아키텍처 및 스케일링 차트 (한/영 자동 전환)",
@@ -191,7 +192,8 @@
         svg5: "Hy4.1-flash 220B Zero-BFP2 메모리 배치 (114.42 / 115 GiB GDDR6 + 63.5B DDR5 Engram)",
         svg6: "Hy4.1-flash Matched-32K (AIME25 100% / GPQA 96%) 및 한국어 KMMLU 비교",
         svg7: "Qwen4-35B-A3B 40층 순수 BF16 민감도 및 국소 프록시 오류 맵",
-        svg8: "Qwen4-35B-A3B 비트폭·DFlash 처리량 대비 품질 파레토 프론티어"
+        svg8: "Qwen4-35B-A3B 비트폭·DFlash 처리량 대비 품질 파레토 프론티어",
+        svg9: "Phase C 4x P300c 실리콘 실측 검증 (R²=0.9995 KL, 511.7 tok/s DFlash-2, 1-Phase FPU)"
       },
       ctrl: { play: "재생", pause: "일시정지", step: "+1 스텝", model: "모델", stage: "모드", dvfs: "AICLK 클럭", format: "포맷", copy: "복사", copied: "복사됨" },
       badge: { measured: "실측", spec: "공식 스펙", derived: "계산치" },
@@ -327,7 +329,8 @@
         svg5: "Hy4.1-flash 220B Zero-BFP2 メモリ配置（114.42 / 115 GiB GDDR6 + 63.5B DDR5）",
         svg6: "Hy4.1-flash Matched-32K（AIME25 100% / GPQA 96%）& 韓国語 KMMLU 比較",
         svg7: "Qwen4-35B-A3B 40層純 BF16 感度マップとプロキシ誤差",
-        svg8: "Qwen4-35B-A3B ビット幅・DFlash 処理量 対 品質パレート境界"
+        svg8: "Qwen4-35B-A3B ビット幅・DFlash 処理量 対 品質パレート境界",
+        svg9: "Phase C 実 4x P300c シリコン検証（R²=0.9995 KL・511.7 tok/s DFlash-2・1-Phase FPU）"
       },
       ctrl: { play: "再生", pause: "一時停止", step: "+1 ステップ", model: "モデル", stage: "モード", dvfs: "AICLK DVFS", format: "フォーマット", copy: "コピー", copied: "コピー済" },
       badge: { measured: "実測", spec: "公式仕様", derived: "算出" },
@@ -463,7 +466,8 @@
         svg5: "Hy4.1-flash 220B 零 BFP2 显存预算（114.42 / 115 GiB GDDR6 + 63.5B DDR5）",
         svg6: "Hy4.1-flash Matched-32K（AIME25 100% / GPQA 96%）与韩语 KMMLU 对比",
         svg7: "Qwen4-35B-A3B 40 层纯 BF16 敏感度与局部代理误判图",
-        svg8: "Qwen4-35B-A3B 位宽与 DFlash 吞吐-质量帕累托前沿"
+        svg8: "Qwen4-35B-A3B 位宽与 DFlash 吞吐-质量帕累托前沿",
+        svg9: "Phase C 4x P300c 实硅验证（R²=0.9995 KL、511.7 tok/s DFlash-2、1-Phase FPU）"
       },
       ctrl: { play: "播放", pause: "暂停", step: "+1 步", model: "模型", stage: "模式", dvfs: "AICLK DVFS", format: "格式", copy: "复制", copied: "已复制" },
       badge: { measured: "实测", spec: "官方规格", derived: "推导" },

@@ -29,7 +29,7 @@
 | **Hy4.1-flash (220B MoE)** | [models/hy4.1-flash-220b/](../../models/hy4.1-flash-220b/README.md) | Text + Vision | 128K / **1M** | 1 | **AIME25 `100.0%` (`30/30`) · GPQA-Diamond `96.0%` (`48/50`) · ARC-C `97.99%`** · KMMLU Direct **`70.89%`** / HARD CoT **`73.33%`** · **`85.5 avg / 123.8 peak tok/s`** (`orig_rco_hq_sweet_v2`, `0 BFP2`) |
 | **Muse-Glimmer-1.5-30B** | [models/muse-glimmer-1.5-30b/](../../models/muse-glimmer-1.5-30b/README.md) | Text + Vision / Video | 32K / **1M** | 2 | **KMMLU CoT `77.78%`** (`orig_rco_hq`, **`809.5 tok/s`**) · 최고 **`1,078.4 tok/s`** (`orig_bfp4`) · TTNN B=32 **`1,115.8 tok/s`** |
 | **DeepSeek-V4.1-Flash-1214 (748.5B MoE)** | [models/deepseek-v4.1-flash-1214/](../../models/deepseek-v4.1-flash-1214/README.md) | Text + Vision | **1M** | 1 | **`116.2 avg / 150.9 peak tok/s`** · 100% GDDR6 (`123 GiB`, CPU Expert `0`) · 1M Warm **`129 ms`** · 1M Needle **4/4** |
-| **Qwen4-35B-A3B** | [models/qwen4-35b-a3b/](../../models/qwen4-35b-a3b/README.md) | Text + Vision | 32K–**1M** | 4 | **`448.2 avg / 668.8 peak tok/s`** (`tt-lab` `IQ3_XXS`) · 1M Cold **`58.35s`** / Warm **`1.83s`** · GSM8K **98–99%** · BH-Native GSQ-RCO (`-38.5%` KL vs ISTA, `4.8 bpw` `PPL 4.349`) |
+| **Qwen4-35B-A3B** | [models/qwen4-35b-a3b/](../../models/qwen4-35b-a3b/README.md) | Text + Vision | 32K–**1M** | 4 | **`448.2 avg / 668.8 peak tok/s`** (`tt-lab` `IQ3_XXS`) · 1M Cold **`58.35s`** / Warm **`1.83s`** · GSM8K **98–99%** · Phase C 실리콘 검증: **`bh_hw_4.8` 피크 `511.7 tok/s`** (`R²=0.9995`, ISTA 대비 실 KL `-27.36%`) |
 | **MiniMax-H3** | [models/minimax-h3/](../../models/minimax-h3/README.md) | Video + Audio DiT | `1344×768` · ≤739f | 1 | Warm **`48.89s` (`1.58×`)** · Cold **`48.98s` (`2.15×`)** · 부팅 `101.3s` · 연쇄 I2V `370f` & `ref2va` |
 | *새 모델 추가* | [models/_template/](../../models/_template/README.md) | — | — | — | 향후 Tenstorrent QB2 모델 추가용 템플릿 |
 
@@ -64,6 +64,7 @@
 | **Muse-Glimmer-1.5-30B** | `bh-muse-1k` `orig_bfp4` | **4.20 GB** | `87–175` B=1 · **`1,078.4 tok/s`** B=2 피크 | `~50 ms` TTFT | KMMLU CoT `73.11%` · 100% 무손실 검증 |
 | **Muse-Glimmer-1.5-30B** | `vllm-plugin` `multi-agent-256k` / `1m` | 14.86 GB KV | `102.9–205.2` B=1 · **`1,115.8 tok/s`** B=32 | `163.7 ms` (13K warm) | 64K Needle 100% · OpenCode `95/100` · Video 3-Scene `2.38s` |
 | **DeepSeek-V4.1-Flash-1214** | `bh-gsq-tp4` v6.2 `IQ1_M` | ~30.8 GB (총 `123 GiB`) | **`116.2 avg / 150.9 peak tok/s`** | 64K `62s` · **1M Warm `129 ms`** | **1M Needle 4/4** · Core-7 `7/7` · 0-VRAM Vision `1.80s` |
+| **Qwen4-35B-A3B** | `tt-lab` `bh_hw_4.8` (Phase C 순수 BF16) | `6.20 GiB` (총 `24.78 GiB`) | **`280.1 B=1` · `511.7 tok/s` 피크 DFlash-2** | 피크 `12.55 ms/pass` (`38.8°C`) | 시뮬-실리콘 **`R²=0.9995`** · **`PPL 3.979`** · ISTA 대비 실 KL `-27.36%` (한자 붕괴 `0`) |
 | **Qwen4-35B-A3B** | `tt-lab` `SC117-GSQ-RCO` (`IQ3_XXS`) | ~4.5 GB experts | **`448.2 avg / 668.8 peak tok/s`** | **1M Cold `58.35s`** · **Warm `1.83s`** | **GSM8K 98–99%** · Vision 5/5 · 16 동시요청 HTTP 200 |
 | **Qwen4-35B-A3B** | `tt-lab` `SC117-BF16-F3` (`BF16`) | `2.6 GB/ch` | **`453.1 tok/s`** (Python DFlash-2 BF16) | 1M 컨텍스트 수용 | 무손실 BF16 + P3-LoRA + Multilingual-Fix v3.2 |
 | **MiniMax-H3 (Video DiT)** | `tt-dit` Arm I (`1344×768`, 4-step) | `75.7 GB` 캐시 | Warm **`48.89s`** (`1.58×`) | Cold **`48.98s`** (`2.15×`) · 부팅 `101.3s` | `fl2va` PSNR `34.23 dB` / PCC `0.9975` · 최대 `739f` Zero-OOM |

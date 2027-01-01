@@ -88,6 +88,16 @@ def build_receipts_bundle(repo_root: pathlib.Path) -> dict[str, Any]:
     q_mem4 = q_p3_by_id["bh_mem_4.0"]
     q_ista4 = q_p3_by_id["ista_4.0"]
 
+    q_pc_val = load_json(qwen_dir / "phase_c_silicon_validation.json")
+    q_pc_mb = load_json(qwen_dir / "phase_c_format_microbench.json")
+    q_pc_t2 = q_pc_val["test2_parity_and_speed"]
+    q_pc_t3 = q_pc_val["test3_generation_quality"]["configs"]
+    q_pc_king_t2 = q_pc_t2["runs"]["bh_hw_4.8"]
+    q_pc_king_t3 = q_pc_t3["bh_hw_4.8"]
+    q_pc_hw4_t2 = q_pc_t2["runs"]["bh_hw_4.0"]
+    q_pc_hw4_t3 = q_pc_t3["bh_hw_4.0"]
+    q_pc_mb_moe = {r["format"]: r for r in q_pc_mb["results"] if r["shape"] == "moe_gate_up_256x2048"}
+
     receipt_count = len(list(repo_root.glob("models/*/receipts/*.json")))
 
     bundle = {
@@ -260,6 +270,24 @@ def build_receipts_bundle(repo_root: pathlib.Path) -> dict[str, Any]:
                 "bfp8EvalPpl": round(q_bfp8["eval_ppl"], 4),
                 "bfp8DflashTps": round(q_bfp8["pred_b8_dflash_tps"], 1),
                 "klReductionVsIsta4Pct": round((q_ista4["eval_kl"] - q_mem4["eval_kl"]) / q_ista4["eval_kl"] * 100.0, 1),
+            },
+            "phaseC": {
+                "rco5KlR2": round(q_pc_t2["correlations_rco5_bfp8_backbone_sim8_vs_silicon"]["kl_top64"]["r2"], 4),
+                "rco5Top1R2": round(q_pc_t2["correlations_rco5_bfp8_backbone_sim8_vs_silicon"]["top1_agree"]["r2"], 4),
+                "rco5PplR2": round(q_pc_t2["correlations_rco5_bfp8_backbone_sim8_vs_silicon"]["ppl"]["r2"], 4),
+                "bhVsIstaSiKlPct": round(q_pc_t2["key_findings"]["bh_mem_3.5_vs_ista_3.5_silicon_kl_reduction_pct"], 2),
+                "kingSiPpl": round(q_pc_king_t2["measured"]["overall_ppl"], 4),
+                "kingSiKl": round(q_pc_king_t2["measured"]["kl_top64_tail"], 4),
+                "kingB1Tps": round(q_pc_king_t2["measured"]["measured_b1_tps"], 1),
+                "kingDflashAvgTps": round(q_pc_king_t3["mean_dflash2_tps"], 1),
+                "kingDflashPeakTps": round(q_pc_king_t3["peak_dflash2_tps"], 1),
+                "kingGddr6Gib": round(q_pc_king_t2["hardware_meta"]["gddr6_gib_4chips"], 2),
+                "hw4B1Tps": round(q_pc_hw4_t2["measured"]["measured_b1_tps"], 1),
+                "hw4DflashPeakTps": round(q_pc_hw4_t3["peak_dflash2_tps"], 1),
+                "hw4Gddr6Gib": round(q_pc_hw4_t2["hardware_meta"]["gddr6_gib_4chips"], 2),
+                "peakTempC": round(q_pc_val["thermal_audit"]["peak_temp_overall_c"], 2),
+                "microbenchMoeIq3VsBfp4X": round(q_pc_mb_moe["BH-IQ3"]["b1_us"] / q_pc_mb_moe["BFP4_gsq"]["b1_us"], 1),
+                "microbenchMoeTq1VsBfp8X": round(q_pc_mb_moe["TQ1_75"]["b1_us"] / q_pc_mb_moe["BFP8"]["b1_us"], 2),
             },
         },
         "hy4": {

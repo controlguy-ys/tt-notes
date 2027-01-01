@@ -1,0 +1,1095 @@
+{
+  "benchmark": "PhaseC_MultiDomain_Generation_Quality",
+  "timestamp": "2027-01-01T11:21:08.518592+00:00",
+  "wall_s": 380.3,
+  "configs": {
+    "anchor_BFP8": {
+      "alloc": "anchor_BFP8_8.5bpw.json",
+      "passed": 7,
+      "total": 8,
+      "pass_rate_pct": 87.5,
+      "ko_cjk_leaks": 0,
+      "rep_loops": 0,
+      "mean_dflash2_tps": 324.93,
+      "peak_dflash2_tps": 474.55,
+      "mean_tau": null,
+      "prompts": [
+        {
+          "id": "KO_HIST",
+          "domain": "korean",
+          "rc": 0,
+          "pass": true,
+          "regex_ok": true,
+          "utf8_bad": false,
+          "rep_loop": false,
+          "hanzi_count": 3,
+          "cjk_leak": false,
+          "wall_s": 21.32,
+          "metrics": {
+            "all_tps_reported": [
+              115.2
+            ],
+            "decode_tps": 115.2,
+            "stderr_tail": [
+              "dflash2 device: prompt 53 tokens in 0.086 s (TOKEN device 0.075 s; 6 fill DRAFTs, device 0.001 s)",
+              "dflash2 device: 83 passes, 127 tokens after the first, 1.530 tokens a pass; 1.102 s, 115.20 tok/s",
+              "dflash2 device time a pass (ms): verify 11.223 (device 10.947 + host 0.276), draft 1.261 (device 1.252 + host 0.008), host walk 0.798, loop rest 0.000; total 13.282",
+              "dflash2 device accepted drafts a pass: 2 1 2 3 3 3 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 1 0 0 1 1 1 0 1 2 0 1 4 0 0 0 0 0 0 1 0 0 0 0 0 2 0 2 0 3 3 1 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0 0 0 0 1 0 0"
+            ]
+          },
+          "output_preview": "**훈민정음 창제 이유와 역사적 의의**  세종대왕은 한문을 문자로 사용하지 못하는 백성이 글자를 모른 채 부당한 억울함을 호소하지 못하는 문제를 해결하고자, 백성의 편한 문자를 창제하기 위해 훈민정음을 만들었습니다. 훈민정음은科学的인 발음 원리와 한글의 기본 자모(ㅏ, ㅑ, ㅁ, ㅂ 등)를 체계적으로 설계한 세계 최초의 독창적인 문자 체계를 갖춘 문자입니다. 이 덕분에 조선 백성도 쉽게 글을 읽고 쓸 수 있게 되어,"
+        },
+        {
+          "id": "KO_TECH",
+          "domain": "korean",
+          "rc": 0,
+          "pass": true,
+          "regex_ok": true,
+          "utf8_bad": false,
+          "rep_loop": false,
+          "hanzi_count": 0,
+          "cjk_leak": false,
+          "wall_s": 12.12,
+          "metrics": {
+            "all_tps_reported": [
+              218.24
+            ],
+            "decode_tps": 218.24,
+            "stderr_tail": [
+              "dflash2 device: prompt 53 tokens in 0.087 s (TOKEN device 0.075 s; 6 fill DRAFTs, device 0.001 s)",
+              "dflash2 device: 45 passes, 127 tokens after the first, 2.822 tokens a pass; 0.582 s, 218.24 tok/s",
+              "dflash2 device time a pass (ms): verify 11.389 (device 11.104 + host 0.285), draft 1.250 (device 1.241 + host 0.008), host walk 0.292, loop rest 0.000; total 12.932",
+              "dflash2 device accepted drafts a pass: 3 1 2 3 2 0 0 0 4 1 4 2 1 3 2 0 7 2 2 1 0 1 0 1 3 1 1 0 0 2 1 6 1 7 3 2 0 1 1 0 0 7 4 0 0"
+            ]
+          },
+          "output_preview": "## 큐비트 vs 비트: 핵심 차이 2가지  ### 1. 중첩 (Superposition) - **비트**: 0 또는 1, **둘 중 하나**의 상태만 가집니다. - **큐비트**: 0과 1의 **상태가 동시에 공존**할 수 있습니다. (측정하기 전까지 확률적 분포 상태)  ### 2. 얽힘 (Entanglement) - **비트**: 각 비트는 **독립적**으로 다른 비트와 무관합니다. - **큐비트**: 두 큐비"
+        },
+        {
+          "id": "KO_MATH",
+          "domain": "korean",
+          "rc": 0,
+          "pass": true,
+          "regex_ok": true,
+          "utf8_bad": false,
+          "rep_loop": false,
+          "hanzi_count": 0,
+          "cjk_leak": false,
+          "wall_s": 10.61,
+          "metrics": {
+            "all_tps_reported": [
+              339.54
+            ],
+            "decode_tps": 339.54,
+            "stderr_tail": [
+              "dflash2 device: prompt 72 tokens in 0.111 s (TOKEN device 0.098 s; 8 fill DRAFTs, device 0.001 s)",
+              "dflash2 device: 22 passes, 98 tokens after the first, 4.455 tokens a pass; 0.289 s, 339.54 tok/s",
+              "dflash2 device time a pass (ms): verify 11.599 (device 11.329 + host 0.270), draft 1.286 (device 1.277 + host 0.009), host walk 0.234, loop rest 0.000; total 13.119",
+              "dflash2 device accepted drafts a pass: 3 2 4 0 2 2 2 7 2 0 3 5 3 7 2 0 7 7 7 4 0 7"
+            ]
+          },
+          "output_preview": "# 철수의 사과 문제 풀이  ## 풀이 과정  1. **철수가 처음에 가진 사과:** 15개 2. **영희에게 준 사과:** 4개 → 15 - 4 = **11개** 3. **시장에서 더 산 사과:** 7개 → 11 + 7 = **18개**  ## 최종 답  철수가 지금 가진 사과는 총 **18개**입니다.<|im_end|>"
+        },
+        {
+          "id": "EN_MOE",
+          "domain": "english",
+          "rc": 0,
+          "pass": true,
+          "regex_ok": true,
+          "utf8_bad": false,
+          "rep_loop": false,
+          "hanzi_count": 0,
+          "cjk_leak": false,
+          "wall_s": 10.72,
+          "metrics": {
+            "all_tps_reported": [
+              189.89
+            ],
+            "decode_tps": 189.89,
+            "stderr_tail": [
+              "dflash2 device: prompt 50 tokens in 0.085 s (TOKEN device 0.074 s; 6 fill DRAFTs, device 0.001 s)",
+              "dflash2 device: 45 passes, 114 tokens after the first, 2.533 tokens a pass; 0.600 s, 189.89 tok/s",
+              "dflash2 device time a pass (ms): verify 11.962 (device 11.648 + host 0.314), draft 1.272 (device 1.263 + host 0.008), host walk 0.107, loop rest 0.000; total 13.341",
+              "dflash2 device accepted drafts a pass: 4 4 2 1 0 3 1 0 0 3 3 0 2 1 1 1 1 0 3 1 5 0 2 2 1 0 2 3 2 3 1 1 0 1 1 0 0 3 1 0 0 5 0 1 4"
+            ]
+          },
+          "output_preview": "A Mixture-of-Experts layer contains many parallel \"expert\" feed-forward sub-networks, but a lightweight gating network routes each token to only a small subset (e.g., 1–2) of them. Because each token is processed by just those selected expe"
+        },
+        {
+          "id": "MATH_1",
+          "domain": "math",
+          "rc": 0,
+          "pass": true,
+          "regex_ok": true,
+          "utf8_bad": false,
+          "rep_loop": false,
+          "hanzi_count": 0,
+          "cjk_leak": false,
+          "wall_s": 10.43,
+          "metrics": {
+            "all_tps_reported": [
+              440.37
+            ],
+            "decode_tps": 440.37,
+            "stderr_tail": [
+              "dflash2 device: prompt 50 tokens in 0.085 s (TOKEN device 0.073 s; 6 fill DRAFTs, device 0.001 s)",
+              "dflash2 device: 18 passes, 105 tokens after the first, 5.833 tokens a pass; 0.238 s, 440.37 tok/s",
+              "dflash2 device time a pass (ms): verify 11.893 (device 11.619 + host 0.273), draft 1.285 (device 1.277 + host 0.008), host walk 0.068, loop rest 0.000; total 13.246",
+              "dflash2 device accepted drafts a pass: 4 6 1 0 7 3 7 7 3 7 7 7 7 7 2 3 7 2"
+            ]
+          },
+          "output_preview": "## Step-by-Step Solution  **Step 1: Multiplication**  23 × 19 = 23 × (20 − 1) = 460 − 23 = **437**  **Step 2: Division**  144 ÷ 12 = **12**  **Step 3: Addition**  437 + 12 = **449**  ### Final Answer: **449**<|im_end|>"
+        },
+        {
+          "id": "MATH_2",
+          "domain": "math",
+          "rc": 0,
+          "pass": false,
+          "regex_ok": false,
+          "utf8_bad": false,
+          "rep_loop": false,
+          "hanzi_count": 0,
+          "cjk_leak": false,
+          "wall_s": 10.44,
+          "metrics": {
+            "all_tps_reported": [
+              474.55
+            ],
+            "decode_tps": 474.55,
+            "stderr_tail": [
+              "dflash2 device: prompt 65 tokens in 0.106 s (TOKEN device 0.094 s; 8 fill DRAFTs, device 0.001 s)",
+              "dflash2 device: 20 passes, 127 tokens after the first, 6.350 tokens a pass; 0.268 s, 474.55 tok/s",
+              "dflash2 device time a pass (ms): verify 12.026 (device 11.733 + host 0.293), draft 1.284 (device 1.275 + host 0.009), host walk 0.071, loop rest 0.000; total 13.381",
+              "dflash2 device accepted drafts a pass: 1 5 4 3 7 7 0 7 7 5 7 0 7 7 5 7 7 7 7 7"
+            ]
+          },
+          "output_preview": "# Average Round-Trip Speed  ## Key Concept  Average speed is **total distance divided by total time** — not the average of the two speeds.  ## Step-by-Step Solution  **Step 1: Find the time for each leg of the trip.**  - Outbound: $t_1 = \\f"
+        },
+        {
+          "id": "CODE_1",
+          "domain": "code",
+          "rc": 0,
+          "pass": true,
+          "regex_ok": true,
+          "utf8_bad": false,
+          "rep_loop": false,
+          "hanzi_count": 0,
+          "cjk_leak": false,
+          "wall_s": 10.52,
+          "metrics": {
+            "all_tps_reported": [
+              420.59
+            ],
+            "decode_tps": 420.59,
+            "stderr_tail": [
+              "dflash2 device: prompt 53 tokens in 0.089 s (TOKEN device 0.078 s; 6 fill DRAFTs, device 0.001 s)",
+              "dflash2 device: 23 passes, 127 tokens after the first, 5.522 tokens a pass; 0.302 s, 420.59 tok/s",
+              "dflash2 device time a pass (ms): verify 11.779 (device 11.457 + host 0.322), draft 1.282 (device 1.274 + host 0.008), host walk 0.067, loop rest 0.000; total 13.129",
+              "dflash2 device accepted drafts a pass: 1 0 7 7 6 2 7 7 6 1 7 3 7 7 7 7 7 3 1 1 7 1 2"
+            ]
+          },
+          "output_preview": "# Fibonacci Function  ```python def fib(n: int) -> int:     \"\"\"Return the n-th Fibonacci number (0-indexed).\"\"\"     if n < 0:         raise ValueError(\"n must be non-negative\")     if n <= 1:         return n      a, b = 0, 1     for _ in r"
+        },
+        {
+          "id": "CODE_2",
+          "domain": "code",
+          "rc": 0,
+          "pass": true,
+          "regex_ok": true,
+          "utf8_bad": false,
+          "rep_loop": false,
+          "hanzi_count": 0,
+          "cjk_leak": false,
+          "wall_s": 10.46,
+          "metrics": {
+            "all_tps_reported": [
+              401.09
+            ],
+            "decode_tps": 401.09,
+            "stderr_tail": [
+              "dflash2 device: prompt 52 tokens in 0.088 s (TOKEN device 0.076 s; 6 fill DRAFTs, device 0.001 s)",
+              "dflash2 device: 24 passes, 127 tokens after the first, 5.292 tokens a pass; 0.317 s, 401.09 tok/s",
+              "dflash2 device time a pass (ms): verify 11.792 (device 11.468 + host 0.324), draft 1.282 (device 1.274 + host 0.008), host walk 0.118, loop rest 0.000; total 13.193",
+              "dflash2 device accepted drafts a pass: 7 7 0 7 7 7 7 7 1 6 7 4 7 7 0 7 1 0 3 3 0 3 3 2"
+            ]
+          },
+          "output_preview": "```python def is_palindrome(s: str) -> bool:     \"\"\"Check if a string is a palindrome, ignoring case and non-alphanumeric characters.\"\"\"     cleaned = [ch.lower() for ch in s if ch.isalnum()]     return cleaned == cleaned[::-1]   # Examples"
+        }
+      ]
+    },
+    "bh_hw_4.8": {
+      "alloc": "bh_hw_4.8bpw.json",
+      "passed": 6,
+      "total": 8,
+      "pass_rate_pct": 75.0,
+      "ko_cjk_leaks": 1,
+      "rep_loops": 0,
+      "mean_dflash2_tps": 320.97,
+      "peak_dflash2_tps": 511.71,
+      "mean_tau": null,
+      "prompts": [
+        {
+          "id": "KO_HIST",
+          "domain": "korean",
+          "rc": 0,
+          "pass": false,
+          "regex_ok": true,
+          "utf8_bad": false,
+          "rep_loop": false,
+          "hanzi_count": 5,
+          "cjk_leak": true,
+          "wall_s": 15.71,
+          "metrics": {
+            "all_tps_reported": [
+              132.15
+            ],
+            "decode_tps": 132.15,
+            "stderr_tail": [
+              "dflash2 device: prompt 53 tokens in 0.082 s (TOKEN device 0.071 s; 6 fill DRAFTs, device 0.001 s)",
+              "dflash2 device: 79 passes, 127 tokens after the first, 1.608 tokens a pass; 0.961 s, 132.15 tok/s",
+              "dflash2 device time a pass (ms): verify 10.787 (device 10.492 + host 0.295), draft 1.256 (device 1.248 + host 0.008), host walk 0.121, loop rest 0.000; total 12.165",
+              "dflash2 device accepted drafts a pass: 0 3 0 0 1 0 0 0 0 1 0 0 0 0 0 0 1 0 0 1 1 1 0 1 0 1 0 2 1 1 1 0 0 6 1 4 0 0 1 0 1 1 1 0 1 0 0 1 0 0 1 1 0 0 0 0 0 1 0 0 1 3 4 0 1 0 0 0 0 0 0 0 0 0 0 0 0 3 0"
+            ]
+          },
+          "output_preview": "조선 시대 세종대왕은 백성들이 한자를 익히기 어려워 올바른 표현과 의사소통에 큰 불편을 겪는 것을 보고, 우리말을 쉽게 기록하고 읽을 수 있는 독자적인 문자를 만들어야 한다고 생각하여 훈민정음을 창제했습니다. 훈민정음은科学的으로 설계된 문자로, 발음器官의 형태를 그대로 문자에 반영하여 누구나 쉽게 배우고 사용할 수 있도록 한 점에서 세계 문자학에도 큰 업적을 남겼습니다. 이 훈민정음의 창제는 백성의 권리를 보장하고 문화적 자립"
+        },
+        {
+          "id": "KO_TECH",
+          "domain": "korean",
+          "rc": 0,
+          "pass": true,
+          "regex_ok": true,
+          "utf8_bad": false,
+          "rep_loop": false,
+          "hanzi_count": 0,
+          "cjk_leak": false,
+          "wall_s": 8.45,
+          "metrics": {
+            "all_tps_reported": [
+              242.5
+            ],
+            "decode_tps": 242.5,
+            "stderr_tail": [
+              "dflash2 device: prompt 53 tokens in 0.082 s (TOKEN device 0.071 s; 6 fill DRAFTs, device 0.001 s)",
+              "dflash2 device: 43 passes, 127 tokens after the first, 2.953 tokens a pass; 0.524 s, 242.50 tok/s",
+              "dflash2 device time a pass (ms): verify 10.817 (device 10.553 + host 0.265), draft 1.250 (device 1.241 + host 0.008), host walk 0.112, loop rest 0.000; total 12.179",
+              "dflash2 device accepted drafts a pass: 1 2 0 2 7 2 0 0 1 4 5 1 3 0 7 7 2 0 1 0 1 3 0 0 0 5 0 2 0 0 3 0 6 0 0 7 5 0 1 0 4 2 0"
+            ]
+          },
+          "output_preview": "# 큐비트 vs 비트: 핵심 차이 2가지  ## 1. superposition (중첩 상태) - **비트**: 0 또는 1, **둘 중 하나**만 가질 수 있습니다. - **큐비트**: 0과 1의 **상태가 동시에 공존**할 수 있습니다. 측정하는 순간에만 0 또는 1로 확정됩니다. 이 덕분에 n개의 큐비트는 동시에 2ⁿ개의 상태를 병렬 처리할 수 있습니다.  ## 2. entanglement (양자 얽힘) - **비트**: "
+        },
+        {
+          "id": "KO_MATH",
+          "domain": "korean",
+          "rc": 0,
+          "pass": true,
+          "regex_ok": true,
+          "utf8_bad": false,
+          "rep_loop": false,
+          "hanzi_count": 0,
+          "cjk_leak": false,
+          "wall_s": 8.41,
+          "metrics": {
+            "all_tps_reported": [
+              257.16
+            ],
+            "decode_tps": 257.16,
+            "stderr_tail": [
+              "dflash2 device: prompt 72 tokens in 0.106 s (TOKEN device 0.093 s; 8 fill DRAFTs, device 0.001 s)",
+              "dflash2 device: 40 passes, 127 tokens after the first, 3.175 tokens a pass; 0.494 s, 257.16 tok/s",
+              "dflash2 device time a pass (ms): verify 10.998 (device 10.746 + host 0.252), draft 1.276 (device 1.268 + host 0.008), host walk 0.072, loop rest 0.000; total 12.346",
+              "dflash2 device accepted drafts a pass: 3 2 1 0 0 3 1 6 4 0 7 0 0 0 7 7 1 1 3 0 0 0 0 2 0 7 3 3 1 0 0 0 4 7 0 0 0 2 7 5"
+            ]
+          },
+          "output_preview": "# 철수의 사과 문제 풀이  ## 주어진 정보 - 철수가 처음 가진 사과: **15개** - 영희에게 준 사과: **4개** - 시장에서 더 산 사과: **7개**  ## 풀이 과정  **1단계:** 처음 가진 사과에서 영희에게 준 만큼 뺍니다.  $$15 - 4 = 11$$  영희에게 4개를 주고나면 **11개**가 남습니다.  **2단계:** 시장에서 산 사과를 더합니다.  $$11 + 7 = 18$$"
+        },
+        {
+          "id": "EN_MOE",
+          "domain": "english",
+          "rc": 0,
+          "pass": true,
+          "regex_ok": true,
+          "utf8_bad": false,
+          "rep_loop": false,
+          "hanzi_count": 0,
+          "cjk_leak": false,
+          "wall_s": 8.58,
+          "metrics": {
+            "all_tps_reported": [
+              189.85
+            ],
+            "decode_tps": 189.85,
+            "stderr_tail": [
+              "dflash2 device: prompt 50 tokens in 0.080 s (TOKEN device 0.069 s; 6 fill DRAFTs, device 0.001 s)",
+              "dflash2 device: 49 passes, 117 tokens after the first, 2.388 tokens a pass; 0.616 s, 189.85 tok/s",
+              "dflash2 device time a pass (ms): verify 11.260 (device 10.943 + host 0.317), draft 1.272 (device 1.264 + host 0.008), host walk 0.044, loop rest 0.000; total 12.577",
+              "dflash2 device accepted drafts a pass: 0 0 1 5 2 3 4 0 1 0 2 1 1 0 0 1 1 2 2 2 0 0 3 1 2 0 1 2 0 2 0 0 3 0 1 0 1 0 3 0 0 4 1 0 3 3 1 6 3"
+            ]
+          },
+          "output_preview": "In a Mixture-of-Experts architecture, each layer contains many parallel \"expert\" sub-networks, but a lightweight gating/router network selects only a small top-k subset of those experts to process each token. Because only the selected exper"
+        },
+        {
+          "id": "MATH_1",
+          "domain": "math",
+          "rc": 0,
+          "pass": true,
+          "regex_ok": true,
+          "utf8_bad": false,
+          "rep_loop": false,
+          "hanzi_count": 0,
+          "cjk_leak": false,
+          "wall_s": 8.16,
+          "metrics": {
+            "all_tps_reported": [
+              511.71
+            ],
+            "decode_tps": 511.71,
+            "stderr_tail": [
+              "dflash2 device: prompt 50 tokens in 0.080 s (TOKEN device 0.069 s; 6 fill DRAFTs, device 0.001 s)",
+              "dflash2 device: 19 passes, 122 tokens after the first, 6.421 tokens a pass; 0.238 s, 511.71 tok/s",
+              "dflash2 device time a pass (ms): verify 11.219 (device 10.972 + host 0.248), draft 1.287 (device 1.279 + host 0.008), host walk 0.042, loop rest 0.000; total 12.548",
+              "dflash2 device accepted drafts a pass: 4 6 7 1 7 2 7 7 7 7 7 7 7 7 7 1 3 2 7"
+            ]
+          },
+          "output_preview": "## Step-by-Step Solution  **Step 1: Compute 23 × 19**  23 × 19 = 23 × (20 − 1) = 460 − 23 = **437**  **Step 2: Compute 144 ÷ 12**  144 ÷ 12 = **12**  **Step 3: Add the results**  437 + 12 = **449**  The exact final integer is **449**.<|im_e"
+        },
+        {
+          "id": "MATH_2",
+          "domain": "math",
+          "rc": 0,
+          "pass": false,
+          "regex_ok": false,
+          "utf8_bad": false,
+          "rep_loop": false,
+          "hanzi_count": 0,
+          "cjk_leak": false,
+          "wall_s": 8.17,
+          "metrics": {
+            "all_tps_reported": [
+              486.5
+            ],
+            "decode_tps": 486.5,
+            "stderr_tail": [
+              "dflash2 device: prompt 65 tokens in 0.100 s (TOKEN device 0.088 s; 8 fill DRAFTs, device 0.001 s)",
+              "dflash2 device: 21 passes, 127 tokens after the first, 6.048 tokens a pass; 0.261 s, 486.50 tok/s",
+              "dflash2 device time a pass (ms): verify 11.109 (device 10.867 + host 0.242), draft 1.283 (device 1.274 + host 0.008), host walk 0.039, loop rest 0.000; total 12.431",
+              "dflash2 device accepted drafts a pass: 1 7 6 2 1 0 7 2 7 7 7 7 7 7 7 7 7 2 3 7 5"
+            ]
+          },
+          "output_preview": "# Average Round-Trip Speed  ## Step 1: Find the time for each leg  **Outbound:** 180 km at 60 km/h  $$t_1 = \\frac{180}{60} = 3 \\text{ hours}$$  **Return:** 180 km at 90 km/h  $$t_2 = \\frac{180}{90} = 2 \\text{ hours}$$  ## Step 2: Find total"
+        },
+        {
+          "id": "CODE_1",
+          "domain": "code",
+          "rc": 0,
+          "pass": true,
+          "regex_ok": true,
+          "utf8_bad": false,
+          "rep_loop": false,
+          "hanzi_count": 0,
+          "cjk_leak": false,
+          "wall_s": 8.33,
+          "metrics": {
+            "all_tps_reported": [
+              341.72
+            ],
+            "decode_tps": 341.72,
+            "stderr_tail": [
+              "dflash2 device: prompt 53 tokens in 0.084 s (TOKEN device 0.072 s; 6 fill DRAFTs, device 0.001 s)",
+              "dflash2 device: 30 passes, 127 tokens after the first, 4.233 tokens a pass; 0.372 s, 341.72 tok/s",
+              "dflash2 device time a pass (ms): verify 11.111 (device 10.791 + host 0.319), draft 1.242 (device 1.233 + host 0.008), host walk 0.036, loop rest 0.000; total 12.388",
+              "dflash2 device accepted drafts a pass: 7 5 1 7 3 7 7 7 7 7 3 2 4 1 4 1 5 0 2 0 0 1 3 1 1 1 2 1 7 0"
+            ]
+          },
+          "output_preview": "```python def fib(n: int) -> int:     if n <= 1:         return n     a, b = 0, 1     for _ in range(2, n + 1):         a, b = b, a + b     return b ```  **Time complexity:** The function runs in **O(n)** time because it performs a single l"
+        },
+        {
+          "id": "CODE_2",
+          "domain": "code",
+          "rc": 0,
+          "pass": true,
+          "regex_ok": true,
+          "utf8_bad": false,
+          "rep_loop": false,
+          "hanzi_count": 0,
+          "cjk_leak": false,
+          "wall_s": 8.21,
+          "metrics": {
+            "all_tps_reported": [
+              406.19
+            ],
+            "decode_tps": 406.19,
+            "stderr_tail": [
+              "dflash2 device: prompt 52 tokens in 0.083 s (TOKEN device 0.071 s; 6 fill DRAFTs, device 0.001 s)",
+              "dflash2 device: 25 passes, 127 tokens after the first, 5.080 tokens a pass; 0.313 s, 406.19 tok/s",
+              "dflash2 device time a pass (ms): verify 11.183 (device 10.880 + host 0.303), draft 1.279 (device 1.271 + host 0.009), host walk 0.044, loop rest 0.000; total 12.506",
+              "dflash2 device accepted drafts a pass: 7 7 0 7 7 1 1 0 2 0 7 7 7 7 6 1 0 7 7 3 7 1 4 1 5"
+            ]
+          },
+          "output_preview": "```python def is_palindrome(s: str) -> bool:     \"\"\"Check if a string is a palindrome, ignoring case and non-alphanumeric characters.\"\"\"     # Filter to only alphanumeric characters and convert to lowercase     cleaned = [ch.lower() for ch "
+        }
+      ]
+    },
+    "bh_hw_4.0": {
+      "alloc": "bh_hw_4.0bpw.json",
+      "passed": 6,
+      "total": 8,
+      "pass_rate_pct": 75.0,
+      "ko_cjk_leaks": 0,
+      "rep_loops": 0,
+      "mean_dflash2_tps": 306.26,
+      "peak_dflash2_tps": 501.35,
+      "mean_tau": null,
+      "prompts": [
+        {
+          "id": "KO_HIST",
+          "domain": "korean",
+          "rc": 0,
+          "pass": true,
+          "regex_ok": true,
+          "utf8_bad": false,
+          "rep_loop": false,
+          "hanzi_count": 0,
+          "cjk_leak": false,
+          "wall_s": 8.21,
+          "metrics": {
+            "all_tps_reported": [
+              122.9
+            ],
+            "decode_tps": 122.9,
+            "stderr_tail": [
+              "dflash2 device: prompt 53 tokens in 0.081 s (TOKEN device 0.070 s; 6 fill DRAFTs, device 0.001 s)",
+              "dflash2 device: 58 passes, 86 tokens after the first, 1.483 tokens a pass; 0.700 s, 122.90 tok/s",
+              "dflash2 device time a pass (ms): verify 10.728 (device 10.427 + host 0.301), draft 1.276 (device 1.267 + host 0.008), host walk 0.061, loop rest 0.000; total 12.065",
+              "dflash2 device accepted drafts a pass: 0 3 0 0 0 0 0 0 0 0 0 2 0 0 0 2 2 2 1 1 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 3 0 1 0 1 1 0 0 0 1 0 0 1 0 1 1 0 3"
+            ]
+          },
+          "output_preview": "조선 시대 세종대왕은 백성의 쉬운 문자 표현 필요성 인식하여 15세기에 훈민정음을 창제하였다. 이 문자는 과학적 설계와 실용성 결합한 체계로, 한글 문자 체계의 보편적 학습과 문화 발전에 기여하였다. 이 업적은 한국 언어의 독립적 문자 체계를 확립하여 민족 문화의 자립성과 정체성을 강화하였다.<|im_end|>"
+        },
+        {
+          "id": "KO_TECH",
+          "domain": "korean",
+          "rc": 0,
+          "pass": true,
+          "regex_ok": true,
+          "utf8_bad": false,
+          "rep_loop": false,
+          "hanzi_count": 0,
+          "cjk_leak": false,
+          "wall_s": 8.21,
+          "metrics": {
+            "all_tps_reported": [
+              212.0
+            ],
+            "decode_tps": 212.0,
+            "stderr_tail": [
+              "dflash2 device: prompt 53 tokens in 0.081 s (TOKEN device 0.070 s; 6 fill DRAFTs, device 0.001 s)",
+              "dflash2 device: 51 passes, 127 tokens after the first, 2.490 tokens a pass; 0.599 s, 212.00 tok/s",
+              "dflash2 device time a pass (ms): verify 10.408 (device 10.121 + host 0.287), draft 1.251 (device 1.243 + host 0.008), host walk 0.086, loop rest 0.000; total 11.746",
+              "dflash2 device accepted drafts a pass: 1 1 1 2 3 2 2 0 4 0 0 5 2 2 3 2 3 0 1 0 6 0 1 0 0 0 0 4 0 0 1 1 3 2 7 2 1 5 0 3 1 1 0 1 2 0 0 0 0 1 0"
+            ]
+          },
+          "output_preview": "## 큐비트 vs 비트의 핵심 차이 2가지  ### 1. **중첩 (Superposition)** 비트는 **0 또는 1** 중 하나만 가질 수 있지만, 큐비트는 **0과 1의 상태가 동시에 공존**할 수 있습니다. 이 덕분에 큐비트는 여러 상태를 병렬로 처리할 수 있어 특정 문제(검색, 최적화 등)를 훨씬 빠르게 해결할 수 있습니다.  ### 2. **얽힘 (Entanglement)** 두 개의 큐비트는 **서로 강하게 연결"
+        },
+        {
+          "id": "KO_MATH",
+          "domain": "korean",
+          "rc": 0,
+          "pass": false,
+          "regex_ok": false,
+          "utf8_bad": false,
+          "rep_loop": false,
+          "hanzi_count": 0,
+          "cjk_leak": false,
+          "wall_s": 8.08,
+          "metrics": {
+            "all_tps_reported": [
+              235.63
+            ],
+            "decode_tps": 235.63,
+            "stderr_tail": [
+              "dflash2 device: prompt 72 tokens in 0.104 s (TOKEN device 0.092 s; 8 fill DRAFTs, device 0.001 s)",
+              "dflash2 device: 45 passes, 127 tokens after the first, 2.822 tokens a pass; 0.539 s, 235.63 tok/s",
+              "dflash2 device time a pass (ms): verify 10.650 (device 10.402 + host 0.247), draft 1.277 (device 1.269 + host 0.008), host walk 0.050, loop rest 0.000; total 11.977",
+              "dflash2 device accepted drafts a pass: 0 0 1 2 1 0 1 0 0 1 0 0 0 0 7 3 7 0 1 7 7 0 2 1 3 0 2 0 0 3 7 3 0 2 0 0 0 5 6 3 2 1 0 0 4"
+            ]
+          },
+          "output_preview": "# 사과 개수 문제 풀이  ## 주어진 조건 정리  - 철수가 처음부터 가진 사과: **15개** - 영희에게 준 사과: **4개** - 시장에서 더 산 사과: **7개**  ## 풀이 과정  **1단계:** 철수가 처음 가진 사과에서 영희에게 준 4개를 뺍니다.  $$15 - 4 = 11$$  → 영희에게 주고 남은 사과는 **11개**입니다.  **2단계:** 시장에서 7개를 더 사면, 남은 사과에 7개를 더합니다."
+        },
+        {
+          "id": "EN_MOE",
+          "domain": "english",
+          "rc": 0,
+          "pass": true,
+          "regex_ok": true,
+          "utf8_bad": false,
+          "rep_loop": false,
+          "hanzi_count": 0,
+          "cjk_leak": false,
+          "wall_s": 8.03,
+          "metrics": {
+            "all_tps_reported": [
+              198.4
+            ],
+            "decode_tps": 198.4,
+            "stderr_tail": [
+              "dflash2 device: prompt 50 tokens in 0.079 s (TOKEN device 0.068 s; 6 fill DRAFTs, device 0.001 s)",
+              "dflash2 device: 41 passes, 100 tokens after the first, 2.439 tokens a pass; 0.504 s, 198.40 tok/s",
+              "dflash2 device time a pass (ms): verify 10.990 (device 10.670 + host 0.320), draft 1.272 (device 1.264 + host 0.008), host walk 0.030, loop rest 0.000; total 12.293",
+              "dflash2 device accepted drafts a pass: 2 3 1 3 4 0 1 2 2 0 4 1 2 0 2 1 2 0 1 1 0 3 3 1 2 1 2 1 0 0 5 1 0 1 0 0 2 1 0 1 3"
+            ]
+          },
+          "output_preview": "A Mixture-of-Experts layer contains many parallel \"expert\" sub-networks, but a lightweight gating network selects only a small subset (e.g., 2 of 64) of those experts to process each token. This means the total parameter count grows with th"
+        },
+        {
+          "id": "MATH_1",
+          "domain": "math",
+          "rc": 0,
+          "pass": true,
+          "regex_ok": true,
+          "utf8_bad": false,
+          "rep_loop": false,
+          "hanzi_count": 0,
+          "cjk_leak": false,
+          "wall_s": 7.74,
+          "metrics": {
+            "all_tps_reported": [
+              485.33
+            ],
+            "decode_tps": 485.33,
+            "stderr_tail": [
+              "dflash2 device: prompt 50 tokens in 0.079 s (TOKEN device 0.068 s; 6 fill DRAFTs, device 0.001 s)",
+              "dflash2 device: 18 passes, 107 tokens after the first, 5.944 tokens a pass; 0.220 s, 485.33 tok/s",
+              "dflash2 device time a pass (ms): verify 10.927 (device 10.673 + host 0.254), draft 1.284 (device 1.275 + host 0.009), host walk 0.037, loop rest 0.000; total 12.248",
+              "dflash2 device accepted drafts a pass: 4 6 2 0 7 3 0 7 5 3 7 7 7 7 7 7 5 5"
+            ]
+          },
+          "output_preview": "## Step-by-Step Solution  **Step 1: Multiplication**  23 × 19 = 437  *(23 × 19 = 23 × 20 − 23 = 460 − 23 = 437)*  **Step 2: Division**  144 ÷ 12 = 12  **Step 3: Addition**  437 + 12 = **449**<|im_end|>"
+        },
+        {
+          "id": "MATH_2",
+          "domain": "math",
+          "rc": 0,
+          "pass": false,
+          "regex_ok": false,
+          "utf8_bad": false,
+          "rep_loop": false,
+          "hanzi_count": 0,
+          "cjk_leak": false,
+          "wall_s": 7.97,
+          "metrics": {
+            "all_tps_reported": [
+              289.84
+            ],
+            "decode_tps": 289.84,
+            "stderr_tail": [
+              "dflash2 device: prompt 65 tokens in 0.098 s (TOKEN device 0.086 s; 8 fill DRAFTs, device 0.001 s)",
+              "dflash2 device: 36 passes, 127 tokens after the first, 3.528 tokens a pass; 0.438 s, 289.84 tok/s",
+              "dflash2 device time a pass (ms): verify 10.861 (device 10.547 + host 0.314), draft 1.277 (device 1.268 + host 0.008), host walk 0.033, loop rest 0.000; total 12.172",
+              "dflash2 device accepted drafts a pass: 0 3 4 1 3 1 1 2 5 1 3 5 2 7 1 7 2 0 3 4 1 1 7 4 3 5 0 2 1 3 2 0 2 0 3 2"
+            ]
+          },
+          "output_preview": "To compute the average speed for the round trip, we must use the definition of average speed as the **total distance divided by the total time**. It is a common mistake to simply average the two speeds (i.e., $\\frac{60+90}{2} = 75$), but be"
+        },
+        {
+          "id": "CODE_1",
+          "domain": "code",
+          "rc": 0,
+          "pass": true,
+          "regex_ok": true,
+          "utf8_bad": false,
+          "rep_loop": false,
+          "hanzi_count": 0,
+          "cjk_leak": false,
+          "wall_s": 7.83,
+          "metrics": {
+            "all_tps_reported": [
+              404.64
+            ],
+            "decode_tps": 404.64,
+            "stderr_tail": [
+              "dflash2 device: prompt 53 tokens in 0.082 s (TOKEN device 0.071 s; 6 fill DRAFTs, device 0.001 s)",
+              "dflash2 device: 27 passes, 127 tokens after the first, 4.704 tokens a pass; 0.314 s, 404.64 tok/s",
+              "dflash2 device time a pass (ms): verify 10.350 (device 10.036 + host 0.314), draft 1.238 (device 1.230 + host 0.008), host walk 0.036, loop rest 0.000; total 11.624",
+              "dflash2 device accepted drafts a pass: 7 7 5 3 7 7 7 4 7 7 7 7 7 4 0 1 4 1 0 4 0 2 0 2 0 0 0"
+            ]
+          },
+          "output_preview": "```python def fib(n: int) -> int:     \"\"\"Return the n-th Fibonacci number (0-indexed: fib(0)=0, fib(1)=1).\"\"\"     if n < 0:         raise ValueError(\"n must be non-negative\")     a, b = 0, 1     for _ in range(n):         a, b = b, a + b   "
+        },
+        {
+          "id": "CODE_2",
+          "domain": "code",
+          "rc": 0,
+          "pass": true,
+          "regex_ok": true,
+          "utf8_bad": false,
+          "rep_loop": false,
+          "hanzi_count": 0,
+          "cjk_leak": false,
+          "wall_s": 7.8,
+          "metrics": {
+            "all_tps_reported": [
+              501.35
+            ],
+            "decode_tps": 501.35,
+            "stderr_tail": [
+              "dflash2 device: prompt 52 tokens in 0.081 s (TOKEN device 0.070 s; 6 fill DRAFTs, device 0.001 s)",
+              "dflash2 device: 21 passes, 127 tokens after the first, 6.048 tokens a pass; 0.253 s, 501.35 tok/s",
+              "dflash2 device time a pass (ms): verify 10.728 (device 10.431 + host 0.297), draft 1.283 (device 1.275 + host 0.008), host walk 0.051, loop rest 0.001; total 12.063",
+              "dflash2 device accepted drafts a pass: 7 7 0 7 7 7 7 7 6 3 7 7 7 5 0 3 7 5 3 2 2"
+            ]
+          },
+          "output_preview": "```python def is_palindrome(s: str) -> bool:     \"\"\"Check if a string is a palindrome, ignoring case and non-alphanumeric characters.\"\"\"     cleaned = [c.lower() for c in s if c.isalnum()]     return cleaned == cleaned[::-1]   # Examples as"
+        }
+      ]
+    },
+    "bh_mem_3.5": {
+      "alloc": "bh_mem_3.5bpw.json",
+      "passed": 7,
+      "total": 8,
+      "pass_rate_pct": 87.5,
+      "ko_cjk_leaks": 0,
+      "rep_loops": 0,
+      "mean_dflash2_tps": 311.04,
+      "peak_dflash2_tps": 457.22,
+      "mean_tau": null,
+      "prompts": [
+        {
+          "id": "KO_HIST",
+          "domain": "korean",
+          "rc": 0,
+          "pass": true,
+          "regex_ok": true,
+          "utf8_bad": false,
+          "rep_loop": false,
+          "hanzi_count": 0,
+          "cjk_leak": false,
+          "wall_s": 9.97,
+          "metrics": {
+            "all_tps_reported": [
+              113.39
+            ],
+            "decode_tps": 113.39,
+            "stderr_tail": [
+              "dflash2 device: prompt 53 tokens in 0.085 s (TOKEN device 0.073 s; 6 fill DRAFTs, device 0.001 s)",
+              "dflash2 device: 92 passes, 127 tokens after the first, 1.380 tokens a pass; 1.120 s, 113.39 tok/s",
+              "dflash2 device time a pass (ms): verify 10.841 (device 10.562 + host 0.280), draft 1.260 (device 1.252 + host 0.008), host walk 0.073, loop rest 0.000; total 12.174",
+              "dflash2 device accepted drafts a pass: 1 2 0 0 0 0 1 0 0 0 0 0 1 1 0 0 0 0 0 0 0 0 0 1 0 0 2 0 0 0 0 2 1 0 2 6 0 0 0 0 0 0 0 0 0 0 0 0 2 0 0 0 0 0 0 1 0 1 0 0 0 0 0 0 0 0 1 0 0 0 0 1 0 1 4 0 0 0 0 1 0 0 0 0 1 0 1 0 0 1 0 0"
+            ]
+          },
+          "output_preview": "조선 시대 세종대왕은 백성의 문자 해독과 사용의 어려움을 직접 목격하여, 옳고 그름을 쉽게 알리고 국가를 다스리는 데 필요한 문명을 만들고자 훈민정음을 창제했습니다. 이 훈민정음은 28자의 자모를 기본으로 하여 소리의 본질을 정확히 반영한 독창적인 문자 체계로, 세계 문자학사에서도 보기 드물게 과학적이고 체계적인 설계로 평가받는 위대한 업적입니다. 훈민정음의 창제는 문자를 통해 백성이 직접 자기 생각을 표현하고 배울 수 있게 "
+        },
+        {
+          "id": "KO_TECH",
+          "domain": "korean",
+          "rc": 0,
+          "pass": true,
+          "regex_ok": true,
+          "utf8_bad": false,
+          "rep_loop": false,
+          "hanzi_count": 0,
+          "cjk_leak": false,
+          "wall_s": 9.5,
+          "metrics": {
+            "all_tps_reported": [
+              207.06
+            ],
+            "decode_tps": 207.06,
+            "stderr_tail": [
+              "dflash2 device: prompt 53 tokens in 0.085 s (TOKEN device 0.073 s; 6 fill DRAFTs, device 0.001 s)",
+              "dflash2 device: 49 passes, 127 tokens after the first, 2.592 tokens a pass; 0.613 s, 207.06 tok/s",
+              "dflash2 device time a pass (ms): verify 11.204 (device 10.923 + host 0.280), draft 1.276 (device 1.268 + host 0.008), host walk 0.038, loop rest 0.000; total 12.517",
+              "dflash2 device accepted drafts a pass: 0 2 0 0 2 3 2 0 0 1 1 1 2 3 5 1 3 0 7 5 2 1 0 1 4 1 0 0 0 1 1 1 0 0 0 0 7 3 3 1 0 0 4 2 1 1 1 1 4"
+            ]
+          },
+          "output_preview": "## 큐비트 vs 비트: 핵심 차이 2가지  ### 1. **superposition(중첩) 상태** - **비트**: 0 또는 1, **둘 중 하나**만 가질 수 있습니다. - **큐비트**: 0과 1을 **동시에** 가질 수 있습니다. - → 이 덕분에 큐비트는 **여러 상태를 병렬로** 처리할 수 있습니다.  ### 2. **Entanglement(얽힘) 관계** - **비트**: 각 비트는 **독립적**입니다. - **"
+        },
+        {
+          "id": "KO_MATH",
+          "domain": "korean",
+          "rc": 0,
+          "pass": true,
+          "regex_ok": true,
+          "utf8_bad": false,
+          "rep_loop": false,
+          "hanzi_count": 0,
+          "cjk_leak": false,
+          "wall_s": 9.14,
+          "metrics": {
+            "all_tps_reported": [
+              323.53
+            ],
+            "decode_tps": 323.53,
+            "stderr_tail": [
+              "dflash2 device: prompt 72 tokens in 0.109 s (TOKEN device 0.096 s; 8 fill DRAFTs, device 0.001 s)",
+              "dflash2 device: 22 passes, 90 tokens after the first, 4.091 tokens a pass; 0.278 s, 323.53 tok/s",
+              "dflash2 device time a pass (ms): verify 11.272 (device 10.996 + host 0.276), draft 1.284 (device 1.276 + host 0.009), host walk 0.088, loop rest 0.000; total 12.644",
+              "dflash2 device accepted drafts a pass: 0 0 7 1 2 1 0 7 4 0 3 7 1 7 0 2 0 7 7 7 0 5"
+            ]
+          },
+          "output_preview": "# 사과 개수 풀이  ## 풀이 과정  1. **철수가 처음 가진 사과**: 15개 2. **영희에게 준 사과**: 4개 → 15 − 4 = **11개** 3. **시장에서 더 사된 사과**: 7개 → 11 + 7 = **18개**  ## 최종 답  **18개**<|im_end|>"
+        },
+        {
+          "id": "EN_MOE",
+          "domain": "english",
+          "rc": 0,
+          "pass": true,
+          "regex_ok": true,
+          "utf8_bad": false,
+          "rep_loop": false,
+          "hanzi_count": 0,
+          "cjk_leak": false,
+          "wall_s": 9.38,
+          "metrics": {
+            "all_tps_reported": [
+              173.63
+            ],
+            "decode_tps": 173.63,
+            "stderr_tail": [
+              "dflash2 device: prompt 50 tokens in 0.083 s (TOKEN device 0.072 s; 6 fill DRAFTs, device 0.001 s)",
+              "dflash2 device: 41 passes, 91 tokens after the first, 2.220 tokens a pass; 0.524 s, 173.63 tok/s",
+              "dflash2 device time a pass (ms): verify 11.482 (device 11.170 + host 0.312), draft 1.271 (device 1.263 + host 0.008), host walk 0.030, loop rest 0.000; total 12.783",
+              "dflash2 device accepted drafts a pass: 2 0 1 1 2 0 5 0 1 0 1 1 1 1 1 3 2 1 3 3 0 1 0 1 1 0 0 1 1 1 1 1 1 2 2 1 0 0 2 1 4"
+            ]
+          },
+          "output_preview": "MoE layers replace a single large feed-forward network with many smaller \"expert\" networks, but route each token to only the top-k experts selected by a learned gating function. This means that for any given input, only a small fraction of "
+        },
+        {
+          "id": "MATH_1",
+          "domain": "math",
+          "rc": 0,
+          "pass": true,
+          "regex_ok": true,
+          "utf8_bad": false,
+          "rep_loop": false,
+          "hanzi_count": 0,
+          "cjk_leak": false,
+          "wall_s": 9.13,
+          "metrics": {
+            "all_tps_reported": [
+              457.22
+            ],
+            "decode_tps": 457.22,
+            "stderr_tail": [
+              "dflash2 device: prompt 50 tokens in 0.083 s (TOKEN device 0.072 s; 6 fill DRAFTs, device 0.001 s)",
+              "dflash2 device: 19 passes, 112 tokens after the first, 5.895 tokens a pass; 0.245 s, 457.22 tok/s",
+              "dflash2 device time a pass (ms): verify 11.565 (device 11.319 + host 0.246), draft 1.283 (device 1.274 + host 0.009), host walk 0.044, loop rest 0.000; total 12.892",
+              "dflash2 device accepted drafts a pass: 4 3 4 7 6 0 4 3 1 5 7 0 7 7 7 7 7 7 7"
+            ]
+          },
+          "output_preview": "## Step-by-Step Computation  **Expression:** 23 × 19 + 144 ÷ 12  Following the order of operations (multiplication and division before addition):  **Step 1:** 23 × 19 = **437**  **Step 2:** 144 ÷ 12 = **12**  **Step 3:** 437 + 12 = **449** "
+        },
+        {
+          "id": "MATH_2",
+          "domain": "math",
+          "rc": 0,
+          "pass": false,
+          "regex_ok": false,
+          "utf8_bad": false,
+          "rep_loop": false,
+          "hanzi_count": 0,
+          "cjk_leak": false,
+          "wall_s": 9.16,
+          "metrics": {
+            "all_tps_reported": [
+              431.44
+            ],
+            "decode_tps": 431.44,
+            "stderr_tail": [
+              "dflash2 device: prompt 65 tokens in 0.103 s (TOKEN device 0.091 s; 8 fill DRAFTs, device 0.001 s)",
+              "dflash2 device: 23 passes, 127 tokens after the first, 5.522 tokens a pass; 0.294 s, 431.44 tok/s",
+              "dflash2 device time a pass (ms): verify 11.480 (device 11.204 + host 0.276), draft 1.279 (device 1.271 + host 0.009), host walk 0.039, loop rest 0.000; total 12.798",
+              "dflash2 device accepted drafts a pass: 0 1 7 2 1 1 0 7 7 7 7 3 5 1 0 7 7 7 7 7 7 7 6"
+            ]
+          },
+          "output_preview": "## Average Round-Trip Speed  **Step 1: Find the total distance**  $$d_{\\text{total}} = 180 + 180 = 360 \\text{ km}$$  **Step 2: Find the time for each leg**  - Outbound time: $t_1 = \\dfrac{180}{60} = 3 \\text{ hours}$ - Return time: $t_2 = \\d"
+        },
+        {
+          "id": "CODE_1",
+          "domain": "code",
+          "rc": 0,
+          "pass": true,
+          "regex_ok": true,
+          "utf8_bad": false,
+          "rep_loop": false,
+          "hanzi_count": 0,
+          "cjk_leak": false,
+          "wall_s": 9.16,
+          "metrics": {
+            "all_tps_reported": [
+              386.2
+            ],
+            "decode_tps": 386.2,
+            "stderr_tail": [
+              "dflash2 device: prompt 53 tokens in 0.087 s (TOKEN device 0.075 s; 6 fill DRAFTs, device 0.001 s)",
+              "dflash2 device: 26 passes, 127 tokens after the first, 4.885 tokens a pass; 0.329 s, 386.20 tok/s",
+              "dflash2 device time a pass (ms): verify 11.315 (device 10.971 + host 0.344), draft 1.284 (device 1.275 + host 0.009), host walk 0.049, loop rest 0.001; total 12.648",
+              "dflash2 device accepted drafts a pass: 7 7 5 3 7 7 7 4 2 7 7 7 7 6 1 3 4 1 0 2 2 0 2 1 0 2"
+            ]
+          },
+          "output_preview": "```python def fib(n: int) -> int:     \"\"\"Return the n-th Fibonacci number (0-indexed: fib(0)=0, fib(1)=1).\"\"\"     if n < 0:         raise ValueError(\"n must be non-negative\")     a, b = 0, 1     for _ in range(n):         a, b = b, a + b   "
+        },
+        {
+          "id": "CODE_2",
+          "domain": "code",
+          "rc": 0,
+          "pass": true,
+          "regex_ok": true,
+          "utf8_bad": false,
+          "rep_loop": false,
+          "hanzi_count": 0,
+          "cjk_leak": false,
+          "wall_s": 9.22,
+          "metrics": {
+            "all_tps_reported": [
+              395.85
+            ],
+            "decode_tps": 395.85,
+            "stderr_tail": [
+              "dflash2 device: prompt 52 tokens in 0.086 s (TOKEN device 0.074 s; 6 fill DRAFTs, device 0.001 s)",
+              "dflash2 device: 25 passes, 127 tokens after the first, 5.080 tokens a pass; 0.321 s, 395.85 tok/s",
+              "dflash2 device time a pass (ms): verify 11.509 (device 11.217 + host 0.292), draft 1.279 (device 1.271 + host 0.008), host walk 0.045, loop rest 0.000; total 12.833",
+              "dflash2 device accepted drafts a pass: 7 7 0 7 7 1 1 0 2 0 6 7 7 4 7 5 0 0 7 7 0 7 7 2 4"
+            ]
+          },
+          "output_preview": "```python def is_palindrome(s: str) -> bool:     \"\"\"Check if a string is a palindrome, ignoring case and non-alphanumeric characters.\"\"\"     # Filter to only alphanumeric characters and convert to lowercase     cleaned = ''.join(ch.lower() "
+        }
+      ]
+    },
+    "ista_3.5": {
+      "alloc": "ista_3.5bpw.json",
+      "passed": 5,
+      "total": 8,
+      "pass_rate_pct": 62.5,
+      "ko_cjk_leaks": 1,
+      "rep_loops": 0,
+      "mean_dflash2_tps": 312.86,
+      "peak_dflash2_tps": 519.26,
+      "mean_tau": null,
+      "prompts": [
+        {
+          "id": "KO_HIST",
+          "domain": "korean",
+          "rc": 0,
+          "pass": false,
+          "regex_ok": true,
+          "utf8_bad": false,
+          "rep_loop": false,
+          "hanzi_count": 72,
+          "cjk_leak": true,
+          "wall_s": 8.83,
+          "metrics": {
+            "all_tps_reported": [
+              135.25
+            ],
+            "decode_tps": 135.25,
+            "stderr_tail": [
+              "dflash2 device: prompt 53 tokens in 0.084 s (TOKEN device 0.072 s; 6 fill DRAFTs, device 0.001 s)",
+              "dflash2 device: 45 passes, 76 tokens after the first, 1.689 tokens a pass; 0.562 s, 135.25 tok/s",
+              "dflash2 device time a pass (ms): verify 11.115 (device 10.804 + host 0.311), draft 1.279 (device 1.271 + host 0.009), host walk 0.092, loop rest 0.000; total 12.487",
+              "dflash2 device accepted drafts a pass: 1 3 5 1 0 0 0 0 1 1 0 0 0 0 0 2 3 0 0 0 0 0 0 0 1 1 1 0 2 0 0 1 0 0 0 0 0 2 0 0 0 0 1 0 5"
+            ]
+          },
+          "output_preview": "조선 시대 세종대왕이 훈민정음을 창제한 이유는, 백성의 easy한 생활을 쉽게 알리려고做出了它。훈민정음은 28个子母组成，简单又科学，让普通百姓也能快速学会读写。它的历史意义在于，不仅推动了朝鲜文字文化的发展，也为东亚地区的文化交流与知识传播做出了重要贡献。<|im_end|>"
+        },
+        {
+          "id": "KO_TECH",
+          "domain": "korean",
+          "rc": 0,
+          "pass": true,
+          "regex_ok": true,
+          "utf8_bad": false,
+          "rep_loop": false,
+          "hanzi_count": 0,
+          "cjk_leak": false,
+          "wall_s": 8.72,
+          "metrics": {
+            "all_tps_reported": [
+              257.43
+            ],
+            "decode_tps": 257.43,
+            "stderr_tail": [
+              "dflash2 device: prompt 53 tokens in 0.084 s (TOKEN device 0.073 s; 6 fill DRAFTs, device 0.001 s)",
+              "dflash2 device: 40 passes, 127 tokens after the first, 3.175 tokens a pass; 0.493 s, 257.43 tok/s",
+              "dflash2 device time a pass (ms): verify 11.002 (device 10.711 + host 0.291), draft 1.253 (device 1.244 + host 0.009), host walk 0.078, loop rest 0.000; total 12.333",
+              "dflash2 device accepted drafts a pass: 0 2 2 1 1 2 1 1 4 0 1 0 1 4 0 1 7 7 4 2 4 2 2 3 2 0 0 0 0 2 6 2 4 5 7 2 1 0 4 0"
+            ]
+          },
+          "output_preview": "# 큐비트(Qubit) vs 비트(Bit)의 핵심 차이 2가지  ---  ## 1. 상태의 표현 방식  | | **비트 (고전)** | **큐비트 (양자)** | |---|---|---| | 상태 | **0 또는 1** 중 하나만 가질 수 있음 | **0과 1의 중첩(Superposition)** 상태를 동시에 가질 수 있음 | | 예시 | `0` 또는 `1` | `α|0⟩ + β|1⟩` (확률적 조합) |  > 고전"
+        },
+        {
+          "id": "KO_MATH",
+          "domain": "korean",
+          "rc": 0,
+          "pass": false,
+          "regex_ok": false,
+          "utf8_bad": false,
+          "rep_loop": false,
+          "hanzi_count": 0,
+          "cjk_leak": false,
+          "wall_s": 8.76,
+          "metrics": {
+            "all_tps_reported": [
+              245.39
+            ],
+            "decode_tps": 245.39,
+            "stderr_tail": [
+              "dflash2 device: prompt 72 tokens in 0.108 s (TOKEN device 0.095 s; 8 fill DRAFTs, device 0.001 s)",
+              "dflash2 device: 42 passes, 127 tokens after the first, 3.024 tokens a pass; 0.518 s, 245.39 tok/s",
+              "dflash2 device time a pass (ms): verify 10.985 (device 10.740 + host 0.245), draft 1.278 (device 1.270 + host 0.008), host walk 0.059, loop rest 0.000; total 12.323",
+              "dflash2 device accepted drafts a pass: 0 0 0 5 5 0 1 0 2 1 1 1 4 1 7 1 1 4 0 7 0 0 2 0 1 0 1 1 7 7 5 0 0 6 1 6 1 1 0 1 3 1"
+            ]
+          },
+          "output_preview": "# 사과 문제 풀이  ## 풀이 과정  **1단계: 처음 가진 사과 수 확인** - 철수는 처음에 사과 **15개**를 가지고 있었습니다.  **2단계: 영희에게 준 사과 수 확인** - 철수가 영희에게 **4개**를 주었으므로, 가지고 있던 사과에서 4개를 빼야 합니다. - 15 − 4 = **11개**  **3단계: 시장에서 추가 구매한 사과 수 확인** - 철수가 시장에서 **7개**를 더 샀으므로, 현재 가진 사과에 7"
+        },
+        {
+          "id": "EN_MOE",
+          "domain": "english",
+          "rc": 0,
+          "pass": true,
+          "regex_ok": true,
+          "utf8_bad": false,
+          "rep_loop": false,
+          "hanzi_count": 0,
+          "cjk_leak": false,
+          "wall_s": 8.99,
+          "metrics": {
+            "all_tps_reported": [
+              166.71
+            ],
+            "decode_tps": 166.71,
+            "stderr_tail": [
+              "dflash2 device: prompt 50 tokens in 0.082 s (TOKEN device 0.071 s; 6 fill DRAFTs, device 0.001 s)",
+              "dflash2 device: 61 passes, 127 tokens after the first, 2.082 tokens a pass; 0.762 s, 166.71 tok/s",
+              "dflash2 device time a pass (ms): verify 11.188 (device 10.892 + host 0.296), draft 1.273 (device 1.264 + host 0.009), host walk 0.028, loop rest 0.000; total 12.489",
+              "dflash2 device accepted drafts a pass: 4 0 1 1 2 0 3 3 0 1 2 3 1 0 1 2 2 0 0 2 0 0 0 0 3 3 0 2 4 0 0 0 1 0 0 0 2 0 0 3 0 3 1 0 1 0 0 1 2 0 1 3 2 1 1 1 0 0 0 1 2"
+            ]
+          },
+          "output_preview": "Mixture-of-Experts replaces a single dense feed-forward layer with many parallel \"expert\" sub-networks, so the total parameter count grows with the number of experts while each expert's individual size stays modest. A learned gating (router"
+        },
+        {
+          "id": "MATH_1",
+          "domain": "math",
+          "rc": 0,
+          "pass": true,
+          "regex_ok": true,
+          "utf8_bad": false,
+          "rep_loop": false,
+          "hanzi_count": 0,
+          "cjk_leak": false,
+          "wall_s": 8.49,
+          "metrics": {
+            "all_tps_reported": [
+              519.26
+            ],
+            "decode_tps": 519.26,
+            "stderr_tail": [
+              "dflash2 device: prompt 50 tokens in 0.082 s (TOKEN device 0.071 s; 6 fill DRAFTs, device 0.001 s)",
+              "dflash2 device: 18 passes, 119 tokens after the first, 6.611 tokens a pass; 0.229 s, 519.26 tok/s",
+              "dflash2 device time a pass (ms): verify 11.404 (device 11.147 + host 0.257), draft 1.285 (device 1.276 + host 0.008), host walk 0.042, loop rest 0.001; total 12.732",
+              "dflash2 device accepted drafts a pass: 4 6 4 3 0 7 2 7 7 7 7 7 7 7 5 7 7 7"
+            ]
+          },
+          "output_preview": "## Step-by-Step Computation  **Step 1:** Compute 23 × 19  23 × 19 = 23 × (20 − 1) = 460 − 23 = **437**  **Step 2:** Compute 144 ÷ 12  144 ÷ 12 = **12**  **Step 3:** Add the results  437 + 12 = **449**  ## Final Answer  **449**<|im_end|>"
+        },
+        {
+          "id": "MATH_2",
+          "domain": "math",
+          "rc": 0,
+          "pass": false,
+          "regex_ok": false,
+          "utf8_bad": false,
+          "rep_loop": false,
+          "hanzi_count": 0,
+          "cjk_leak": false,
+          "wall_s": 8.62,
+          "metrics": {
+            "all_tps_reported": [
+              357.56
+            ],
+            "decode_tps": 357.56,
+            "stderr_tail": [
+              "dflash2 device: prompt 65 tokens in 0.102 s (TOKEN device 0.090 s; 8 fill DRAFTs, device 0.001 s)",
+              "dflash2 device: 28 passes, 127 tokens after the first, 4.536 tokens a pass; 0.355 s, 357.56 tok/s",
+              "dflash2 device time a pass (ms): verify 11.371 (device 11.086 + host 0.285), draft 1.277 (device 1.269 + host 0.008), host walk 0.037, loop rest 0.000; total 12.685",
+              "dflash2 device accepted drafts a pass: 1 0 0 0 1 4 4 0 5 2 1 3 2 7 1 5 2 4 5 6 7 2 7 3 7 7 7 6"
+            ]
+          },
+          "output_preview": "### Step by Step Calculation of Average Round-Trip Speed  To find the average speed for the entire round trip, we must use the fundamental definition of average speed: **Average Speed = Total Distance ÷ Total Time**  Here is the step-by-ste"
+        },
+        {
+          "id": "CODE_1",
+          "domain": "code",
+          "rc": 0,
+          "pass": true,
+          "regex_ok": true,
+          "utf8_bad": false,
+          "rep_loop": false,
+          "hanzi_count": 0,
+          "cjk_leak": false,
+          "wall_s": 8.51,
+          "metrics": {
+            "all_tps_reported": [
+              514.34
+            ],
+            "decode_tps": 514.34,
+            "stderr_tail": [
+              "dflash2 device: prompt 53 tokens in 0.086 s (TOKEN device 0.074 s; 6 fill DRAFTs, device 0.001 s)",
+              "dflash2 device: 20 passes, 127 tokens after the first, 6.350 tokens a pass; 0.247 s, 514.34 tok/s",
+              "dflash2 device time a pass (ms): verify 11.077 (device 10.769 + host 0.308), draft 1.229 (device 1.220 + host 0.008), host walk 0.040, loop rest 0.000; total 12.346",
+              "dflash2 device accepted drafts a pass: 7 7 7 7 7 7 7 1 7 7 7 7 5 2 2 7 2 7 4 0"
+            ]
+          },
+          "output_preview": "```python def fib(n: int) -> int:     \"\"\"Return the n-th Fibonacci number (F(0) = 0, F(1) = 1).\"\"\"     if n < 0:         raise ValueError(\"n must be non-negative\")     a, b = 0, 1     for _ in range(n):         a, b = b, a + b     return a "
+        },
+        {
+          "id": "CODE_2",
+          "domain": "code",
+          "rc": 0,
+          "pass": true,
+          "regex_ok": true,
+          "utf8_bad": false,
+          "rep_loop": false,
+          "hanzi_count": 0,
+          "cjk_leak": false,
+          "wall_s": 8.68,
+          "metrics": {
+            "all_tps_reported": [
+              306.94
+            ],
+            "decode_tps": 306.94,
+            "stderr_tail": [
+              "dflash2 device: prompt 52 tokens in 0.085 s (TOKEN device 0.073 s; 6 fill DRAFTs, device 0.001 s)",
+              "dflash2 device: 32 passes, 125 tokens after the first, 3.906 tokens a pass; 0.407 s, 306.94 tok/s",
+              "dflash2 device time a pass (ms): verify 11.409 (device 11.098 + host 0.311), draft 1.277 (device 1.269 + host 0.008), host walk 0.040, loop rest 0.000; total 12.726",
+              "dflash2 device accepted drafts a pass: 7 7 1 7 7 6 0 7 6 7 7 0 0 0 0 0 0 5 3 0 0 2 2 4 1 0 0 1 1 6 4 2"
+            ]
+          },
+          "output_preview": "```python def is_palindrome(s: str) -> bool:     cleaned = ''.join(ch.lower() for ch in s if ch.isalnum())     return cleaned == cleaned[::-1]   assert is_palindrome(\"A man, a plan, a canal: Panama\") is True assert is_palindrome(\"race a car"
+        }
+      ]
+    }
+  },
+  "thermal_summary": {
+    "source": "sysfs_hwmon",
+    "samples": 190,
+    "duration_s": 380.2,
+    "max_temp_limit_c": 85.0,
+    "peak_temp_per_chip_c": [
+      34.51,
+      38.55,
+      34.7,
+      38.16
+    ],
+    "peak_temp_overall_c": 38.55,
+    "peak_power_per_chip_w": [
+      52.0,
+      53.0,
+      53.0,
+      56.0
+    ],
+    "min_host_ram_available_gib": 227.06,
+    "pass": true,
+    "failure_count": 0,
+    "failures_sample": []
+  }
+}

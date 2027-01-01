@@ -93,7 +93,7 @@
     "isHub": false,
     "date": "2027-01-01",
     "category": "AI",
-    "tags": ["Qwen4 GSQ-RCO", "Sensitivity", "Pareto", "MCKP", "BFP4/BFP8"],
+    "tags": ["Qwen4 GSQ-RCO", "Phase C Silicon", "R2=0.9995", "BFP2C", "DFlash-2"],
     "shortTitle": {
       "en": "Qwen4 GSQ-RCO Study",
       "ko": "Qwen4 GSQ-RCO 연구",
@@ -101,12 +101,12 @@
       "zh": "Qwen4 GSQ-RCO 研究"
     },
     "title": {
-      "en": "Qwen4-35B-A3B Blackhole-Native GSQ-RCO Sensitivity & Pareto Study",
-      "ko": "Qwen4-35B-A3B Blackhole 네이티브 GSQ-RCO 민감도·파레토 연구"
+      "en": "Qwen4-35B-A3B Blackhole-Native GSQ-RCO & Phase C Real-Silicon Study",
+      "ko": "Qwen4-35B-A3B Blackhole 네이티브 GSQ-RCO 및 Phase C 실리콘 검증 연구"
     },
     "summary": {
-      "en": "Pure-BF16 Blackhole rate-distortion study across 203 groups x 6 formats (1,218 exact suffix-KL swaps + 30 disjoint eval_32x1024 runs): -38.5% KL vs ISTA-RCO at 4.0 bpw and 4.8 bpw HW-native sweet spot at PPL 4.349 / 297.2 tok/s.",
-      "ko": "203개 그룹 x 6개 포맷 1,218회 정확 접미사 KL 실측과 30개 독립 파레토 평가: 4.0 bpw에서 ISTA-RCO 대비 KL -38.5%, 4.8 bpw 100% HW 네이티브 스위트스폿(PPL 4.349 · 297.2 tok/s) 도출."
+      "en": "1,218 exact suffix-KL swaps + 7 live 4x P300c silicon validations: R^2=0.9995 KL correlation, bh_hw_4.8 511.7 tok/s peak DFlash-2 (PPL 3.979), bh_mem_3.5 -27.36% real KL vs ISTA (0 Hanzi), and +0.105 KL 1-phase FPU discovery.",
+      "ko": "1,218회 정확 접미사 KL 실측 및 4x P300c 7종 실리콘 실측: KL R^2=0.9995, bh_hw_4.8 최고 511.7 tok/s DFlash-2(PPL 3.979), bh_mem_3.5 ISTA 대비 실리콘 KL -27.36%(한자 0자), 1-Phase FPU +0.105 KL 페널티 발견."
     }
   },
   {
