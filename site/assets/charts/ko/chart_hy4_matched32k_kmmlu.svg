@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img">
+  <title>Hy4.1-flash (220B), Matched-32K에서 공식 BF16 상회 및 KMMLU 우위 입증</title>
+  <style>
+    .t-head  { font: 700 18.5px/1.25 'Pretendard', 'Noto Sans KR', 'Noto Sans CJK KR', -apple-system, BlinkMacSystemFont, sans-serif; fill: #111111; letter-spacing: -0.02em; }
+    .t-sec   { font: 700 13px/1.25 'Pretendard', 'Noto Sans KR', 'Noto Sans CJK KR', -apple-system, BlinkMacSystemFont, sans-serif; fill: #111111; }
+    .t-sec-b { font: 700 13px/1.25 'Pretendard', 'Noto Sans KR', 'Noto Sans CJK KR', -apple-system, BlinkMacSystemFont, sans-serif; fill: #0052CC; }
+    .t-sec-g { font: 700 13px/1.25 'Pretendard', 'Noto Sans KR', 'Noto Sans CJK KR', -apple-system, BlinkMacSystemFont, sans-serif; fill: #0E7C5B; }
+    .t-lbl   { font: 600 11.5px/1.25 'Pretendard', 'Noto Sans KR', 'Noto Sans CJK KR', -apple-system, BlinkMacSystemFont, sans-serif; fill: #111111; font-variant-numeric: tabular-nums; }
+    .t-note  { font: 400 10.5px/1.3 'Pretendard', 'Noto Sans KR', 'Noto Sans CJK KR', -apple-system, BlinkMacSystemFont, sans-serif; fill: #575B5F; font-variant-numeric: tabular-nums; }
+    .t-val   { font: 700 11.5px/1.25 'Pretendard', 'Noto Sans KR', 'Noto Sans CJK KR', -apple-system, BlinkMacSystemFont, sans-serif; fill: #111111; font-variant-numeric: tabular-nums; }
+    .t-val-b { font: 700 11.5px/1.25 'Pretendard', 'Noto Sans KR', 'Noto Sans CJK KR', -apple-system, BlinkMacSystemFont, sans-serif; fill: #0052CC; font-variant-numeric: tabular-nums; }
+    .t-val-g { font: 700 11.5px/1.25 'Pretendard', 'Noto Sans KR', 'Noto Sans CJK KR', -apple-system, BlinkMacSystemFont, sans-serif; fill: #0E7C5B; font-variant-numeric: tabular-nums; }
+    .t-val-r { font: 700 11.5px/1.25 'Pretendard', 'Noto Sans KR', 'Noto Sans CJK KR', -apple-system, BlinkMacSystemFont, sans-serif; fill: #C83E2B; font-variant-numeric: tabular-nums; }
+    .t-bar-w { font: 600 10.5px/1.2 'Pretendard', 'Noto Sans KR', 'Noto Sans CJK KR', -apple-system, BlinkMacSystemFont, sans-serif; fill: #FFFFFF; font-variant-numeric: tabular-nums; }
+    .halo    { paint-order: stroke; stroke: #FFFFFF; stroke-width: 3.5px; stroke-linejoin: round; }
+    .rule    { stroke: #D8DCE0; stroke-width: 1; }
+    .grid    { stroke: #E5E9EE; stroke-width: 1; }
+    .axis    { stroke: #94A3B8; stroke-width: 1; }
+    .leader  { stroke: #94A3B8; stroke-width: 1; fill: none; }
+    .flow-b  { stroke: #0052CC; stroke-width: 1.5; fill: none; stroke-dasharray: 4 3; }
+    .flow-s  { stroke: #575B5F; stroke-width: 1.4; fill: none; stroke-dasharray: 4 3; }
+</style>
+  <rect width="960" height="540" fill="#FFFFFF"/>
+
+  <text x="24" y="34" class="t-head">Hy4.1-flash (220B), Matched-32K에서 공식 BF16 상회 및 KMMLU 우위 입증</text>
+
+  <!-- Left Panel -->
+  <text x="24" y="68" class="t-sec-b">공식 벤치마크 무손실 검증 (Matched-32K, 80%~100%)</text>
+  <!-- Left Inline Legend -->
+  <circle cx="30" cy="88" r="5" fill="#0052CC"/>
+  <text x="40" y="92" class="t-note">QB2 sweet_v2 (32K)</text>
+  <rect x="148" y="82" width="4" height="12" rx="1" fill="#0E7C5B"/>
+  <text x="157" y="92" class="t-note">공식 BF16</text>
+  <polygon points="236,83 241,88 236,93 231,88" fill="#64748B"/>
+  <text x="246" y="92" class="t-note">ISTA Q3_K_S</text>
+  <circle cx="330" cy="88" r="4.5" fill="#FFFFFF" stroke="#C83E2B" stroke-width="1.8"/>
+  <text x="340" y="92" class="t-note">이전 8K/16K 절단</text>
+
+  <line x1="138.0" y1="108" x2="138.0" y2="424" class="grid"/>
+  <text x="138.0" y="442" text-anchor="middle" class="t-note">80%</text>
+  <line x1="217.0" y1="108" x2="217.0" y2="424" class="grid"/>
+  <text x="217.0" y="442" text-anchor="middle" class="t-note">85%</text>
+  <line x1="296.0" y1="108" x2="296.0" y2="424" class="grid"/>
+  <text x="296.0" y="442" text-anchor="middle" class="t-note">90%</text>
+  <line x1="375.0" y1="108" x2="375.0" y2="424" class="grid"/>
+  <text x="375.0" y="442" text-anchor="middle" class="t-note">95%</text>
+  <line x1="454.0" y1="108" x2="454.0" y2="424" class="grid"/>
+  <text x="454.0" y="442" text-anchor="middle" class="t-note">100%</text>
+  <text x="128" y="150" text-anchor="end" class="t-lbl">AIME25 (30문항)</text>
+  <text x="128" y="165" text-anchor="end" class="t-note">32K 매칭 · 30/30</text>
+  <line x1="138.0" y1="152" x2="454.0" y2="152" stroke="#E5E9EE" stroke-width="2"/>
+  <line x1="301.0" y1="152" x2="446.0" y2="152" stroke="#0052CC" stroke-width="1.6" stroke-dasharray="3 2"/>
+  <circle cx="296.0" cy="152" r="5" fill="#FFFFFF" stroke="#C83E2B" stroke-width="2"/>
+  <text x="296.0" y="174" text-anchor="middle" class="t-val-r halo">16K 절단 90.0%</text>
+  <polygon points="454.0,159 459.0,164 454.0,169 449.0,164" fill="#64748B"/>
+  <text x="446.0" y="174" text-anchor="end" class="t-note halo">ISTA 100%</text>
+  <rect x="444.9" y="144" width="5" height="16" rx="1" fill="#0E7C5B"/>
+  <text x="441.4" y="138" text-anchor="end" class="t-val-g halo">BF16 99.58%</text>
+  <circle cx="454.0" cy="152" r="6.5" fill="#0052CC" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="454.0" y="126" text-anchor="end" class="t-val-b halo">100.00% (+0.42 pp vs BF16)</text>
+  <text x="128" y="260" text-anchor="end" class="t-lbl">GPQA-Diamond (50)</text>
+  <text x="128" y="275" text-anchor="end" class="t-note">32K 매칭 · 48/50</text>
+  <line x1="138.0" y1="262" x2="454.0" y2="262" stroke="#E5E9EE" stroke-width="2"/>
+  <line x1="174.6" y1="262" x2="382.8" y2="262" stroke="#0052CC" stroke-width="1.6" stroke-dasharray="3 2"/>
+  <circle cx="169.6" cy="262" r="5" fill="#FFFFFF" stroke="#C83E2B" stroke-width="2"/>
+  <text x="169.6" y="284" text-anchor="middle" class="t-val-r halo">8K 절단 82.0%</text>
+  <polygon points="329.0,257 334.0,262 329.0,267 324.0,262" fill="#64748B"/>
+  <text x="325.0" y="284" text-anchor="end" class="t-note halo">ISTA 92.09%</text>
+  <rect x="337.1" y="254" width="5" height="16" rx="1" fill="#0E7C5B"/>
+  <text x="335.6" y="248" text-anchor="end" class="t-val-g halo">BF16 92.76%</text>
+  <circle cx="390.8" cy="262" r="6.5" fill="#0052CC" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="390.8" y="236" text-anchor="middle" class="t-val-b halo">96.00% (+3.24 pp vs BF16)</text>
+  <text x="128" y="370" text-anchor="end" class="t-lbl">ARC-Challenge (299)</text>
+  <text x="128" y="385" text-anchor="end" class="t-note">직접 응답 · 293/299</text>
+  <line x1="138.0" y1="372" x2="454.0" y2="372" stroke="#E5E9EE" stroke-width="2"/>
+  <rect x="372.5" y="364" width="5" height="16" rx="1" fill="#0E7C5B"/>
+  <text x="371.0" y="358" text-anchor="end" class="t-val-g halo">BF16 95.00%</text>
+  <circle cx="422.2" cy="372" r="6.5" fill="#0052CC" stroke="#FFFFFF" stroke-width="1.5"/>
+  <text x="422.2" y="346" text-anchor="end" class="t-val-b halo">97.99% (+2.99 pp vs BF16)</text>
+
+  <line x1="24" y1="466" x2="468" y2="466" class="rule"/>
+  <text x="24" y="486" class="t-val-b">AIME25 + GPQA 합산: 78/80 (97.50%) · 비절단 기준: 75/76 (98.68%)</text>
+  <text x="24" y="504" class="t-note">최고 칩 온도: 42.01 C (한도 85 C) · ETH 재훈련: 0 · 파싱: 100%</text>
+
+  <!-- Panel Separator -->
+  <line x1="486" y1="54" x2="486" y2="520" class="rule"/>
+
+  <!-- Right Panel -->
+  <text x="504" y="68" class="t-sec">한국어 KMMLU 45과목 스위트 vs Muse-1.5-30B (0%~100%)</text>
+  <!-- Right Inline Legend -->
+  <rect x="504" y="83" width="11" height="9" rx="1.5" fill="#0052CC"/>
+  <text x="520" y="92" class="t-note">Hy4.1-flash (220B)</text>
+  <rect x="638" y="83" width="11" height="9" rx="1.5" fill="#CBD5E1"/>
+  <text x="654" y="92" class="t-note">Muse-1.5 RCO</text>
+  <line x1="748" y1="81" x2="748" y2="95" stroke="#111111" stroke-width="1.8"/>
+  <text x="756" y="92" class="t-note">Muse BF16 기준선</text>
+
+  <line x1="612.0" y1="108" x2="612.0" y2="424" class="axis"/>
+  <text x="612.0" y="442" text-anchor="middle" class="t-note">0%</text>
+  <line x1="672.0" y1="108" x2="672.0" y2="424" class="grid"/>
+  <text x="672.0" y="442" text-anchor="middle" class="t-note">25%</text>
+  <line x1="732.0" y1="108" x2="732.0" y2="424" class="grid"/>
+  <text x="732.0" y="442" text-anchor="middle" class="t-note">50%</text>
+  <line x1="792.0" y1="108" x2="792.0" y2="424" class="grid"/>
+  <text x="792.0" y="442" text-anchor="middle" class="t-note">75%</text>
+  <line x1="852.0" y1="108" x2="852.0" y2="424" class="grid"/>
+  <text x="852.0" y="442" text-anchor="middle" class="t-note">100%</text>
+  <text x="604" y="145" text-anchor="end" class="t-lbl">KMMLU 직접</text>
+  <text x="604" y="159" text-anchor="end" class="t-note">2,250문항 (45x50)</text>
+  <rect x="612.0" y="132" width="170.1" height="15" rx="1.5" fill="#0052CC"/>
+  <text x="787.1" y="144" class="t-val-b halo">70.89% (+5.29 pp)</text>
+  <rect x="612.0" y="150" width="157.4" height="12" rx="1.5" fill="#CBD5E1"/>
+  <line x1="771.1" y1="148" x2="771.1" y2="164" stroke="#111111" stroke-width="1.8"/>
+  <text x="776.1" y="160" class="t-note halo">65.60% / BF16 66.31%</text>
+  <text x="604" y="223" text-anchor="end" class="t-lbl">HARD 직접</text>
+  <text x="604" y="237" text-anchor="end" class="t-note">450문항 (45x10)</text>
+  <rect x="612.0" y="210" width="118.9" height="15" rx="1.5" fill="#0052CC"/>
+  <text x="735.9" y="222" class="t-val-b halo">49.56% (+7.22 pp)</text>
+  <rect x="612.0" y="228" width="101.6" height="12" rx="1.5" fill="#CBD5E1"/>
+  <line x1="716.9" y1="226" x2="716.9" y2="242" stroke="#111111" stroke-width="1.8"/>
+  <text x="721.9" y="238" class="t-note halo">42.34% / BF16 43.69%</text>
+  <text x="604" y="301" text-anchor="end" class="t-lbl">HARD CoT (4K)</text>
+  <text x="604" y="315" text-anchor="end" class="t-note">90문항 · 4096 토큰</text>
+  <rect x="612.0" y="288" width="176.0" height="15" rx="1.5" fill="#0052CC"/>
+  <text x="793.0" y="300" class="t-val-b halo">73.33% (+6.66 pp)</text>
+  <rect x="612.0" y="306" width="160.0" height="12" rx="1.5" fill="#CBD5E1"/>
+  <line x1="776.3" y1="304" x2="776.3" y2="320" stroke="#111111" stroke-width="1.8"/>
+  <text x="781.3" y="316" class="t-note halo">66.67% / BF16 68.44%</text>
+  <text x="612.0" y="333" class="t-note">비절단: 85.96% (49/57)</text>
+  <text x="604" y="383" text-anchor="end" class="t-lbl">KMMLU CoT (2K)*</text>
+  <text x="604" y="397" text-anchor="end" class="t-note">450문항 · 평균 1,398t</text>
+  <rect x="612.0" y="370" width="166.9" height="15" rx="1.5" fill="#C83E2B"/>
+  <text x="783.9" y="382" class="t-val-r halo">69.56% (-8.22 pp)</text>
+  <rect x="612.0" y="388" width="186.7" height="12" rx="1.5" fill="#CBD5E1"/>
+  <line x1="794.4" y1="386" x2="794.4" y2="402" stroke="#111111" stroke-width="1.8"/>
+  <text x="803.7" y="398" class="t-note halo">77.78% / BF16 76.00%</text>
+  <text x="612.0" y="415" class="t-note">*2K 절단 영향 (저절단 23과목: 81.3%)</text>
+
+  <line x1="504" y1="466" x2="936" y2="466" class="rule"/>
+  <text x="504" y="486" class="t-val">Zero-PCIe + DFly2.1 디코드: 평균 85.53 / 피크 123.83 tok/s (5/5 비트 일치)</text>
+  <text x="504" y="504" class="t-note">수학 10/10 (100%) · 실행 Python 6/6 (100%) · SWA-1024 링 3.19x 가속</text>
+</svg>

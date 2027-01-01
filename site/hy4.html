@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>(function(){try{var s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark"){document.querySelector('meta[name="color-scheme"]').setAttribute("content",s);}}catch(e){}})();</script>
+  <script>(function(){var p=location.hostname==="tech.overtimeworks.kr"||location.hostname==="www.overtimeworks.kr"||location.hostname==="overtimeworks.kr";if(!p)return;var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-4B7387358P";document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag("js",new Date());gtag("config","G-4B7387358P",{anonymize_ip:true});})();</script>
+  <title>Hy4.1-flash 220B on QuietBox 2: Lossless Reasoning &amp; Zero-PCIe Deployment</title>
+  <meta name="description" content="Running tencent/Hy4.1-flash 220B on 4x Tenstorrent Blackhole P300c (QuietBox 2): zero-BFP2 orig_rco_hq_sweet_v2, Zero-PCIe TP=4 + 8-link ETH, bit-exact DFly2.1 (85.5 avg / 123.8 peak tok/s), 100% AIME25, 96% GPQA-Diamond, and 0-VRAM CPU Vision.">
+  <meta property="og:title" content="Hy4.1-flash 220B on QuietBox 2: Lossless Reasoning &amp; Zero-PCIe Deployment">
+  <meta property="og:description" content="100% AIME25, 96% GPQA-Diamond, 85.5 avg / 123.8 peak tok/s bit-exact DFly2.1, and 114.42 / 115 GiB zero-BFP2 footprint on 4x Blackhole P300c.">
+  <meta property="og:type" content="article">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/qb2-unified.css">
+  <style>
+    .ds-banner-frame {
+      margin: 18px 0 22px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--surface-panel);
+    }
+    .ds-banner-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      object-position: left center;
+    }
+    .ds-banner-frame figcaption {
+      padding: 10px 16px;
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+      border-top: 1px solid var(--border);
+    }
+    .svg-figure {
+      margin: 18px 0 22px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .svg-figure-canvas {
+      background: #ffffff;
+      padding: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .svg-figure-canvas img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .svg-figure figcaption {
+      padding: 10px 16px;
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+    }
+
+    /* Interactive Evolution & 42-Layer Architecture Explorer */
+    .hy4-stage-bar {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 4px;
+      padding: 4px;
+      background: var(--surface-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 14px;
+    }
+    .hy4-stage-bar input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .hy4-stage-bar label {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 8px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      color: var(--ink-muted);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      line-height: 1.25;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+    .hy4-stage-bar label:hover {
+      color: var(--ink);
+    }
+    .hy4-stage-bar label small {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      opacity: 0.82;
+    }
+    .hy4-stage-bar input[type="radio"]:checked + label {
+      background: var(--cta-bg);
+      color: var(--cta-ink);
+    }
+    .hy4-stage-bar input[type="radio"]:focus-visible + label {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    .hy4-pipeline-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 14px 0 16px;
+    }
+    .hy4-pipe-node {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-panel);
+      padding: 10px 12px;
+      opacity: 0.52;
+      transition: opacity 200ms ease, border-color 200ms ease, background-color 200ms ease;
+    }
+    .hy4-pipe-node.is-active {
+      opacity: 1;
+      border-color: var(--ink);
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .hy4-pipe-node strong {
+      display: block;
+      font-size: 0.875rem;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+    .hy4-pipe-node span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      line-height: 1.35;
+    }
+
+    .hy4-layer-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin: 10px 0 14px;
+      font-size: 0.8125rem;
+      color: var(--ink-muted);
+    }
+    .hy4-legend-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .hy4-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      flex-shrink: 0;
+      border: 1px solid var(--border-strong);
+    }
+    .hy4-dot--bfp8 { background: var(--success); border-color: var(--success); }
+    .hy4-dot--hybrid { background: var(--ink); border-color: var(--ink); }
+    .hy4-dot--bfp4 { background: var(--surface-alt); }
+    .hy4-dot--engram { background: var(--amber); border-color: var(--amber); border-radius: 50%; }
+
+    .hy4-layer-grid {
+      display: grid;
+      grid-template-columns: repeat(14, minmax(0, 1fr));
+      gap: 5px;
+      margin: 12px 0 16px;
+    }
+    .hy4-layer-cell {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 7px 4px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--surface-panel);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 160ms ease, transform 160ms var(--ease), background-color 160ms ease;
+    }
+    .hy4-layer-cell:hover {
+      border-color: var(--ink);
+      transform: translateY(-1px);
+    }
+    .hy4-layer-cell.tier-bfp8 {
+      background: var(--success-tint);
+      border-color: var(--success);
+      color: var(--ink);
+    }
+    .hy4-layer-cell.tier-hybrid {
+      background: var(--surface-alt);
+      border-color: var(--border-strong);
+    }
+    .hy4-layer-cell.tier-bfp4 {
+      background: var(--surface-panel);
+      border-color: var(--border);
+    }
+    .hy4-layer-cell.is-selected {
+      background: var(--cta-bg);
+      border-color: var(--cta-bg);
+      color: var(--cta-ink);
+    }
+    .hy4-layer-cell .l-tag {
+      font-size: 0.65rem;
+      font-weight: 500;
+      opacity: 0.8;
+    }
+    .hy4-engram-mark {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--amber);
+    }
+
+    .hy4-layer-insp {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px 18px;
+    }
+    .hy4-insp-cell span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      margin-bottom: 2px;
+    }
+    .hy4-insp-cell strong {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+
+    .ds-ref-list {
+      list-style: none;
+      padding: 0;
+      margin: 12px 0 0;
+      display: grid;
+      gap: 8px;
+      max-width: none;
+    }
+    .ds-ref-list li {
+      margin: 0;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: var(--text-sm);
+    }
+    .ds-ref-list li:last-child { border-bottom: none; }
+
+    @media (max-width: 1080px) {
+      .hy4-stage-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .hy4-layer-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+      .hy4-pipeline-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 760px) {
+      .hy4-stage-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .hy4-layer-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+      .hy4-pipeline-grid { grid-template-columns: minmax(0, 1fr); }
+      .hy4-layer-insp { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#overview">Skip to report</a>
+
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a class="brand-parent" href="https://tech.overtimeworks.kr/en/">Overtimeworks Tech</a>
+        <span class="brand-sep" aria-hidden="true">/</span>
+        <a class="brand" href="./index.html">QuietBox 2</a>
+      </div>
+      <nav class="top-nav" aria-label="Site navigation">
+        <a href="https://tech.overtimeworks.kr/en/#articles" data-site-nav="articles">Articles</a>
+        <a href="./index.html" data-site-nav="qb2" aria-current="page">QuietBox 2</a>
+        <a href="https://tech.overtimeworks.kr/en/projects/" data-site-nav="projects">Projects</a>
+        <a href="https://tech.overtimeworks.kr/en/#principles" data-site-nav="principles">Principles</a>
+      </nav>
+      <div class="top-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">KO</button>
+        </div>
+        <a class="top-gh" href="https://github.com/controlguy-ys/tt-notes" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="toc" aria-label="Table of contents">
+      <p class="toc-title" id="toc-heading">On this page</p>
+      <ul id="toc-links">
+        <li><a href="#overview" data-toc="overview">Overview &amp; KPIs</a></li>
+        <li><a href="#explorer" data-toc="explorer">Architecture &amp; Evolution</a></li>
+        <li><a href="#memory" data-toc="memory">GDDR6 + DDR5 Memory Map</a></li>
+        <li><a href="#breakthroughs" data-toc="breakthroughs">Engineering Breakthroughs</a></li>
+        <li><a href="#benchmarks" data-toc="benchmarks">Matched-32K &amp; KMMLU</a></li>
+        <li><a href="#longctx" data-toc="longctx">128K NIAH, Vision &amp; Thermal</a></li>
+        <li><a href="#deploy" data-toc="deploy">One-Line Serve &amp; Sources</a></li>
+      </ul>
+      <div class="toc-meta" id="toc-meta"></div>
+    </aside>
+
+    <main class="doc">
+      <header class="doc-header" id="overview">
+        <h1 id="page-h1">Hy4.1-flash 220B on QuietBox 2</h1>
+        <p class="prose-wide" id="page-subtitle"></p>
+        <div class="doc-meta-line" id="page-meta"></div>
+        <div class="doc-header-links" id="header-links">
+          <a class="pill-link" id="link-hub" href="./index.html">QuietBox 2 Observatory</a>
+          <a class="pill-link" id="link-hf" href="https://huggingface.co/yunsooJ/hy4.1-flash-220b-gsq-rco-qb2" target="_blank" rel="noopener noreferrer">Hugging Face Package ↗</a>
+          <a class="pill-link" id="link-receipts" href="https://github.com/controlguy-ys/tt-notes/tree/main/models/hy4.1-flash-220b/receipts" target="_blank" rel="noopener noreferrer">Verified Receipts (GitHub) ↗</a>
+        </div>
+      </header>
+
+      <section aria-labelledby="overview-kpis">
+        <div class="metric-strip" id="kpi-strip"></div>
+
+        <figure class="ds-banner-frame">
+          <img
+            src="./assets/media/hy4_gsq_rco_blackhole.jpg"
+            width="1344"
+            height="756"
+            loading="eager"
+            decoding="async"
+            id="banner-img"
+            alt="Four Tenstorrent Blackhole P300c chips executing Hy4.1-flash 220B"
+          >
+          <figcaption id="banner-cap"></figcaption>
+        </figure>
+
+        <div id="overview-prose"></div>
+      </section>
+
+      <section id="explorer">
+        <div class="section-head">
+          <h2 id="sec-explorer">Interactive Architecture &amp; Optimization Evolution</h2>
+        </div>
+
+        <div class="stage">
+          <div class="stage-head">
+            <div>
+              <h3 class="stage-title" id="explorer-active-title">Phase 1 to Production Evolution</h3>
+              <p class="stage-note" id="explorer-active-note"></p>
+            </div>
+            <div class="segmented" role="radiogroup" aria-label="Explorer view">
+              <input type="radio" name="hy4-view" id="view-evo" value="evo" checked>
+              <label for="view-evo" id="lbl-view-evo">6-Stage Optimization Timeline</label>
+              <input type="radio" name="hy4-view" id="view-layers" value="layers">
+              <label for="view-layers" id="lbl-view-layers">42-Layer Precision &amp; Module Map</label>
+            </div>
+          </div>
+
+          <div id="panel-evo">
+            <div class="hy4-stage-bar" id="stage-radio-bar" role="radiogroup" aria-label="Optimization milestone"></div>
+            <div class="metric-strip metric-strip--5" id="stage-telemetry"></div>
+            <div class="hy4-pipeline-grid" id="pipeline-grid"></div>
+            <div class="callout">
+              <p id="stage-desc"></p>
+            </div>
+          </div>
+
+          <div id="panel-layers" hidden>
+            <p class="stage-note" id="layer-hint"></p>
+            <div class="hy4-layer-legend" id="layer-legend"></div>
+            <div class="hy4-layer-grid" id="layer-grid" role="listbox" aria-label="42 transformer layers"></div>
+            <div class="hy4-layer-insp" id="layer-inspector"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="memory">
+        <h2 id="sec-memory">Zero-Double-Quant Memory Map (GDDR6 + DDR5)</h2>
+        <p class="prose-wide" id="memory-intro"></p>
+
+        <figure class="svg-figure">
+          <div class="svg-figure-canvas">
+            <img
+              id="svg-memory"
+              src="./assets/charts/chart_hy4_memory_budget.svg"
+              data-svg-en="./assets/charts/chart_hy4_memory_budget.svg"
+              data-svg-ko="./assets/charts/ko/chart_hy4_memory_budget.svg"
+              alt="Hy4.1-flash 220B GDDR6 and Host DDR5 memory residency budget"
+              loading="lazy"
+            >
+          </div>
+          <figcaption id="svg-memory-cap"></figcaption>
+        </figure>
+
+        <div class="table-wrap">
+          <table id="memory-table">
+            <thead><tr id="memory-thead"></tr></thead>
+            <tbody id="memory-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="breakthroughs">
+        <h2 id="sec-breakthroughs">Engineering Incident-to-Breakthrough Record</h2>
+        <p class="prose-wide" id="breakthrough-intro"></p>
+        <div class="accordion-list" id="breakthrough-list"></div>
+      </section>
+
+      <section id="benchmarks">
+        <h2 id="sec-benchmarks">Matched-32K Reasoning &amp; Korean KMMLU Verification</h2>
+        <p class="prose-wide" id="bench-intro"></p>
+
+        <figure class="svg-figure">
+          <div class="svg-figure-canvas">
+            <img
+              id="svg-bench"
+              src="./assets/charts/chart_hy4_matched32k_kmmlu.svg"
+              data-svg-en="./assets/charts/chart_hy4_matched32k_kmmlu.svg"
+              data-svg-ko="./assets/charts/ko/chart_hy4_matched32k_kmmlu.svg"
+              alt="Hy4.1-flash Matched-32K reasoning and Korean KMMLU benchmark comparison"
+              loading="lazy"
+            >
+          </div>
+          <figcaption id="svg-bench-cap"></figcaption>
+        </figure>
+
+        <h3 id="reasoning-title">Matched-32K Reasoning &amp; Quantization-Loss Verification</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr id="reasoning-thead"></tr></thead>
+            <tbody id="reasoning-tbody"></tbody>
+          </table>
+        </div>
+
+        <h3 id="kmmlu-title">Korean 45-Subject KMMLU &amp; KMMLU-HARD vs Muse-Glimmer-1.5-30B</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr id="kmmlu-thead"></tr></thead>
+            <tbody id="kmmlu-tbody"></tbody>
+          </table>
+        </div>
+        <p class="table-note" id="kmmlu-note"></p>
+      </section>
+
+      <section id="longctx">
+        <h2 id="sec-longctx">Long-Context NIAH (4K to 128K), 0-VRAM Vision &amp; Endurance</h2>
+        <p class="prose-wide" id="longctx-intro"></p>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr id="niah-thead"></tr></thead>
+            <tbody id="niah-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="flat-grid-2" id="vision-cards"></div>
+      </section>
+
+      <section id="deploy">
+        <h2 id="sec-deploy">One-Line Deployment &amp; Primary Sources</h2>
+        <p class="prose-wide" id="deploy-intro"></p>
+
+        <div class="code-block">
+          <div class="code-head">
+            <span id="deploy-code-title">One-line QuietBox 2 deployment (tt-model-manager v5.1)</span>
+            <button type="button" class="copy-btn" id="copy-serve-btn">Copy</button>
+          </div>
+          <pre><code id="deploy-code">tt-model serve yunsooJ/hy4.1-flash-220b-gsq-rco-qb2</code></pre>
+        </div>
+
+        <h3 id="sources-title">Primary Sources &amp; Verification Artifacts</h3>
+        <ul class="ds-ref-list" id="ref-list"></ul>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <span id="footer-lead">Tenstorrent QuietBox 2 · Hy4.1-flash 220B Technical Report (orig_rco_hq_sweet_v2)</span>
+    <div class="footer-links">
+      <a href="./index.html">Observatory</a>
+      <a href="./deepseek.html">DeepSeek 748.5B</a>
+      <a href="./qwen4-1m.html">Qwen4 1M</a>
+      <a href="./qwen4-gsq-rco.html">Qwen4 GSQ-RCO</a>
+      <a href="./muse-kmmlu.html">Muse KMMLU</a>
+      <a href="https://tech.overtimeworks.kr/">Overtimeworks Tech</a>
+    </div>
+  </footer>
+
+  <script src="./assets/hy4-qb2-data.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      var DATA = window.HY4_QB2_DATA;
+      if (!DATA) return;
+
+      var topbar = document.getElementById("topbar");
+      window.addEventListener("scroll", function () {
+        if (topbar) topbar.classList.toggle("scrolled", window.scrollY > 12);
+      }, { passive: true });
+
+      var langBtns = document.querySelectorAll(".lang-btn[data-lang]");
+      function resolveLang() {
+        var qs = new URLSearchParams(window.location.search).get("lang");
+        if (qs === "ko" || qs === "en") return qs;
+        try {
+          var saved = localStorage.getItem("qb2_lang");
+          if (saved === "ko" || saved === "en") return saved;
+        } catch (e) {}
+        return "en";
+      }
+
+      var currentLang = resolveLang();
+      var currentView = "evo";
+      var currentStageIdx = 5;
+      var currentLayerIdx = 21;
+
+      function el(tag, cls, text) {
+        var n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (text !== undefined && text !== null) n.textContent = text;
+        return n;
+      }
+
+      function fillTable(theadId, tbodyId, headers, rows, isObjRows) {
+        var th = document.getElementById(theadId);
+        var tb = document.getElementById(tbodyId);
+        if (!th || !tb) return;
+        th.innerHTML = "";
+        headers.forEach(function (h) { th.appendChild(el("th", "", h)); });
+        tb.innerHTML = "";
+        rows.forEach(function (r) {
+          var tr = document.createElement("tr");
+          var cells = isObjRows ? r.cells : r;
+          if (isObjRows && r.highlight) tr.className = "highlight-row";
+          cells.forEach(function (c, i) {
+            var td = el("td", i === 0 ? "" : "", c);
+            if (i === 0) {
+              td.textContent = "";
+              td.appendChild(el("strong", "", c));
+            }
+            tr.appendChild(td);
+          });
+          tb.appendChild(tr);
+        });
+      }
+
+      function buildLayerInfo(idx, d) {
+        var isKo = currentLang === "ko";
+        var isSparse = DATA.arch.sparseLayers.indexOf(idx) !== -1;
+        var isEngram = DATA.arch.engramLayers.indexOf(idx) !== -1;
+        var engramShardMap = {
+          1: "model-00102-of-00132 (164.99M rows)",
+          11: "model-00072-of-00132 (165.00M rows)",
+          21: "model-00040-of-00132 (165.00M rows)",
+          31: "model-00001-of-00132 (165.01M rows)"
+        };
+
+        if (idx === 0) {
+          return {
+            tier: "bfp8",
+            attn: isKo ? "Sparse MLA (IndexPool 4:1 압축)" : "Sparse MLA (4:1 Compressed IndexPool)",
+            ffn: isKo ? "Dense FFN (L00 초기 특징 추출)" : "Dense FFN (L00 dense projection)",
+            prec: "100% BFP8",
+            cos: "0.999964 (L0.dense_up)",
+            engram: isKo ? "없음 (L01 직전 프리페치 준비)" : "None (queues L01 prefetch)",
+            role: isKo ? "4-스트림 iHC 확장 및 초기 문맥 압축" : "4-stream iHC expansion & initial context compression"
+          };
+        }
+
+        var m = DATA.arch.moeLayers[idx - 1];
+        var fmtGu = m[1], fmtDn = m[2], cosGu = m[3], cosDn = m[4];
+        var tier = (fmtGu === "BFP8" && fmtDn === "BFP8") ? "bfp8" : (fmtDn === "BFP8" ? "hybrid" : "bfp4");
+        return {
+          tier: tier,
+          attn: isSparse
+            ? (isKo ? "Sparse MLA (전체 컨텍스트 12층)" : "Sparse MLA (12 full-context layers)")
+            : (isKo ? "SWA-1024 온칩 원형 링 (30층)" : "SWA-1024 on-chip circular ring (30 layers)"),
+          ffn: isKo
+            ? "LatentMoE (512 전문가 중 Top-16 활성 + 공유 전문가)"
+            : "LatentMoE (Top-16 of 512 routed + shared expert)",
+          prec: "Attn/Router/Shared: BFP8 · MoE gu: " + fmtGu + " · dn: " + fmtDn,
+          cos: "gu " + cosGu.toFixed(5) + " · dn " + cosDn.toFixed(5),
+          engram: isEngram
+            ? (isKo ? "호스트 DDR5 mmap: " + engramShardMap[idx] : "Host DDR5 mmap: " + engramShardMap[idx])
+            : (isKo ? "없음" : "None"),
+          role: tier === "bfp8"
+            ? (isKo ? "고민감 상위·Engram 보호층 (MoE 전량 BFP8)" : "High-sensitivity / Engram protected layer (all BFP8)")
+            : (tier === "hybrid"
+              ? (isKo ? "후반 출력 투영 보호 (dn BFP8, gu BFP4)" : "Deep output-projection protection (dn BFP8, gu BFP4)")
+              : (isKo ? "초·중반 균형 압축 (BFP4 하한선 준수, BFP2 0개)" : "Early/mid balanced packing (strict BFP4 floor, 0 BFP2)"))
+        };
+      }
+
+      function renderEvolution(d) {
+        var stage = d.stages[currentStageIdx] || d.stages[0];
+        document.getElementById("explorer-active-title").textContent = stage.title;
+        document.getElementById("explorer-active-note").textContent = d.explorerUi.stageLabel;
+
+        var bar = document.getElementById("stage-radio-bar");
+        bar.innerHTML = "";
+        d.stages.forEach(function (st, idx) {
+          var inp = document.createElement("input");
+          inp.type = "radio";
+          inp.name = "hy4-stage";
+          inp.id = "hy4-st-" + idx;
+          inp.value = String(idx);
+          inp.checked = idx === currentStageIdx;
+          inp.addEventListener("change", function () {
+            currentStageIdx = idx;
+            renderEvolution(DATA[currentLang]);
+          });
+          var lbl = document.createElement("label");
+          lbl.setAttribute("for", inp.id);
+          lbl.appendChild(document.createTextNode(st.short));
+          lbl.appendChild(el("small", "", st.badge));
+          bar.appendChild(inp);
+          bar.appendChild(lbl);
+        });
+
+        var tel = document.getElementById("stage-telemetry");
+        tel.innerHTML = "";
+        var vals = [stage.tps, stage.slope, stage.gate, stage.mem, stage.fix];
+        d.explorerUi.telemetry.forEach(function (lbl, i) {
+          var item = el("div", "metric-item");
+          item.appendChild(el("div", "metric-label", lbl));
+          var valEl = el("div", "metric-value" + (i === 2 ? " good" : ""), vals[i]);
+          if (i === 4) valEl.style.fontSize = "0.95rem";
+          item.appendChild(valEl);
+          tel.appendChild(item);
+        });
+
+        var pipe = document.getElementById("pipeline-grid");
+        pipe.innerHTML = "";
+        d.pipelineNodes.forEach(function (node) {
+          var active = stage.activeNodes.indexOf(node.id) !== -1;
+          var card = el("div", "hy4-pipe-node" + (active ? " is-active" : ""));
+          card.appendChild(el("strong", "", node.label));
+          card.appendChild(el("span", "", node.sub));
+          pipe.appendChild(card);
+        });
+
+        document.getElementById("stage-desc").textContent = stage.desc;
+      }
+
+      function renderLayers(d) {
+        var ui = d.explorerUi;
+        document.getElementById("explorer-active-title").textContent =
+          (currentLang === "ko" ? "orig_rco_hq_sweet_v2 42층 정밀도 맵 (696 BFP8 + 52 BFP4)" : "orig_rco_hq_sweet_v2 42-Layer Map (696 BFP8 + 52 BFP4)");
+        document.getElementById("explorer-active-note").textContent = ui.layerHint;
+        document.getElementById("layer-hint").textContent = "";
+
+        var leg = document.getElementById("layer-legend");
+        leg.innerHTML = "";
+        [
+          ["hy4-dot--bfp8", ui.legendBfp8],
+          ["hy4-dot--hybrid", ui.legendHybrid],
+          ["hy4-dot--bfp4", ui.legendBfp4],
+          ["hy4-dot--engram", ui.legendEngram]
+        ].forEach(function (pair) {
+          var sp = el("span", "hy4-legend-chip");
+          sp.appendChild(el("span", "hy4-dot " + pair[0]));
+          sp.appendChild(document.createTextNode(pair[1]));
+          leg.appendChild(sp);
+        });
+
+        var grid = document.getElementById("layer-grid");
+        grid.innerHTML = "";
+        for (var i = 0; i < 42; i++) {
+          (function (idx) {
+            var info = buildLayerInfo(idx, d);
+            var isSparse = DATA.arch.sparseLayers.indexOf(idx) !== -1;
+            var isEngram = DATA.arch.engramLayers.indexOf(idx) !== -1;
+            var cell = el("div", "hy4-layer-cell tier-" + info.tier + (idx === currentLayerIdx ? " is-selected" : ""));
+            cell.setAttribute("role", "option");
+            cell.setAttribute("tabindex", "0");
+            cell.setAttribute("aria-selected", String(idx === currentLayerIdx));
+            cell.appendChild(el("span", "", "L" + (idx < 10 ? "0" + idx : idx)));
+            cell.appendChild(el("span", "l-tag", isSparse ? "MLA" : "SWA"));
+            if (isEngram) cell.appendChild(el("span", "hy4-engram-mark"));
+            var selectFn = function () {
+              currentLayerIdx = idx;
+              renderLayers(DATA[currentLang]);
+            };
+            cell.addEventListener("click", selectFn);
+            cell.addEventListener("keydown", function (ev) {
+              if (ev.key === "Enter" || ev.key === " ") {
+                ev.preventDefault();
+                selectFn();
+              }
+            });
+            grid.appendChild(cell);
+          })(i);
+        }
+
+        var selInfo = buildLayerInfo(currentLayerIdx, d);
+        var insp = document.getElementById("layer-inspector");
+        insp.innerHTML = "";
+        var fields = ui.inspFields;
+        [
+          ["L" + (currentLayerIdx < 10 ? "0" + currentLayerIdx : currentLayerIdx) + " · " + fields.attn, selInfo.attn],
+          [fields.ffn, selInfo.ffn],
+          [fields.prec, selInfo.prec],
+          [fields.cos, selInfo.cos],
+          [fields.engram, selInfo.engram],
+          [fields.role, selInfo.role]
+        ].forEach(function (pair) {
+          var box = el("div", "hy4-insp-cell");
+          box.appendChild(el("span", "", pair[0]));
+          box.appendChild(el("strong", "", pair[1]));
+          insp.appendChild(box);
+        });
+      }
+
+      function syncViewPanels() {
+        var evoP = document.getElementById("panel-evo");
+        var layP = document.getElementById("panel-layers");
+        if (currentView === "evo") {
+          evoP.hidden = false;
+          layP.hidden = true;
+          renderEvolution(DATA[currentLang]);
+        } else {
+          evoP.hidden = true;
+          layP.hidden = false;
+          renderLayers(DATA[currentLang]);
+        }
+      }
+
+      function renderLanguage(lang, persist) {
+        currentLang = (lang === "ko") ? "ko" : "en";
+        var d = DATA[currentLang];
+        document.documentElement.lang = currentLang;
+        document.title = d.pageTitle;
+        if (persist) {
+          try { localStorage.setItem("qb2_lang", currentLang); } catch (e) {}
+        }
+
+        langBtns.forEach(function (b) {
+          b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === currentLang));
+        });
+
+        document.getElementById("page-h1").textContent = d.h1;
+        document.getElementById("page-subtitle").textContent = d.subtitle;
+        document.getElementById("toc-heading").textContent = currentLang === "ko" ? "목차" : "On this page";
+
+        var metaEl = document.getElementById("page-meta");
+        metaEl.innerHTML = "";
+        d.meta.forEach(function (m) { metaEl.appendChild(el("span", "", m)); });
+
+        document.getElementById("link-hub").textContent = d.headerLinks.hub;
+        document.getElementById("link-hub").href = "./index.html?lang=" + currentLang;
+        document.getElementById("link-hf").textContent = d.headerLinks.hf;
+        document.getElementById("link-receipts").textContent = d.headerLinks.receipts;
+
+        document.querySelectorAll("#toc-links a[data-toc]").forEach(function (a) {
+          var k = a.getAttribute("data-toc");
+          if (d.toc[k]) a.textContent = d.toc[k];
+        });
+
+        var tm = document.getElementById("toc-meta");
+        tm.innerHTML = "";
+        tm.appendChild(el("strong", "", d.tocMeta.title));
+        d.tocMeta.items.forEach(function (it) { tm.appendChild(el("div", "", it)); });
+
+        var kpiStrip = document.getElementById("kpi-strip");
+        kpiStrip.innerHTML = "";
+        d.kpis.forEach(function (k) {
+          var item = el("div", "metric-item");
+          item.appendChild(el("div", "metric-label", k.label));
+          item.appendChild(el("div", "metric-value " + k.tone, k.value));
+          item.appendChild(el("div", "metric-sub", k.sub));
+          kpiStrip.appendChild(item);
+        });
+
+        document.getElementById("banner-img").alt = d.bannerAlt;
+        document.getElementById("banner-cap").textContent = d.bannerCap;
+
+        var prose = document.getElementById("overview-prose");
+        prose.innerHTML = "";
+        d.overviewBody.forEach(function (txt) { prose.appendChild(el("p", "prose-wide", txt)); });
+
+        document.getElementById("sec-explorer").textContent = d.sections.explorer;
+        document.getElementById("lbl-view-evo").textContent = d.explorerUi.modeEvolution;
+        document.getElementById("lbl-view-layers").textContent = d.explorerUi.modeLayers;
+        syncViewPanels();
+
+        document.getElementById("sec-memory").textContent = d.sections.memory;
+        document.getElementById("memory-intro").textContent = d.memoryIntro;
+        document.getElementById("svg-memory-cap").textContent = d.memorySvgCap;
+        fillTable("memory-thead", "memory-tbody", d.memoryHeaders, d.memoryRows, false);
+
+        document.getElementById("sec-breakthroughs").textContent = d.sections.breakthroughs;
+        document.getElementById("breakthrough-intro").textContent = d.breakthroughIntro;
+        var bList = document.getElementById("breakthrough-list");
+        bList.innerHTML = "";
+        d.breakthroughs.forEach(function (item, idx) {
+          var det = document.createElement("details");
+          det.className = "accordion-item";
+          if (idx === 0) det.open = true;
+          var sum = document.createElement("summary");
+          sum.appendChild(el("span", "accordion-title-wrap", item.title));
+          sum.appendChild(el("span", "accordion-delta", item.delta));
+          var body = el("div", "accordion-body");
+          var p1 = el("div"); p1.appendChild(el("b", "", d.breakthroughLabels.sym + ":")); p1.appendChild(document.createTextNode(" " + item.sym));
+          var p2 = el("div"); p2.appendChild(el("b", "", d.breakthroughLabels.cause + ":")); p2.appendChild(document.createTextNode(" " + item.cause));
+          var p3 = el("div"); p3.appendChild(el("b", "", d.breakthroughLabels.fix + ":")); p3.appendChild(document.createTextNode(" " + item.fix));
+          body.appendChild(p1); body.appendChild(p2); body.appendChild(p3);
+          det.appendChild(sum);
+          det.appendChild(body);
+          bList.appendChild(det);
+        });
+
+        document.getElementById("sec-benchmarks").textContent = d.sections.benchmarks;
+        document.getElementById("bench-intro").textContent = d.benchIntro;
+        document.getElementById("svg-bench-cap").textContent = d.benchSvgCap;
+        document.getElementById("reasoning-title").textContent = d.reasoningTitle;
+        fillTable("reasoning-thead", "reasoning-tbody", d.reasoningHeaders, d.reasoningRows, true);
+        document.getElementById("kmmlu-title").textContent = d.kmmluTitle;
+        fillTable("kmmlu-thead", "kmmlu-tbody", d.kmmluHeaders, d.kmmluRows, true);
+        document.getElementById("kmmlu-note").textContent = d.kmmluNote;
+
+        document.getElementById("sec-longctx").textContent = d.sections.longctx;
+        document.getElementById("longctx-intro").textContent = d.longctxIntro;
+        fillTable("niah-thead", "niah-tbody", d.niahHeaders, d.niahRows, false);
+
+        var vCards = document.getElementById("vision-cards");
+        vCards.innerHTML = "";
+        d.visionCards.forEach(function (vc) {
+          var card = el("div", "flat-item");
+          card.appendChild(el("h3", "", vc.title));
+          card.appendChild(el("p", "flat-item-spec", vc.spec));
+          card.appendChild(el("p", "", vc.body));
+          vCards.appendChild(card);
+        });
+
+        document.getElementById("sec-deploy").textContent = d.sections.deploy;
+        document.getElementById("deploy-intro").textContent = d.deployIntro;
+        document.getElementById("deploy-code-title").textContent = d.deployCodeTitle;
+        document.getElementById("deploy-code").textContent = d.deployCode;
+        document.getElementById("copy-serve-btn").textContent = d.copyLabel;
+        document.getElementById("sources-title").textContent = d.sourcesTitle;
+
+        var rList = document.getElementById("ref-list");
+        rList.innerHTML = "";
+        d.sources.forEach(function (s) {
+          var li = document.createElement("li");
+          var a = el("a", "", s.label);
+          a.href = s.url;
+          if (/^https?:/.test(s.url)) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+          li.appendChild(a);
+          rList.appendChild(li);
+        });
+
+        document.getElementById("footer-lead").textContent = d.footerLead;
+
+        document.querySelectorAll("img[data-svg-en][data-svg-ko]").forEach(function (img) {
+          img.src = currentLang === "ko" ? img.getAttribute("data-svg-ko") : img.getAttribute("data-svg-en");
+        });
+      }
+
+      document.querySelectorAll('input[name="hy4-view"]').forEach(function (inp) {
+        inp.addEventListener("change", function () {
+          currentView = inp.value;
+          syncViewPanels();
+        });
+      });
+
+      var copyBtn = document.getElementById("copy-serve-btn");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", function () {
+          var code = document.getElementById("deploy-code").textContent;
+          var d = DATA[currentLang];
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(code).then(function () {
+              copyBtn.textContent = d.copiedLabel;
+              setTimeout(function () { copyBtn.textContent = DATA[currentLang].copyLabel; }, 1400);
+            });
+          }
+        });
+      }
+
+      langBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var next = btn.getAttribute("data-lang");
+          if (next && next !== currentLang) renderLanguage(next, true);
+        });
+      });
+
+      if ("IntersectionObserver" in window) {
+        var tocLinks = Array.from(document.querySelectorAll("#toc-links a"));
+        var secs = tocLinks.map(function (a) { return document.querySelector(a.getAttribute("href")); }).filter(Boolean);
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (!en.isIntersecting) return;
+            var id = "#" + en.target.id;
+            tocLinks.forEach(function (a) { a.classList.toggle("active", a.getAttribute("href") === id); });
+          });
+        }, { rootMargin: "-20% 0px -65% 0px", threshold: 0 });
+        secs.forEach(function (s) { obs.observe(s); });
+      }
+
+      renderLanguage(currentLang, false);
+    })();
+  </script>
+  <script src="./data/qb2-suite.js"></script>
+  <script src="./assets/qb2-mobile.js"></script>
+</body>
+</html>

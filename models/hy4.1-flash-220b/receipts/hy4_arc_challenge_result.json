@@ -1,0 +1,35 @@
+{
+  "benchmark": "ARC-Challenge",
+  "dataset": "allenai/ai2_arc (ARC-Challenge/test, deterministic even-stride subset)",
+  "timestamp": "2027-01-01T00:23:39.668777+00:00",
+  "model": "qb2-hy4.1-flash",
+  "preset": "orig_rco_hq_sweet_v2",
+  "eval_params": {
+    "sample_n": 299,
+    "total_available": 1172,
+    "reasoning_effort": "no_think",
+    "max_tokens": 8,
+    "temperature": 0.0,
+    "top_k": 1
+  },
+  "total_questions": 299,
+  "total_correct": 293,
+  "acc_pct": 97.99,
+  "parse_rate_pct": 100.0,
+  "avg_completion_tokens": 2.0,
+  "q_per_sec": 1.01,
+  "wall_sec": 296.2,
+  "peak_chip_temps_c": [
+    32.84,
+    36.88,
+    33.04,
+    36.24
+  ],
+  "thermal_pass": true,
+  "eth_retrains": 0,
+  "eth_uncorr_cw": 0,
+  "thermal_failstop": false,
+  "official_baselines": {
+    "Hy4.1-flash_BF16_README": 95.0
+  }
+}

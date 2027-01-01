@@ -2,8 +2,8 @@
 // Do not edit manually.
 window.QB2_RECEIPTS = {
   "schemaVersion": "1.0.0",
-  "generatedUtc": "2026-12-29T08:55:58Z",
-  "receiptFileCount": 38,
+  "generatedUtc": "2027-01-01T10:02:43Z",
+  "receiptFileCount": 75,
   "hardware": {
     "system": "Tenstorrent TT-QuietBox 2 (TW-04003)",
     "cards": "2x Blackhole P300c (4 Blackhole ASICs, TSMC 6nm)",
@@ -163,7 +163,47 @@ window.QB2_RECEIPTS = {
       "F5_7680_1300": 3,
       "blk4_F7_7680_1300": 5,
       "prefix_cache_s5": 5
+    },
+    "gsqStudy": {
+      "groupsCount": 203,
+      "swapsCount": 1218,
+      "paretoCount": 30,
+      "teacherEvalPpl": 4.3037,
+      "kingRunId": "bh_hw_4.8",
+      "kingAvgBpw": 4.796,
+      "kingTotalGib": 19.26,
+      "kingEvalKl": 0.0792,
+      "kingEvalPpl": 4.3489,
+      "kingDflashTps": 297.2,
+      "bfp8TotalGib": 34.14,
+      "bfp8EvalPpl": 4.3006,
+      "bfp8DflashTps": 266.4,
+      "klReductionVsIsta4Pct": 38.5
     }
+  },
+  "hy4": {
+    "preset": "orig_rco_hq_sweet_v2",
+    "weightsTotalGib": 107.67,
+    "perChipGib": 26.92,
+    "totalWithKvGib": 114.42,
+    "budgetLimitGib": 115.0,
+    "bfp8Count": 696,
+    "bfp4Count": 52,
+    "bfp2Count": 0,
+    "decodeAvgTps": 85.53,
+    "decodePeakTps": 123.83,
+    "dflyExactMatch": "5/5",
+    "dflyAvgSpeedup": 1.726,
+    "aime25Pct": 100.0,
+    "gpqaPct": 96.0,
+    "arcPct": 97.99,
+    "kmmluDirectPct": 70.89,
+    "kmmluCotPct": 69.56,
+    "kmmluHardDirectPct": 49.56,
+    "kmmluHardCotPct": 73.33,
+    "peakTempC": 42.01,
+    "visionTtftMs": 1354.5,
+    "warm128kMs": 1774.7
   },
   "minimax": {
     "tag": "arm_h_full_coresident",
@@ -204,6 +244,14 @@ window.QB2_RECEIPTS = {
       "precision": "IQ1_M 123 GiB GDDR6 + Engram IQ4_NL + DSpark-3",
       "highlight": "116.2 / 150.9 tok/s \u00b7 1M Warm 129 ms \u00b7 98.2% BH Util \u00b7 SmartQueue",
       "route": "https://github.com/controlguy-ys/tt-notes/blob/main/models/deepseek-v4.1-flash-1214/README.md"
+    },
+    {
+      "id": "yunsooJ/hy4.1-flash-220b-gsq-rco-qb2",
+      "model": "Hy4.1-flash (220B)",
+      "engine": "bh-hy4 Zero-PCIe TP=4 + DFly2.1",
+      "precision": "orig_rco_hq_sweet_v2 (696 BFP8 + 52 BFP4, 0 BFP2 \u00b7 114.42/115 GiB)",
+      "highlight": "AIME25 100% \u00b7 GPQA 96% \u00b7 KMMLU-HARD CoT 73.3% \u00b7 85.5 / 123.8 tok/s \u00b7 0-VRAM Vision",
+      "route": "https://github.com/controlguy-ys/tt-notes/blob/main/models/hy4.1-flash-220b/README.md"
     },
     {
       "id": "yunsooJ/Qwen4-35B-A3B-SC117-GSQ-RCO-QB2",

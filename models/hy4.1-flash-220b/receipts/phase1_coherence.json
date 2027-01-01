@@ -1,0 +1,32 @@
+{
+  "samples": [
+    {
+      "name": "KO1",
+      "text": "**수도:** **서울특별시**  \n한강을 중심으로 자리 잡은 대한민국의 정치·경제·문화 중심지이며, 조선 시대부터 600년 넘게 수도로 이어져 온 도시입니다. 고궁(경복궁·창덕궁 등)과 현대적 도시 풍경이 공존합니다.\n\n**대표 전통 음식 2가지**\n\n1. **김치**  \n   배추·무 등 채소를 소금에 절인 뒤 고춧가루, 마늘, 생강, 젓갈 등으로 버무려 발효한 음식입니다. 유산균이 풍부하고, 밥반",
+      "tokens": 160,
+      "tps": 34.9167,
+      "avg_tau": 1.70968
+    },
+    {
+      "name": "EN1",
+      "text": "Neural network quantization reduces the precision of weights and activations—typically from 32-bit floats to 8-bit integers—to shrink model size and speed up inference. This trades a small amount of accuracy for major gains in memory, latency, and power efficiency on edge devices.",
+      "tokens": 56,
+      "tps": 42.8477,
+      "avg_tau": 2.11538
+    },
+    {
+      "name": "MATH",
+      "text": "We want to compute \\( 17 \\times 23 \\) step by step.\n\n**Step 1: Break one number into tens and units**  \nLet’s write \\( 23 = 20 + 3 \\).\n\n**Step 2: Use the distributive property**  \n\\[\n17 \\times 23 = 17 \\times (20 + 3) = (17 \\times 20) + (17 \\times 3)\n\\]\n\n**Step 3: Compute each part**  \n\\[\n17 \\times 20 = 340\n\\]  \n\\[\n17 \\times 3 = 51\n\\]\n\n**Step 4: Add the results**  \n\\[\n340 + 51 = 391\n\\]\n\n**Step 5: Verify with another method (optional check)**  \n",
+      "tokens": 160,
+      "tps": 91.1518,
+      "avg_tau": 4.41667
+    },
+    {
+      "name": "CODE",
+      "text": "Here's a short iterative implementation of `fib(n)`:\n\n```python\ndef fib(n):\n    a, b = 0, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a\n```\n\n**How it works:**\n- Start with `a = 0` (F(0)) and `b = 1` (F(1)).\n- Each loop iteration advances one step: `(a, b) → (b, a + b)`.\n- After `n` iterations, `a` holds F(n).\n\n**Examples:**\n```python\n>>> fib(0)\n0\n>>> fib(1)\n1\n>>> fib(10)\n55\n```\n\nThis runs in **O(n)** time and **",
+      "tokens": 160,
+      "tps": 81.9315,
+      "avg_tau": 4.07692
+    }
+  ]
+}

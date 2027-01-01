@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>(function(){try{var s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark"){document.querySelector('meta[name="color-scheme"]').setAttribute("content",s);}}catch(e){}})();</script>
+  <script>(function(){var p=location.hostname==="tech.overtimeworks.kr"||location.hostname==="www.overtimeworks.kr"||location.hostname==="overtimeworks.kr";if(!p)return;var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-4B7387358P";document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag("js",new Date());gtag("config","G-4B7387358P",{anonymize_ip:true});})();</script>
+  <title>Qwen4-35B-A3B Blackhole-Native GSQ-RCO Sensitivity &amp; Pareto Study</title>
+  <meta name="description" content="Pure-BF16 Blackhole-Native GSQ-RCO sensitivity and Pareto study for Qwen4-35B-A3B: 1,218 exact suffix-KL swaps across 203 groups, 30 disjoint eval_32x1024 Pareto evaluations, -38.5% KL vs ISTA-RCO at 4.0 bpw, and 4.8 bpw HW-native sweet spot at 297.2 tok/s.">
+  <meta property="og:title" content="Qwen4-35B-A3B Blackhole-Native GSQ-RCO Sensitivity &amp; Pareto Study">
+  <meta property="og:description" content="1,218 exact suffix-KL swaps, 30 disjoint Pareto configs, -38.5% KL vs ISTA-RCO, and 4.8 bpw 100% HW-native sweet spot on QuietBox 2.">
+  <meta property="og:type" content="article">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+  <link rel="stylesheet" href="./assets/qb2-unified.css">
+  <style>
+    .svg-figure {
+      margin: 18px 0 22px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .svg-figure-canvas {
+      background: #ffffff;
+      padding: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .svg-figure-canvas img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .svg-figure figcaption {
+      padding: 10px 16px;
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+    }
+
+    /* Heatmap Controls & Matrix */
+    .hm-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 14px;
+      margin-bottom: 14px;
+    }
+    .hm-select-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+    }
+    .hm-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 6px;
+      margin: 10px 0 12px;
+    }
+    .hm-matrix {
+      min-width: 760px;
+      display: grid;
+      grid-template-columns: 118px repeat(40, minmax(14px, 1fr));
+      gap: 2px;
+      align-items: center;
+    }
+    .hm-col-hdr {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      text-align: center;
+      color: var(--ink-muted);
+      padding-bottom: 3px;
+    }
+    .hm-col-hdr.is-full {
+      color: var(--ink);
+      font-weight: 700;
+    }
+    .hm-row-lbl {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ink);
+      padding-right: 6px;
+      white-space: nowrap;
+    }
+    .hm-cell {
+      height: 24px;
+      border-radius: 3px;
+      border: 1px solid rgba(127, 127, 138, 0.18);
+      cursor: pointer;
+      transition: transform 140ms var(--ease), border-color 140ms ease;
+    }
+    .hm-cell:hover {
+      transform: scale(1.12);
+      border-color: var(--ink);
+      z-index: 2;
+    }
+    .hm-cell.is-selected {
+      outline: 2px solid var(--ink);
+      outline-offset: 1px;
+      z-index: 3;
+    }
+
+    .hm-globals {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin: 10px 0 14px;
+    }
+    .hm-global-tile {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-panel);
+      cursor: pointer;
+      transition: border-color 160ms ease, background-color 160ms ease;
+    }
+    .hm-global-tile:hover {
+      border-color: var(--ink);
+    }
+    .hm-global-tile.is-selected {
+      border-color: var(--ink);
+      background: var(--surface-alt);
+    }
+    .hm-global-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .hm-global-swatch {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      flex-shrink: 0;
+      border: 1px solid rgba(127, 127, 138, 0.28);
+    }
+    .hm-global-tile strong {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      color: var(--ink);
+    }
+    .hm-global-tile span {
+      font-family: var(--font-mono);
+      font-size: 0.78125rem;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .hm-legend-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 16px;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+    }
+    .hm-scale-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .hm-gradient {
+      width: 132px;
+      height: 10px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border);
+      background: linear-gradient(90deg, #e5e7eb 0%, #fde68a 38%, #f97316 72%, #b91c1c 100%);
+    }
+
+    .hm-inspector {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px 18px;
+    }
+    .hm-insp-box span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      margin-bottom: 2px;
+    }
+    .hm-insp-box strong {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    /* Pareto Comparison Bars */
+    .pareto-bar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 14px 0 12px;
+    }
+    .pareto-row {
+      display: grid;
+      grid-template-columns: 160px minmax(0, 1fr) minmax(248px, auto);
+      align-items: center;
+      gap: 12px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-panel);
+      border: 1px solid var(--border);
+    }
+    .pareto-row.is-best {
+      border-color: var(--success);
+      background: var(--success-tint);
+    }
+    .pareto-row.is-fail {
+      border-color: var(--danger);
+      background: var(--danger-tint);
+    }
+    .pareto-name {
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .pareto-name small {
+      display: block;
+      font-weight: 500;
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+    }
+    .pareto-track {
+      height: 12px;
+      background: var(--surface-alt);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+    }
+    .pareto-fill {
+      height: 100%;
+      border-radius: var(--radius-pill);
+      background: var(--ink);
+      transition: width 240ms var(--ease);
+    }
+    .pareto-row.is-best .pareto-fill { background: var(--success); }
+    .pareto-row.is-fail .pareto-fill { background: var(--danger); }
+    .pareto-stats {
+      font-family: var(--font-mono);
+      font-size: 0.78125rem;
+      color: var(--ink);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .ds-ref-list {
+      list-style: none;
+      padding: 0;
+      margin: 12px 0 0;
+      display: grid;
+      gap: 8px;
+      max-width: none;
+    }
+    .ds-ref-list li {
+      margin: 0;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: var(--text-sm);
+    }
+    .ds-ref-list li:last-child { border-bottom: none; }
+
+    @media (max-width: 980px) {
+      .hm-globals,
+      .hm-inspector {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .pareto-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 6px;
+      }
+      .pareto-stats {
+        text-align: left;
+        white-space: normal;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#overview">Skip to study</a>
+
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a class="brand-parent" href="https://tech.overtimeworks.kr/en/">Overtimeworks Tech</a>
+        <span class="brand-sep" aria-hidden="true">/</span>
+        <a class="brand" href="./index.html">QuietBox 2</a>
+      </div>
+      <nav class="top-nav" aria-label="Site navigation">
+        <a href="https://tech.overtimeworks.kr/en/#articles" data-site-nav="articles">Articles</a>
+        <a href="./index.html" data-site-nav="qb2" aria-current="page">QuietBox 2</a>
+        <a href="https://tech.overtimeworks.kr/en/projects/" data-site-nav="projects">Projects</a>
+        <a href="https://tech.overtimeworks.kr/en/#principles" data-site-nav="principles">Principles</a>
+      </nav>
+      <div class="top-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">KO</button>
+        </div>
+        <a class="top-gh" href="https://github.com/controlguy-ys/tt-notes" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="toc" aria-label="Table of contents">
+      <p class="toc-title" id="toc-heading">On this page</p>
+      <ul id="toc-links">
+        <li><a href="#overview" data-toc="overview">Overview &amp; Findings</a></li>
+        <li><a href="#heatmap" data-toc="heatmap">40L Sensitivity Heatmap</a></li>
+        <li><a href="#pareto" data-toc="pareto">30-Config Pareto Workbench</a></li>
+        <li><a href="#theory" data-toc="theory">Math &amp; Architecture Insights</a></li>
+        <li><a href="#matrix" data-toc="matrix">Full 30-Config Matrix</a></li>
+        <li><a href="#phase-c" data-toc="phase-c">Phase C Recommendations</a></li>
+      </ul>
+      <div class="toc-meta" id="toc-meta"></div>
+    </aside>
+
+    <main class="doc">
+      <header class="doc-header" id="overview">
+        <h1 id="page-h1">Qwen4-35B-A3B Blackhole-Native GSQ-RCO Study</h1>
+        <p class="prose-wide" id="page-subtitle"></p>
+        <div class="doc-meta-line" id="page-meta"></div>
+        <div class="doc-header-links">
+          <a class="pill-link" id="link-hub" href="./index.html">QuietBox 2 Observatory</a>
+          <a class="pill-link" id="link-qwen1m" href="./qwen4-1m.html">Qwen4 1M Prefill X-Ray →</a>
+          <a class="pill-link" id="link-receipts" href="https://github.com/controlguy-ys/tt-notes/tree/main/models/qwen4-35b-a3b/receipts" target="_blank" rel="noopener noreferrer">Raw Study Receipts (GitHub) ↗</a>
+        </div>
+      </header>
+
+      <section aria-label="Executive findings">
+        <div class="metric-strip" id="kpi-strip"></div>
+        <div id="overview-prose"></div>
+      </section>
+
+      <section id="heatmap">
+        <div class="section-head">
+          <h2 id="sec-heatmap">Interactive 40-Layer x 5-Module Sensitivity Heatmap</h2>
+        </div>
+        <p class="prose-wide" id="heatmap-intro"></p>
+
+        <div class="stage">
+          <div class="hm-toolbar">
+            <label class="hm-select-wrap">
+              <span id="lbl-fmt">Format</span>
+              <select class="field-select" id="hm-format">
+                <option value="BFP2_gsq" selected>BFP2_gsq (2.50 bpw · 0-cyc HW)</option>
+                <option value="TQ1_75">TQ1_75 (1.75 bpw · 5-core LUT)</option>
+                <option value="BH-IQ3">BH-IQ3 (3.75 bpw · 1-core LUT)</option>
+                <option value="BFP4_round">BFP4_round (4.50 bpw · 0-cyc HW)</option>
+                <option value="BFP4_gsq">BFP4_gsq (4.50 bpw · 0-cyc HW)</option>
+                <option value="BFP8">BFP8 (8.50 bpw · 0-cyc HW)</option>
+              </select>
+            </label>
+
+            <div class="segmented" role="radiogroup" aria-label="Domain filter" id="hm-domain-group">
+              <input type="radio" name="hm-dom" id="dom-all" value="all" checked>
+              <label for="dom-all" id="lbl-dom-all">All</label>
+              <input type="radio" name="hm-dom" id="dom-ko" value="0">
+              <label for="dom-ko" id="lbl-dom-ko">KO</label>
+              <input type="radio" name="hm-dom" id="dom-en" value="1">
+              <label for="dom-en" id="lbl-dom-en">EN</label>
+              <input type="radio" name="hm-dom" id="dom-code" value="2">
+              <label for="dom-code" id="lbl-dom-code">Code</label>
+              <input type="radio" name="hm-dom" id="dom-math" value="3">
+              <label for="dom-math" id="lbl-dom-math">Math</label>
+            </div>
+
+            <div class="segmented" role="radiogroup" aria-label="Metric mode">
+              <input type="radio" name="hm-metric" id="met-ex" value="ex" checked>
+              <label for="met-ex" id="lbl-met-ex">Excess ΔKL</label>
+              <input type="radio" name="hm-metric" id="met-raw" value="kl">
+              <label for="met-raw" id="lbl-met-raw">Raw ΔKL</label>
+              <input type="radio" name="hm-metric" id="met-rf" value="rf">
+              <label for="met-rf" id="lbl-met-rf">Router Flip</label>
+            </div>
+          </div>
+
+          <div class="hm-legend-row">
+            <span id="hm-proxy-banner"></span>
+            <span class="hm-scale-bar">
+              <span id="hm-min-lbl">0.000</span>
+              <span class="hm-gradient" aria-hidden="true"></span>
+              <span id="hm-max-lbl">max</span>
+            </span>
+          </div>
+
+          <div class="hm-scroll">
+            <div class="hm-matrix" id="hm-matrix"></div>
+          </div>
+
+          <div class="hm-globals" id="hm-globals"></div>
+          <div class="hm-inspector" id="hm-inspector"></div>
+        </div>
+
+        <figure class="svg-figure">
+          <div class="svg-figure-canvas">
+            <img
+              id="svg-sens"
+              src="./assets/charts/chart_qwen4_gsq_sensitivity.svg"
+              data-svg-en="./assets/charts/chart_qwen4_gsq_sensitivity.svg"
+              data-svg-ko="./assets/charts/ko/chart_qwen4_gsq_sensitivity.svg"
+              alt="Qwen4-35B-A3B 40-layer BFP2 sensitivity profile and proxy misranking chart"
+              loading="lazy"
+            >
+          </div>
+          <figcaption id="svg-sens-cap"></figcaption>
+        </figure>
+      </section>
+
+      <section id="pareto">
+        <div class="section-head">
+          <h2 id="sec-pareto">Interactive 30-Configuration Budget &amp; Pareto Workbench</h2>
+        </div>
+        <p class="prose-wide" id="pareto-intro"></p>
+
+        <div class="stage">
+          <div class="stage-head">
+            <div>
+              <h3 class="stage-title" id="pareto-stage-title">Disjoint eval_32x1024 Comparison by Bit Budget</h3>
+              <p class="stage-note" id="pareto-stage-note"></p>
+            </div>
+            <div class="segmented" role="radiogroup" aria-label="Target bitwidth">
+              <input type="radio" name="bpw-pick" id="bpw-25" value="2.5">
+              <label for="bpw-25">2.5 bpw</label>
+              <input type="radio" name="bpw-pick" id="bpw-30" value="3.0">
+              <label for="bpw-30">3.0 bpw</label>
+              <input type="radio" name="bpw-pick" id="bpw-35" value="3.5">
+              <label for="bpw-35">3.5 bpw</label>
+              <input type="radio" name="bpw-pick" id="bpw-40" value="4.0">
+              <label for="bpw-40">4.0 bpw</label>
+              <input type="radio" name="bpw-pick" id="bpw-48" value="4.8" checked>
+              <label for="bpw-48">4.8 bpw</label>
+              <input type="radio" name="bpw-pick" id="bpw-85" value="8.5">
+              <label for="bpw-85">8.5 bpw</label>
+            </div>
+          </div>
+
+          <div class="metric-strip" id="pareto-kpis"></div>
+          <div class="pareto-bar-list" id="pareto-bars"></div>
+          <div class="callout"><p id="pareto-takeaway"></p></div>
+        </div>
+
+        <figure class="svg-figure">
+          <div class="svg-figure-canvas">
+            <img
+              id="svg-pareto"
+              src="./assets/charts/chart_qwen4_pareto_bpw_latency.svg"
+              data-svg-en="./assets/charts/chart_qwen4_pareto_bpw_latency.svg"
+              data-svg-ko="./assets/charts/ko/chart_qwen4_pareto_bpw_latency.svg"
+              alt="Qwen4-35B-A3B Blackhole-Native GSQ-RCO quality vs bitwidth and throughput Pareto frontier"
+              loading="lazy"
+            >
+          </div>
+          <figcaption id="svg-pareto-cap"></figcaption>
+        </figure>
+      </section>
+
+      <section id="theory">
+        <h2 id="sec-theory">Mathematical Foundations &amp; Core Architecture Discoveries</h2>
+        <div class="flat-grid-2" id="theory-grid"></div>
+      </section>
+
+      <section id="matrix">
+        <div class="section-head">
+          <h2 id="sec-matrix">Complete 30-Configuration Disjoint Evaluation Matrix</h2>
+          <select class="field-select" id="strategy-filter" aria-label="Filter by strategy">
+            <option value="all">All 30 Configurations</option>
+            <option value="bh_rco_hwnative">BH-Native HW-Only (0-cyc)</option>
+            <option value="bh_rco_memory">BH-Native Memory</option>
+            <option value="bh_rco_latency">BH-Native Latency</option>
+            <option value="ista_rco_mapped">ISTA-RCO Mapped</option>
+            <option value="uniform">Uniform Baseline</option>
+            <option value="anchor">Fixed-Format Anchors</option>
+          </select>
+        </div>
+        <p class="table-note" id="matrix-note"></p>
+        <div class="table-wrap table-wrap--scroll-y">
+          <table>
+            <thead><tr id="matrix-thead"></tr></thead>
+            <tbody id="matrix-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="phase-c">
+        <h2 id="sec-phasec">Top Phase C QuietBox 2 Recommendations &amp; Primary Sources</h2>
+        <p class="prose-wide" id="phasec-intro"></p>
+        <div class="flat-grid-2" id="phasec-cards"></div>
+
+        <h3 id="sources-title">Primary Sources &amp; Reproducible Artifacts</h3>
+        <ul class="ds-ref-list" id="ref-list"></ul>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <span id="footer-lead">Tenstorrent QuietBox 2 · Qwen4-35B-A3B Blackhole-Native GSQ-RCO Sensitivity Study</span>
+    <div class="footer-links">
+      <a href="./index.html">Observatory</a>
+      <a href="./deepseek.html">DeepSeek 748.5B</a>
+      <a href="./hy4.html">Hy4.1-flash 220B</a>
+      <a href="./qwen4-1m.html">Qwen4 1M</a>
+      <a href="./muse-kmmlu.html">Muse KMMLU</a>
+      <a href="https://tech.overtimeworks.kr/">Overtimeworks Tech</a>
+    </div>
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+  <script src="./assets/qwen4-gsq-data.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      var DATA = window.QWEN4_GSQ_DATA;
+      if (!DATA) return;
+
+      var topbar = document.getElementById("topbar");
+      window.addEventListener("scroll", function () {
+        if (topbar) topbar.classList.toggle("scrolled", window.scrollY > 12);
+      }, { passive: true });
+
+      var COPY = {
+        en: {
+          pageTitle: "Qwen4-35B-A3B Blackhole-Native GSQ-RCO Sensitivity & Pareto Study",
+          h1: "Qwen4-35B-A3B Blackhole-Native GSQ-RCO Study",
+          subtitle: "First pure-BF16, hardware-native rate-distortion study across all 203 parameter groups and 6 Blackhole quantization formats (1,218 exact suffix-KL swaps + 30 full-model disjoint evaluations).",
+          meta: [
+            "Teacher BF16: Calib PPL 4.3041 · Disjoint Eval PPL 4.3037",
+            "Swaps: 203 groups x 6 formats = 1,218 exact suffix-KL measurements",
+            "Sweet Spot: bh_hw_4.8 (19.26 GiB · PPL 4.349 · 297.2 DFlash tok/s)",
+            "Standalone QB2: 0 double-quant · 100% 0-cycle HW UNPACR options"
+          ],
+          links: {
+            hub: "QuietBox 2 Observatory",
+            qwen1m: "Qwen4 1M Prefill X-Ray →",
+            receipts: "Raw Study Receipts (GitHub) ↗"
+          },
+          tocHeading: "On this page",
+          toc: {
+            overview: "Overview & Findings",
+            heatmap: "40L Sensitivity Heatmap",
+            pareto: "30-Config Pareto Workbench",
+            theory: "Math & Architecture Insights",
+            matrix: "Full 30-Config Matrix",
+            "phase-c": "Phase C Recommendations"
+          },
+          tocMetaTitle: "Study Telemetry",
+          tocMeta: [
+            "Model: Qwen/Qwen4-35B-A3B (34.67B total, 3.0B active)",
+            "Hybrid 40L: 30 Linear GDN + 10 Full Sparse Attn",
+            "Evaluated: 30 disjoint eval_32x1024 full-model runs",
+            "Exact Suffix Parity: max diff 0.000000"
+          ],
+          kpis: [
+            { label: "vs ISTA-RCO @ 4.0 bpw", value: "-38.5% KL", tone: "good", sub: "bh_mem_4.0 KL 0.1553 vs ISTA 0.2523 (-26.5% at 3.5 bpw)" },
+            { label: "4.8 bpw Production King", value: "PPL 4.349 · 297 tok/s", tone: "good", sub: "bh_hw_4.8: 19.26 GiB (4.82 GiB/chip), 100% 0-cyc HW UNPACR" },
+            { label: "Exact Suffix-KL Audit", value: "1,218 Swaps", tone: "accent", sub: "203 groups x 6 BH formats · 0.000000 exact suffix diff" },
+            { label: "Hyper-Conn Bottleneck", value: "370x / param", tone: "warn", sub: "L01.hc (8.39M params) is #2 overall in BFP2 excess KL" }
+          ],
+          overviewProse: [
+            "Standard mixed-precision recipes mapped from CUDA/GGUF rankings (such as ISTA-RCO) misallocate bits on Tenstorrent Blackhole silicon for two structural reasons: they optimize for non-native bit-packed formats that stall Tensix RV32IM unpackers, and they underestimate how violently Hyper-Connections (hc), Per-Layer Embedding projections (ple_proj), and Top-8 MoE routing amplify local quantization errors.",
+            "This study starts directly from pure BF16 Qwen/Qwen4-35B-A3B weights with zero double-quantization, measures exact full-model suffix-KL across all 203 parameter groups and 6 Blackhole formats (BFP8, BFP4_round, BFP4_gsq, BH-IQ3, BFP2_gsq, TQ1_75), and validates 30 multi-choice knapsack allocations on a strictly disjoint 32x1024 multilingual/code/math evaluation set (Teacher PPL 4.3037)."
+          ],
+          sec: {
+            heatmap: "Interactive 40-Layer x 5-Module Sensitivity Heatmap",
+            pareto: "Interactive 30-Configuration Budget & Pareto Workbench",
+            theory: "Mathematical Foundations & Core Architecture Discoveries",
+            matrix: "Complete 30-Configuration Disjoint Evaluation Matrix",
+            phasec: "Top Phase C QuietBox 2 Recommendations & Primary Sources"
+          },
+          hm: {
+            intro: "Every cell below holds a real single-group swap from Pass 2 (1,218 exact suffix-KL runs). Bold column labels (L03, L07, ..., L39) mark the 10 Full Sparse Attention layers; all other 30 layers use Linear Gated Delta Net (GDN). Click any cell or global module to inspect its exact KL, domain breakdown, and why local weight-cosine proxies fail.",
+            fmt: "Format",
+            doms: ["All", "KO", "EN", "Code", "Math"],
+            mets: ["Excess ΔKL", "Raw ΔKL", "Router Flip"],
+            rows: [
+              { id: "attn", label: "Attn (GDN/Full)" },
+              { id: "moe_gate_up", label: "MoE Gate+Up" },
+              { id: "moe_down", label: "MoE Down" },
+              { id: "shared", label: "Shared Exp" },
+              { id: "hc", label: "Hyper-Conn" }
+            ],
+            insp: {
+              group: "Selected Group",
+              kl: "Exact ΔKL (Excess / Raw)",
+              dom: "Domain ΔKL (KO · EN · Code · Math)",
+              router: "Router Flip & Top-1 Agree",
+              proxy: "Local Proxy Failure (Rank Compare)",
+              note: "Architectural Significance"
+            },
+            svgCap: "40-layer BFP2_gsq excess KL landscape across modules and why local Weight-Cosine / Act-MSE proxies fail to rank Hyper-Connections and lm_head."
+          },
+          pareto: {
+            intro: "Select any bitwidth budget from 2.5 to 8.5 bpw to compare Blackhole-Native RCO strategies against ISTA-RCO mapped allocations, Uniform baselines, and fixed-format anchors on the disjoint eval_32x1024 benchmark.",
+            titlePrefix: "Disjoint eval_32x1024 Comparison at ",
+            note: "Bars show disjoint eval_KL (shorter is better, lower distortion vs BF16 Teacher PPL 4.3037). Green marks the lowest-KL winner; red marks failed generation sanity.",
+            kpis: ["Best Disjoint KL", "vs ISTA-RCO Delta", "Fastest 100% HW-Native", "GDDR6 Footprint"],
+            svgCap: "Disjoint eval_32x1024 KL & PPL Pareto curves vs bitwidth (left) and projected QuietBox 2 DFlash throughput vs quality frontier (right)."
+          },
+          theoryCards: [
+            {
+              title: "Hardware-Native Rate-Distortion & MCKP",
+              spec: "6 Real Blackhole Lattices · Zero Double-Quant",
+              tex: "\\min_{\\{f_i\\}} \\sum_{i=1}^{203} \\Delta\\mathrm{KL}_i(f_i) \\quad \\text{s.t.} \\quad \\sum_i N_i b(f_i) \\le B_{\\text{mem}},\\; \\sum_i \\tau_i(f_i) \\le T_{\\text{lat}}",
+              body: "Rather than approximating sensitivity with uniform bitwidths, our solver minimizes exact additive suffix-KL over real Blackhole formats (0-cycle BFP8/BFP4/BFP2 vs 1-core BH-IQ3 LUT vs 5-core TQ1_75 TCM-LUT) under simultaneous GDDR6 capacity and decode latency constraints."
+            },
+            {
+              title: "Why Local Proxies Collapse on HC + MoE",
+              spec: "Spearman rho = -0.08 to -0.44 (1-Weight_Cos) · +0.02 to +0.16 (Act-MSE)",
+              tex: "\\rho_{\\text{BFP2}}(1 - \\cos W, \\Delta\\mathrm{KL}_{\\text{excess}}) = -0.4395 \\quad (n = 203)",
+              body: "Within any fixed format, 1 - Weight_Cos correlates negatively with true downstream KL: it ranks #1 lm_head at #172/203 and #11 L19.moe_gate_up at #203/203. Only end-to-end suffix-KL captures Hyper-Connection residual amplification and Top-8 MoE router flips."
+            },
+            {
+              title: "Pure gsq_opt Delivers -4.98% Free KL Gain",
+              spec: "BFP4_round 0.22028 -> BFP4_gsq 0.20931 · +0.60 pp Top-1",
+              tex: "D_{\\mathrm{KL}}(\\text{BFP4\\_gsq}) = 0.9502 \\cdot D_{\\mathrm{KL}}(\\text{BFP4\\_round}) \\quad (\\Delta \\text{bytes} = 0,\\; \\Delta \\text{cycles} = 0)",
+              body: "Optimizing per-16-element shared exponents via grouped scale quantization (gsq_opt) cuts full-model KL by 4.98% and raises Top-1 agreement from 83.72% to 84.33% with zero additional bytes and zero extra Blackhole unpack cycles."
+            },
+            {
+              title: "Standalone QuietBox 2 Without NVIDIA GPUs",
+              spec: "19.26 GiB (4.8 bpw) or 34.14 GiB (BFP8) inside 127.5 GiB GDDR6",
+              tex: "\\text{Headroom}_{\\text{QB2}} = 127.5\\text{ GiB} - 34.14\\text{ GiB} = 93.36\\text{ GiB for 1M KV}",
+              body: "Because our 203-group sensitivity map is solved directly from pure BF16 weights and published as static JSON allocations, QuietBox 2 packs and serves both the 4.8 bpw Production King (4.82 GiB/chip, 297.2 tok/s) and lossless BFP8 (8.54 GiB/chip, 266.4 tok/s) completely standalone."
+            }
+          ],
+          matrixHeaders: ["Run ID", "Strategy", "Avg bpw", "GDDR6 GiB", "Eval KL", "Eval PPL", "Top-1 %", "Router Flip %", "B1 tok/s", "DFlash tok/s", "HW-Native %", "Sanity"],
+          matrixNote: "All 30 rows evaluated on the strictly disjoint eval_32x1024 set (BF16 Teacher PPL = 4.3037; KO 12.13 / EN 6.60 / Code 2.04 / Math 2.10). Highlighted rows mark Phase C production winners.",
+          filterOpts: {
+            all: "All 30 Configurations",
+            bh_rco_hwnative: "BH-Native HW-Only (0-cyc)",
+            bh_rco_memory: "BH-Native Memory",
+            bh_rco_latency: "BH-Native Latency",
+            ista_rco_mapped: "ISTA-RCO Mapped",
+            uniform: "Uniform Baseline",
+            anchor: "Fixed-Format Anchors"
+          },
+          phasecIntro: "Four verified Phase C allocation maps are exported directly under models/qwen4-35b-a3b/receipts/alloc_phase_c_*.json for zero-double-quant Blackhole packing.",
+          phasecCards: [
+            {
+              title: "Production King: phase_c_prod_king_4.8bpw (bh_hw_4.8)",
+              spec: "4.796 bpw · 19.26 GiB (4.82 GiB/chip) · 100% 0-cyc HW UNPACR",
+              body: "Disjoint Eval KL 0.07920, PPL 4.3489 (+0.045 vs BF16), Top-1 91.08%, Router Flip 9.56%, projected 149.4 B1 / 297.2 DFlash tok/s. Beats uniform, ISTA-RCO, and BH-Memory outright in both quality and throughput."
+            },
+            {
+              title: "Lossless 1M Anchor: phase_c_lossless_8.5bpw (anchor_BFP8)",
+              spec: "8.500 bpw · 34.14 GiB (8.54 GiB/chip) · 100% BFP8 HW-Native",
+              body: "Disjoint Eval KL 0.02200, PPL 4.3006 (virtually indistinguishable from BF16), Top-1 95.05%, Router Flip 5.88%, projected 142.3 B1 / 266.4 DFlash tok/s, still leaving ~80+ GiB GDDR6 for 1M context KV residency."
+            },
+            {
+              title: "Fast Compact HW-Native: phase_c_hq_fast_4.0bpw (bh_hw_4.0)",
+              spec: "4.000 bpw · 16.07 GiB (4.02 GiB/chip) · 100% 0-cyc HW UNPACR",
+              body: "Disjoint Eval KL 0.29567, PPL 4.7249, projected 157.5 B1 / 309.2 DFlash tok/s. Matches bh_mem_3.5 quality (KL 0.2977) while running 3.06x faster on Blackhole by eliminating 1-core BH-IQ3 dequant stalls."
+            },
+            {
+              title: "Ultra-Compact Memory: phase_c_compact_3.5bpw (bh_mem_3.5)",
+              spec: "3.500 bpw · 14.06 GiB (3.51 GiB/chip) · -26.5% KL vs ISTA-RCO",
+              body: "Disjoint Eval KL 0.29767, PPL 4.7278 (vs ISTA 0.4048 / PPL 5.001), Top-1 81.91%. Best choice when absolute minimum GDDR6 footprint is prioritized over peak 1-core LUT unpack speed."
+            }
+          ],
+          sourcesTitle: "Primary Sources & Reproducible Artifacts",
+          sources: [
+            { label: "GitHub Sanitized Study Receipts (Pass 0-3, Latency Model & Phase C Maps)", url: "https://github.com/controlguy-ys/tt-notes/tree/main/models/qwen4-35b-a3b/receipts" },
+            { label: "Qwen4-35B-A3B 1M Context Prefill Optimization Report", url: "./qwen4-1m.html?lang=en" },
+            { label: "Hy4.1-flash 220B QuietBox 2 Deployment Report", url: "./hy4.html?lang=en" },
+            { label: "QuietBox 2 Technical Observatory Hub", url: "./index.html?lang=en" }
+          ],
+          footerLead: "Tenstorrent QuietBox 2 · Qwen4-35B-A3B Blackhole-Native GSQ-RCO Sensitivity Study"
+        },
+
+        ko: {
+          pageTitle: "Qwen4-35B-A3B Blackhole 네이티브 GSQ-RCO 민감도·파레토 연구",
+          h1: "Qwen4-35B-A3B Blackhole 네이티브 GSQ-RCO 연구",
+          subtitle: "순수 BF16 원본에서 출발해 203개 파라미터 그룹 전체와 6가지 Blackhole 양자화 포맷을 전수 실측한 최초의 하드웨어 네이티브 율-왜곡(Rate-Distortion) 연구입니다(1,218회 정확 접미사 KL 스왑 + 30개 독립 전체 모델 평가).",
+          meta: [
+            "BF16 교사 모델: 보정 PPL 4.3041 · 독립 평가 PPL 4.3037",
+            "민감도 전수 실측: 203그룹 x 6포맷 = 1,218회 정확 접미사 KL",
+            "최적 스위트스폿: bh_hw_4.8 (19.26 GiB · PPL 4.349 · 297.2 DFlash tok/s)",
+            "단독 QB2 운용: 이중 양자화 0% · 100% 0-사이클 하드웨어 UNPACR"
+          ],
+          links: {
+            hub: "QuietBox 2 대시보드",
+            qwen1m: "Qwen4 1M 프리필 리포트 →",
+            receipts: "원본 실측 리시트 (GitHub) ↗"
+          },
+          tocHeading: "목차",
+          toc: {
+            overview: "개요 및 핵심 발견",
+            heatmap: "40층 민감도 히트맵",
+            pareto: "30개 구성 파레토 워크벤치",
+            theory: "수식 및 아키텍처 발견",
+            matrix: "30개 전체 평가 매트릭스",
+            "phase-c": "Phase C 추천 프로필"
+          },
+          tocMetaTitle: "연구 실측 메타",
+          tocMeta: [
+            "모델: Qwen/Qwen4-35B-A3B (총 34.67B · 활성 3.0B)",
+            "하이브리드 40층: 선형 GDN 30층 + 전체 희소 어텐션 10층",
+            "검증: 독립 eval_32x1024 전체 모델 평가 30건",
+            "정확 접미사 일치도: 최대 오차 0.000000"
+          ],
+          kpis: [
+            { label: "4.0 bpw ISTA-RCO 대비", value: "KL -38.5%", tone: "good", sub: "bh_mem_4.0 KL 0.1553 vs ISTA 0.2523 (3.5 bpw -26.5%)" },
+            { label: "4.8 bpw 프로덕션 킹", value: "PPL 4.349 · 297 tok/s", tone: "good", sub: "bh_hw_4.8: 19.26 GiB (칩당 4.82 GiB), 100% 0-사이클 HW" },
+            { label: "정확 접미사 KL 전수 감사", value: "1,218회 스왑", tone: "accent", sub: "203그룹 x 6 BH 포맷 · 접미사 최대 오차 0.000000" },
+            { label: "Hyper-Conn 병목 집중도", value: "파라미터당 370배", tone: "warn", sub: "L01.hc(8.39M)가 BFP2 초과 KL 전체 2위" }
+          ],
+          overviewProse: [
+            "CUDA/GGUF 기준 순위(예: ISTA-RCO)를 Tenstorrent Blackhole 실리콘에 그대로 매핑하면 두 가지 구조적 이유로 비트가 낭비됩니다. 첫째, Tensix RV32IM 언패커를 지연시키는 비네이티브 비트 패킹을 선호하고, 둘째, Hyper-Connections(hc), 레이어별 임베딩 투영(ple_proj), Top-8 MoE 라우터가 국소 양자화 오차를 얼마나 크게 증폭시키는지 반영하지 못합니다.",
+            "본 연구는 순수 BF16 Qwen/Qwen4-35B-A3B 가중치에서 이중 양자화 없이 직접 출발하여 203개 전체 그룹 x 6개 Blackhole 포맷(BFP8, BFP4_round, BFP4_gsq, BH-IQ3, BFP2_gsq, TQ1_75)의 정확한 전체 모델 접미사 KL을 전수 측정하고, 완전히 분리된 32x1024 다국어·코드·수학 평가셋(교사 PPL 4.3037)에서 30개 다중 선택 배낭(MCKP) 구성을 실측 검증했습니다."
+          ],
+          sec: {
+            heatmap: "인터랙티브 40층 x 5모듈 민감도 히트맵",
+            pareto: "인터랙티브 30개 구성 비트 예산 및 파레토 워크벤치",
+            theory: "수학적 정식화 및 핵심 아키텍처 발견",
+            matrix: "전체 30개 구성 독립 평가(eval_32x1024) 매트릭스",
+            phasec: "Phase C QuietBox 2 추천 프로필 및 1차 출처"
+          },
+          hm: {
+            intro: "아래 모든 셀은 Pass 2의 실제 단일 그룹 스왑 실측값(총 1,218회)입니다. 굵은 열 번호(L03, L07, ..., L39)는 10개 전체 희소 어텐션(Full Sparse Attn) 층이며, 나머지 30층은 선형 Gated Delta Net(GDN)입니다. 원하는 셀이나 전역 모듈을 클릭해 정확한 KL, 도메인별 민감도, 국소 가중치 코사인 프록시의 순위 오류를 확인하세요.",
+            fmt: "포맷",
+            doms: ["전체", "한국어", "영어", "코드", "수학"],
+            mets: ["초과 ΔKL", "원시 ΔKL", "라우터 플립"],
+            rows: [
+              { id: "attn", label: "어텐션 (GDN/Full)" },
+              { id: "moe_gate_up", label: "MoE Gate+Up" },
+              { id: "moe_down", label: "MoE Down" },
+              { id: "shared", label: "공유 전문가" },
+              { id: "hc", label: "Hyper-Conn" }
+            ],
+            insp: {
+              group: "선택된 그룹",
+              kl: "정확 ΔKL (BFP8 초과 / 원시)",
+              dom: "도메인 ΔKL (한국어 · 영어 · 코드 · 수학)",
+              router: "라우터 플립률 및 Top-1 일치",
+              proxy: "국소 프록시 실패 (순위 대조)",
+              note: "아키텍처 의미"
+            },
+            svgCap: "40층 BFP2_gsq 초과 KL 분포와 국소 가중치 코사인·활성 MSE 프록시가 Hyper-Connections 및 lm_head 순위를 놓치는 원인."
+          },
+          pareto: {
+            intro: "2.5에서 8.5 bpw까지 원하는 비트 예산을 선택해 독립 평가셋(eval_32x1024)에서 Blackhole 네이티브 RCO 전략과 ISTA-RCO 매핑, 균일 기준선, 단일 포맷 앵커를 직접 비교할 수 있습니다.",
+            titlePrefix: "독립 eval_32x1024 전략 비교: ",
+            note: "막대는 독립 eval_KL을 나타냅니다(짧을수록 BF16 교사 PPL 4.3037 대비 왜곡이 작음). 초록색은 해당 예산 최저 KL 우승자, 빨간색은 생성 정상성 실패를 뜻합니다.",
+            kpis: ["최저 독립 KL", "ISTA-RCO 대비 절감", "최고속 100% HW 네이티브", "GDDR6 사용량"],
+            svgCap: "비트폭별 독립 eval_32x1024 KL·PPL 파레토 곡선(좌)과 QuietBox 2 예상 DFlash 처리량 대비 품질 프론티어(우)."
+          },
+          theoryCards: [
+            {
+              title: "하드웨어 네이티브 율-왜곡 및 다중 선택 배낭(MCKP)",
+              spec: "실제 Blackhole 격자 6종 · 이중 양자화 0%",
+              tex: "\\min_{\\{f_i\\}} \\sum_{i=1}^{203} \\Delta\\mathrm{KL}_i(f_i) \\quad \\text{s.t.} \\quad \\sum_i N_i b(f_i) \\le B_{\\text{mem}},\\; \\sum_i \\tau_i(f_i) \\le T_{\\text{lat}}",
+              body: "균일 비트폭 근사 대신 실제 Blackhole 포맷(0-사이클 BFP8/BFP4/BFP2, 1코어 BH-IQ3 LUT, 5코어 TQ1_75 TCM-LUT) 위에서 GDDR6 용량과 디코드 지연 제약을 동시에 만족하며 정확 접미사 KL 합을 최소화합니다."
+            },
+            {
+              title: "HC + MoE 구조에서 국소 프록시가 무너지는 이유",
+              spec: "스피어만 rho = -0.08 ~ -0.44 (1-Weight_Cos) · +0.02 ~ +0.16 (Act-MSE)",
+              tex: "\\rho_{\\text{BFP2}}(1 - \\cos W, \\Delta\\mathrm{KL}_{\\text{excess}}) = -0.4395 \\quad (n = 203)",
+              body: "고정 포맷 내부에서 1 - Weight_Cos는 실제 최종 KL과 오히려 음의 상관을 보입니다. 실제 1위 lm_head를 172위/203으로, 11위 L19.moe_gate_up을 최하위 203위/203으로 잘못 평가합니다. Hyper-Connection 잔차 증폭과 Top-8 MoE 라우터 플립은 오직 종단간 접미사 KL로만 포착됩니다."
+            },
+            {
+              title: "순수 gsq_opt 최적화만으로 공짜 -4.98% KL 절감",
+              spec: "BFP4_round 0.22028 -> BFP4_gsq 0.20931 · Top-1 +0.60 pp",
+              tex: "D_{\\mathrm{KL}}(\\text{BFP4\\_gsq}) = 0.9502 \\cdot D_{\\mathrm{KL}}(\\text{BFP4\\_round}) \\quad (\\Delta \\text{bytes} = 0,\\; \\Delta \\text{cycles} = 0)",
+              body: "16원소 공유 지수를 그룹 스케일 최적화(gsq_opt)로 조율하면 추가 바이트 0, 추가 실리콘 사이클 0으로 전체 모델 KL을 4.98% 줄이고 Top-1 일치율을 83.72%에서 84.33%로 끌어올립니다."
+            },
+            {
+              title: "외부 NVIDIA GPU 없이 QuietBox 2 단독 운용 가능",
+              spec: "127.5 GiB GDDR6 안에 19.26 GiB(4.8 bpw) 또는 34.14 GiB(BFP8) 상주",
+              tex: "\\text{Headroom}_{\\text{QB2}} = 127.5\\text{ GiB} - 34.14\\text{ GiB} = 93.36\\text{ GiB for 1M KV}",
+              body: "203개 그룹 민감도 맵이 순수 BF16에서 산출되어 정적 JSON 배분표로 공개되므로, QuietBox 2 단독으로 4.8 bpw 프로덕션 킹(칩당 4.82 GiB, 297.2 tok/s)과 무손실 BFP8(칩당 8.54 GiB, 266.4 tok/s)을 이중 양자화 없이 즉시 패킹·서빙할 수 있습니다."
+            }
+          ],
+          matrixHeaders: ["구성 ID", "전략", "평균 bpw", "GDDR6 GiB", "Eval KL", "Eval PPL", "Top-1 %", "라우터 플립 %", "B1 tok/s", "DFlash tok/s", "HW 네이티브 %", "생성 검증"],
+          matrixNote: "전체 30개 행은 엄격히 분리된 eval_32x1024 평가셋 결과입니다(BF16 교사 PPL = 4.3037; 한국어 12.13 / 영어 6.60 / 코드 2.04 / 수학 2.10). 강조 행은 Phase C 추천 구성을 뜻합니다.",
+          filterOpts: {
+            all: "전체 30개 구성",
+            bh_rco_hwnative: "BH 네이티브 HW 전용 (0-사이클)",
+            bh_rco_memory: "BH 네이티브 메모리 최적",
+            bh_rco_latency: "BH 네이티브 지연 최적",
+            ista_rco_mapped: "ISTA-RCO 매핑 비교군",
+            uniform: "균일 비트폭 기준선",
+            anchor: "단일 포맷 앵커"
+          },
+          phasecIntro: "이중 양자화 없는 Blackhole 즉시 패킹을 위해 검증된 4종의 Phase C 배분 JSON 파일이 models/qwen4-35b-a3b/receipts/alloc_phase_c_*.json에 함께 저장되어 있습니다.",
+          phasecCards: [
+            {
+              title: "프로덕션 킹: phase_c_prod_king_4.8bpw (bh_hw_4.8)",
+              spec: "4.796 bpw · 19.26 GiB (칩당 4.82 GiB) · 100% 0-사이클 HW UNPACR",
+              body: "독립 Eval KL 0.07920, PPL 4.3489(BF16 대비 +0.045), Top-1 91.08%, 라우터 플립 9.56%, 예상 149.4 B1 / 297.2 DFlash tok/s. 품질과 속도 양쪽에서 균일·ISTA·메모리 전략을 모두 앞섭니다."
+            },
+            {
+              title: "무손실 1M 앵커: phase_c_lossless_8.5bpw (anchor_BFP8)",
+              spec: "8.500 bpw · 34.14 GiB (칩당 8.54 GiB) · 100% BFP8 HW 네이티브",
+              body: "독립 Eval KL 0.02200, PPL 4.3006(BF16과 사실상 동등), Top-1 95.05%, 라우터 플립 5.88%, 예상 142.3 B1 / 266.4 DFlash tok/s이며 1M KV용 80+ GiB GDDR6 여유를 확보합니다."
+            },
+            {
+              title: "고속 경량 HW 네이티브: phase_c_hq_fast_4.0bpw (bh_hw_4.0)",
+              spec: "4.000 bpw · 16.07 GiB (칩당 4.02 GiB) · 100% 0-사이클 HW UNPACR",
+              body: "독립 Eval KL 0.29567, PPL 4.7249, 예상 157.5 B1 / 309.2 DFlash tok/s. 1코어 BH-IQ3 언팩 병목을 배제해 bh_mem_3.5(KL 0.2977)와 동등한 품질을 3.06배 더 빠르게 달성합니다."
+            },
+            {
+              title: "초경량 메모리 최적: phase_c_compact_3.5bpw (bh_mem_3.5)",
+              spec: "3.500 bpw · 14.06 GiB (칩당 3.51 GiB) · ISTA-RCO 대비 KL -26.5%",
+              body: "독립 Eval KL 0.29767, PPL 4.7278(ISTA 0.4048 / PPL 5.001 대비 대폭 개선), Top-1 81.91%. 최고 속도보다 GDDR6 최소 상주 용량이 최우선일 때 적합합니다."
+            }
+          ],
+          sourcesTitle: "1차 출처 및 재현 산출물",
+          sources: [
+            { label: "GitHub 정제 연구 리시트 (Pass 0-3, 지연 모델 및 Phase C 배분 JSON)", url: "https://github.com/controlguy-ys/tt-notes/tree/main/models/qwen4-35b-a3b/receipts" },
+            { label: "Qwen4-35B-A3B 1M 컨텍스트 프리필 최적화 리포트", url: "./qwen4-1m.html?lang=ko" },
+            { label: "Hy4.1-flash 220B QuietBox 2 배포 리포트", url: "./hy4.html?lang=ko" },
+            { label: "QuietBox 2 통합 기술 대시보드", url: "./index.html?lang=ko" }
+          ],
+          footerLead: "Tenstorrent QuietBox 2 · Qwen4-35B-A3B Blackhole 네이티브 GSQ-RCO 민감도 연구"
+        }
+      };
+
+      function resolveLang() {
+        var qs = new URLSearchParams(window.location.search).get("lang");
+        if (qs === "ko" || qs === "en") return qs;
+        try {
+          var saved = localStorage.getItem("qb2_lang");
+          if (saved === "ko" || saved === "en") return saved;
+        } catch (e) {}
+        return "en";
+      }
+
+      var currentLang = resolveLang();
+      var currentFmt = "BFP2_gsq";
+      var currentDom = "all";
+      var currentMet = "ex";
+      var selectedGroup = "L01.hc";
+      var currentBpw = 4.8;
+      var currentFilter = "all";
+
+      var langBtns = document.querySelectorAll(".lang-btn[data-lang]");
+
+      function el(tag, cls, text) {
+        var n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (text !== undefined && text !== null) n.textContent = text;
+        return n;
+      }
+
+      function heatColor(ratio) {
+        var t = Math.max(0, Math.min(1, ratio));
+        /* Crisp perceptually graded ramp readable in both light and dark modes */
+        var stops = [
+          [229, 231, 235],
+          [253, 230, 138],
+          [249, 115, 22],
+          [185, 28, 28]
+        ];
+        var scaled = t * (stops.length - 1);
+        var idx = Math.min(stops.length - 2, Math.floor(scaled));
+        var frac = scaled - idx;
+        var a = stops[idx], b = stops[idx + 1];
+        var r = Math.round(a[0] + (b[0] - a[0]) * frac);
+        var g = Math.round(a[1] + (b[1] - a[1]) * frac);
+        var bl = Math.round(a[2] + (b[2] - a[2]) * frac);
+        return "rgb(" + r + "," + g + "," + bl + ")";
+      }
+
+      function getGroupVal(gname) {
+        var g = DATA.groups[gname];
+        if (!g || !g.f[currentFmt]) return 0;
+        var f = g.f[currentFmt];
+        if (currentMet === "rf") return f.rf;
+        if (currentDom === "all") return currentMet === "ex" ? Math.max(0, f.ex) : f.kl;
+        var di = parseInt(currentDom, 10);
+        return currentMet === "ex" ? Math.max(0, f.dex[di]) : f.dom[di];
+      }
+
+      function renderHeatmap() {
+        var c = COPY[currentLang];
+        var matrix = document.getElementById("hm-matrix");
+        matrix.innerHTML = "";
+
+        /* Compute scale across 200 layer groups (cap softly so outliers do not flatten rest) */
+        var vals = [];
+        for (var L = 0; L < 40; L++) {
+          var pfx = "L" + (L < 10 ? "0" + L : L) + ".";
+          var isFull = DATA.meta.full_attn_layers.indexOf(L) !== -1;
+          var keys = [pfx + (isFull ? "full_attn" : "linear_attn"), pfx + "moe_gate_up", pfx + "moe_down", pfx + "shared", pfx + "hc"];
+          keys.forEach(function (k) { vals.push(getGroupVal(k)); });
+        }
+        vals.sort(function (a, b) { return a - b; });
+        var p98 = vals[Math.floor(vals.length * 0.98)] || 0.01;
+        var maxScale = Math.max(p98, 0.005);
+
+        document.getElementById("hm-min-lbl").textContent = "0.000";
+        document.getElementById("hm-max-lbl").textContent = currentMet === "rf"
+          ? (maxScale * 100).toFixed(1) + "%"
+          : maxScale.toFixed(3) + "+";
+
+        var ps = DATA.proxy_stats[currentFmt];
+        var bannerText = currentLang === "ko"
+          ? (currentFmt + " 프록시 상관계수 (n=203): 1-Weight_Cos rho = " + ps.rho_wcos_kl.toFixed(3) + " · Act-MSE rho = " + ps.rho_amse_kl.toFixed(3))
+          : (currentFmt + " Proxy Spearman (n=203): 1-Weight_Cos rho = " + ps.rho_wcos_kl.toFixed(3) + " · Act-MSE rho = " + ps.rho_amse_kl.toFixed(3));
+        document.getElementById("hm-proxy-banner").textContent = bannerText;
+
+        /* Header row */
+        matrix.appendChild(el("div", "hm-col-hdr", ""));
+        for (var col = 0; col < 40; col++) {
+          var isF = DATA.meta.full_attn_layers.indexOf(col) !== -1;
+          var hdr = el("div", "hm-col-hdr" + (isF ? " is-full" : ""), String(col));
+          hdr.title = "L" + (col < 10 ? "0" + col : col) + (isF ? " Full Sparse Attn" : " Linear GDN");
+          matrix.appendChild(hdr);
+        }
+
+        /* 5 module rows */
+        c.hm.rows.forEach(function (rowSpec) {
+          matrix.appendChild(el("div", "hm-row-lbl", rowSpec.label));
+          for (var L = 0; L < 40; L++) {
+            (function (layerIdx) {
+              var pfx = "L" + (layerIdx < 10 ? "0" + layerIdx : layerIdx) + ".";
+              var isFull = DATA.meta.full_attn_layers.indexOf(layerIdx) !== -1;
+              var gname = rowSpec.id === "attn"
+                ? pfx + (isFull ? "full_attn" : "linear_attn")
+                : pfx + rowSpec.id;
+              var v = getGroupVal(gname);
+              var ratio = Math.sqrt(Math.min(1, v / maxScale));
+              var cell = el("div", "hm-cell" + (gname === selectedGroup ? " is-selected" : ""));
+              cell.style.backgroundColor = heatColor(ratio);
+              cell.setAttribute("tabindex", "0");
+              cell.setAttribute("role", "button");
+              cell.setAttribute("aria-label", gname + " " + v.toFixed(4));
+              cell.title = gname + ": " + (currentMet === "rf" ? (v * 100).toFixed(2) + "%" : v.toFixed(5));
+              var pick = function () {
+                selectedGroup = gname;
+                renderHeatmap();
+              };
+              cell.addEventListener("click", pick);
+              cell.addEventListener("keydown", function (ev) {
+                if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); pick(); }
+              });
+              matrix.appendChild(cell);
+            })(L);
+          }
+        });
+
+        /* 3 global outlier modules */
+        var globWrap = document.getElementById("hm-globals");
+        globWrap.innerHTML = "";
+        ["lm_head", "L01.ple_proj", "hc_mixer"].forEach(function (gname) {
+          var v = getGroupVal(gname);
+          var g = DATA.groups[gname];
+          var ratio = Math.sqrt(Math.min(1, v / maxScale));
+          var tile = el("div", "hm-global-tile" + (gname === selectedGroup ? " is-selected" : ""));
+          tile.setAttribute("tabindex", "0");
+          tile.setAttribute("role", "button");
+          var left = el("div", "hm-global-left");
+          var sw = el("span", "hm-global-swatch");
+          sw.style.backgroundColor = heatColor(ratio);
+          left.appendChild(sw);
+          left.appendChild(el("strong", "", gname + " (" + g.params_m.toFixed(1) + "M)"));
+          var valStr = currentMet === "rf" ? (v * 100).toFixed(2) + "%" : v.toFixed(4);
+          tile.appendChild(left);
+          tile.appendChild(el("span", "", valStr));
+          var pick = function () { selectedGroup = gname; renderHeatmap(); };
+          tile.addEventListener("click", pick);
+          tile.addEventListener("keydown", function (ev) {
+            if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); pick(); }
+          });
+          globWrap.appendChild(tile);
+        });
+
+        renderGroupInspector();
+      }
+
+      function renderGroupInspector() {
+        var c = COPY[currentLang];
+        var g = DATA.groups[selectedGroup];
+        if (!g) return;
+        var f = g.f[currentFmt];
+        var insp = document.getElementById("hm-inspector");
+        insp.innerHTML = "";
+        var lbl = c.hm.insp;
+
+        var noteText = "";
+        if (selectedGroup === "lm_head") {
+          noteText = currentLang === "ko"
+            ? "전체 203개 중 BFP2 초과 KL 1위지만 가중치 코사인은 172위로 오판합니다. 반드시 BFP8 보호 대상입니다."
+            : "#1 overall in BFP2 excess KL yet ranked #172/203 by Weight-Cosine. Mandatory BFP8 protection.";
+        } else if (selectedGroup === "L01.hc") {
+          noteText = currentLang === "ko"
+            ? "불과 8.39M 파라미터로 전체 2위(MoE 대비 파라미터당 370배) 민감도를 보입니다. 4-스트림 잔차 혼합의 핵심 병목입니다."
+            : "Only 8.39M params yet #2 overall (370x/param vs MoE). Critical residual mixing bottleneck for Hyper-Connections.";
+        } else if (selectedGroup === "L01.ple_proj") {
+          noteText = currentLang === "ko"
+            ? "20.97M 레이어별 임베딩 투영으로 전체 4위 민감도를 기록합니다. 초기 문맥 주입 경로이므로 BFP8 고정 이득이 큽니다."
+            : "20.97M per-layer embedding projection ranked #4 overall. Tiny footprint with huge BFP8 protection payoff.";
+        } else if (g.kind === "full_attn") {
+          noteText = currentLang === "ko"
+            ? "10개 전체 희소 어텐션 층 중 하나로, 선형 GDN 층 대비 평균 +17.2%(파라미터당 +37%) 높은 민감도를 보입니다."
+            : "One of 10 Full Sparse Attention layers: +17.2% higher sensitivity per layer (+37%/param) than Linear GDN layers.";
+        } else if (g.kind === "moe_down") {
+          noteText = currentLang === "ko"
+            ? "MoE 출력 투영(down)은 Gate+Up 대비 파라미터당 25-45% 더 민감하며 특히 L19, L24, L39에서 뚜렷한 피크를 보입니다."
+            : "MoE down projections are 25-45% more sensitive per param than Gate+Up, peaking around L19, L24, and L39.";
+        } else {
+          noteText = currentLang === "ko"
+            ? "파라미터 " + g.params_m.toFixed(2) + "M, 토큰당 활성 비율 " + (g.act_frac * 100).toFixed(1) + "%. 한국어·코드 도메인 왜곡이 수학보다 2.5-3.0배 큽니다."
+            : g.params_m.toFixed(2) + "M params, " + (g.act_frac * 100).toFixed(1) + "% active/tok. Korean & Code KL exceed Math by 2.5-3.0x.";
+        }
+
+        [
+          [lbl.group, selectedGroup + " (" + g.params_m.toFixed(2) + "M · " + g.kind + ")"],
+          [lbl.kl, "Excess " + f.ex.toFixed(5) + " · Raw " + f.kl.toFixed(5)],
+          [lbl.dom, "KO " + f.dom[0].toFixed(4) + " · EN " + f.dom[1].toFixed(4) + " · Code " + f.dom[2].toFixed(4) + " · Math " + f.dom[3].toFixed(4)],
+          [lbl.router, "Flip " + (f.rf * 100).toFixed(2) + "% · Top-1 " + (f.t1 * 100).toFixed(2) + "%"],
+          [lbl.proxy, "Exact Rank #" + f.rk + "/203 vs Weight-Cos Rank #" + f.wrk + "/203 (cos " + f.wc.toFixed(5) + ")"],
+          [lbl.note, noteText]
+        ].forEach(function (pair) {
+          var box = el("div", "hm-insp-box");
+          box.appendChild(el("span", "", pair[0]));
+          box.appendChild(el("strong", "", pair[1]));
+          insp.appendChild(box);
+        });
+      }
+
+      function renderPareto() {
+        var c = COPY[currentLang];
+        document.getElementById("pareto-stage-title").textContent = c.pareto.titlePrefix + currentBpw.toFixed(1) + " bpw";
+        document.getElementById("pareto-stage-note").textContent = c.pareto.note;
+
+        var subset = DATA.pareto.filter(function (e) {
+          if (currentBpw === 8.5) return e.target_bpw === 8.5 || e.id === "bh_hw_4.8" || e.id === "anchor_BFP4_gsq";
+          if (currentBpw === 4.0) return e.target_bpw === 4.0 || e.id === "anchor_BFP4_gsq" || e.id === "anchor_BFP4_round";
+          if (currentBpw === 3.5) return e.target_bpw === 3.5 || e.id === "anchor_BH-IQ3";
+          if (currentBpw === 2.5) return e.target_bpw === 2.5;
+          return e.target_bpw === currentBpw;
+        });
+
+        subset.sort(function (a, b) { return a.kl - b.kl; });
+
+        var best = subset[0];
+        var ista = subset.find(function (e) { return e.strategy === "ista_rco_mapped"; });
+        var hwCandidates = subset.filter(function (e) { return e.hw_frac >= 99.9 && e.sanity; });
+        var fastestHw = hwCandidates.sort(function (a, b) { return b.dflash_tps - a.dflash_tps; })[0];
+
+        var deltaStr = "n/a";
+        if (ista && best) {
+          var pct = ((best.kl - ista.kl) / ista.kl) * 100;
+          deltaStr = (pct <= 0 ? "" : "+") + pct.toFixed(1) + "% vs ISTA";
+        } else if (currentBpw === 8.5) {
+          deltaStr = "PPL 4.301 (0 loss)";
+        }
+
+        var kpiVals = [
+          best ? (best.id + " · " + best.kl.toFixed(4)) : "n/a",
+          deltaStr,
+          fastestHw ? (fastestHw.dflash_tps.toFixed(1) + " tok/s (" + fastestHw.id + ")") : (currentLang === "ko" ? "2.5 bpw는 BFP2 단독 붕괴" : "BFP2-only collapses @ 2.5"),
+          best ? (best.gib.toFixed(2) + " GiB (" + best.gib_chip.toFixed(2) + "/chip)") : "n/a"
+        ];
+
+        var kpiWrap = document.getElementById("pareto-kpis");
+        kpiWrap.innerHTML = "";
+        c.pareto.kpis.forEach(function (lbl, idx) {
+          var item = el("div", "metric-item");
+          item.appendChild(el("div", "metric-label", lbl));
+          var val = el("div", "metric-value" + (idx <= 1 ? " good" : ""), kpiVals[idx]);
+          val.style.fontSize = "1.05rem";
+          item.appendChild(val);
+          kpiWrap.appendChild(item);
+        });
+
+        /* Cap visual bar scaling cleanly so collapsed KL=6.37 does not flatten normal rows */
+        var saneMax = Math.max.apply(null, subset.filter(function (e) { return e.kl < 1.5; }).map(function (e) { return e.kl; }).concat([0.1]));
+        var barList = document.getElementById("pareto-bars");
+        barList.innerHTML = "";
+
+        subset.forEach(function (e, idx) {
+          var isFail = !e.sanity || e.kl > 2.0;
+          var isBest = idx === 0 && !isFail;
+          var row = el("div", "pareto-row" + (isBest ? " is-best" : (isFail ? " is-fail" : "")));
+
+          var nameBox = el("div", "pareto-name", e.id);
+          nameBox.appendChild(el("small", "", e.strategy + " · " + e.avg_bpw.toFixed(2) + " bpw · HW " + e.hw_frac.toFixed(0) + "%"));
+          row.appendChild(nameBox);
+
+          var track = el("div", "pareto-track");
+          var fill = el("div", "pareto-fill");
+          var widthPct = isFail ? 100 : Math.max(4, Math.min(100, (e.kl / saneMax) * 100));
+          fill.style.width = widthPct.toFixed(1) + "%";
+          track.appendChild(fill);
+          row.appendChild(track);
+
+          var statText = "KL " + e.kl.toFixed(4) + " · PPL " + (e.ppl > 99 ? e.ppl.toFixed(0) : e.ppl.toFixed(3)) + " · " + e.dflash_tps.toFixed(0) + " tok/s" + (isFail ? " [FAIL]" : "");
+          row.appendChild(el("div", "pareto-stats", statText));
+          barList.appendChild(row);
+        });
+
+        var takeaways = {
+          "2.5": currentLang === "ko"
+            ? "2.5 bpw에서는 BFP2 단일 포맷(anchor_BFP2_gsq, bh_hw_2.5)이 PPL 1765로 붕괴하지만, bh_mem_2.5는 핵심 층 보호를 통해 ISTA-RCO 대비 -18.5%, 균일 대비 -14.8% 낮은 KL(0.7688)로 정상 생성을 유지합니다."
+            : "At 2.5 bpw, pure BFP2 collapses (PPL 1765), whereas bh_mem_2.5 preserves coherent generation at KL 0.7688 (-18.5% vs ISTA-RCO, -14.8% vs Uniform).",
+          "3.0": currentLang === "ko"
+            ? "3.0 bpw에서 bh_mem_3.0은 ISTA-RCO 대비 -25.0%, 생성 실패한 균일 기준선(FAIL) 대비 -29.6% 낮은 KL(0.4867)을 달성합니다. 100% HW 네이티브 bh_hw_3.0은 321.3 DFlash tok/s로 동작합니다."
+            : "At 3.0 bpw, bh_mem_3.0 cuts KL by -25.0% vs ISTA-RCO and -29.6% vs Uniform (which fails sanity). 100% HW-native bh_hw_3.0 reaches 321.3 DFlash tok/s.",
+          "3.5": currentLang === "ko"
+            ? "3.5 bpw에서 bh_mem_3.5는 KL 0.2977(PPL 4.728)로 ISTA-RCO(0.4048) 대비 -26.5%, 균일(0.3840) 대비 -22.5% 우수하며 14.06 GiB 초경량 구성을 제공합니다."
+            : "At 3.5 bpw, bh_mem_3.5 reaches KL 0.2977 (PPL 4.728), beating ISTA-RCO (0.4048) by -26.5% and Uniform (0.3840) by -22.5% in just 14.06 GiB.",
+          "4.0": currentLang === "ko"
+            ? "4.0 bpw에서 bh_mem_4.0은 ISTA-RCO(0.2523) 대비 -38.5% 낮은 KL 0.1553(PPL 4.464)을 기록합니다. 반면 100% 0-사이클 HW 네이티브 bh_hw_4.0은 bh_mem_3.5와 동등한 KL(0.2957)을 3.06배 빠른 309.2 DFlash tok/s로 제공합니다."
+            : "At 4.0 bpw, bh_mem_4.0 hits KL 0.1553 (-38.5% vs ISTA-RCO 0.2523). Meanwhile 100% 0-cycle HW-native bh_hw_4.0 matches bh_mem_3.5 KL (0.2957) while running 3.06x faster at 309.2 DFlash tok/s.",
+          "4.8": currentLang === "ko"
+            ? "4.8 bpw는 결정적인 스위트스폿입니다. 100% 0-사이클 HW 네이티브 bh_hw_4.8(19.26 GiB, 칩당 4.82 GiB)이 KL 0.07920, PPL 4.3489, 예상 297.2 DFlash tok/s로 품질과 속도 모두 1위를 차지합니다."
+            : "4.8 bpw is the decisive production sweet spot: 100% 0-cycle HW-native bh_hw_4.8 (19.26 GiB, 4.82 GiB/chip) wins outright in both quality (KL 0.07920, PPL 4.3489) and speed (297.2 DFlash tok/s).",
+          "8.5": currentLang === "ko"
+            ? "8.5 bpw anchor_BFP8(34.14 GiB, 칩당 8.54 GiB)은 사실상 무손실(KL 0.02200, PPL 4.3006, Top-1 95.05%, 266.4 DFlash tok/s)이면서 QuietBox 2 GDDR6에 1M KV용 80+ GiB 여유를 남깁니다."
+            : "8.5 bpw anchor_BFP8 (34.14 GiB, 8.54 GiB/chip) is virtually lossless (KL 0.02200, PPL 4.3006, Top-1 95.05%, 266.4 DFlash tok/s) while keeping 80+ GiB GDDR6 free for 1M KV."
+        };
+        document.getElementById("pareto-takeaway").textContent = takeaways[String(currentBpw)] || "";
+      }
+
+      function renderMatrix() {
+        var c = COPY[currentLang];
+        var th = document.getElementById("matrix-thead");
+        var tb = document.getElementById("matrix-tbody");
+        th.innerHTML = "";
+        c.matrixHeaders.forEach(function (h, i) {
+          th.appendChild(el("th", i >= 2 && i <= 10 ? "num" : "", h));
+        });
+
+        var rows = DATA.pareto.filter(function (e) {
+          if (currentFilter === "all") return true;
+          if (currentFilter === "anchor") return e.strategy.indexOf("anchor_") === 0;
+          return e.strategy === currentFilter;
+        });
+
+        tb.innerHTML = "";
+        rows.forEach(function (e) {
+          var tr = document.createElement("tr");
+          if (e.id === "bh_hw_4.8" || e.id === "anchor_BFP8") tr.className = "hit-row";
+          else if (!e.sanity) tr.className = "ds-fail-row";
+
+          var vals = [
+            e.id,
+            e.strategy,
+            e.avg_bpw.toFixed(3),
+            e.gib.toFixed(2),
+            e.kl.toFixed(5),
+            e.ppl > 99 ? e.ppl.toFixed(1) : e.ppl.toFixed(4),
+            e.top1.toFixed(2) + "%",
+            e.rflip.toFixed(2) + "%",
+            e.b1_tps.toFixed(1),
+            e.dflash_tps.toFixed(1),
+            e.hw_frac.toFixed(1) + "%",
+            e.sanity ? "PASS" : "FAIL"
+          ];
+
+          vals.forEach(function (v, idx) {
+            var td = el("td", idx >= 2 && idx <= 10 ? "num" : "");
+            if (idx === 0) {
+              td.appendChild(el("strong", "", v));
+            } else if (idx === 11) {
+              td.appendChild(el("span", e.sanity ? "status-pass" : "status-warn", v));
+            } else {
+              td.textContent = v;
+            }
+            tr.appendChild(td);
+          });
+          tb.appendChild(tr);
+        });
+      }
+
+      function renderLanguage(lang, persist) {
+        currentLang = lang === "ko" ? "ko" : "en";
+        var c = COPY[currentLang];
+        document.documentElement.lang = currentLang;
+        document.title = c.pageTitle;
+        if (persist) {
+          try { localStorage.setItem("qb2_lang", currentLang); } catch (e) {}
+        }
+
+        langBtns.forEach(function (b) {
+          b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === currentLang));
+        });
+
+        document.getElementById("page-h1").textContent = c.h1;
+        document.getElementById("page-subtitle").textContent = c.subtitle;
+        var meta = document.getElementById("page-meta");
+        meta.innerHTML = "";
+        c.meta.forEach(function (m) { meta.appendChild(el("span", "", m)); });
+
+        document.getElementById("link-hub").textContent = c.links.hub;
+        document.getElementById("link-hub").href = "./index.html?lang=" + currentLang;
+        document.getElementById("link-qwen1m").textContent = c.links.qwen1m;
+        document.getElementById("link-qwen1m").href = "./qwen4-1m.html?lang=" + currentLang;
+        document.getElementById("link-receipts").textContent = c.links.receipts;
+
+        document.getElementById("toc-heading").textContent = c.tocHeading;
+        document.querySelectorAll("#toc-links a[data-toc]").forEach(function (a) {
+          var k = a.getAttribute("data-toc");
+          if (c.toc[k]) a.textContent = c.toc[k];
+        });
+
+        var tm = document.getElementById("toc-meta");
+        tm.innerHTML = "";
+        tm.appendChild(el("strong", "", c.tocMetaTitle));
+        c.tocMeta.forEach(function (it) { tm.appendChild(el("div", "", it)); });
+
+        var kpiStrip = document.getElementById("kpi-strip");
+        kpiStrip.innerHTML = "";
+        c.kpis.forEach(function (k) {
+          var item = el("div", "metric-item");
+          item.appendChild(el("div", "metric-label", k.label));
+          item.appendChild(el("div", "metric-value " + k.tone, k.value));
+          item.appendChild(el("div", "metric-sub", k.sub));
+          kpiStrip.appendChild(item);
+        });
+
+        var prose = document.getElementById("overview-prose");
+        prose.innerHTML = "";
+        c.overviewProse.forEach(function (p) { prose.appendChild(el("p", "prose-wide", p)); });
+
+        document.getElementById("sec-heatmap").textContent = c.sec.heatmap;
+        document.getElementById("heatmap-intro").textContent = c.hm.intro;
+        document.getElementById("lbl-fmt").textContent = c.hm.fmt;
+        ["lbl-dom-all", "lbl-dom-ko", "lbl-dom-en", "lbl-dom-code", "lbl-dom-math"].forEach(function (id, i) {
+          document.getElementById(id).textContent = c.hm.doms[i];
+        });
+        ["lbl-met-ex", "lbl-met-raw", "lbl-met-rf"].forEach(function (id, i) {
+          document.getElementById(id).textContent = c.hm.mets[i];
+        });
+        document.getElementById("svg-sens-cap").textContent = c.hm.svgCap;
+
+        document.getElementById("sec-pareto").textContent = c.sec.pareto;
+        document.getElementById("pareto-intro").textContent = c.pareto.intro;
+        document.getElementById("svg-pareto-cap").textContent = c.pareto.svgCap;
+
+        document.getElementById("sec-theory").textContent = c.sec.theory;
+        var tGrid = document.getElementById("theory-grid");
+        tGrid.innerHTML = "";
+        c.theoryCards.forEach(function (tc) {
+          var card = el("div", "flat-item");
+          card.appendChild(el("h3", "", tc.title));
+          card.appendChild(el("p", "flat-item-spec", tc.spec));
+          var fBox = el("div", "flat-formula");
+          if (window.katex && window.katex.render) {
+            try { window.katex.render(tc.tex, fBox, { displayMode: false, throwOnError: false }); }
+            catch (e) { fBox.textContent = tc.tex; }
+          } else {
+            fBox.textContent = tc.tex;
+          }
+          card.appendChild(fBox);
+          card.appendChild(el("p", "", tc.body));
+          tGrid.appendChild(card);
+        });
+
+        document.getElementById("sec-matrix").textContent = c.sec.matrix;
+        document.getElementById("matrix-note").textContent = c.matrixNote;
+        var sel = document.getElementById("strategy-filter");
+        Array.from(sel.options).forEach(function (opt) {
+          if (c.filterOpts[opt.value]) opt.textContent = c.filterOpts[opt.value];
+        });
+
+        document.getElementById("sec-phasec").textContent = c.sec.phasec;
+        document.getElementById("phasec-intro").textContent = c.phasecIntro;
+        var pcGrid = document.getElementById("phasec-cards");
+        pcGrid.innerHTML = "";
+        c.phasecCards.forEach(function (pc) {
+          var card = el("div", "flat-item");
+          card.appendChild(el("h3", "", pc.title));
+          card.appendChild(el("p", "flat-item-spec", pc.spec));
+          card.appendChild(el("p", "", pc.body));
+          pcGrid.appendChild(card);
+        });
+
+        document.getElementById("sources-title").textContent = c.sourcesTitle;
+        var rList = document.getElementById("ref-list");
+        rList.innerHTML = "";
+        c.sources.forEach(function (s) {
+          var li = document.createElement("li");
+          var a = el("a", "", s.label);
+          a.href = s.url;
+          if (/^https?:/.test(s.url)) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+          li.appendChild(a);
+          rList.appendChild(li);
+        });
+
+        document.getElementById("footer-lead").textContent = c.footerLead;
+
+        document.querySelectorAll("img[data-svg-en][data-svg-ko]").forEach(function (img) {
+          img.src = currentLang === "ko" ? img.getAttribute("data-svg-ko") : img.getAttribute("data-svg-en");
+        });
+
+        renderHeatmap();
+        renderPareto();
+        renderMatrix();
+      }
+
+      document.getElementById("hm-format").addEventListener("change", function (e) {
+        currentFmt = e.target.value;
+        renderHeatmap();
+      });
+      document.querySelectorAll('input[name="hm-dom"]').forEach(function (inp) {
+        inp.addEventListener("change", function () { currentDom = inp.value; renderHeatmap(); });
+      });
+      document.querySelectorAll('input[name="hm-metric"]').forEach(function (inp) {
+        inp.addEventListener("change", function () { currentMet = inp.value; renderHeatmap(); });
+      });
+      document.querySelectorAll('input[name="bpw-pick"]').forEach(function (inp) {
+        inp.addEventListener("change", function () { currentBpw = parseFloat(inp.value); renderPareto(); });
+      });
+      document.getElementById("strategy-filter").addEventListener("change", function (e) {
+        currentFilter = e.target.value;
+        renderMatrix();
+      });
+      langBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var next = btn.getAttribute("data-lang");
+          if (next && next !== currentLang) renderLanguage(next, true);
+        });
+      });
+
+      if ("IntersectionObserver" in window) {
+        var tocLinks = Array.from(document.querySelectorAll("#toc-links a"));
+        var secs = tocLinks.map(function (a) { return document.querySelector(a.getAttribute("href")); }).filter(Boolean);
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (!en.isIntersecting) return;
+            var id = "#" + en.target.id;
+            tocLinks.forEach(function (a) { a.classList.toggle("active", a.getAttribute("href") === id); });
+          });
+        }, { rootMargin: "-20% 0px -65% 0px", threshold: 0 });
+        secs.forEach(function (s) { obs.observe(s); });
+      }
+
+      renderLanguage(currentLang, false);
+      window.addEventListener("load", function () {
+        if (window.katex) renderLanguage(currentLang, false);
+      });
+    })();
+  </script>
+  <script src="./data/qb2-suite.js"></script>
+  <script src="./assets/qb2-mobile.js"></script>
+</body>
+</html>

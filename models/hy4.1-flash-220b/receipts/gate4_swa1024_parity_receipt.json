@@ -1,0 +1,80 @@
+{
+  "gate": "Gate4_SWA1024_ZeroPCIe_Parity",
+  "timestamp": "2026-12-31T20:03:27.485622+00:00",
+  "pass": true,
+  "failure_count": 0,
+  "failures": [],
+  "cases": [
+    {
+      "name": "KMMLU_ACC_MAXTOK2048_CROSS512",
+      "prompt_tokens": 186,
+      "completion_tokens_on": 683,
+      "end_pos": 869,
+      "wall_on_s": 10.13,
+      "tps_on": 80.25,
+      "avg_tau": 4.159,
+      "bit_identical": true,
+      "exact_text": true,
+      "exact_token_ids": true,
+      "wall_off_s": 17.53,
+      "tps_off": 42.74,
+      "speedup": 1.878
+    },
+    {
+      "name": "CROSS_1024_RING_WRAP",
+      "prompt_tokens": 1094,
+      "completion_tokens_on": 256,
+      "end_pos": 1350,
+      "wall_on_s": 14.18,
+      "tps_on": 61.58,
+      "avg_tau": 2.931,
+      "bit_identical": true,
+      "exact_text": true,
+      "exact_token_ids": true,
+      "wall_off_s": 16.44,
+      "tps_off": 41.24,
+      "speedup": 1.493
+    },
+    {
+      "name": "KMMLU_AGR_MAXTOK2048_SPEED",
+      "prompt_tokens": 207,
+      "completion_tokens_on": 2048,
+      "end_pos": 2255,
+      "wall_on_s": 33.72,
+      "tps_on": 64.19,
+      "avg_tau": 2.669
+    }
+  ],
+  "health": {
+    "status": "ok",
+    "model": "qb2-hy4.1-flash",
+    "preset": "orig_rco_hq_sweet_v2",
+    "max_context": 1048576,
+    "dfly_enabled": true,
+    "dfly_available": true,
+    "engram_enabled": true,
+    "eth_ring_active": true,
+    "eth_health_ok": false,
+    "eth_retrains": 0,
+    "eth_uncorr_cw": 0,
+    "zpcie_ready": true,
+    "dfly_onchip_ready": true,
+    "zpcie_kv_cap": 131072,
+    "vision_port": 8019,
+    "vision_ok": true,
+    "chip_temps_c": [
+      35.601,
+      32.269,
+      32.204,
+      36.114
+    ],
+    "max_temp_c": 36.114,
+    "max_temp_limit_c": 85,
+    "thermal_failstop": false,
+    "dram_used_chip_gib": 29.4219,
+    "slot_pool_parked": 0,
+    "slot_pool_mib": 0,
+    "requests_served": 11,
+    "total_tokens_generated": 5654
+  }
+}

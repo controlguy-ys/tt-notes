@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img">
+  <title>Hy4.1-flash (220B), BFP2 없이 114.42 GiB GDDR6 적재 및 0-VRAM Engram 분리</title>
+  <defs>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#0052CC"/>
+    </marker>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#575B5F"/>
+    </marker>
+  </defs>
+  <style>
+    .t-head  { font: 700 18.5px/1.25 'Pretendard', 'Noto Sans KR', 'Noto Sans CJK KR', -apple-system, BlinkMacSystemFont, sans-serif; fill: #111111; letter-spacing: -0.02em; }
+    .t-sec   { font: 700 13px/1.25 'Pretendard', 'Noto Sans KR', 'Noto Sans CJK KR', -apple-system, BlinkMacSystemFont, sans-serif; fill: #111111; }
+    .t-sec-b { font: 700 13px/1.25 'Pretendard', 'Noto Sans KR', 'Noto Sans CJK KR', -apple-system, BlinkMacSystemFont, sans-serif; fill: #0052CC; }
+    .t-sec-g { font: 700 13px/1.25 'Pretendard', 'Noto Sans KR', 'Noto Sans CJK KR', -apple-system, BlinkMacSystemFont, sans-serif; fill: #0E7C5B; }
+    .t-lbl   { font: 600 11.5px/1.25 'Pretendard', 'Noto Sans KR', 'Noto Sans CJK KR', -apple-system, BlinkMacSystemFont, sans-serif; fill: #111111; font-variant-numeric: tabular-nums; }
+    .t-note  { font: 400 10.5px/1.3 'Pretendard', 'Noto Sans KR', 'Noto Sans CJK KR', -apple-system, BlinkMacSystemFont, sans-serif; fill: #575B5F; font-variant-numeric: tabular-nums; }
+    .t-val   { font: 700 11.5px/1.25 'Pretendard', 'Noto Sans KR', 'Noto Sans CJK KR', -apple-system, BlinkMacSystemFont, sans-serif; fill: #111111; font-variant-numeric: tabular-nums; }
+    .t-val-b { font: 700 11.5px/1.25 'Pretendard', 'Noto Sans KR', 'Noto Sans CJK KR', -apple-system, BlinkMacSystemFont, sans-serif; fill: #0052CC; font-variant-numeric: tabular-nums; }
+    .t-val-g { font: 700 11.5px/1.25 'Pretendard', 'Noto Sans KR', 'Noto Sans CJK KR', -apple-system, BlinkMacSystemFont, sans-serif; fill: #0E7C5B; font-variant-numeric: tabular-nums; }
+    .t-val-r { font: 700 11.5px/1.25 'Pretendard', 'Noto Sans KR', 'Noto Sans CJK KR', -apple-system, BlinkMacSystemFont, sans-serif; fill: #C83E2B; font-variant-numeric: tabular-nums; }
+    .t-bar-w { font: 600 10.5px/1.2 'Pretendard', 'Noto Sans KR', 'Noto Sans CJK KR', -apple-system, BlinkMacSystemFont, sans-serif; fill: #FFFFFF; font-variant-numeric: tabular-nums; }
+    .halo    { paint-order: stroke; stroke: #FFFFFF; stroke-width: 3.5px; stroke-linejoin: round; }
+    .rule    { stroke: #D8DCE0; stroke-width: 1; }
+    .grid    { stroke: #E5E9EE; stroke-width: 1; }
+    .axis    { stroke: #94A3B8; stroke-width: 1; }
+    .leader  { stroke: #94A3B8; stroke-width: 1; fill: none; }
+    .flow-b  { stroke: #0052CC; stroke-width: 1.5; fill: none; stroke-dasharray: 4 3; }
+    .flow-s  { stroke: #575B5F; stroke-width: 1.4; fill: none; stroke-dasharray: 4 3; }
+</style>
+  <rect width="960" height="560" fill="#FFFFFF"/>
+
+  <text x="24" y="34" class="t-head">Hy4.1-flash (220B), BFP2 없이 114.42 GiB GDDR6 적재 및 0-VRAM Engram 분리</text>
+
+  <!-- Band 1: Linear Compression Funnel -->
+  <text x="192" y="75" text-anchor="end" class="t-lbl">원본 BF16 (132 샤드)</text>
+  <rect x="204" y="60" width="540" height="22" rx="2" fill="#E2E8F0" stroke="#94A3B8" stroke-width="0.8"/>
+  <text x="214" y="75" class="t-lbl">410.28 GiB (440.53 GB): 220B 가중치 + 63.5B Engram + DFly2.1 + 비전</text>
+  <text x="754" y="75" class="t-val-r">115 GiB 한도 3.57x 초과</text>
+
+  <text x="192" y="109" text-anchor="end" class="t-lbl">orig_rco_hq_sweet_v2</text>
+  <text x="192" y="123" text-anchor="end" class="t-note">단일 양자화 (Zero Double-Quant)</text>
+  <rect x="204" y="96" width="142" height="22" rx="2" fill="#0052CC"/>
+  <text x="275" y="111" text-anchor="middle" class="t-bar-w">107.67 GiB</text>
+  <rect x="348" y="96" width="155" height="22" rx="2" fill="#475569"/>
+  <text x="425" y="111" text-anchor="middle" class="t-bar-w">118.02 GiB</text>
+  <text x="513" y="111" class="t-note">GDDR6 107.67 GiB (BFP8/BFP4) + DDR5 mmap 118.02 GiB · BFP2 0개 · IQ3 0개</text>
+
+  <!-- Routing arrows -->
+  <path d="M 275 120 L 275 150 L 140 150 L 140 182" class="flow-b" marker-end="url(#arr-b)"/>
+  <text x="284" y="154" class="t-val-b">TP=4 16x16 타일 패킹 → 107.67 GiB + 128K KV</text>
+  <path d="M 425 120 L 425 135 L 690 135 L 690 182" class="flow-s" marker-end="url(#arr-s)"/>
+  <text x="700" y="154" class="t-note">4-샤드 Engram 희소 조회 및 CPU 비전 → DDR5</text>
+
+  <line x1="24" y1="188" x2="936" y2="188" class="rule"/>
+
+  <!-- Band 2 Left: 4x Blackhole GDDR6 -->
+  <text x="24" y="214" class="t-sec-b">4x Blackhole P300c GDDR6 (114.42 / 115.0 GiB · 여유 0.58 GiB)</text>
+  <text x="24" y="232" class="t-note">완전 대칭 TP=4 · 칩당 28.60 / 28.75 GiB 가용 (물리 32.64 GiB, 8채널)</text>
+
+  <!-- Y-axis ticks -->
+  <text x="54" y="272.0" text-anchor="end" class="t-note">32.6G</text>
+  <text x="54" y="296.8" text-anchor="end" class="t-val-b">28.8G</text>
+  <text x="54" y="378.0" text-anchor="end" class="t-note">16G</text>
+  <text x="54" y="479.0" text-anchor="end" class="t-note">0G</text>
+  <line x1="58" y1="268.0" x2="220" y2="268.0" class="rule"/>
+  <line x1="58" y1="292.8" x2="220" y2="292.8" stroke="#0052CC" stroke-width="1" stroke-dasharray="3 2"/>
+  <line x1="58" y1="476.0" x2="220" y2="476.0" class="axis"/>
+
+  <g transform="translate(62, 0)">
+    <rect x="0" y="268.0" width="32" height="24.8" fill="#F8FAFC" stroke="#D8DCE0" stroke-width="0.8"/>
+    <rect x="0" y="293.7" width="32" height="10.8" fill="#64748B"/>
+    <rect x="0" y="304.5" width="32" height="15.3" fill="#0E7C5B"/>
+    <rect x="0" y="319.7" width="32" height="68.6" fill="#2B7DE9"/>
+    <rect x="0" y="388.3" width="32" height="87.7" fill="#0052CC"/>
+    <text x="16" y="493" text-anchor="middle" class="t-lbl">BH0</text>
+    <text x="16" y="507" text-anchor="middle" class="t-note">28.60G</text>
+  </g>
+  <g transform="translate(102, 0)">
+    <rect x="0" y="268.0" width="32" height="24.8" fill="#F8FAFC" stroke="#D8DCE0" stroke-width="0.8"/>
+    <rect x="0" y="293.7" width="32" height="10.8" fill="#64748B"/>
+    <rect x="0" y="304.5" width="32" height="15.3" fill="#0E7C5B"/>
+    <rect x="0" y="319.7" width="32" height="68.6" fill="#2B7DE9"/>
+    <rect x="0" y="388.3" width="32" height="87.7" fill="#0052CC"/>
+    <text x="16" y="493" text-anchor="middle" class="t-lbl">BH1</text>
+    <text x="16" y="507" text-anchor="middle" class="t-note">28.60G</text>
+  </g>
+  <g transform="translate(142, 0)">
+    <rect x="0" y="268.0" width="32" height="24.8" fill="#F8FAFC" stroke="#D8DCE0" stroke-width="0.8"/>
+    <rect x="0" y="293.7" width="32" height="10.8" fill="#64748B"/>
+    <rect x="0" y="304.5" width="32" height="15.3" fill="#0E7C5B"/>
+    <rect x="0" y="319.7" width="32" height="68.6" fill="#2B7DE9"/>
+    <rect x="0" y="388.3" width="32" height="87.7" fill="#0052CC"/>
+    <text x="16" y="493" text-anchor="middle" class="t-lbl">BH2</text>
+    <text x="16" y="507" text-anchor="middle" class="t-note">28.60G</text>
+  </g>
+  <g transform="translate(182, 0)">
+    <rect x="0" y="268.0" width="32" height="24.8" fill="#F8FAFC" stroke="#D8DCE0" stroke-width="0.8"/>
+    <rect x="0" y="293.7" width="32" height="10.8" fill="#64748B"/>
+    <rect x="0" y="304.5" width="32" height="15.3" fill="#0E7C5B"/>
+    <rect x="0" y="319.7" width="32" height="68.6" fill="#2B7DE9"/>
+    <rect x="0" y="388.3" width="32" height="87.7" fill="#0052CC"/>
+    <text x="16" y="493" text-anchor="middle" class="t-lbl">BH3</text>
+    <text x="16" y="507" text-anchor="middle" class="t-note">28.60G</text>
+  </g>
+
+  <!-- Direct Leader Callouts (Left Panel) -->
+  <polyline points="216,299.1 230,299.1 236,272 246,272" class="leader"/>
+  <rect x="250" y="264" width="10" height="10" rx="1.5" fill="#64748B"/>
+  <text x="266" y="273" class="t-lbl">128K 온칩 MLA KV 캐시</text>
+  <text x="266" y="288" class="t-note">6.75 GiB (칩당 1.69 GiB · 5.9%)</text>
+
+  <polyline points="216,312.1 232,312.1 238,320 246,320" class="leader"/>
+  <rect x="250" y="312" width="10" height="10" rx="1.5" fill="#0E7C5B"/>
+  <text x="266" y="321" class="t-lbl">Dense + 5L DFly2.1 (BFP8_b, 666개)</text>
+  <text x="266" y="336" class="t-note">9.58 GiB (칩당 2.40 GiB · cos 0.99997)</text>
+
+  <line x1="216" y1="354.0" x2="246" y2="354.0" class="leader"/>
+  <rect x="250" y="346.0" width="10" height="10" rx="1.5" fill="#2B7DE9"/>
+  <text x="266" y="355.0" class="t-lbl">MoE 핵심 전문가 (BFP8_b, 30그룹)</text>
+  <text x="266" y="370.0" class="t-note">43.03 GiB (칩당 10.76 GiB · 6 gu + 24 dn)</text>
+
+  <line x1="216" y1="432.1" x2="246" y2="432.1" class="leader"/>
+  <rect x="250" y="424.1" width="10" height="10" rx="1.5" fill="#0052CC"/>
+  <text x="266" y="433.1" class="t-lbl">MoE 잔여 전문가 (BFP4_b, 52그룹)</text>
+  <text x="266" y="448.1" class="t-note">55.05 GiB (칩당 13.76 GiB · avg cos 0.9941)</text>
+
+  <line x1="24" y1="518" x2="496" y2="518" class="rule"/>
+  <text x="24" y="535" class="t-val-b">696 BFP8 + 52 BFP4 · 100% 0-사이클 HW UNPACR</text>
+  <text x="24" y="550" class="t-note">최대 채널 3,446.5 / 4,080 MiB (채널당 여유 633.5 MiB)</text>
+
+  <!-- Vertical Separator -->
+  <line x1="510" y1="204" x2="510" y2="552" class="rule"/>
+
+  <!-- Band 2 Right: Host DDR5 RAM -->
+  <text x="528" y="214" class="t-sec">Host DDR5-5600 RAM (249.3 GiB · 0-VRAM 오프로드)</text>
+  <text x="528" y="232" class="t-note">Engram 4-샤드 제로카피 mmap · 무손실 호스트 텐서 · CPU 비전 워커</text>
+
+  <!-- DDR5 Proportional Bar (249.3 GiB = 408 px) -->
+  <rect x="528" y="254" width="44" height="32" rx="2" fill="#475569"/>
+  <text x="550" y="274" text-anchor="middle" class="t-bar-w">27G</text>
+  <rect x="574" y="254" width="193" height="32" rx="2" fill="#F1F5F9" stroke="#64748B" stroke-width="1" stroke-dasharray="4 2"/>
+  <text x="670" y="274" text-anchor="middle" class="t-lbl">Engram 118.0 GiB (지연 mmap)</text>
+  <rect x="769" y="254" width="167" height="32" rx="2" fill="#FFFFFF" stroke="#0E7C5B" stroke-width="1" stroke-dasharray="3 2"/>
+  <text x="852" y="274" text-anchor="middle" class="t-val-g">실사용 중 여유 222.3 GiB</text>
+
+  <text x="528" y="301" class="t-note">0G</text>
+  <line x1="572" y1="286" x2="572" y2="291" class="axis"/>
+  <text x="574" y="301" text-anchor="start" class="t-note">27 GiB RSS</text>
+  <text x="936" y="301" text-anchor="end" class="t-note">249.3 GiB</text>
+
+  <g transform="translate(528, 326)">
+    <rect x="0" y="2" width="10" height="10" rx="1.5" fill="#475569"/>
+    <text x="16" y="11" class="t-lbl">Engram 4-샤드 BF16 (63.5B, L1/11/21/31)</text>
+    <text x="408" y="11" text-anchor="end" class="t-val-b">118.02 GiB · 0 MiB GDDR6</text>
+    <text x="16" y="26" class="t-note">역순 샤드 00102/00072/00040/00001 제로카피 mmap</text>
+  </g>
+  <g transform="translate(528, 372)">
+    <rect x="0" y="2" width="10" height="10" rx="1.5" fill="#64748B"/>
+    <text x="16" y="11" class="t-lbl">무손실 F32/BF16 텐서 (790개 + embed)</text>
+    <text x="408" y="11" text-anchor="end" class="t-val">1.13 GiB</text>
+    <text x="16" y="26" class="t-note">정규화·iHC·라우터 바이어스 453.7 MiB + 임베딩 708.0 MiB</text>
+  </g>
+  <g transform="translate(528, 418)">
+    <rect x="0" y="2" width="10" height="10" rx="1.5" fill="#0E7C5B"/>
+    <text x="16" y="11" class="t-lbl">SigLIP2 CPU 비전 워커 (0-VRAM)</text>
+    <text x="408" y="11" text-anchor="end" class="t-val-g">0.0 MiB GDDR6</text>
+    <text x="16" y="26" class="t-note">CPU 전용 추론 · 이미지 TTFT 1.35 s · 숫자/색상 100% 통과</text>
+  </g>
+  <g transform="translate(528, 464)">
+    <rect x="0" y="2" width="10" height="10" rx="1.5" fill="#0052CC"/>
+    <text x="16" y="11" class="t-lbl">장문 128K NIAH 및 1M 컨텍스트 준비</text>
+    <text x="408" y="11" text-anchor="end" class="t-val-b">927.1x 웜 복원</text>
+    <text x="16" y="26" class="t-note">4K/32K/128K NIAH 100% · 128K 웜 TTFT 1.77 s · 8슬롯 풀</text>
+  </g>
+
+  <line x1="528" y1="518" x2="936" y2="518" class="rule"/>
+  <text x="528" y="538" class="t-val-g">Gate 4 최소 잔여 DDR5: 222.34 GiB · 최고 칩 온도 42.0 C</text>
+</svg>

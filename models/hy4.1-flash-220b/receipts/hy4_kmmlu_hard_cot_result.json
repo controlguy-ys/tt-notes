@@ -1,0 +1,450 @@
+{
+  "benchmark": "KMMLU-HARD CoT [Hy4.1-flash orig_rco_hq_sweet_v2] (45 Subjects x 2 Stratified, reasoning_effort=high, max_tok=4096)",
+  "timestamp": "2027-01-01T01:22:34.651646+00:00",
+  "model": "qb2-hy4.1-flash",
+  "preset": "orig_rco_hq_sweet_v2",
+  "mode": "cot",
+  "max_tokens": 4096,
+  "reasoning_effort": "high",
+  "num_subjects": 45,
+  "total_questions": 90,
+  "total_correct": 66,
+  "parse_rate_pct": 100.0,
+  "macro_avg_pct": 73.33,
+  "micro_avg_pct": 73.33,
+  "domain_macro_pct": {
+    "Applied Science": 77.27,
+    "HUMSS": 66.67,
+    "Other": 66.67,
+    "STEM": 76.32
+  },
+  "avg_completion_tokens": 2492.6,
+  "truncation_breakdown": {
+    "truncated_count": 33,
+    "truncated_correct": 17,
+    "truncated_acc_pct": 51.52,
+    "nontruncated_count": 57,
+    "nontruncated_correct": 49,
+    "nontruncated_acc_pct": 85.96
+  },
+  "q_per_sec": 0.03,
+  "effective_agg_tps": 63.6,
+  "wall_sec": 3525.6,
+  "peak_chip_temps_c": [
+    35.15,
+    39.06,
+    35.34,
+    38.42
+  ],
+  "thermal_pass": true,
+  "eth_retrains": 0,
+  "eth_uncorr_cw": 0,
+  "thermal_failstop": false,
+  "subjects": {
+    "accounting": {
+      "acc": 100.0,
+      "correct": 2,
+      "n": 2,
+      "domain": "HUMSS",
+      "avg_tokens": 547.0,
+      "truncated": 0,
+      "truncated_correct": 0
+    },
+    "agricultural-sciences": {
+      "acc": 50.0,
+      "correct": 1,
+      "n": 2,
+      "domain": "Applied Science",
+      "avg_tokens": 2600.0,
+      "truncated": 1,
+      "truncated_correct": 0
+    },
+    "aviation-engineering-and-maintenance": {
+      "acc": 50.0,
+      "correct": 1,
+      "n": 2,
+      "domain": "Applied Science",
+      "avg_tokens": 2192.0,
+      "truncated": 1,
+      "truncated_correct": 0
+    },
+    "biology": {
+      "acc": 100.0,
+      "correct": 2,
+      "n": 2,
+      "domain": "STEM",
+      "avg_tokens": 3466.0,
+      "truncated": 1,
+      "truncated_correct": 1
+    },
+    "chemical-engineering": {
+      "acc": 100.0,
+      "correct": 2,
+      "n": 2,
+      "domain": "STEM",
+      "avg_tokens": 631.5,
+      "truncated": 0,
+      "truncated_correct": 0
+    },
+    "chemistry": {
+      "acc": 100.0,
+      "correct": 2,
+      "n": 2,
+      "domain": "STEM",
+      "avg_tokens": 519.5,
+      "truncated": 0,
+      "truncated_correct": 0
+    },
+    "civil-engineering": {
+      "acc": 50.0,
+      "correct": 1,
+      "n": 2,
+      "domain": "STEM",
+      "avg_tokens": 3355.0,
+      "truncated": 1,
+      "truncated_correct": 0
+    },
+    "computer-science": {
+      "acc": 100.0,
+      "correct": 2,
+      "n": 2,
+      "domain": "STEM",
+      "avg_tokens": 2955.0,
+      "truncated": 1,
+      "truncated_correct": 1
+    },
+    "construction": {
+      "acc": 50.0,
+      "correct": 1,
+      "n": 2,
+      "domain": "Applied Science",
+      "avg_tokens": 4096.0,
+      "truncated": 2,
+      "truncated_correct": 1
+    },
+    "criminal-law": {
+      "acc": 100.0,
+      "correct": 2,
+      "n": 2,
+      "domain": "HUMSS",
+      "avg_tokens": 4096.0,
+      "truncated": 2,
+      "truncated_correct": 2
+    },
+    "ecology": {
+      "acc": 50.0,
+      "correct": 1,
+      "n": 2,
+      "domain": "STEM",
+      "avg_tokens": 3585.0,
+      "truncated": 1,
+      "truncated_correct": 1
+    },
+    "economics": {
+      "acc": 50.0,
+      "correct": 1,
+      "n": 2,
+      "domain": "HUMSS",
+      "avg_tokens": 4096.0,
+      "truncated": 2,
+      "truncated_correct": 1
+    },
+    "education": {
+      "acc": 100.0,
+      "correct": 2,
+      "n": 2,
+      "domain": "HUMSS",
+      "avg_tokens": 2415.5,
+      "truncated": 1,
+      "truncated_correct": 1
+    },
+    "electrical-engineering": {
+      "acc": 50.0,
+      "correct": 1,
+      "n": 2,
+      "domain": "STEM",
+      "avg_tokens": 1418.5,
+      "truncated": 0,
+      "truncated_correct": 0
+    },
+    "electronics-engineering": {
+      "acc": 100.0,
+      "correct": 2,
+      "n": 2,
+      "domain": "STEM",
+      "avg_tokens": 1029.0,
+      "truncated": 0,
+      "truncated_correct": 0
+    },
+    "energy-management": {
+      "acc": 100.0,
+      "correct": 2,
+      "n": 2,
+      "domain": "Applied Science",
+      "avg_tokens": 3439.5,
+      "truncated": 1,
+      "truncated_correct": 1
+    },
+    "environmental-science": {
+      "acc": 50.0,
+      "correct": 1,
+      "n": 2,
+      "domain": "STEM",
+      "avg_tokens": 2464.0,
+      "truncated": 1,
+      "truncated_correct": 0
+    },
+    "fashion": {
+      "acc": 50.0,
+      "correct": 1,
+      "n": 2,
+      "domain": "Applied Science",
+      "avg_tokens": 2877.0,
+      "truncated": 1,
+      "truncated_correct": 0
+    },
+    "food-processing": {
+      "acc": 100.0,
+      "correct": 2,
+      "n": 2,
+      "domain": "Applied Science",
+      "avg_tokens": 2332.5,
+      "truncated": 1,
+      "truncated_correct": 1
+    },
+    "gas-technology-and-engineering": {
+      "acc": 50.0,
+      "correct": 1,
+      "n": 2,
+      "domain": "STEM",
+      "avg_tokens": 3015.5,
+      "truncated": 1,
+      "truncated_correct": 0
+    },
+    "geomatics": {
+      "acc": 100.0,
+      "correct": 2,
+      "n": 2,
+      "domain": "STEM",
+      "avg_tokens": 3908.0,
+      "truncated": 1,
+      "truncated_correct": 1
+    },
+    "health": {
+      "acc": 100.0,
+      "correct": 2,
+      "n": 2,
+      "domain": "Applied Science",
+      "avg_tokens": 596.5,
+      "truncated": 0,
+      "truncated_correct": 0
+    },
+    "industrial-engineer": {
+      "acc": 50.0,
+      "correct": 1,
+      "n": 2,
+      "domain": "STEM",
+      "avg_tokens": 1245.0,
+      "truncated": 0,
+      "truncated_correct": 0
+    },
+    "information-technology": {
+      "acc": 100.0,
+      "correct": 2,
+      "n": 2,
+      "domain": "STEM",
+      "avg_tokens": 2077.0,
+      "truncated": 0,
+      "truncated_correct": 0
+    },
+    "interior-architecture-and-design": {
+      "acc": 100.0,
+      "correct": 2,
+      "n": 2,
+      "domain": "Applied Science",
+      "avg_tokens": 2494.5,
+      "truncated": 0,
+      "truncated_correct": 0
+    },
+    "korean-history": {
+      "acc": 100.0,
+      "correct": 2,
+      "n": 2,
+      "domain": "HUMSS",
+      "avg_tokens": 1789.5,
+      "truncated": 0,
+      "truncated_correct": 0
+    },
+    "law": {
+      "acc": 50.0,
+      "correct": 1,
+      "n": 2,
+      "domain": "HUMSS",
+      "avg_tokens": 4096.0,
+      "truncated": 2,
+      "truncated_correct": 1
+    },
+    "machine-design-and-manufacturing": {
+      "acc": 100.0,
+      "correct": 2,
+      "n": 2,
+      "domain": "STEM",
+      "avg_tokens": 539.5,
+      "truncated": 0,
+      "truncated_correct": 0
+    },
+    "management": {
+      "acc": 100.0,
+      "correct": 2,
+      "n": 2,
+      "domain": "HUMSS",
+      "avg_tokens": 2026.0,
+      "truncated": 0,
+      "truncated_correct": 0
+    },
+    "maritime-engineering": {
+      "acc": 100.0,
+      "correct": 2,
+      "n": 2,
+      "domain": "Applied Science",
+      "avg_tokens": 2466.0,
+      "truncated": 1,
+      "truncated_correct": 1
+    },
+    "marketing": {
+      "acc": 100.0,
+      "correct": 2,
+      "n": 2,
+      "domain": "HUMSS",
+      "avg_tokens": 1400.0,
+      "truncated": 0,
+      "truncated_correct": 0
+    },
+    "materials-engineering": {
+      "acc": 100.0,
+      "correct": 2,
+      "n": 2,
+      "domain": "STEM",
+      "avg_tokens": 3136.5,
+      "truncated": 1,
+      "truncated_correct": 1
+    },
+    "math": {
+      "acc": 100.0,
+      "correct": 2,
+      "n": 2,
+      "domain": "STEM",
+      "avg_tokens": 501.0,
+      "truncated": 0,
+      "truncated_correct": 0
+    },
+    "mechanical-engineering": {
+      "acc": 100.0,
+      "correct": 2,
+      "n": 2,
+      "domain": "STEM",
+      "avg_tokens": 3841.0,
+      "truncated": 1,
+      "truncated_correct": 1
+    },
+    "nondestructive-testing": {
+      "acc": 0.0,
+      "correct": 0,
+      "n": 2,
+      "domain": "STEM",
+      "avg_tokens": 2023.0,
+      "truncated": 0,
+      "truncated_correct": 0
+    },
+    "patent": {
+      "acc": 0.0,
+      "correct": 0,
+      "n": 2,
+      "domain": "HUMSS",
+      "avg_tokens": 4096.0,
+      "truncated": 2,
+      "truncated_correct": 0
+    },
+    "political-science-and-sociology": {
+      "acc": 50.0,
+      "correct": 1,
+      "n": 2,
+      "domain": "HUMSS",
+      "avg_tokens": 3673.5,
+      "truncated": 1,
+      "truncated_correct": 0
+    },
+    "psychology": {
+      "acc": 0.0,
+      "correct": 0,
+      "n": 2,
+      "domain": "HUMSS",
+      "avg_tokens": 4096.0,
+      "truncated": 2,
+      "truncated_correct": 0
+    },
+    "public-safety": {
+      "acc": 100.0,
+      "correct": 2,
+      "n": 2,
+      "domain": "Other",
+      "avg_tokens": 3550.0,
+      "truncated": 1,
+      "truncated_correct": 1
+    },
+    "railway-and-automotive-engineering": {
+      "acc": 50.0,
+      "correct": 1,
+      "n": 2,
+      "domain": "Applied Science",
+      "avg_tokens": 2409.0,
+      "truncated": 0,
+      "truncated_correct": 0
+    },
+    "real-estate": {
+      "acc": 50.0,
+      "correct": 1,
+      "n": 2,
+      "domain": "Other",
+      "avg_tokens": 4096.0,
+      "truncated": 2,
+      "truncated_correct": 1
+    },
+    "refrigerating-machinery": {
+      "acc": 100.0,
+      "correct": 2,
+      "n": 2,
+      "domain": "Applied Science",
+      "avg_tokens": 1703.0,
+      "truncated": 0,
+      "truncated_correct": 0
+    },
+    "social-welfare": {
+      "acc": 50.0,
+      "correct": 1,
+      "n": 2,
+      "domain": "HUMSS",
+      "avg_tokens": 258.0,
+      "truncated": 0,
+      "truncated_correct": 0
+    },
+    "taxation": {
+      "acc": 50.0,
+      "correct": 1,
+      "n": 2,
+      "domain": "Other",
+      "avg_tokens": 3392.5,
+      "truncated": 1,
+      "truncated_correct": 0
+    },
+    "telecommunications-and-wireless-technology": {
+      "acc": 50.0,
+      "correct": 1,
+      "n": 2,
+      "domain": "STEM",
+      "avg_tokens": 1622.0,
+      "truncated": 0,
+      "truncated_correct": 0
+    }
+  }
+}

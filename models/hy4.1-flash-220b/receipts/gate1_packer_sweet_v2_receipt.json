@@ -1,0 +1,170 @@
+{
+  "gate": "Gate1_Packer",
+  "timestamp": "2026-12-31T17:21:20.090919+00:00",
+  "cache_dir": "/opt/bh-hy4/cache/orig_rco_hq_sweet_v2",
+  "synthetic": false,
+  "pass": true,
+  "failure_count": 0,
+  "warning_count": 0,
+  "failures": [],
+  "warnings": [],
+  "checks": {
+    "preset": "orig_rco_hq_sweet_v2",
+    "manifest_path": "/opt/bh-hy4/cache/orig_rco_hq_sweet_v2/pack_manifest.json",
+    "gddr6_budget": {
+      "weights_total_gib": 107.6663,
+      "per_chip_gib": [
+        26.9166,
+        26.9166,
+        26.9166,
+        26.9166
+      ],
+      "avg_per_channel_mib": [
+        3445.32,
+        3445.32,
+        3445.32,
+        3445.32
+      ],
+      "manifest_max_channel_mib": 3446.49,
+      "kv_1m_reserve_gib": 6.75,
+      "projected_total_with_1m_kv_gib": 114.4163,
+      "budget_limit_gib": 115.0,
+      "headroom_gib": 0.5837
+    },
+    "zero_double_quant": {
+      "pass": true,
+      "source_path": "/models/Hy4.1-flash",
+      "source_dtype": "BF16"
+    },
+    "formats": {
+      "counts": {
+        "BFP8": 696,
+        "BFP4": 52
+      },
+      "bfp2_count": 0,
+      "iq3_count": 0,
+      "alignment_violations": 0,
+      "cosine_violations": 0,
+      "sensitive_downgrades": 0,
+      "cosine_by_format": {
+        "BFP4": {
+          "count": 52,
+          "min_cos": 0.993958,
+          "min_tensor": "L23.moe.gu",
+          "avg_cos": 0.9941478,
+          "worst_5": [
+            {
+              "tensor": "L23.moe.gu",
+              "cos": 0.993958
+            },
+            {
+              "tensor": "L37.moe.gu",
+              "cos": 0.993964
+            },
+            {
+              "tensor": "L40.moe.gu",
+              "cos": 0.993975
+            },
+            {
+              "tensor": "L39.moe.gu",
+              "cos": 0.993986
+            },
+            {
+              "tensor": "L27.moe.gu",
+              "cos": 0.993987
+            }
+          ]
+        },
+        "BFP8": {
+          "count": 696,
+          "min_cos": 0.999958,
+          "min_tensor": "L1.moe_router",
+          "avg_cos": 0.9999715,
+          "worst_5": [
+            {
+              "tensor": "L1.moe_router",
+              "cos": 0.999958
+            },
+            {
+              "tensor": "L29.idx_q",
+              "cos": 0.999959
+            },
+            {
+              "tensor": "L2.moe_router",
+              "cos": 0.99996
+            },
+            {
+              "tensor": "L21.sh_gate",
+              "cos": 0.999962
+            },
+            {
+              "tensor": "L0.dense_up",
+              "cos": 0.999964
+            }
+          ]
+        }
+      }
+    },
+    "engram": {
+      "found": true,
+      "shards_checked": {
+        "1": {
+          "shard": "model-00102-of-00132.safetensors",
+          "expected_shard": "model-00102-of-00132.safetensors",
+          "shard_match": true,
+          "rows": 164994380,
+          "header_verified": true
+        },
+        "11": {
+          "shard": "model-00072-of-00132.safetensors",
+          "expected_shard": "model-00072-of-00132.safetensors",
+          "shard_match": true,
+          "rows": 164999008,
+          "header_verified": true
+        },
+        "21": {
+          "shard": "model-00040-of-00132.safetensors",
+          "expected_shard": "model-00040-of-00132.safetensors",
+          "shard_match": true,
+          "rows": 165004086,
+          "header_verified": true
+        },
+        "31": {
+          "shard": "model-00001-of-00132.safetensors",
+          "expected_shard": "model-00001-of-00132.safetensors",
+          "shard_match": true,
+          "rows": 165008942,
+          "header_verified": true
+        }
+      }
+    },
+    "dfly2_1": {
+      "has_dfly_meta": true,
+      "has_dfly_tensors": true
+    },
+    "binary_meta_audit": {
+      "pass": true,
+      "preset": "orig_rco_hq_sweet_v2",
+      "num_dense_runs": 666,
+      "num_target_dense_runs": 610,
+      "num_dfly_dense_runs": 56,
+      "num_moe_layers": 41,
+      "moe_bfp8_dn_layers": 24,
+      "moe_bfp4_dn_layers": 17,
+      "num_host_tensors": 790,
+      "chip_bin_bytes": 28901462016,
+      "total_4chip_gib": 107.6663,
+      "max_est_channel_mib": 3446.49,
+      "bfp2_hits": 0,
+      "iq3_hits": 0,
+      "align_errors": 0,
+      "overlap_errors": 0,
+      "cosine_errors": 0,
+      "min_cos_bfp8": 0.9999581,
+      "min_cos_bfp4": 0.9939583,
+      "token_map_identity_ok": true,
+      "failures": [],
+      "warnings": []
+    }
+  }
+}

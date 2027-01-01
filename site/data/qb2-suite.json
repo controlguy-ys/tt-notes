@@ -44,6 +44,28 @@
     }
   },
   {
+    "id": "qb2-hy4-220b",
+    "file": "hy4.html",
+    "isHub": false,
+    "date": "2027-01-01",
+    "category": "AI",
+    "tags": ["Hy4.1-flash 220B", "Zero-BFP2", "DFly2.1", "Zero-PCIe", "Matched-32K"],
+    "shortTitle": {
+      "en": "Hy4.1-flash 220B",
+      "ko": "Hy4.1-flash 220B",
+      "ja": "Hy4.1-flash 220B",
+      "zh": "Hy4.1-flash 220B"
+    },
+    "title": {
+      "en": "Hy4.1-flash 220B: Zero-BFP2 GSQ-RCO, Bit-Exact DFly2.1 & Matched-32K Reasoning",
+      "ko": "Hy4.1-flash 220B: Zero-BFP2 GSQ-RCO · 비트 일치 DFly2.1 · Matched-32K 무손실 추론"
+    },
+    "summary": {
+      "en": "Zero-BFP2 orig_rco_hq_sweet_v2 (114.42/115 GiB GDDR6 + 63.5B DDR5 Engram) achieving 100.0% AIME25, 96.0% GPQA-Diamond, 73.33% KMMLU-HARD CoT, 85.5 avg / 123.8 peak tok/s bit-exact DFly2.1, and 0-VRAM Vision.",
+      "ko": "BFP2 0개 orig_rco_hq_sweet_v2(114.42/115 GiB GDDR6 + 63.5B DDR5 Engram)로 AIME25 100.0%, GPQA-Diamond 96.0%, KMMLU-HARD CoT 73.33%, 비트 일치 DFly2.1 85.5/123.8 tok/s 및 0-VRAM 비전을 실측 검증."
+    }
+  },
+  {
     "id": "qb2-qwen4-1m",
     "file": "qwen4-1m.html",
     "isHub": false,
@@ -63,6 +85,28 @@
     "summary": {
       "en": "Bare-metal tt-lab optimization via SFPU strip_max + 512 Binary Min-Heap, 7,680 balanced chunks, and PCIe DMA prefix cache reaching {{qb2.qwenCold1mS}} s cold 1M ({{qb2.qwenCold1mTps}} tok/s) and {{qb2.qwenWarmRamS}} s RAM hit.",
       "ko": "SFPU strip_max + 512 이진 최소 힙, 7,680 균등 청크, PCIe DMA 프리픽스 캐시로 1M 콜드 {{qb2.qwenCold1mS}}초({{qb2.qwenCold1mTps}} tok/s), RAM 캐시 히트 {{qb2.qwenWarmRamS}}초, 디코드 {{qb2.qwenDecodeAvg}}/{{qb2.qwenDecodePeak}} tok/s를 달성한 베어메탈 최적화 기록."
+    }
+  },
+  {
+    "id": "qb2-qwen4-gsq-rco",
+    "file": "qwen4-gsq-rco.html",
+    "isHub": false,
+    "date": "2027-01-01",
+    "category": "AI",
+    "tags": ["Qwen4 GSQ-RCO", "Sensitivity", "Pareto", "MCKP", "BFP4/BFP8"],
+    "shortTitle": {
+      "en": "Qwen4 GSQ-RCO Study",
+      "ko": "Qwen4 GSQ-RCO 연구",
+      "ja": "Qwen4 GSQ-RCO 研究",
+      "zh": "Qwen4 GSQ-RCO 研究"
+    },
+    "title": {
+      "en": "Qwen4-35B-A3B Blackhole-Native GSQ-RCO Sensitivity & Pareto Study",
+      "ko": "Qwen4-35B-A3B Blackhole 네이티브 GSQ-RCO 민감도·파레토 연구"
+    },
+    "summary": {
+      "en": "Pure-BF16 Blackhole rate-distortion study across 203 groups x 6 formats (1,218 exact suffix-KL swaps + 30 disjoint eval_32x1024 runs): -38.5% KL vs ISTA-RCO at 4.0 bpw and 4.8 bpw HW-native sweet spot at PPL 4.349 / 297.2 tok/s.",
+      "ko": "203개 그룹 x 6개 포맷 1,218회 정확 접미사 KL 실측과 30개 독립 파레토 평가: 4.0 bpw에서 ISTA-RCO 대비 KL -38.5%, 4.8 bpw 100% HW 네이티브 스위트스폿(PPL 4.349 · 297.2 tok/s) 도출."
     }
   },
   {

@@ -83,7 +83,9 @@
           <a id="link-hw-doc" class="pill-link" href="https://github.com/controlguy-ys/tt-notes/blob/main/hardware/qb2-complete-hardware-analysis.md" target="_blank" rel="noopener noreferrer" data-i18n="obs.hwDocLink">6-Layer Hardware MD ↗</a>
           <a id="link-math-doc" class="pill-link" href="https://github.com/controlguy-ys/tt-notes/blob/main/docs/math_and_engineering_guide.md" target="_blank" rel="noopener noreferrer" data-i18n="obs.mathDocLink">Math &amp; Engineering MD ↗</a>
           <a class="pill-link" href="./deepseek.html" data-i18n="obs.linkDs">DeepSeek 748.5B Report →</a>
+          <a class="pill-link" href="./hy4.html" data-i18n="obs.linkHy4">Hy4.1-flash 220B →</a>
           <a class="pill-link" href="./qwen4-1m.html" data-i18n="obs.linkQwen">Qwen4 1M X-Ray →</a>
+          <a class="pill-link" href="./qwen4-gsq-rco.html" data-i18n="obs.linkQwenGsq">Qwen4 GSQ-RCO Study →</a>
           <a class="pill-link" href="./muse-kmmlu.html" data-i18n="obs.linkMuse">Muse 45-Subj KMMLU →</a>
         </div>
       </div>
@@ -168,7 +170,7 @@
       <section id="deep-dives" aria-labelledby="dd-heading">
         <div class="section-head">
           <h2 id="dd-heading" data-i18n="dd.heading">Interactive Deep-Dive Reports &amp; Silicon SVG Diagrams</h2>
-          <span class="badge badge-neutral">3 Technical Reports · 4 Bilingual SVGs</span>
+          <span class="badge badge-neutral">5 Technical Reports · 8 Bilingual SVGs</span>
         </div>
 
         <div class="dd-cards-grid">
@@ -181,6 +183,19 @@
               <h3 data-i18n="dd.dsTitle">DeepSeek-V4.1-Flash 748.5B Teardown</h3>
               <div class="dd-metric">116.2 / 150.9 tok/s · 1M Warm 129 ms · 98.2% BH</div>
               <p data-i18n="dd.dsDesc">Full 6-stage hardware simulator, 128 GiB GDDR6 + 256 GB DDR5 memory map, 7 expandable failure autopsies, and SmartQueue preemption.</p>
+              <span class="dd-cta" data-i18n="dd.openCta">Open Interactive Report →</span>
+            </div>
+          </a>
+
+          <a class="dd-card" href="./hy4.html">
+            <div class="dd-card-media">
+              <img src="./assets/media/hy4_gsq_rco_blackhole.jpg" alt="Hy4.1-flash 220B on four Blackhole chips" loading="lazy" width="672" height="378" style="object-position:left center;" />
+              <span class="dd-badge">EN / KO</span>
+            </div>
+            <div class="dd-card-body">
+              <h3 data-i18n="dd.hy4Title">Hy4.1-flash 220B Zero-BFP2 &amp; DFly2.1</h3>
+              <div class="dd-metric">AIME25 100% · GPQA 96% · 85.5 / 123.8 tok/s</div>
+              <p data-i18n="dd.hy4Desc">Interactive 42-layer precision explorer, 114.42/115 GiB zero-BFP2 memory map, bit-exact DFly2.1 speculation, Matched-32K &amp; KMMLU tables, and 0-VRAM Vision.</p>
               <span class="dd-cta" data-i18n="dd.openCta">Open Interactive Report →</span>
             </div>
           </a>
@@ -200,6 +215,25 @@
               <h3 data-i18n="dd.qwenTitle">Qwen4-35B-A3B tt-lab 1M Prefill X-Ray</h3>
               <div class="dd-metric">229 s → 58.35 s Cold · 1.83 s RAM Warm · 47.9°C</div>
               <p data-i18n="dd.qwenDesc">Interactive 1M stage breakdown workbench, linear/log context scaling SVG, SFPU strip_max + 512 Min-Heap firmware diagrams, and profile selector.</p>
+              <span class="dd-cta" data-i18n="dd.openCta">Open Interactive Report →</span>
+            </div>
+          </a>
+
+          <a class="dd-card" href="./qwen4-gsq-rco.html">
+            <div class="dd-card-media dd-card-media--bars">
+              <div class="dd-mini-diagram" aria-hidden="true">
+                <div class="dd-mini-row"><span>ISTA 4.0</span><div class="dd-mini-bar"><i style="width:100%;background:#C83E2B"></i></div><b>KL 0.252</b></div>
+                <div class="dd-mini-row"><span>Uniform 4.0</span><div class="dd-mini-bar"><i style="width:67%;background:#5F738C"></i></div><b>KL 0.169</b></div>
+                <div class="dd-mini-row"><span>BH-Mem 4.0</span><div class="dd-mini-bar"><i style="width:61%;background:#2D3F54"></i></div><b>KL 0.155</b></div>
+                <div class="dd-mini-row"><span>BH-HW 4.8</span><div class="dd-mini-bar"><i style="width:31%;background:#0052CC"></i></div><b>KL 0.079</b></div>
+                <div class="dd-mini-row"><span>BFP8 8.5</span><div class="dd-mini-bar"><i style="width:9%;background:#0E7C5B"></i></div><b>KL 0.022</b></div>
+              </div>
+              <span class="dd-badge">1,218 Swaps</span>
+            </div>
+            <div class="dd-card-body">
+              <h3 data-i18n="dd.qwenGsqTitle">Qwen4-35B-A3B Blackhole GSQ-RCO Study</h3>
+              <div class="dd-metric">-38.5% KL vs ISTA · 4.8 bpw PPL 4.349 · 297 tok/s</div>
+              <p data-i18n="dd.qwenGsqDesc">Interactive 40-layer x 5-module suffix-KL sensitivity heatmap, 30-config disjoint Pareto workbench, proxy misranking proofs, and Phase C allocations.</p>
               <span class="dd-cta" data-i18n="dd.openCta">Open Interactive Report →</span>
             </div>
           </a>
@@ -249,6 +283,30 @@
               <img class="bilingual-svg" src="./assets/charts/chart_trial_breakthrough.svg" data-svg-en="./assets/charts/chart_trial_breakthrough.svg" data-svg-ko="./assets/charts/ko/chart_trial_breakthrough.svg" alt="Engineering Trial-to-Breakthrough Curve" loading="lazy" width="960" height="540" />
             </div>
             <figcaption data-i18n="dd.svg4">Trial-to-Breakthrough Progression Across Bare-Metal Milestones</figcaption>
+          </figure>
+          <figure class="svg-card">
+            <div class="svg-canvas-box">
+              <img class="bilingual-svg" src="./assets/charts/chart_hy4_memory_budget.svg" data-svg-en="./assets/charts/chart_hy4_memory_budget.svg" data-svg-ko="./assets/charts/ko/chart_hy4_memory_budget.svg" alt="Hy4.1-flash 220B Zero-BFP2 GDDR6 and DDR5 Memory Budget" loading="lazy" width="960" height="540" />
+            </div>
+            <figcaption data-i18n="dd.svg5">Hy4.1-flash 220B Zero-BFP2 Memory Budget (114.42 / 115 GiB GDDR6 + 63.5B DDR5 Engram)</figcaption>
+          </figure>
+          <figure class="svg-card">
+            <div class="svg-canvas-box">
+              <img class="bilingual-svg" src="./assets/charts/chart_hy4_matched32k_kmmlu.svg" data-svg-en="./assets/charts/chart_hy4_matched32k_kmmlu.svg" data-svg-ko="./assets/charts/ko/chart_hy4_matched32k_kmmlu.svg" alt="Hy4.1-flash Matched-32K Reasoning and Korean KMMLU Benchmark Comparison" loading="lazy" width="960" height="540" />
+            </div>
+            <figcaption data-i18n="dd.svg6">Hy4.1-flash Matched-32K (100% AIME25 / 96% GPQA) &amp; Korean KMMLU vs Muse</figcaption>
+          </figure>
+          <figure class="svg-card">
+            <div class="svg-canvas-box">
+              <img class="bilingual-svg" src="./assets/charts/chart_qwen4_gsq_sensitivity.svg" data-svg-en="./assets/charts/chart_qwen4_gsq_sensitivity.svg" data-svg-ko="./assets/charts/ko/chart_qwen4_gsq_sensitivity.svg" alt="Qwen4-35B-A3B 40-Layer GSQ-RCO Sensitivity Profile" loading="lazy" width="960" height="540" />
+            </div>
+            <figcaption data-i18n="dd.svg7">Qwen4-35B-A3B 40-Layer Pure-BF16 Sensitivity &amp; Proxy Failure Map</figcaption>
+          </figure>
+          <figure class="svg-card">
+            <div class="svg-canvas-box">
+              <img class="bilingual-svg" src="./assets/charts/chart_qwen4_pareto_bpw_latency.svg" data-svg-en="./assets/charts/chart_qwen4_pareto_bpw_latency.svg" data-svg-ko="./assets/charts/ko/chart_qwen4_pareto_bpw_latency.svg" alt="Qwen4-35B-A3B Blackhole-Native Pareto Frontier" loading="lazy" width="960" height="540" />
+            </div>
+            <figcaption data-i18n="dd.svg8">Qwen4-35B-A3B Quality vs Bitwidth &amp; DFlash Throughput Pareto Frontier</figcaption>
           </figure>
         </div>
       </section>
@@ -339,6 +397,7 @@
             <button type="button" class="filter-pill" data-model="all" aria-selected="true" data-i18n="bench.all">All Models</button>
             <button type="button" class="filter-pill" data-model="muse" aria-selected="false">Muse-Glimmer</button>
             <button type="button" class="filter-pill" data-model="deepseek" aria-selected="false">DeepSeek 748.5B</button>
+            <button type="button" class="filter-pill" data-model="hy4" aria-selected="false">Hy4.1-flash 220B</button>
             <button type="button" class="filter-pill" data-model="qwen4" aria-selected="false">Qwen4-35B</button>
             <button type="button" class="filter-pill" data-model="minimax" aria-selected="false">MiniMax-H3</button>
           </div>
@@ -360,7 +419,7 @@
           </table>
         </div>
 
-        <h3 data-i18n="bench.hfHeading">8 Public QB2 Packages (huggingface.co/yunsooJ)</h3>
+        <h3 data-i18n="bench.hfHeading">9 Public QB2 Packages (huggingface.co/yunsooJ)</h3>
         <div class="hf-grid" id="hf-catalog-grid"></div>
       </section>
 
@@ -382,6 +441,11 @@
   <footer class="site-footer">
     <span>Tenstorrent QuietBox Blackhole (QB2) Technical Observatory · <span data-i18n="footer.license">Apache-2.0 notes, simulator &amp; receipts; referenced models follow upstream licenses.</span></span>
     <div class="footer-links">
+      <a href="./deepseek.html">DeepSeek 748.5B</a>
+      <a href="./hy4.html">Hy4.1-flash 220B</a>
+      <a href="./qwen4-1m.html">Qwen4 1M</a>
+      <a href="./qwen4-gsq-rco.html">Qwen4 GSQ-RCO</a>
+      <a href="./muse-kmmlu.html">Muse KMMLU</a>
       <a href="https://github.com/controlguy-ys/tt-notes" target="_blank" rel="noopener noreferrer">tt-notes (GitHub)</a>
       <a href="https://huggingface.co/yunsooJ" target="_blank" rel="noopener noreferrer">yunsooJ (HF)</a>
       <a href="https://tech.overtimeworks.kr/" target="_blank" rel="noopener noreferrer">Overtimeworks Tech</a>

@@ -1,0 +1,66 @@
+{
+  "pass": 0,
+  "elapsed_s": 286.27,
+  "suffix_exact_max_diff": 0.0,
+  "vocab_size": 248320,
+  "calib": {
+    "n_seqs": 64,
+    "seq_len": 1024,
+    "n_tokens": 65472,
+    "overall_ppl": 4.304139960775659,
+    "domain_ppl": {
+      "korean": 12.85477915878489,
+      "english": 7.762620882643187,
+      "code": 1.8522934078373825,
+      "math": 1.856789892038953
+    }
+  },
+  "eval": {
+    "n_seqs": 32,
+    "seq_len": 1024,
+    "n_tokens": 32736,
+    "overall_ppl": 4.3036867206785345,
+    "domain_ppl": {
+      "korean": 12.130543831991334,
+      "english": 6.597633743272757,
+      "code": 2.0427349431126256,
+      "math": 2.098370191461171
+    },
+    "logp_memmap": "/workspace/results/.teacher_eval_logprobs.fp16.bin",
+    "routers_pt": "/workspace/results/teacher_eval_routers.pt"
+  },
+  "teacher_generations": [
+    {
+      "domain": "korean",
+      "n_tokens": 64,
+      "unique_4gram_ratio": 1.0,
+      "utf8_ok": true,
+      "pass": true,
+      "preview": "한국의 봄(3~5월)은 따뜻한 기온과 함께 다양한 꽃이 피어나며, 특히 벚꽃이 전국을 수놓는 계절로 여행과 나들이가 활발합니다. 여름(6~8월)은 고온다습한 장마와 무더위가 이어지고,"
+    },
+    {
+      "domain": "english",
+      "n_tokens": 64,
+      "unique_4gram_ratio": 1.0,
+      "utf8_ok": true,
+      "pass": true,
+      "preview": "Mixture-of-Experts models improve inference efficiency because a router activates only a small subset of expert subnetworks per token, so the number of floating-point operations pe"
+    },
+    {
+      "domain": "code",
+      "n_tokens": 64,
+      "unique_4gram_ratio": 0.934,
+      "utf8_ok": true,
+      "pass": true,
+      "preview": "```python\ndef is_prime(n: int) -> bool:\n    if n < 2:\n        return False\n    if n < 4:  # 2 and 3 are prime\n        return True\n    if n % 2 == 0 or n % 3 == 0"
+    },
+    {
+      "domain": "math",
+      "n_tokens": 64,
+      "unique_4gram_ratio": 0.82,
+      "utf8_ok": true,
+      "pass": true,
+      "preview": "## Step-by-Step Solution\n\n**Expression:** 17 × 23 + 144 ÷ 12 − 5²\n\n**Step 1: Evaluate the exponent**\n5² = 25\n\n→ 17 × 23 + 144 ÷"
+    }
+  ]
+}

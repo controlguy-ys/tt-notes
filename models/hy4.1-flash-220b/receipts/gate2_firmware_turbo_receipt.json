@@ -1,0 +1,172 @@
+{
+  "gate": "Gate2_Firmware",
+  "timestamp": "2026-12-31T15:58:46.446656+00:00",
+  "pass": true,
+  "failure_count": 0,
+  "failures": [],
+  "static_checks": {
+    "elf_path": "/opt/bh-hy4/build/fw/brisc_bh_hy4.elf",
+    "bin_path": "/opt/bh-hy4/build/fw/brisc_bh_hy4.bin",
+    "bin_size_bytes": 162756,
+    "forbidden_fp_insn_check": {
+      "pass": true,
+      "hits": 0,
+      "sample": []
+    },
+    "arc_scratch_zero_check": {
+      "pass": true,
+      "bytes_0x10_0x20_hex": "00000000000000000000000000000000"
+    },
+    "check_stack": {
+      "brisc_main": {
+        "pass": true,
+        "budget": 7168,
+        "output": "/opt/bh-hy4/build/fw/brisc_bh_hy4.elf-brisc_bh_hy4.ci: deepest stack chain 1376 of 7168 bytes (brisc_main 144 > exec_hy4_op_slave 80 > {anonymous}::hy4_exec_step_seg_tile 432 > {anonymous}::hy4_mla_attn_layer 304 > {anonymous}::hy4_run_wave_items 80 > hy4_matvec 0 > matvec_mixed_run_km_packed 224 > matvec_mixed_run_km_packed 64 > pack_dst_contiguous 32 > set_pack_output_base_pipelined 16)"
+      },
+      "trisc_worker_main": {
+        "pass": true,
+        "budget": 384,
+        "output": "/opt/bh-hy4/build/fw/brisc_bh_hy4.elf-brisc_bh_hy4.ci: deepest stack chain 304 of 384 bytes (trisc_worker_main 48 > sa_worker_range 144 > sa_worker_sub1_bfp8 96 > init_sa_bfp8_pair_tcm_lut 16)"
+      },
+      "pass": true,
+      "ci_path": "/opt/bh-hy4/build/fw/brisc_bh_hy4.elf-brisc_bh_hy4.ci"
+    },
+    "check_tp": {
+      "skipped": true,
+      "reason": "calibrate_waits not present in ELF"
+    },
+    "eth_coll_fw_fp_check": {
+      "elf_path": "/opt/bh-hy4/build/fw/eth_coll_fw.elf",
+      "pass": true,
+      "hits": 0,
+      "sample": []
+    }
+  },
+  "silicon_checks": {
+    "ran": true,
+    "cmd": "/opt/bh-hy4/tests/test_hy4_fw_gate && /opt/bh-hy4/build/fw/bench-hy4-phase1 && /opt/bh-hy4/build/fw/bench-hy4-phase2-eth && /opt/bh-hy4/build/fw/bench-hy4-phase23-e2e",
+    "pre_smi": {
+      "pass": true,
+      "max_temp_c": 27.5,
+      "min_temp_c": 25.2,
+      "temps_c": [
+        25.2,
+        27.5,
+        25.5,
+        27.0
+      ],
+      "failures": []
+    },
+    "post_smi": {
+      "pass": true,
+      "max_temp_c": 31.2,
+      "min_temp_c": 26.9,
+      "temps_c": [
+        26.9,
+        31.2,
+        27.0,
+        30.3
+      ],
+      "failures": []
+    },
+    "returncode": 0,
+    "duration_s": 46.09,
+    "log_path": "/opt/bh-hy4/eval/gate2_firmware_turbo_receipt.microbench.log",
+    "metrics": {
+      "stack_canary_bad": 0,
+      "stack_canary_reports": [
+        "0/480",
+        "0/480",
+        "0/480",
+        "0/480"
+      ],
+      "swiglu_lines": [
+        "[Test 1] Adversarial swiglu_limit=10.0: cos=1.000000 (max_err=0.0386) | unclamped_cos=0.999997 | no_clamp_flag_cos=0.999997 | cross_cos=0.6640 PASS",
+        "--- [2] Hy4.1-flash LatentMoE [1536x1536 TP=4 -> 384/chip] & swiglu_limit=10.0 ---",
+        "  [PASS] swiglu_limit_10_moe_layer_bfp8 — clamped_cos=0.999858 unclamped_cos=0.999912 cross_cos=0.8179 (proves clamp active!)",
+        "  [PASS] swiglu_limit_10_expert_batch — B=8 clamped_cos=0.999848 unclamped_cos=0.999898",
+        "[moe_1536x1536_eth_ar_B1   ] PASS swiglu_limit=10.0 cos=0.999984 ms=0.161 (511.9 GB/s agg)",
+        "[moe_1536x1536_eth_ar_B8   ] PASS swiglu_limit=10.0 cos=0.999984 ms=0.470 (351.1 GB/s agg)"
+      ],
+      "swiglu_min_cos": 0.999848,
+      "moe_lines": [
+        "  [T1a] exec_moe_layer clamped 10.0...",
+        "  [T1b] exec_moe_layer unclamped 0.0...",
+        "  [T1c] exec_moe_layer NO_CLAMP flag...",
+        "[Test 2] LatentMoE 1536x1536 TP=4 k=16 (BFP8_gu+BFP8_dn): hw_vs_qref=0.999984 vs_FP32=0.999914 | 0.159 ms/layer | 755.6 GB/s agg PASS",
+        "[Test 2] LatentMoE 1536x1536 TP=4 k=16 (mixed_BFP4_gu+BFP8_dn): hw_vs_qref=0.999982 vs_FP32=0.986753 | 0.145 ms/layer | 567.9 GB/s agg PASS",
+        "[Test 2-ETH] LatentMoE 1536x1536 TP=4 k=16 eth_allreduce=true (mixed_BFP4_gu+BFP8_dn): min_4chip_cos=0.999981 rel_chip_diff=0.0000 (max_diff=0.000 / max_y=135.74) | 0.156 ms/layer | 529.7 GB/s agg | retrains=0 flaps=2 uncorr_cw=0 PASS",
+        "[Test 2] LatentMoE 1536x1536 TP=4 k=16 (BFP4_gu+BFP4_dn): hw_vs_qref=0.999982 vs_FP32=0.981338 | 0.142 ms/layer | 447.4 GB/s agg PASS",
+        "--- [2] Hy4.1-flash LatentMoE [1536x1536 TP=4 -> 384/chip] & swiglu_limit=10.0 ---",
+        "  [PASS] swiglu_limit_10_moe_layer_bfp8 — clamped_cos=0.999858 unclamped_cos=0.999912 cross_cos=0.8179 (proves clamp active!)",
+        "  [PASS] moe_b1_bfp4_bfp8 — k=16 hw_vs_qref=0.999976 vs_fp32=0.976463 0.121 ms/layer (169.9 GB/s)",
+        "  [PASS] moe_b1_bfp4_bfp4 — k=16 hw_vs_qref=0.999976 vs_fp32=0.971073 0.120 ms/layer (132.6 GB/s)",
+        "  [PASS] prefill_moe_hy4_clamped — T=64 E=32 k=16 mixed BFP4+BFP8 pf_vs_dec=0.999999 vs_fp32=0.983219 0.801 ms",
+        "[moe_1536x1536_eth_ar_B1   ] PASS swiglu_limit=10.0 cos=0.999984 ms=0.161 (511.9 GB/s agg)",
+        "[moe_1536x1536_eth_ar_B8   ] PASS swiglu_limit=10.0 cos=0.999984 ms=0.470 (351.1 GB/s agg)",
+        "  [prof B1 2MoE] tot=0.745 | mla_proj=0.167 mla_kv=0.129 mla_out=0.108 | moe_rtr=0.060 moe_exp=0.108 moe_up+sh=0.088 (sh_dense=0.000)"
+      ],
+      "moe_min_cos": 0.999858,
+      "moe_peak_gbs": 755.6,
+      "indexer_lines": [
+        "[Test 3] 4:1 Compressed Indexer 16h Top-512 HiFi2 (K=8192, Q=4): set_recall=1.00000 (noise_min=0.99609) causal_bad=0 PASS",
+        "--- [3] Hy4.1-flash Compressed Indexer (16h, 256K pooled groups = 1M ctx, TP=4) ---",
+        "  [PASS] index_topk_hy4_16h_1m_tp4 — 256K groups (1M ctx) top-512 recall=1.0000 (512/512) top0=53.389/53.543 max_rel=3.11e-03 causal_bad=0 B=1=0.270 ms B=8=0.703 ms (248.3 GB/s agg)"
+      ],
+      "indexer_min_recall": 1.0,
+      "eth_health": {
+        "retrains": 0,
+        "flaps_raw_counter": 26770,
+        "uncorr_cw": 0
+      },
+      "eth_ar_lines": [
+        "[Test 2-ETH] LatentMoE 1536x1536 TP=4 k=16 eth_allreduce=true (mixed_BFP4_gu+BFP8_dn): min_4chip_cos=0.999981 rel_chip_diff=0.0000 (max_diff=0.000 / max_y=135.74) | 0.156 ms/layer | 529.7 GB/s agg | retrains=0 flaps=2 uncorr_cw=0 PASS",
+        "[eth_ar_H3072_B1_bf16      ] PASS cos=0.999998 max_diff=4.3750e-03 us/AR=9.78 (pack=0.61 eth=5.93 add=3.04)",
+        "[eth_ar_H3072_B8_bf16      ] PASS cos=0.999998 max_diff=4.3750e-03 us/AR=15.03 (pack=1.06 eth=8.57 add=4.91)",
+        "[eth_ar_Hlat1536_B1_bf16   ] PASS cos=0.999998 max_diff=4.3750e-03 us/AR=9.16 (pack=0.47 eth=5.88 add=2.67)",
+        "[eth_ar_Hlat1536_B8_bf16   ] PASS cos=0.999998 max_diff=4.3750e-03 us/AR=13.89 (pack=1.45 eth=6.76 add=5.39)",
+        "[eth_ar_H3072_B16_bf16     ] PASS cos=0.999998 max_diff=4.3750e-03 us/AR=19.02 (pack=1.59 eth=11.23 add=5.31)",
+        "[eth_ar_H3072_B16_hwbfp8   ] PASS cos=0.999986 max_diff=1.3438e-02 us/AR=11.71 (pack=0.57 eth=8.50 add=1.77)",
+        "[row_ar_ddma_3072x4096_B1  ] PASS cos=0.999987 ms=0.073",
+        "[row_ar_ddma_3072x4096_B8  ] PASS cos=0.999987 ms=0.101",
+        "[moe_1536x1536_eth_ar_B1   ] PASS swiglu_limit=10.0 cos=0.999984 ms=0.161 (511.9 GB/s agg)",
+        "[moe_1536x1536_eth_ar_B8   ] PASS swiglu_limit=10.0 cos=0.999984 ms=0.470 (351.1 GB/s agg)",
+        "[lmhead_top1_120832_B1     ] PASS exact=1/1 max_vdiff=1.1992e+00 ms=0.235",
+        "[lmhead_top1_120832_B8     ] PASS exact=8/8 max_vdiff=1.2228e+00 ms=0.289"
+      ],
+      "phase23_lines": [
+        "[phase2b_target_3L_B1_zero_pcie] PASS logits_cos=0.999686 (120832 vocab) ms=1.489",
+        "[phase2b_engram_split_resume_B1] PASS logits_cos=0.999673",
+        "[phase3_dfly21_draft7_5L_e2e   ] PASS h_cos=0.999875 base_logits_cos=0.999857 (7x120832) ms=2.790",
+        "[phase3_dfly21_lc_conf_7slots  ] PASS cos=0.999847 exact_argmax=7/7 conf_max_err=1.4313e-03 ms_7slots=1.617 (total_draft7=4.407 ms)",
+        "[phase2b_target_3L_B8_verify   ] PASS min_tok_cos=0.999132 (8 causal toks x 120832) ms=2.905",
+        "[phase2b_kv_compact_sparse_swa ] PASS post_compact_cos=0.999660",
+        "[phase23_sparse_sel_idx_reuse  ] PASS target_sel_cos=0.999885 dfly5L_sel_cos=0.999878 (cnt=24)",
+        "[bench_steady_zero_pcie        ] B1_moe=0.385 ms/L (proj_42L=16.5 ms -> 60.5 tok/s) | B8_moe=0.903 ms/L (proj_42L=38.4 ms) | DFly5L=2.697 ms + LC7=1.231 ms = 3.928 ms/draft7"
+      ]
+    },
+    "thermal_summary": {
+      "source": "sysfs_hwmon",
+      "samples": 46,
+      "duration_s": 46.04,
+      "max_temp_limit_c": 85.0,
+      "peak_temp_per_chip_c": [
+        30.03,
+        34.19,
+        30.22,
+        33.55
+      ],
+      "peak_temp_overall_c": 34.19,
+      "peak_power_per_chip_w": [
+        42.0,
+        46.0,
+        44.0,
+        45.0
+      ],
+      "min_host_ram_available_gib": 212.46,
+      "pass": true,
+      "failure_count": 0,
+      "failures_sample": []
+    }
+  }
+}

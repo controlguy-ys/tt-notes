@@ -1,0 +1,108 @@
+{
+  "gate": "Gate4_Perf_DFly_Prod",
+  "timestamp": "2026-12-31T19:16:19.558979+00:00",
+  "base_url": "http://127.0.0.1:8010",
+  "model": "qb2-hy4.1-flash",
+  "tests_run": [
+    "niah_longctx"
+  ],
+  "pass": true,
+  "failure_count": 0,
+  "failures": [],
+  "sections": {
+    "niah_longctx": {
+      "pass": true,
+      "cases": [
+        {
+          "target_len": 5300,
+          "needle_code": "4100",
+          "depth": 0.5,
+          "actual_prompt_tokens": 4156,
+          "cold_pass": true,
+          "cold_ttft_ms": 42341.72,
+          "cold_prefill_tps": 98.2,
+          "cold_decode_tps": 17.64,
+          "cold_answer": "4100 Hz",
+          "warm_pass": true,
+          "warm_ttft_ms": 381.91,
+          "warm_decode_tps": 10.63,
+          "warm_answer": "4100"
+        },
+        {
+          "target_len": 43000,
+          "needle_code": "4833",
+          "depth": 0.35,
+          "actual_prompt_tokens": 33026,
+          "cold_pass": true,
+          "cold_ttft_ms": 387038.09,
+          "cold_prefill_tps": 85.3,
+          "cold_decode_tps": 13.33,
+          "cold_answer": "4833 Hz",
+          "warm_pass": true,
+          "warm_ttft_ms": 624.57,
+          "warm_decode_tps": 9.94,
+          "warm_answer": "4833"
+        }
+      ],
+      "readiness_1m": {
+        "health": {
+          "status": "ok",
+          "model": "qb2-hy4.1-flash",
+          "preset": "orig_rco_hq_sweet_v2",
+          "max_context": 1048576,
+          "dfly_enabled": true,
+          "dfly_available": true,
+          "engram_enabled": true,
+          "eth_ring_active": true,
+          "eth_health_ok": false,
+          "eth_retrains": 0,
+          "eth_uncorr_cw": 0,
+          "zpcie_ready": true,
+          "dfly_onchip_ready": true,
+          "zpcie_kv_cap": 131072,
+          "vision_port": 8019,
+          "vision_ok": true,
+          "chip_temps_c": [
+            36.114,
+            32.781,
+            32.589,
+            36.626
+          ],
+          "max_temp_c": 36.626,
+          "max_temp_limit_c": 85,
+          "thermal_failstop": false,
+          "dram_used_chip_gib": 29.4062,
+          "slot_pool_parked": 5,
+          "slot_pool_mib": 1178.72,
+          "requests_served": 44,
+          "total_tokens_generated": 3766
+        },
+        "reported_max_context": 1048576,
+        "supports_1m_config": true
+      }
+    }
+  },
+  "thermal_summary": {
+    "source": "sysfs_hwmon",
+    "samples": 216,
+    "duration_s": 432.69,
+    "max_temp_limit_c": 85.0,
+    "peak_temp_per_chip_c": [
+      32.97,
+      36.88,
+      32.91,
+      36.11
+    ],
+    "peak_temp_overall_c": 36.88,
+    "peak_power_per_chip_w": [
+      50.0,
+      53.0,
+      51.0,
+      53.0
+    ],
+    "min_host_ram_available_gib": 226.65,
+    "pass": true,
+    "failure_count": 0,
+    "failures_sample": []
+  }
+}

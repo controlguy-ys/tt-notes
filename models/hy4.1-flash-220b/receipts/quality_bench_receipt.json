@@ -1,0 +1,134 @@
+{
+  "benchmark": "Hy4.1-flash_Quality_Suite",
+  "timestamp": "2026-12-31T19:46:19.184578+00:00",
+  "model": "qb2-hy4.1-flash",
+  "reasoning_effort": "high",
+  "wall_s": 110.5,
+  "math": {
+    "total": 10,
+    "correct": 10,
+    "acc_pct": 100.0,
+    "details": [
+      {
+        "id": "M1",
+        "gold": "600",
+        "got": "600",
+        "pass": true,
+        "tokens": 147
+      },
+      {
+        "id": "M2",
+        "gold": "72",
+        "got": "72",
+        "pass": true,
+        "tokens": 314
+      },
+      {
+        "id": "M3",
+        "gold": "47",
+        "got": "47",
+        "pass": true,
+        "tokens": 343
+      },
+      {
+        "id": "M4",
+        "gold": "9",
+        "got": "9",
+        "pass": true,
+        "tokens": 309
+      },
+      {
+        "id": "M5",
+        "gold": "625",
+        "got": "625",
+        "pass": true,
+        "tokens": 232
+      },
+      {
+        "id": "M6",
+        "gold": "19",
+        "got": "19",
+        "pass": true,
+        "tokens": 288
+      },
+      {
+        "id": "M7",
+        "gold": "4",
+        "got": "4",
+        "pass": true,
+        "tokens": 294
+      },
+      {
+        "id": "M8",
+        "gold": "176",
+        "got": "176",
+        "pass": true,
+        "tokens": 297
+      },
+      {
+        "id": "M9",
+        "gold": "56",
+        "got": "56",
+        "pass": true,
+        "tokens": 176
+      },
+      {
+        "id": "M10",
+        "gold": "6",
+        "got": "6",
+        "pass": true,
+        "tokens": 258
+      }
+    ]
+  },
+  "coding": {
+    "total": 6,
+    "correct": 6,
+    "pass_at_1_pct": 100.0,
+    "details": [
+      {
+        "id": "C1_fib",
+        "pass": true,
+        "tokens": 48,
+        "error": ""
+      },
+      {
+        "id": "C2_bsearch",
+        "pass": true,
+        "tokens": 104,
+        "error": ""
+      },
+      {
+        "id": "C3_merge_intervals",
+        "pass": true,
+        "tokens": 115,
+        "error": ""
+      },
+      {
+        "id": "C4_lis",
+        "pass": true,
+        "tokens": 76,
+        "error": ""
+      },
+      {
+        "id": "C5_valid_parens",
+        "pass": true,
+        "tokens": 103,
+        "error": ""
+      },
+      {
+        "id": "C6_top_k_freq",
+        "pass": true,
+        "tokens": 90,
+        "error": ""
+      }
+    ]
+  },
+  "kmmlu_subset": null,
+  "chip_temps_c": [
+    36.883,
+    33.678,
+    33.614,
+    37.652
+  ]
+}

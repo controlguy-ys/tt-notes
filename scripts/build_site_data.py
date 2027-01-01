@@ -23,6 +23,7 @@ def load_json(path: pathlib.Path) -> Any:
 def build_receipts_bundle(repo_root: pathlib.Path) -> dict[str, Any]:
     muse_dir = repo_root / "models" / "muse-glimmer-1.5-30b" / "receipts"
     ds_dir = repo_root / "models" / "deepseek-v4.1-flash-1214" / "receipts"
+    hy4_dir = repo_root / "models" / "hy4.1-flash-220b" / "receipts"
     qwen_dir = repo_root / "models" / "qwen4-35b-a3b" / "receipts"
     mm_dir = repo_root / "models" / "minimax-h3" / "receipts"
 
@@ -65,6 +66,27 @@ def build_receipts_bundle(repo_root: pathlib.Path) -> dict[str, Any]:
 
     # 4. MiniMax-H3 verified Arm I/H DiT receipt
     mm_rep = load_json(mm_dir / "arm_h_benchmark_report.json")
+
+    # 5. Hy4.1-flash 220B verified Gate 1-4, Matched-32K & KMMLU receipts
+    hy4_g1 = load_json(hy4_dir / "gate1_packer_sweet_v2_receipt.json")
+    hy4_g4 = load_json(hy4_dir / "gate4_prod_receipt.json")
+    hy4_aime = load_json(hy4_dir / "hy4_aime25_32k_result.json")
+    hy4_gpqa = load_json(hy4_dir / "hy4_gpqa_diamond_32k_result.json")
+    hy4_arc = load_json(hy4_dir / "hy4_arc_challenge_result.json")
+    hy4_kd = load_json(hy4_dir / "hy4_kmmlu_direct_result.json")
+    hy4_kc = load_json(hy4_dir / "hy4_kmmlu_cot_result.json")
+    hy4_khd = load_json(hy4_dir / "hy4_kmmlu_hard_direct_result.json")
+    hy4_khc = load_json(hy4_dir / "hy4_kmmlu_hard_cot_result.json")
+
+    # 6. Qwen4-35B-A3B Blackhole-Native GSQ-RCO sensitivity & Pareto study receipts
+    q_p0 = load_json(qwen_dir / "pass0_teacher.json")
+    q_p2 = load_json(qwen_dir / "pass2_sensitivity.json")
+    q_p3 = load_json(qwen_dir / "pass3_pareto.json")
+    q_p3_by_id = {e["run_id"]: e for e in q_p3["evaluations"]}
+    q_king = q_p3_by_id["bh_hw_4.8"]
+    q_bfp8 = q_p3_by_id["anchor_BFP8"]
+    q_mem4 = q_p3_by_id["bh_mem_4.0"]
+    q_ista4 = q_p3_by_id["ista_4.0"]
 
     receipt_count = len(list(repo_root.glob("models/*/receipts/*.json")))
 
@@ -223,6 +245,46 @@ def build_receipts_bundle(repo_root: pathlib.Path) -> dict[str, Any]:
                 "blk4_F7_7680_1300": len(q_s4b),
                 "prefix_cache_s5": len(q_s5),
             },
+            "gsqStudy": {
+                "groupsCount": q_p2["n_groups_total"],
+                "swapsCount": q_p2["n_groups_total"] * 6,
+                "paretoCount": q_p3["n_evaluated"],
+                "teacherEvalPpl": round(q_p0["eval"]["overall_ppl"], 4),
+                "kingRunId": q_king["run_id"],
+                "kingAvgBpw": round(q_king["avg_bpw"], 3),
+                "kingTotalGib": round(q_king["total_gib"], 2),
+                "kingEvalKl": round(q_king["eval_kl"], 5),
+                "kingEvalPpl": round(q_king["eval_ppl"], 4),
+                "kingDflashTps": round(q_king["pred_b8_dflash_tps"], 1),
+                "bfp8TotalGib": round(q_bfp8["total_gib"], 2),
+                "bfp8EvalPpl": round(q_bfp8["eval_ppl"], 4),
+                "bfp8DflashTps": round(q_bfp8["pred_b8_dflash_tps"], 1),
+                "klReductionVsIsta4Pct": round((q_ista4["eval_kl"] - q_mem4["eval_kl"]) / q_ista4["eval_kl"] * 100.0, 1),
+            },
+        },
+        "hy4": {
+            "preset": hy4_g1["checks"]["preset"],
+            "weightsTotalGib": round(hy4_g1["checks"]["gddr6_budget"]["weights_total_gib"], 2),
+            "perChipGib": round(hy4_g1["checks"]["gddr6_budget"]["per_chip_gib"][0], 2),
+            "totalWithKvGib": round(hy4_g1["checks"]["gddr6_budget"]["projected_total_with_1m_kv_gib"], 2),
+            "budgetLimitGib": round(hy4_g1["checks"]["gddr6_budget"]["budget_limit_gib"], 1),
+            "bfp8Count": hy4_g1["checks"]["formats"]["counts"]["BFP8"],
+            "bfp4Count": hy4_g1["checks"]["formats"]["counts"]["BFP4"],
+            "bfp2Count": hy4_g1["checks"]["formats"]["bfp2_count"],
+            "decodeAvgTps": round(hy4_g4["sections"]["decode_perf"]["avg_decode_tps"], 2),
+            "decodePeakTps": round(hy4_g4["sections"]["decode_perf"]["peak_decode_tps"], 2),
+            "dflyExactMatch": f"{hy4_g4['sections']['dfly_lossless']['exact_match_count']}/{hy4_g4['sections']['dfly_lossless']['total_prompts']}",
+            "dflyAvgSpeedup": round(hy4_g4["sections"]["dfly_lossless"]["avg_speedup"], 3),
+            "aime25Pct": round(hy4_aime["acc_pct"], 2),
+            "gpqaPct": round(hy4_gpqa["acc_pct"], 2),
+            "arcPct": round(hy4_arc["acc_pct"], 2),
+            "kmmluDirectPct": round(hy4_kd["macro_avg_pct"], 2),
+            "kmmluCotPct": round(hy4_kc["macro_avg_pct"], 2),
+            "kmmluHardDirectPct": round(hy4_khd["macro_avg_pct"], 2),
+            "kmmluHardCotPct": round(hy4_khc["macro_avg_pct"], 2),
+            "peakTempC": round(max(hy4_gpqa["peak_chip_temps_c"]), 2),
+            "visionTtftMs": round(hy4_g4["sections"]["vision_e2e"]["vision_response"]["ttft_ms"], 1),
+            "warm128kMs": round(hy4_g4["sections"]["niah_longctx"]["cases"][-1]["warm_ttft_ms"], 1),
         },
         "minimax": {
             "tag": mm_rep.get("tag", "arm_i_champion"),
@@ -263,6 +325,14 @@ def build_receipts_bundle(repo_root: pathlib.Path) -> dict[str, Any]:
                 "precision": "IQ1_M 123 GiB GDDR6 + Engram IQ4_NL + DSpark-3",
                 "highlight": "116.2 / 150.9 tok/s · 1M Warm 129 ms · 98.2% BH Util · SmartQueue",
                 "route": "https://github.com/controlguy-ys/tt-notes/blob/main/models/deepseek-v4.1-flash-1214/README.md",
+            },
+            {
+                "id": "yunsooJ/hy4.1-flash-220b-gsq-rco-qb2",
+                "model": "Hy4.1-flash (220B)",
+                "engine": "bh-hy4 Zero-PCIe TP=4 + DFly2.1",
+                "precision": "orig_rco_hq_sweet_v2 (696 BFP8 + 52 BFP4, 0 BFP2 · 114.42/115 GiB)",
+                "highlight": "AIME25 100% · GPQA 96% · KMMLU-HARD CoT 73.3% · 85.5 / 123.8 tok/s · 0-VRAM Vision",
+                "route": "https://github.com/controlguy-ys/tt-notes/blob/main/models/hy4.1-flash-220b/README.md",
             },
             {
                 "id": "yunsooJ/Qwen4-35B-A3B-SC117-GSQ-RCO-QB2",

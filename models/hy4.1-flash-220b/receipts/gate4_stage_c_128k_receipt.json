@@ -1,0 +1,93 @@
+{
+  "gate": "Gate4_Perf_DFly_Prod",
+  "timestamp": "2026-12-31T19:44:04.145171+00:00",
+  "base_url": "http://127.0.0.1:8010",
+  "model": "qb2-hy4.1-flash",
+  "tests_run": [
+    "niah_longctx"
+  ],
+  "pass": true,
+  "failure_count": 0,
+  "failures": [],
+  "sections": {
+    "niah_longctx": {
+      "pass": true,
+      "cases": [
+        {
+          "target_len": 168000,
+          "needle_code": "4100",
+          "depth": 0.5,
+          "actual_prompt_tokens": 129669,
+          "cold_pass": true,
+          "cold_ttft_ms": 1645282.05,
+          "cold_prefill_tps": 78.8,
+          "cold_decode_tps": 14.56,
+          "cold_answer": "4100 Hz",
+          "warm_pass": true,
+          "warm_ttft_ms": 1774.72,
+          "warm_decode_tps": 10.3,
+          "warm_answer": "4100"
+        }
+      ],
+      "readiness_1m": {
+        "health": {
+          "status": "ok",
+          "model": "qb2-hy4.1-flash",
+          "preset": "orig_rco_hq_sweet_v2",
+          "max_context": 1048576,
+          "dfly_enabled": true,
+          "dfly_available": true,
+          "engram_enabled": true,
+          "eth_ring_active": true,
+          "eth_health_ok": false,
+          "eth_retrains": 0,
+          "eth_uncorr_cw": 0,
+          "zpcie_ready": true,
+          "dfly_onchip_ready": true,
+          "zpcie_kv_cap": 131072,
+          "vision_port": 8019,
+          "vision_ok": true,
+          "chip_temps_c": [
+            36.242,
+            33.166,
+            32.845,
+            37.396
+          ],
+          "max_temp_c": 37.396,
+          "max_temp_limit_c": 85,
+          "thermal_failstop": false,
+          "dram_used_chip_gib": 29.4062,
+          "slot_pool_parked": 8,
+          "slot_pool_mib": 5298.98,
+          "requests_served": 46,
+          "total_tokens_generated": 3773
+        },
+        "reported_max_context": 1048576,
+        "supports_1m_config": true
+      }
+    }
+  },
+  "thermal_summary": {
+    "source": "sysfs_hwmon",
+    "samples": 823,
+    "duration_s": 1648.5,
+    "max_temp_limit_c": 85.0,
+    "peak_temp_per_chip_c": [
+      33.49,
+      37.52,
+      33.68,
+      36.76
+    ],
+    "peak_temp_overall_c": 37.52,
+    "peak_power_per_chip_w": [
+      52.0,
+      53.0,
+      51.0,
+      53.0
+    ],
+    "min_host_ram_available_gib": 222.34,
+    "pass": true,
+    "failure_count": 0,
+    "failures_sample": []
+  }
+}
