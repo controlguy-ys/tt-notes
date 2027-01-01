@@ -1,0 +1,267 @@
+{
+  "format": "BH-IQ3",
+  "centroids": [
+    -1.0,
+    -0.6098049879074097,
+    -0.33628493547439575,
+    -0.10635541379451752,
+    0.10635541379451752,
+    0.33628493547439575,
+    0.6098049879074097,
+    1.0
+  ],
+  "codebook": [
+    -1.0,
+    -0.6098049879074097,
+    -0.33628493547439575,
+    -0.10635541379451752,
+    0.10635541379451752,
+    0.33628493547439575,
+    0.6098049879074097,
+    1.0
+  ],
+  "model": "openbmb/MiniCPM5-15B-A2.5B",
+  "method": "scale_coupled_bh_iq3_lloyd_max",
+  "source_data": "MiniCPM5-15B-A2.5B BF16 weights only (zero Qwen4/Hy4 data)",
+  "fit_iters": 32,
+  "sample_tensors": 177,
+  "sample_weights": 5799936,
+  "sample_16row_groups": 362496,
+  "fit_seconds": 10.851,
+  "default_centroids": [
+    -1.0,
+    -0.6244959831237793,
+    -0.3513070046901703,
+    -0.11388999968767166,
+    0.11388999968767166,
+    0.3513070046901703,
+    0.6244959831237793,
+    1.0
+  ],
+  "naive_maxnorm_centroids": [
+    -1.0,
+    -0.7165364623069763,
+    -0.43002980947494507,
+    -0.15216852724552155,
+    0.1183295026421547,
+    0.39889538288116455,
+    0.693407416343689,
+    0.9936490058898926
+  ],
+  "heldout_eval_tensors": 16,
+  "heldout_default_sqnr_db": 16.7082,
+  "heldout_naive_sqnr_db": 16.1708,
+  "heldout_fitted_sqnr_db": 16.7444,
+  "heldout_gain_vs_default_db": 0.0362,
+  "heldout_gain_vs_naive_db": 0.5737,
+  "heldout_details": [
+    {
+      "name": "model.layers.2.mlp.shared_experts.down_proj.weight",
+      "shape": [
+        2048,
+        512
+      ],
+      "default_sqnr_db": 15.9767,
+      "naive_lloyd_sqnr_db": 15.1804,
+      "fitted_sqnr_db": 16.1187,
+      "gain_vs_default_db": 0.142,
+      "gain_vs_naive_db": 0.9382,
+      "fitted_cos": 0.987704
+    },
+    {
+      "name": "model.layers.3.mlp.experts.7.down_proj.weight",
+      "shape": [
+        2048,
+        512
+      ],
+      "default_sqnr_db": 16.8056,
+      "naive_lloyd_sqnr_db": 16.3117,
+      "fitted_sqnr_db": 16.8282,
+      "gain_vs_default_db": 0.0227,
+      "gain_vs_naive_db": 0.5165,
+      "fitted_cos": 0.989567
+    },
+    {
+      "name": "model.layers.3.mlp.experts.7.gate_proj.weight",
+      "shape": [
+        512,
+        2048
+      ],
+      "default_sqnr_db": 16.8223,
+      "naive_lloyd_sqnr_db": 16.3322,
+      "fitted_sqnr_db": 16.8424,
+      "gain_vs_default_db": 0.0201,
+      "gain_vs_naive_db": 0.5102,
+      "fitted_cos": 0.989601
+    },
+    {
+      "name": "model.layers.3.mlp.experts.7.up_proj.weight",
+      "shape": [
+        512,
+        2048
+      ],
+      "default_sqnr_db": 16.8141,
+      "naive_lloyd_sqnr_db": 16.3291,
+      "fitted_sqnr_db": 16.8346,
+      "gain_vs_default_db": 0.0205,
+      "gain_vs_naive_db": 0.5055,
+      "fitted_cos": 0.989582
+    },
+    {
+      "name": "model.layers.3.mlp.experts.77.down_proj.weight",
+      "shape": [
+        2048,
+        512
+      ],
+      "default_sqnr_db": 16.8292,
+      "naive_lloyd_sqnr_db": 16.3374,
+      "fitted_sqnr_db": 16.8495,
+      "gain_vs_default_db": 0.0203,
+      "gain_vs_naive_db": 0.5121,
+      "fitted_cos": 0.989618
+    },
+    {
+      "name": "model.layers.3.mlp.experts.77.gate_proj.weight",
+      "shape": [
+        512,
+        2048
+      ],
+      "default_sqnr_db": 16.8213,
+      "naive_lloyd_sqnr_db": 16.3412,
+      "fitted_sqnr_db": 16.8406,
+      "gain_vs_default_db": 0.0193,
+      "gain_vs_naive_db": 0.4994,
+      "fitted_cos": 0.989597
+    },
+    {
+      "name": "model.layers.3.mlp.experts.77.up_proj.weight",
+      "shape": [
+        512,
+        2048
+      ],
+      "default_sqnr_db": 16.8273,
+      "naive_lloyd_sqnr_db": 16.3481,
+      "fitted_sqnr_db": 16.8459,
+      "gain_vs_default_db": 0.0186,
+      "gain_vs_naive_db": 0.4978,
+      "fitted_cos": 0.98961
+    },
+    {
+      "name": "model.layers.11.mlp.experts.7.down_proj.weight",
+      "shape": [
+        2048,
+        512
+      ],
+      "default_sqnr_db": 16.7808,
+      "naive_lloyd_sqnr_db": 16.2651,
+      "fitted_sqnr_db": 16.8081,
+      "gain_vs_default_db": 0.0272,
+      "gain_vs_naive_db": 0.543,
+      "fitted_cos": 0.989518
+    },
+    {
+      "name": "model.layers.11.mlp.experts.7.gate_proj.weight",
+      "shape": [
+        512,
+        2048
+      ],
+      "default_sqnr_db": 16.7113,
+      "naive_lloyd_sqnr_db": 16.1628,
+      "fitted_sqnr_db": 16.7481,
+      "gain_vs_default_db": 0.0368,
+      "gain_vs_naive_db": 0.5853,
+      "fitted_cos": 0.989372
+    },
+    {
+      "name": "model.layers.11.mlp.experts.7.up_proj.weight",
+      "shape": [
+        512,
+        2048
+      ],
+      "default_sqnr_db": 16.7571,
+      "naive_lloyd_sqnr_db": 16.2324,
+      "fitted_sqnr_db": 16.7841,
+      "gain_vs_default_db": 0.0269,
+      "gain_vs_naive_db": 0.5517,
+      "fitted_cos": 0.98946
+    },
+    {
+      "name": "model.layers.11.mlp.experts.77.down_proj.weight",
+      "shape": [
+        2048,
+        512
+      ],
+      "default_sqnr_db": 16.712,
+      "naive_lloyd_sqnr_db": 16.1673,
+      "fitted_sqnr_db": 16.7474,
+      "gain_vs_default_db": 0.0355,
+      "gain_vs_naive_db": 0.5802,
+      "fitted_cos": 0.98937
+    },
+    {
+      "name": "model.layers.11.mlp.experts.77.gate_proj.weight",
+      "shape": [
+        512,
+        2048
+      ],
+      "default_sqnr_db": 16.6882,
+      "naive_lloyd_sqnr_db": 16.1269,
+      "fitted_sqnr_db": 16.7281,
+      "gain_vs_default_db": 0.0399,
+      "gain_vs_naive_db": 0.6012,
+      "fitted_cos": 0.989322
+    },
+    {
+      "name": "model.layers.11.mlp.experts.77.up_proj.weight",
+      "shape": [
+        512,
+        2048
+      ],
+      "default_sqnr_db": 16.7663,
+      "naive_lloyd_sqnr_db": 16.2492,
+      "fitted_sqnr_db": 16.7953,
+      "gain_vs_default_db": 0.029,
+      "gain_vs_naive_db": 0.5461,
+      "fitted_cos": 0.989487
+    },
+    {
+      "name": "model.layers.19.mlp.experts.7.gate_proj.weight",
+      "shape": [
+        512,
+        2048
+      ],
+      "default_sqnr_db": 16.5408,
+      "naive_lloyd_sqnr_db": 15.9269,
+      "fitted_sqnr_db": 16.5971,
+      "gain_vs_default_db": 0.0563,
+      "gain_vs_naive_db": 0.6701,
+      "fitted_cos": 0.988993
+    },
+    {
+      "name": "model.layers.19.mlp.experts.7.up_proj.weight",
+      "shape": [
+        512,
+        2048
+      ],
+      "default_sqnr_db": 16.6714,
+      "naive_lloyd_sqnr_db": 16.1174,
+      "fitted_sqnr_db": 16.7138,
+      "gain_vs_default_db": 0.0424,
+      "gain_vs_naive_db": 0.5963,
+      "fitted_cos": 0.989287
+    },
+    {
+      "name": "model.layers.19.mlp.experts.77.gate_proj.weight",
+      "shape": [
+        512,
+        2048
+      ],
+      "default_sqnr_db": 16.8067,
+      "naive_lloyd_sqnr_db": 16.3046,
+      "fitted_sqnr_db": 16.8293,
+      "gain_vs_default_db": 0.0226,
+      "gain_vs_naive_db": 0.5247,
+      "fitted_cos": 0.98957
+    }
+  ]
+}

@@ -110,6 +110,28 @@
     }
   },
   {
+    "id": "qb2-minicpm5-gsq-rco",
+    "file": "minicpm5-gsq-rco.html",
+    "isHub": false,
+    "date": "2027-01-01",
+    "category": "AI",
+    "tags": ["GSQ-RCO Principles", "MiniCPM5-15B", "Standalone QB2", "MCKP", "R2=0.99992"],
+    "shortTitle": {
+      "en": "GSQ-RCO & MiniCPM5",
+      "ko": "GSQ-RCO · MiniCPM5",
+      "ja": "GSQ-RCO・MiniCPM5",
+      "zh": "GSQ-RCO 与 MiniCPM5"
+    },
+    "title": {
+      "en": "Blackhole-Native GSQ-RCO Principles & 100% QB2-Standalone MiniCPM5-15B Validation",
+      "ko": "Blackhole 네이티브 GSQ-RCO 원리 및 100% QB2 단독 MiniCPM5-15B 실리콘 검증"
+    },
+    "summary": {
+      "en": "Interactive Block-Internal GSQ and 111-group MCKP visualizers + 100% QB2-standalone 4x P300c validation on MiniCPM5-15B-A2.5B (all 6 real HW formats, PPL R^2=0.99992, -80.8% real KL, 4.19x HW vs BH-IQ3, 36.6x Korean PPL rescue, HC causal proof).",
+      "ko": "블록 내부 GSQ 및 111그룹 실시간 MCKP 시각화와 100% QB2 단독 MiniCPM5-15B 4x P300c 6종 전 포맷 실측(PPL R^2=0.99992, 실리콘 KL -80.8%, BH-IQ3 대비 4.19배 속도, 한국어 PPL 36.6배 구제, HC 인과 증명)."
+    }
+  },
+  {
     "id": "qb2-muse-kmmlu",
     "file": "muse-kmmlu.html",
     "isHub": false,

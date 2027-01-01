@@ -20,6 +20,8 @@
   - 1M 上下文注意力与突破 $O(T^2)$ 索引器瓶颈（`tt-lab` Min-Heap/`strip_max` 与 `bh-gsq-tp4` M9→M12）
   - 分级 Prefix KV 缓存、抢占式 `SmartScheduler`、0-VRAM CPU 视觉旁路、DiT 混合精度优化与硅片安全不变量
 
+- **[Blackhole 原生 GSQ-RCO 数学与硬件原理及 100% QB2 独立跨架构验证 (English)](../../models/minicpm5-15b-a2.5b/reports/minicpm5_standalone_qb2_gsq_rco_report.md)** — 无 RL 的 Rate-Distortion + MCKP 理论（零 NVIDIA GPU、零 ISTA）、`Qwen4-35B-A3B` 与 `MiniCPM5-15B-A2.5B` 因果消融及 4× Blackhole P300c 实测验证（`PPL R² = 0.99992`、`KL R² = 0.99984`）。
+
 ---
 
 ## 模型路由表
@@ -30,6 +32,7 @@
 | **Muse-Glimmer-1.5-30B** | [models/muse-glimmer-1.5-30b/](../../models/muse-glimmer-1.5-30b/README.md) | 文本 + 视觉 / 视频 | 32K / **1M** | 2 | **KMMLU CoT `77.78%`**（`orig_rco_hq`，**`809.5 tok/s`**）· 峰值 **`1,078.4 tok/s`**（`orig_bfp4`）· TTNN B=32 **`1,115.8 tok/s`** |
 | **DeepSeek-V4.1-Flash-1214 (748.5B MoE)** | [models/deepseek-v4.1-flash-1214/](../../models/deepseek-v4.1-flash-1214/README.md) | 文本 + 视觉 | **1M** | 1 | **`116.2 avg / 150.9 peak tok/s`** · 100% GDDR6（`123 GiB`，`0` CPU 专家）· 1M Warm **`129 ms`** · 1M Needle **4/4** |
 | **Qwen4-35B-A3B** | [models/qwen4-35b-a3b/](../../models/qwen4-35b-a3b/README.md) | 文本 + 视觉 | 32K–**1M** | 4 | **`448.2 avg / 668.8 peak tok/s`**（`tt-lab` `IQ3_XXS`）· 1M Cold **`58.35s`** / Warm **`1.83s`** · GSM8K **98–99%** · Phase C 实芯片验证：**`bh_hw_4.8` 峰值 `511.7 tok/s`**（`R²=0.9995`，较 ISTA 实测 KL `-27.36%`） |
+| **MiniCPM5-15B-A2.5B** | [models/minicpm5-15b-a2.5b/](../../models/minicpm5-15b-a2.5b/README.md) | 文本（MoE 验证） | 100% QB2 独立 | — *(研究)* | **零 NVIDIA · 零 ISTA · 全 6 种真实硬件格式**：`PPL R²=0.99992` · `KL R²=0.99984` · `bh_hw_4.8` **`-80.8%` KL** 且较实 `BH-IQ3` 快 **`4.19×`** · `bh_mem_3.5` **`-69.98%` KL 且韩语 PPL 改善 `36.6×`** |
 | **MiniMax-H3** | [models/minimax-h3/](../../models/minimax-h3/README.md) | 视频 + 音频 DiT | `1344×768` · ≤739f | 1 | Warm **`48.89s`（`1.58×`）** · Cold **`48.98s`（`2.15×`）** · 启动 `101.3s` · 链式 I2V `370f` & `ref2va` |
 | *新增模型* | [models/_template/](../../models/_template/README.md) | — | — | — | 面向后续 Tenstorrent QB2 模型的标准模板 |
 
@@ -67,6 +70,7 @@
 | **Qwen4-35B-A3B** | `tt-lab` `bh_hw_4.8`（Phase C 纯 BF16） | `6.20 GiB`（共 `24.78 GiB`） | **`280.1 B=1` · `511.7 tok/s` 峰值 DFlash-2** | 峰值 `12.55 ms/pass`（`38.8°C`） | 仿真与实测 **`R²=0.9995`** · **`PPL 3.979`** · 较 ISTA 实测 KL `-27.36%` |
 | **Qwen4-35B-A3B** | `tt-lab` `SC117-GSQ-RCO`（`IQ3_XXS`） | ~4.5 GB 专家 | **`448.2 avg / 668.8 peak tok/s`** | **1M Cold `58.35s`** · **Warm `1.83s`** | **GSM8K 98–99%** · 视觉 5/5 · 16 并发 HTTP 200 |
 | **Qwen4-35B-A3B** | `tt-lab` `SC117-BF16-F3`（`BF16`） | `2.6 GB/ch` | **`453.1 tok/s`**（Python DFlash-2 BF16） | 完整 1M 上下文 | 无损 BF16 + P3-LoRA + Multilingual-Fix v3.2 |
+| **MiniCPM5-15B-A2.5B** *(独立研究)* | `bh-hy4` FW `bh_hw_4.8`（零 NVIDIA/ISTA） | `2.08 GiB`（共 `8.33 GiB`） | **`73.8 avg / 80.0 peak tok/s`**（较实 `BH-IQ3` 快 `4.19×`） | 峰值 `37.65°C` · 零新 FW | **`PPL R²=0.99992` · `KL R²=0.99984`** · 较均匀 **`-80.8%` KL** · `bh_mem_3.5` **韩语 PPL 改善 `36.6×`** |
 | **MiniMax-H3 (Video DiT)** | `tt-dit` Arm I（`1344×768`, 4-step） | `75.7 GB` 缓存 | Warm **`48.89s`**（`1.58×`） | Cold **`48.98s`**（`2.15×`）· 启动 `101.3s` | `fl2va` PSNR `34.23 dB` / PCC `0.9975` · 最高 `739f` 零 OOM |
 
 ---

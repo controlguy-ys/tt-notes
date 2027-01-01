@@ -20,6 +20,8 @@ This repository is organized by **model route (`models/<model>/`)** so every new
   - 1M-context attention & breaking the $O(T^2)$ indexer wall (`tt-lab` Min-Heap/`strip_max` + `bh-gsq-tp4` M9→M12)
   - Hierarchical Prefix KV cache, preemptive `SmartScheduler`, 0-VRAM CPU Vision, DiT mixed-precision & silicon safety invariants
 
+- **[Blackhole-Native GSQ-RCO Principles & 100% QB2-Standalone Cross-Architecture Validation](./models/minicpm5-15b-a2.5b/reports/minicpm5_standalone_qb2_gsq_rco_report.md)** — Mathematical Rate-Distortion + MCKP foundations (zero RL, zero ISTA, zero NVIDIA GPU), `Qwen4-35B-A3B` vs `MiniCPM5-15B-A2.5B` causal Hyper-Connection ablation, and real 4× Blackhole P300c silicon validation (`PPL R² = 0.99992`, `KL R² = 0.99984`).
+
 ---
 
 ## Model Router
@@ -30,6 +32,7 @@ This repository is organized by **model route (`models/<model>/`)** so every new
 | **Muse-Glimmer-1.5-30B** | [models/muse-glimmer-1.5-30b/](./models/muse-glimmer-1.5-30b/README.md) | Text + Vision / Video | 32K / **1M** | 2 | **KMMLU CoT `77.78%`** (`orig_rco_hq`, **`809.5 tok/s`**) · Peak **`1,078.4 tok/s`** (`orig_bfp4`) · TTNN B=32 **`1,115.8 tok/s`** |
 | **DeepSeek-V4.1-Flash-1214 (748.5B MoE)** | [models/deepseek-v4.1-flash-1214/](./models/deepseek-v4.1-flash-1214/README.md) | Text + Vision | **1M** | 1 | **`116.2 avg / 150.9 peak tok/s`** · 100% GDDR6 (`123 GiB`, `0` CPU experts) · 1M Warm **`129 ms`** · 1M Needle **4/4** |
 | **Qwen4-35B-A3B** | [models/qwen4-35b-a3b/](./models/qwen4-35b-a3b/README.md) | Text + Vision | 32K–**1M** | 4 | **`448.2 avg / 668.8 peak tok/s`** (`tt-lab` `IQ3_XXS`) · 1M Cold **`58.35s`** / Warm **`1.83s`** · GSM8K **98–99%** · Phase C Real Silicon: **`bh_hw_4.8` `511.7 tok/s` peak DFlash-2** (`R²=0.9995`, `-27.36%` real KL vs ISTA) |
+| **MiniCPM5-15B-A2.5B** | [models/minicpm5-15b-a2.5b/](./models/minicpm5-15b-a2.5b/README.md) | Text (MoE Validation) | 100% QB2-Standalone | — *(study)* | **Zero NVIDIA / Zero ISTA · All 6 Real HW Formats**: `PPL R²=0.99992` · `KL R²=0.99984` · `bh_hw_4.8` **`-80.8%` KL** & **`4.19×`** faster than on-chip `BH-IQ3` · `bh_mem_3.5` **`-69.98%` KL & `36.6×` better KO PPL** |
 | **MiniMax-H3** | [models/minimax-h3/](./models/minimax-h3/README.md) | Video + Audio DiT | `1344×768` · ≤739f | 1 | Warm **`48.89s` (`1.58×`)** · Cold **`48.98s` (`2.15×`)** · Boot `101.3s` · Chained I2V `370f` & `ref2va` |
 | *Add a new model* | [models/_template/](./models/_template/README.md) | — | — | — | Drop-in scaffold for future Tenstorrent QB2 models |
 
@@ -67,6 +70,7 @@ Full cross-model breakdowns: [benchmarks/QB2_Hy4_and_Qwen4_GSQ_RCO_Report_2027-0
 | **Qwen4-35B-A3B** | `tt-lab` `bh_hw_4.8` (Phase C Pure BF16) | `6.20 GiB` (`24.78 GiB` total) | **`280.1 B=1` · `511.7 tok/s` peak DFlash-2** | `12.55 ms/pass` peak (`38.8°C`) | **`R²=0.9995`** sim-to-silicon · **`PPL 3.979`** · `-27.36%` real KL vs ISTA (`0` Hanzi collapse) |
 | **Qwen4-35B-A3B** | `tt-lab` `SC117-GSQ-RCO` (`IQ3_XXS`) | ~4.5 GB experts | **`448.2 avg / 668.8 peak tok/s`** | **1M Cold `58.35s`** · **Warm `1.83s`** | **GSM8K 98–99%** · Vision 5/5 · 16 concurrent HTTP 200 |
 | **Qwen4-35B-A3B** | `tt-lab` `SC117-BF16-F3` (`BF16`) | `2.6 GB/ch` | **`453.1 tok/s`** (Python DFlash-2 BF16) | 1M context fit | Lossless BF16 + P3-LoRA + Multilingual-Fix v3.2 |
+| **MiniCPM5-15B-A2.5B** *(standalone study)* | `bh-hy4` FW `bh_hw_4.8` (Zero NVIDIA/ISTA) | `2.08 GiB` (`8.33 GiB` total) | **`73.8 avg / 80.0 peak tok/s`** (`4.19×` vs real `BH-IQ3`) | Peak `37.65°C` · `0` new FW | **`PPL R²=0.99992` · `KL R²=0.99984`** · **`-80.8%` KL** vs uniform · `bh_mem_3.5` **`36.6×` better KO PPL** |
 | **MiniMax-H3 (Video DiT)** | `tt-dit` Arm I (`1344×768`, 4-step) | `75.7 GB` cache | Warm **`48.89s`** (`1.58×`) | Cold **`48.98s`** (`2.15×`) · Boot `101.3s` | `fl2va` PSNR `34.23 dB` / PCC `0.9975` · Zero-OOM up to `739f` |
 
 ---

@@ -86,6 +86,7 @@
           <a class="pill-link" href="./hy4.html" data-i18n="obs.linkHy4">Hy4.1-flash 220B →</a>
           <a class="pill-link" href="./qwen4-1m.html" data-i18n="obs.linkQwen">Qwen4 1M X-Ray →</a>
           <a class="pill-link" href="./qwen4-gsq-rco.html" data-i18n="obs.linkQwenGsq">Qwen4 GSQ-RCO Study →</a>
+          <a class="pill-link" href="./minicpm5-gsq-rco.html" data-i18n="obs.linkMinicpm5">GSQ-RCO &amp; MiniCPM5 →</a>
           <a class="pill-link" href="./muse-kmmlu.html" data-i18n="obs.linkMuse">Muse 45-Subj KMMLU →</a>
         </div>
       </div>
@@ -170,7 +171,7 @@
       <section id="deep-dives" aria-labelledby="dd-heading">
         <div class="section-head">
           <h2 id="dd-heading" data-i18n="dd.heading">Interactive Deep-Dive Reports &amp; Silicon SVG Diagrams</h2>
-          <span class="badge badge-neutral">5 Technical Reports · 9 Bilingual SVGs</span>
+          <span class="badge badge-neutral">6 Technical Reports · 11 Bilingual SVGs</span>
         </div>
 
         <div class="dd-cards-grid">
@@ -234,6 +235,25 @@
               <h3 data-i18n="dd.qwenGsqTitle">Qwen4-35B-A3B Blackhole GSQ-RCO Study</h3>
               <div class="dd-metric">R²=0.9995 · 511.7 tok/s Peak · -27.36% Real KL</div>
               <p data-i18n="dd.qwenGsqDesc">Interactive 40-layer x 5-module sensitivity heatmap, 30-config Pareto workbench, and Phase C 4x P300c silicon validation with 1-phase FPU &amp; live Korean collapse proof.</p>
+              <span class="dd-cta" data-i18n="dd.openCta">Open Interactive Report →</span>
+            </div>
+          </a>
+
+          <a class="dd-card" href="./minicpm5-gsq-rco.html">
+            <div class="dd-card-media dd-card-media--bars">
+              <div class="dd-mini-diagram" aria-hidden="true">
+                <div class="dd-mini-row"><span>Uni 3.5</span><div class="dd-mini-bar"><i style="width:100%;background:#C83E2B"></i></div><b>KL 1.396</b></div>
+                <div class="dd-mini-row"><span>Mem 3.5</span><div class="dd-mini-bar"><i style="width:30%;background:#5F738C"></i></div><b>KL 0.419</b></div>
+                <div class="dd-mini-row"><span>BFP4 4.5</span><div class="dd-mini-bar"><i style="width:20%;background:#2D3F54"></i></div><b>KL 0.280</b></div>
+                <div class="dd-mini-row"><span>Mem 4.0</span><div class="dd-mini-bar"><i style="width:9%;background:#B26A00"></i></div><b>KL 0.122</b></div>
+                <div class="dd-mini-row"><span>HW 4.8</span><div class="dd-mini-bar"><i style="width:4%;background:#0E7C5B"></i></div><b>KL 0.054</b></div>
+              </div>
+              <span class="dd-badge">EN / KO</span>
+            </div>
+            <div class="dd-card-body">
+              <h3 data-i18n="dd.minicpm5Title">GSQ-RCO Principles &amp; MiniCPM5 Standalone</h3>
+              <div class="dd-metric">R²=0.99992 · -80.8% Real KL · 4.19× HW vs IQ3</div>
+              <p data-i18n="dd.minicpm5Desc">Interactive Block-Internal GSQ &amp; 111-group MCKP visualizers, 100% QB2-standalone 4x P300c validation (all 6 real HW formats), and Qwen4 vs MiniCPM5 causal proof.</p>
               <span class="dd-cta" data-i18n="dd.openCta">Open Interactive Report →</span>
             </div>
           </a>
@@ -313,6 +333,18 @@
               <img class="bilingual-svg" src="./assets/charts/chart_qwen4_phase_c_silicon.svg" data-svg-en="./assets/charts/chart_qwen4_phase_c_silicon.svg" data-svg-ko="./assets/charts/ko/chart_qwen4_phase_c_silicon.svg" alt="Qwen4-35B-A3B Phase C Real 4x Blackhole P300c Silicon Validation" loading="lazy" width="960" height="560" />
             </div>
             <figcaption data-i18n="dd.svg9">Phase C Real 4x P300c Validation (R²=0.9995 KL, 511.7 tok/s DFlash-2, 1-Phase FPU &amp; Chip-0 Microbench)</figcaption>
+          </figure>
+          <figure class="svg-card">
+            <div class="svg-canvas-box">
+              <img class="bilingual-svg" src="./assets/charts/chart_gsq_rco_principles.svg" data-svg-en="./assets/charts/chart_gsq_rco_principles.svg" data-svg-ko="./assets/charts/ko/chart_gsq_rco_principles.svg" alt="Blackhole-Native GSQ-RCO Mathematical and Hardware Principles" loading="lazy" width="960" height="580" />
+            </div>
+            <figcaption data-i18n="dd.svg10">Blackhole-Native GSQ-RCO Principles: 5-Stage Pipeline, Block-Internal GSQ &amp; MCKP Convex Hull</figcaption>
+          </figure>
+          <figure class="svg-card">
+            <div class="svg-canvas-box">
+              <img class="bilingual-svg" src="./assets/charts/chart_minicpm5_cross_arch.svg" data-svg-en="./assets/charts/chart_minicpm5_cross_arch.svg" data-svg-ko="./assets/charts/ko/chart_minicpm5_cross_arch.svg" alt="MiniCPM5-15B-A2.5B 100% QB2-Standalone Real 4x P300c Validation and Cross-Architecture Causal Matrix" loading="lazy" width="960" height="560" />
+            </div>
+            <figcaption data-i18n="dd.svg11">100% QB2-Standalone MiniCPM5-15B Real Silicon (R²=0.99992) &amp; Qwen4 vs MiniCPM5 Causal Matrix</figcaption>
           </figure>
         </div>
       </section>
@@ -405,6 +437,7 @@
             <button type="button" class="filter-pill" data-model="deepseek" aria-selected="false">DeepSeek 748.5B</button>
             <button type="button" class="filter-pill" data-model="hy4" aria-selected="false">Hy4.1-flash 220B</button>
             <button type="button" class="filter-pill" data-model="qwen4" aria-selected="false">Qwen4-35B</button>
+            <button type="button" class="filter-pill" data-model="minicpm5" aria-selected="false">MiniCPM5-15B</button>
             <button type="button" class="filter-pill" data-model="minimax" aria-selected="false">MiniMax-H3</button>
           </div>
         </div>
@@ -451,6 +484,7 @@
       <a href="./hy4.html">Hy4.1-flash 220B</a>
       <a href="./qwen4-1m.html">Qwen4 1M</a>
       <a href="./qwen4-gsq-rco.html">Qwen4 GSQ-RCO</a>
+      <a href="./minicpm5-gsq-rco.html">GSQ-RCO &amp; MiniCPM5</a>
       <a href="./muse-kmmlu.html">Muse KMMLU</a>
       <a href="https://github.com/controlguy-ys/tt-notes" target="_blank" rel="noopener noreferrer">tt-notes (GitHub)</a>
       <a href="https://huggingface.co/yunsooJ" target="_blank" rel="noopener noreferrer">yunsooJ (HF)</a>

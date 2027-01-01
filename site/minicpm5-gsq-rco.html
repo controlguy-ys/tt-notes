@@ -1,0 +1,2126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>(function(){try{var s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark"){document.querySelector('meta[name="color-scheme"]').setAttribute("content",s);}}catch(e){}})();</script>
+  <script>(function(){var p=location.hostname==="tech.overtimeworks.kr"||location.hostname==="www.overtimeworks.kr"||location.hostname==="overtimeworks.kr";if(!p)return;var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-4B7387358P";document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag("js",new Date());gtag("config","G-4B7387358P",{anonymize_ip:true});})();</script>
+  <title>Blackhole-Native GSQ-RCO Principles &amp; 100% QB2-Standalone MiniCPM5-15B Validation</title>
+  <meta name="description" content="Mathematical and hardware principles of Blackhole-Native GSQ-RCO (Zero RL, Zero ISTA, Zero NVIDIA GPU) with interactive Block-Internal GSQ and 111-group MCKP visualizers, plus 100% QB2-standalone 4x P300c real-silicon validation on MiniCPM5-15B-A2.5B (R^2=0.99992 PPL, -80.8% real KL, 4.19x faster decode, 36.6x better Korean PPL).">
+  <meta property="og:title" content="Blackhole-Native GSQ-RCO Principles &amp; 100% QB2-Standalone MiniCPM5-15B Validation">
+  <meta property="og:description" content="Interactive Block-Internal GSQ &amp; 111-group MCKP workbench + live 4x Blackhole P300c validation on MiniCPM5-15B-A2.5B (PPL R^2=0.99992, KL R^2=0.99984) and causal proof against Qwen4-35B-A3B.">
+  <meta property="og:type" content="article">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css">
+  <link rel="stylesheet" href="./assets/qb2-unified.css">
+  <style>
+    .svg-figure {
+      margin: 18px 0 22px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .svg-figure-canvas {
+      background: #ffffff;
+      padding: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .svg-figure-canvas img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .svg-figure figcaption {
+      padding: 10px 16px;
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+    }
+
+    /* Interactive Workbenches */
+    .wb-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      margin-bottom: 14px;
+    }
+    .wb-controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 16px;
+      margin-bottom: 14px;
+    }
+    .wb-select-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+    }
+    .wb-slider-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1 1 260px;
+      min-width: 220px;
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+    }
+    .wb-slider-wrap input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent, #0052cc);
+      cursor: pointer;
+    }
+    .wb-slider-val {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--ink);
+      min-width: 68px;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Visualizer A: Block-Internal GSQ SVG */
+    .gsq-svg-shell {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-panel);
+      padding: 10px 12px 6px;
+      margin-bottom: 12px;
+      overflow-x: auto;
+    }
+    .gsq-svg-shell svg {
+      display: block;
+      width: 100%;
+      min-width: 560px;
+      height: auto;
+    }
+    .gsq-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-family: var(--font-mono);
+      font-size: 0.78125rem;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+    .gsq-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .gsq-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .gsq-sq {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    /* Visualizer B: 28L x 4M MCKP Allocation Grid */
+    .mckp-comp-wrap {
+      margin: 12px 0 14px;
+    }
+    .mckp-comp-bar {
+      display: flex;
+      height: 14px;
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+    .mckp-comp-seg {
+      height: 100%;
+      transition: width 180ms var(--ease);
+    }
+    .mckp-comp-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+      font-family: var(--font-mono);
+      font-size: 0.78125rem;
+      color: var(--ink-muted);
+    }
+    .mckp-comp-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-variant-numeric: tabular-nums;
+    }
+    .mckp-swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 3px;
+      display: inline-block;
+      border: 1px solid rgba(127, 127, 138, 0.25);
+      flex-shrink: 0;
+    }
+
+    .mckp-scroll {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 6px;
+      margin: 8px 0 12px;
+    }
+    .mckp-grid {
+      min-width: 720px;
+      display: grid;
+      grid-template-columns: 118px repeat(28, minmax(18px, 1fr));
+      gap: 3px;
+      align-items: center;
+    }
+    .mckp-col-hdr {
+      font-family: var(--font-mono);
+      font-size: 0.6875rem;
+      text-align: center;
+      color: var(--ink-muted);
+      padding-bottom: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+    .mckp-col-hdr.is-dense {
+      color: var(--ink);
+      font-weight: 700;
+    }
+    .mckp-row-lbl {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink);
+      padding-right: 6px;
+      white-space: nowrap;
+    }
+    .mckp-cell {
+      height: 24px;
+      border-radius: 3px;
+      border: 1px solid rgba(127, 127, 138, 0.22);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.625rem;
+      font-weight: 700;
+      color: #ffffff;
+      transition: transform 140ms var(--ease), border-color 140ms ease;
+    }
+    .mckp-cell:hover {
+      transform: scale(1.1);
+      border-color: var(--ink);
+      z-index: 2;
+    }
+    .mckp-cell.is-selected {
+      outline: 2px solid var(--ink);
+      outline-offset: 1px;
+      z-index: 3;
+    }
+    .mckp-cell-empty {
+      height: 24px;
+      border-radius: 3px;
+      background: transparent;
+      border: 1px dashed var(--border);
+      opacity: 0.45;
+    }
+
+    .mckp-head-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin: 6px 0 14px;
+    }
+    .mckp-head-tile {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-panel);
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 0.8125rem;
+      transition: border-color 150ms ease, background-color 150ms ease;
+    }
+    .mckp-head-tile:hover,
+    .mckp-head-tile.is-selected {
+      border-color: var(--ink);
+      background: var(--surface-alt);
+    }
+
+    .mckp-inspector {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px 18px;
+    }
+    .mckp-insp-box span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      margin-bottom: 2px;
+    }
+    .mckp-insp-box strong {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--ink);
+      line-height: 1.45;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Format Colors (high contrast, legible in Light & Dark) */
+    .fmt-BFP8       { background-color: #0e7c5b; color: #ffffff; }
+    .fmt-BFP4_gsq   { background-color: #0052cc; color: #ffffff; }
+    .fmt-BFP4_round { background-color: #4f79b8; color: #ffffff; }
+    .fmt-BH-IQ3     { background-color: #b45309; color: #ffffff; }
+    .fmt-BFP2_gsq   { background-color: #c83e2b; color: #ffffff; }
+    .fmt-TQ1_75     { background-color: #6d28d9; color: #ffffff; }
+
+    /* Generation Collapse A/B Evidence */
+    .ab-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .ab-col {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      background: var(--surface-panel);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ab-col.is-fail {
+      border-color: var(--danger);
+      background: var(--danger-tint);
+    }
+    .ab-col.is-good {
+      border-color: var(--success);
+      background: var(--success-tint);
+    }
+    .ab-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    .ab-head strong {
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+      color: var(--ink);
+    }
+    .ab-meta {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .si-table-compact th,
+    .si-table-compact td {
+      padding: 8px 8px;
+      font-size: 0.8125rem;
+    }
+    .si-sim-sub {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 400;
+      color: var(--ink-muted);
+    }
+    .ab-pre {
+      margin: 0;
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 0.78125rem;
+      line-height: 1.5;
+      color: var(--ink);
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+    .ab-verdict {
+      font-family: var(--font-mono);
+      font-size: 0.78125rem;
+      font-weight: 600;
+    }
+    .ab-verdict.is-fail { color: var(--danger); }
+    .ab-verdict.is-good { color: var(--success); }
+
+    .ds-ref-list {
+      list-style: none;
+      padding: 0;
+      margin: 12px 0 0;
+      display: grid;
+      gap: 8px;
+      max-width: none;
+    }
+    .ds-ref-list li {
+      margin: 0;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: var(--text-sm);
+    }
+    .ds-ref-list li:last-child { border-bottom: none; }
+
+    @media (max-width: 980px) {
+      .mckp-inspector,
+      .ab-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .mckp-cell,
+      .mckp-comp-seg,
+      .mckp-head-tile {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#overview">Skip to study</a>
+
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a class="brand-parent" href="https://tech.overtimeworks.kr/en/">Overtimeworks Tech</a>
+        <span class="brand-sep" aria-hidden="true">/</span>
+        <a class="brand" href="./index.html">QuietBox 2</a>
+      </div>
+      <nav class="top-nav" aria-label="Site navigation">
+        <a href="https://tech.overtimeworks.kr/en/#articles" data-site-nav="articles">Articles</a>
+        <a href="./index.html" data-site-nav="qb2" aria-current="page">QuietBox 2</a>
+        <a href="https://tech.overtimeworks.kr/en/projects/" data-site-nav="projects">Projects</a>
+        <a href="https://tech.overtimeworks.kr/en/#principles" data-site-nav="principles">Principles</a>
+      </nav>
+      <div class="top-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">KO</button>
+        </div>
+        <a class="top-gh" href="https://github.com/controlguy-ys/tt-notes" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="toc" aria-label="Table of contents">
+      <p class="toc-title" id="toc-heading">On this page</p>
+      <ul id="toc-links">
+        <li><a href="#overview" data-toc="overview">Overview &amp; Headlines</a></li>
+        <li><a href="#principles" data-toc="principles">GSQ-RCO Visual Principles</a></li>
+        <li><a href="#viz-gsq" data-toc="viz-gsq">Block-Internal GSQ Lab</a></li>
+        <li><a href="#viz-mckp" data-toc="viz-mckp">Live 111-Group MCKP Solver</a></li>
+        <li><a href="#theory" data-toc="theory">Mathematical Foundations</a></li>
+        <li><a href="#silicon" data-toc="silicon">4x P300c Real Silicon</a></li>
+        <li><a href="#collapse-ab" data-toc="collapse-ab">Live Collapse A/B Proof</a></li>
+        <li><a href="#causal" data-toc="causal">Cross-Arch Causal Proof</a></li>
+      </ul>
+      <div class="toc-meta" id="toc-meta"></div>
+    </aside>
+
+    <main class="doc">
+      <header class="doc-header" id="overview">
+        <h1 id="page-h1">Blackhole-Native GSQ-RCO Principles &amp; 100% QB2-Standalone MiniCPM5-15B Validation</h1>
+        <p class="prose-wide" id="page-subtitle"></p>
+        <div class="doc-meta-line" id="page-meta"></div>
+        <div class="doc-header-links">
+          <a class="pill-link" id="link-hub" href="./index.html">QuietBox 2 Observatory</a>
+          <a class="pill-link" id="link-qwen-gsq" href="./qwen4-gsq-rco.html">Qwen4 GSQ-RCO Study →</a>
+          <a class="pill-link" id="link-receipts" href="https://github.com/controlguy-ys/tt-notes/tree/main/models/minicpm5-15b-a2.5b/receipts" target="_blank" rel="noopener noreferrer">Raw Study Receipts (GitHub) ↗</a>
+        </div>
+      </header>
+
+      <section aria-label="Executive findings">
+        <div class="metric-strip" id="kpi-strip"></div>
+        <div id="overview-prose"></div>
+      </section>
+
+      <!-- Section 1: Visual Principles & Interactive GSQ-RCO Workbench -->
+      <section id="principles">
+        <div class="section-head">
+          <h2 id="sec-principles">Visual Principles &amp; Interactive GSQ-RCO Workbench</h2>
+        </div>
+        <p class="prose-wide" id="principles-intro"></p>
+
+        <figure class="svg-figure">
+          <div class="svg-figure-canvas">
+            <img
+              id="svg-principles"
+              src="./assets/charts/chart_gsq_rco_principles.svg"
+              data-svg-en="./assets/charts/chart_gsq_rco_principles.svg"
+              data-svg-ko="./assets/charts/ko/chart_gsq_rco_principles.svg"
+              alt="Visual guide to Blackhole-Native GSQ-RCO pipeline, Block-Internal GSQ scale optimization, and MCKP rate-distortion convex hull"
+              loading="lazy"
+            >
+          </div>
+          <figcaption id="svg-principles-cap"></figcaption>
+        </figure>
+
+        <!-- Interactive Visualizer A: Block-Internal GSQ Explorer -->
+        <div class="stage" id="viz-gsq">
+          <div class="stage-head">
+            <div>
+              <h3 class="stage-title" id="viza-title">Block-Internal GSQ Explorer (16-Weight Shared-Exponent Strip)</h3>
+              <p class="stage-note" id="viza-note"></p>
+            </div>
+          </div>
+
+          <div class="wb-toolbar">
+            <div class="segmented" role="radiogroup" aria-label="Block quantization format" id="viza-fmt-group">
+              <input type="radio" name="viza-fmt" id="vf-bfp4-r" value="BFP4_round">
+              <label for="vf-bfp4-r">BFP4_round (4.5b)</label>
+              <input type="radio" name="viza-fmt" id="vf-bfp4-g" value="BFP4_gsq" checked>
+              <label for="vf-bfp4-g">BFP4_gsq (4.5b)</label>
+              <input type="radio" name="viza-fmt" id="vf-bfp2-g" value="BFP2_gsq">
+              <label for="vf-bfp2-g">BFP2_gsq (2.5b)</label>
+              <input type="radio" name="viza-fmt" id="vf-iq3" value="BH-IQ3">
+              <label for="vf-iq3">BH-IQ3 (3.75b)</label>
+            </div>
+
+            <label class="wb-select-wrap">
+              <span id="viza-preset-lbl">Weight Strip</span>
+              <select class="field-select" id="viza-preset">
+                <option value="heavy_tail" selected>Heavy-Tail Outlier Strip</option>
+                <option value="near_clip">Dual-Peak Overflow Strip</option>
+                <option value="moe_gauss">Dense MoE Interior Strip</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="wb-controls-row">
+            <label class="wb-slider-wrap">
+              <span id="viza-slider-lbl">Outlier Magnitude |w[3]|</span>
+              <input type="range" id="viza-outlier" min="0.40" max="2.20" step="0.02" value="1.12">
+              <span class="wb-slider-val" id="viza-outlier-val">1.12</span>
+            </label>
+          </div>
+
+          <div class="gsq-legend" id="viza-legend"></div>
+
+          <div class="gsq-svg-shell">
+            <svg id="viza-svg" viewBox="0 0 880 264" role="img" aria-label="16-weight shared-exponent quantization strip comparing original weights against quantized levels"></svg>
+          </div>
+
+          <div class="metric-strip" id="viza-kpis"></div>
+          <div class="callout"><p id="viza-explain"></p></div>
+        </div>
+
+        <!-- Interactive Visualizer B: Real-Time 111-Group MCKP Allocator -->
+        <div class="stage" id="viz-mckp" style="margin-top: 22px;">
+          <div class="stage-head">
+            <div>
+              <h3 class="stage-title" id="vizb-title">Real-Time MCKP Rate-Distortion Allocator (MiniCPM5 111 Real Groups)</h3>
+              <p class="stage-note" id="vizb-note"></p>
+            </div>
+          </div>
+
+          <div class="wb-toolbar">
+            <div class="segmented" role="radiogroup" aria-label="MCKP optimization objective" id="vizb-obj-group">
+              <input type="radio" name="vizb-obj" id="vo-hw" value="hwnative" checked>
+              <label for="vo-hw" id="lbl-vo-hw">0-Cycle HW-Only</label>
+              <input type="radio" name="vizb-obj" id="vo-mem" value="memory">
+              <label for="vo-mem" id="lbl-vo-mem">Memory-Optimal</label>
+              <input type="radio" name="vizb-obj" id="vo-lat" value="latency">
+              <label for="vo-lat" id="lbl-vo-lat">Latency-Aware</label>
+              <input type="radio" name="vizb-obj" id="vo-uni" value="uniform">
+              <label for="vo-uni" id="lbl-vo-uni">Uniform</label>
+            </div>
+
+            <label class="wb-select-wrap">
+              <span id="vizb-snap-lbl">Preset Budget</span>
+              <select class="field-select" id="vizb-snap">
+                <option value="3.50">3.50 bpw (Ultra-Compact)</option>
+                <option value="4.00">4.00 bpw (Compact)</option>
+                <option value="4.50">4.50 bpw (BFP4 Equivalent)</option>
+                <option value="4.80" selected>4.80 bpw (Production King)</option>
+                <option value="8.50">8.50 bpw (Lossless BFP8)</option>
+                <option value="custom" disabled hidden>Custom Slider</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="wb-controls-row">
+            <label class="wb-slider-wrap">
+              <span id="vizb-bpw-lbl">Target Bit Budget</span>
+              <input type="range" id="vizb-bpw" min="2.50" max="8.50" step="0.05" value="4.80">
+              <span class="wb-slider-val" id="vizb-bpw-val">4.80 bpw</span>
+            </label>
+          </div>
+
+          <div class="metric-strip" id="vizb-kpis"></div>
+
+          <div class="mckp-comp-wrap">
+            <div class="mckp-comp-bar" id="vizb-comp-bar"></div>
+            <div class="mckp-comp-legend" id="vizb-comp-legend"></div>
+          </div>
+
+          <div class="mckp-scroll">
+            <div class="mckp-grid" id="vizb-grid"></div>
+          </div>
+
+          <div class="mckp-head-row" id="vizb-head-row"></div>
+          <div class="mckp-inspector" id="vizb-inspector"></div>
+        </div>
+
+        <!-- 4 KaTeX Theory Cards -->
+        <div id="theory" style="margin-top: 28px;">
+          <h3 id="sec-theory">Mathematical Foundations &amp; Hardware Physics</h3>
+          <div class="flat-grid-2" id="theory-grid"></div>
+        </div>
+      </section>
+
+      <!-- Section 2: 100% QB2-Standalone MiniCPM5-15B-A2.5B Real 4x Blackhole P300c Results -->
+      <section id="silicon">
+        <div class="section-head">
+          <h2 id="sec-silicon">100% QB2-Standalone MiniCPM5-15B-A2.5B Real 4x P300c Results</h2>
+        </div>
+        <p class="prose-wide" id="silicon-intro"></p>
+
+        <div class="metric-strip" id="silicon-corr-kpis"></div>
+
+        <figure class="svg-figure">
+          <div class="svg-figure-canvas">
+            <img
+              id="svg-minicpm5"
+              src="./assets/charts/chart_minicpm5_cross_arch.svg"
+              data-svg-en="./assets/charts/chart_minicpm5_cross_arch.svg"
+              data-svg-ko="./assets/charts/ko/chart_minicpm5_cross_arch.svg"
+              alt="MiniCPM5-15B-A2.5B real 4x Blackhole P300c KL vs decode throughput and cross-architecture causal comparison against Qwen4-35B-A3B"
+              loading="lazy"
+            >
+          </div>
+          <figcaption id="svg-minicpm5-cap"></figcaption>
+        </figure>
+
+        <h3 id="si-table-title">8-Configuration Real 4x Blackhole P300c Parity, Speed &amp; GDDR6 Matrix</h3>
+        <div class="table-wrap">
+          <table class="si-table-compact">
+            <thead><tr id="si-thead"></tr></thead>
+            <tbody id="si-tbody"></tbody>
+          </table>
+        </div>
+        <p class="table-note" id="si-table-note"></p>
+
+        <!-- Live 4x P300c Generation Collapse A/B Evidence -->
+        <div class="stage" id="collapse-ab" style="margin-top: 22px;">
+          <div class="stage-head">
+            <div>
+              <h3 class="stage-title" id="ab-title">Live 4x P300c Real-Silicon Generation Collapse A/B Evidence</h3>
+              <p class="stage-note" id="ab-note"></p>
+            </div>
+            <div class="segmented" role="radiogroup" aria-label="Generation prompt" id="ab-prompt-group">
+              <input type="radio" name="ab-prompt" id="ab-ko-hist" value="ko_hist" checked>
+              <label for="ab-ko-hist" id="lbl-ab-hist">KO_HIST</label>
+              <input type="radio" name="ab-prompt" id="ab-ko-reason" value="ko_reason">
+              <label for="ab-ko-reason" id="lbl-ab-reason">KO_REASON</label>
+              <input type="radio" name="ab-prompt" id="ab-code" value="code_intervals">
+              <label for="ab-code" id="lbl-ab-code">CODE_INTERVALS</label>
+            </div>
+          </div>
+          <div class="ab-grid" id="ab-grid"></div>
+        </div>
+      </section>
+
+      <!-- Section 3: Cross-Architecture Causal Proof -->
+      <section id="causal">
+        <div class="section-head">
+          <h2 id="sec-causal">Cross-Architecture Causal Proof (Qwen4-35B-A3B vs MiniCPM5-15B-A2.5B)</h2>
+        </div>
+        <p class="prose-wide" id="causal-intro"></p>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr id="causal-thead"></tr></thead>
+            <tbody id="causal-tbody"></tbody>
+          </table>
+        </div>
+        <p class="table-note" id="causal-note"></p>
+
+        <div class="flat-grid-2" id="causal-takeaways" style="margin-top: 16px;"></div>
+
+        <h3 id="sources-title" style="margin-top: 26px;">Primary Sources &amp; Reproducible Artifacts</h3>
+        <ul class="ds-ref-list" id="ref-list"></ul>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <span id="footer-lead">Tenstorrent QuietBox 2 · Blackhole-Native GSQ-RCO Principles &amp; MiniCPM5-15B Standalone Validation</span>
+    <div class="footer-links">
+      <a href="./index.html">Observatory</a>
+      <a href="./deepseek.html">DeepSeek 748.5B</a>
+      <a href="./hy4.html">Hy4.1-flash 220B</a>
+      <a href="./qwen4-1m.html">Qwen4 1M</a>
+      <a href="./qwen4-gsq-rco.html">Qwen4 GSQ-RCO</a>
+      <a href="./muse-kmmlu.html">Muse KMMLU</a>
+      <a href="https://tech.overtimeworks.kr/">Overtimeworks Tech</a>
+    </div>
+  </footer>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+  <script src="./assets/minicpm5-gsq-data.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      var DATA = window.MINICPM5_GSQ_DATA;
+      if (!DATA) return;
+
+      var topbar = document.getElementById("topbar");
+      window.addEventListener("scroll", function () {
+        if (topbar) topbar.classList.toggle("scrolled", window.scrollY > 12);
+      }, { passive: true });
+
+      var IQ3_C = DATA.meta.iq3_centroids;
+      var FMT_SHORT = {
+        "BFP8": "8",
+        "BFP4_gsq": "4",
+        "BFP4_round": "4r",
+        "BH-IQ3": "I3",
+        "BFP2_gsq": "2",
+        "TQ1_75": "T1"
+      };
+      var FMT_ORDER = ["BFP8", "BFP4_gsq", "BH-IQ3", "BFP2_gsq", "TQ1_75", "BFP4_round"];
+
+      /* Realistic 16-element BF16 weight strip presets for Visualizer A */
+      var STRIP_PRESETS = {
+        heavy_tail: [-0.21, 0.34, -0.15, 1.12, 0.28, -0.41, 0.19, -0.09, 0.37, -0.26, 0.11, -0.33, 0.44, -0.18, 0.23, -0.30],
+        near_clip:  [0.52, -0.68, 0.41, 1.92, -0.59, 0.74, -0.48, 0.63, -0.71, 0.39, -0.55, 1.84, -0.42, 0.66, -0.51, 0.47],
+        moe_gauss:  [-0.14, 0.31, -0.48, 0.86, -0.22, 0.59, -0.08, 0.42, -0.65, 0.18, -0.37, 0.71, -0.29, 0.51, -0.12, 0.35]
+      };
+
+      var COPY = {
+        en: {
+          pageTitle: "Blackhole-Native GSQ-RCO Principles & 100% QB2-Standalone MiniCPM5-15B Validation",
+          h1: "Blackhole-Native GSQ-RCO Principles & 100% QB2-Standalone MiniCPM5-15B Validation",
+          subtitle: "Interactive visual guide to deterministic Rate-Distortion quantization (Zero RL · Zero ISTA · Zero NVIDIA GPU), validated across all 6 real hardware formats on 4x Tenstorrent Blackhole P300c silicon with openbmb/MiniCPM5-15B-A2.5B.",
+          meta: [
+            "Standalone QB2: 0% external GPU · 0% ISTA maps · 0 new RISC-V firmware",
+            "MiniCPM5-15B-A2.5B: 28L · 111 groups x 6 formats = 666 exact suffix-KL sweeps",
+            "Real 4x P300c Silicon: 8 configs · all 6 real HW formats incl. BH-IQ3 & TQ1_75",
+            "Thermal & Fidelity: Peak 37.65°C (<= 85°C) · PPL R² = 0.99992 · KL R² = 0.99984"
+          ],
+          links: {
+            hub: "QuietBox 2 Observatory",
+            qwenGsq: "Qwen4 GSQ-RCO Study →",
+            receipts: "Raw Study Receipts (GitHub) ↗"
+          },
+          tocHeading: "On this page",
+          toc: {
+            overview: "Overview & Headlines",
+            principles: "GSQ-RCO Visual Principles",
+            "viz-gsq": "Block-Internal GSQ Lab",
+            "viz-mckp": "Live 111-Group MCKP Solver",
+            theory: "Mathematical Foundations",
+            silicon: "4x P300c Real Silicon",
+            "collapse-ab": "Live Collapse A/B Proof",
+            causal: "Cross-Arch Causal Proof"
+          },
+          tocMetaTitle: "Validation Telemetry",
+          tocMeta: [
+            "Model: openbmb/MiniCPM5-15B-A2.5B (15.00B / 2.5B active)",
+            "Alignment: 13,157/13,157 tensors 32x32 tile-aligned (0 pad)",
+            "Teacher BF16: Calib PPL 4.8931 · Eval PPL 4.3034",
+            "Live Silicon: 8 configs · Peak 37.65°C · 0 ETH retrains"
+          ],
+          kpis: [
+            { label: "Sim-to-Silicon PPL", value: "R² = 0.99992", tone: "good", sub: "Across all 8 configs & all 6 real HW formats (KL_t64 R²=0.99984, rho=1.000)" },
+            { label: "bh_hw_4.8 vs Uniform BFP4", value: "-80.8% Real KL", tone: "good", sub: "Si KL 0.0538 vs 0.2800 (+12.04 pp Top-1) · 8.33 GiB · 73.8-80.0 tok/s" },
+            { label: "0-Cyc HW vs On-Chip BH-IQ3", value: "4.19x Faster Decode", tone: "accent", sub: "bh_hw_4.8 (73.76 t/s) vs bh_mem_4.0 (17.59 t/s, 83.2% real BH-IQ3)" },
+            { label: "3.49 bpw Korean Rescue", value: "36.6x Better KO PPL", tone: "warn", sub: "bh_mem_3.5 KO PPL 13.54 (0 Hanzi) vs uniform_3.5 495.04 (69 Hanzi collapse)" }
+          ],
+          overviewProse: [
+            "Blackhole-Native GSQ-RCO replaces noisy black-box RL bitwidth search and CUDA-mapped recipes with four deterministic steps grounded in information theory and Tenstorrent Tensix hardware physics: Block-Internal Grid Search Quantization (GSQ), exact Suffix-Replay KL sensitivity, Multiple-Choice Knapsack (MCKP) convex-hull optimization, and 0-cycle UNPACR vs software-LUT latency modeling.",
+            "To test whether these principles generalize beyond Qwen4-35B-A3B without any external GPU or ISTA-DASLab reference maps, we executed the entire workflow 100% standalone on QuietBox 2 (Ryzen 7 9700X + 4x Blackhole P300c) on an unseen standard Pre-Norm MoE model, openbmb/MiniCPM5-15B-A2.5B, validating all 6 real hardware formats (including real on-chip BH-IQ3 and 5-core TQ1_75) directly on live silicon."
+          ],
+          sec: {
+            principles: "Visual Principles & Interactive GSQ-RCO Workbench",
+            theory: "Mathematical Foundations & Hardware Physics",
+            silicon: "100% QB2-Standalone MiniCPM5-15B-A2.5B Real 4x P300c Results",
+            causal: "Cross-Architecture Causal Proof (Qwen4-35B-A3B vs MiniCPM5-15B-A2.5B)"
+          },
+          principlesIntro: "Explore how Blackhole-Native GSQ-RCO works at both the micro-block level (16-weight shared exponent search) and the full-model level (111-group convex-hull bit allocation) using live interactive visualizers backed by exact MiniCPM5 receipts.",
+          svgPrinciplesCap: "Five-stage Blackhole-Native GSQ-RCO pipeline (top), Block-Internal GSQ shared-exponent scale search on a 16-weight strip (bottom-left), and MCKP rate-distortion lower convex hull allocating BFP8 to steep-slope bottlenecks first (bottom-right).",
+          viza: {
+            title: "Block-Internal GSQ Explorer (16-Weight Shared-Exponent Strip)",
+            note: "Toggle formats or drag the outlier slider w[3] to watch bit-exact Blackhole BFP4_gsq search candidate shared exponents e0-1, e0, e0+1 and minimize strip MSE at 0 extra bytes and 0 extra runtime cycles.",
+            presetLbl: "Weight Strip",
+            presets: {
+              heavy_tail: "Heavy-Tail Outlier Strip (Triggers e0-1)",
+              near_clip: "Dual-Peak Overflow Strip (Triggers e0+1)",
+              moe_gauss: "Dense MoE Interior Strip (Non-Uniform IQ3)"
+            },
+            sliderLbl: "Outlier Magnitude |w[3]|",
+            legendOrig: "Original BF16 weight w[i]",
+            legendQuant: "Quantized value q[i]",
+            legendErr: "Residual error |w[i] - q[i]|",
+            legendGrid: "Hardware grid levels",
+            kpis: ["Strip SQNR", "Gain vs BFP4_round", "Shared Scale & Step", "Silicon Runtime Cost"],
+            hwCost: {
+              BFP4_round: "0 extra B · 0 cyc UNPACR",
+              BFP4_gsq: "0 extra B · 0 cyc UNPACR",
+              BFP2_gsq: "0 extra B · 0 cyc UNPACR",
+              "BH-IQ3": "3.75 bpw · 1-core SFPU LUT"
+            }
+          },
+          vizb: {
+            title: "Real-Time MCKP Rate-Distortion Allocator (MiniCPM5 111 Real Groups)",
+            note: "Drag the bitwidth slider (2.50 to 8.50 bpw) and switch objectives to solve the exact lower-convex-hull MCKP across all 111 real MiniCPM5 groups live in your browser. Click any cell in the 28-layer grid or lm_head to inspect its Pass-2 measurements.",
+            objs: {
+              hwnative: "0-Cycle HW-Only",
+              memory: "Memory-Optimal",
+              latency: "Latency-Aware",
+              uniform: "Uniform Baseline"
+            },
+            snapLbl: "Preset Budget",
+            snaps: {
+              "3.50": "3.50 bpw (Ultra-Compact)",
+              "4.00": "4.00 bpw (Compact)",
+              "4.50": "4.50 bpw (BFP4 Equivalent)",
+              "4.80": "4.80 bpw (Production King)",
+              "8.50": "8.50 bpw (Lossless BFP8)",
+              "custom": "Custom Slider"
+            },
+            bpwLbl: "Target Bit Budget",
+            kpis: ["GDDR6 Weights (4-Chip)", "Predicted Sum ΔKL", "0-Cycle HW-Native Share", "Predicted B=1 Speed"],
+            kpiSubs: {
+              chip: "GiB/chip · actual",
+              sumKl: "Additive Pass-2 ΔKL over 111 groups",
+              hw100: "100% 0-cycle UNPACR",
+              hwLut: "Includes SW SFPU LUT groups",
+              speedFit: "Measured-fit B=1 · Zero-PCIe ceil"
+            },
+            rows: [
+              { id: "attn", label: "Gated Attn" },
+              { id: "shared", label: "Shared / L00 MLP" },
+              { id: "moe_gate_up", label: "MoE Gate+Up" },
+              { id: "moe_down", label: "MoE Down" }
+            ],
+            headLabel: "lm_head (267.4M · #1 Bottleneck)",
+            insp: {
+              group: "Selected Group & Format",
+              kl: "Assigned ΔKL (Excess / Raw)",
+              dom: "Domain ΔKL (KO · EN · Code · Math)",
+              cost: "4-Chip Bytes & B=1 Latency",
+              sweep: "All-6-Format Exact ΔKL Sweep",
+              note: "MCKP Allocation Intuition"
+            }
+          },
+          theoryCards: [
+            {
+              title: "Why Rate-Distortion & MCKP Beats RL Search",
+              spec: "Deterministic O(G log G) Convex Hull vs 6^111 = 10^86 RL Space",
+              tex: "\\min_{x_{g,f}\\in\\{0,1\\}} \\sum_{g=1}^{111} \\sum_{f} x_{g,f}\\,\\Delta D_g(f) \\quad \\text{s.t.} \\quad \\sum_{g,f} x_{g,f}\\,R_g(f) \\le B",
+              body: "Because small per-group KL perturbations combine almost linearly on real silicon (R^2 = 0.99984), Lagrangian relaxation traces each group's exact lower convex hull and greedily upgrades the steepest slope (-Delta D / Delta R) first, protecting 7.4% steep-slope non-MoE bottlenecks in BFP8 to eliminate >80% of total KL."
+            },
+            {
+              title: "Block-Internal GSQ & Scale-Coupled BH-IQ3",
+              spec: "-3.99% to -4.98% Free KL · 16.744 dB Heldout IQ3 SQNR",
+              tex: "e^* = \\arg\\min_{e'\\in\\{e_0-1,e_0,e_0+1\\}} \\|\\mathbf{w} - Q_{e'}(\\mathbf{w})\\|_2^2, \\quad \\Delta\\text{bytes} = 0,\\; \\Delta\\text{cyc} = 0",
+              body: "Searching candidate shared exponents inside every 16-weight strip trades bounded clipping of a lone tail outlier for 2x finer inner-mass resolution while producing a 100% identical hardware BFP4_b wire layout. For BH-IQ3, 32 iterations of scale-coupled Lloyd-Max on MiniCPM5's own BF16 weights gain +0.574 dB over naive max-norm centroids."
+            },
+            {
+              title: "Why Suffix-Replay Beats Local Proxies",
+              spec: "1 - Weight_Cos rho = -0.425 to +0.132 (Fails Universally)",
+              tex: "\\Delta D_g(f) = \\max\\!\\big(0,\\; D_{\\mathrm{KL}}(P_{\\mathrm{BF16}}\\|P_{g\\leftarrow f}) - D_{\\mathrm{KL}}(P_{\\mathrm{BF16}}\\|P_{g\\leftarrow \\mathrm{BFP8}})\\big)",
+              body: "Caching exact BF16 layer inputs once (40.9 s, 0.00000000 suffix diff) lets us replay from layer l to logits for all 666 group-format pairs on CPU. Local weight cosine misses cross-layer attention sensitivity and router flips on BOTH Qwen4 and MiniCPM5; only suffix-KL ranks lm_head (#1) and Gated Attention accurately."
+            },
+            {
+              title: "100% QB2-Standalone Execution & Zero-New-FW Engine",
+              spec: "Ryzen 7 9700X + 4x P300c · 13,157/13,157 Tile-Aligned · libbh_hy4_fw.a",
+              tex: "t_{\\text{step}} = \\max\\!\\big(t_{\\mathrm{DRAM}},\\; t_{\\mathrm{FPU}} + t_{\\mathrm{SW\\text{-}unpack}}\\big), \\quad \\mathrm{lat\\_per\\_w}:\\; \\mathrm{BFP4}=5.16\\;\\text{vs}\\;\\mathrm{IQ3}=220.05",
+              body: "MiniCPM5-15B-A2.5B is 100% 32x32 tile-aligned (0 padding tensors) and fits comfortably inside 4x P300c GDDR6 (6.12 to 14.68 GiB). Linking directly against audited libbh_hy4_fw.a natively runs all 6 formats including real in-tile BH-IQ3 and 5-core TQ1_75 without writing a single new RISC-V kernel."
+            }
+          ],
+          siliconIntro: "Every stage from Pass 0 BF16 Teacher through Pass 3 Pareto and live 4x Blackhole P300c silicon evaluation was executed standalone on QuietBox 2 with zero external GPU compute and zero ISTA-DASLab maps. All 8 representative configurations spanning all 6 real hardware formats were measured on disjoint eval_8x512 (4,088 targets, BF16 Teacher PPL = 4.3034) at AICLK 1,350 MHz with peak chip temperature 37.65°C.",
+          corrKpis: [
+            { label: "All-8 PPL Parity", value: "R² = 0.99992", tone: "good", sub: "Pearson r = 0.99996 · Spearman rho = 1.0000 · MAE 0.081" },
+            { label: "All-8 KL_top64 Parity", value: "R² = 0.99984", tone: "good", sub: "r = 0.99992 · rho = 1.0000 · MAE 0.00555 (0.00121 on 5 HW-native)" },
+            { label: "All-8 Top-1 Agreement", value: "R² = 0.99935", tone: "accent", sub: "r = 0.99968 · rho = 1.0000 · MAE 0.22 pp across 61.2%-96.8%" },
+            { label: "B=1 Speed & Thermal", value: "R² = 0.98571", tone: "good", sub: "r = 0.99283 · rho = 0.9940 · Peak 37.65°C (<= 85°C cap)" }
+          ],
+          svgMinicpm5Cap: "Live 4x Blackhole P300c validation across all 8 MiniCPM5 configs (left: real silicon KL_t64 vs B=1 decode speed showing 4.19x HW-vs-IQ3 gap and 3.5 bpw collapse rescue) and controlled cross-architecture causal matrix comparing Qwen4-35B-A3B vs MiniCPM5-15B-A2.5B (right).",
+          siTableTitle: "8-Configuration Real 4x Blackhole P300c Parity, Speed & GDDR6 Matrix",
+          siHeaders: ["Config (Live 4x P300c)", "Format Mix", "bpw", "GDDR6", "Si PPL (Sim)", "Si KL (Sim)", "Si Top-1", "KO PPL", "Real B=1", "Peak °C"],
+          siTableNote: "All 8 runs executed natively on 4x Blackhole P300c using real on-chip BFP8, BFP4_round, BFP4_gsq, BFP2_gsq, BH-IQ3 (1-core LUT), and TQ1_75 (5-core TCM LUT). Highlighted green row marks the bh_hw_4.8 production sweet spot; red row marks uniform_3.5 real-silicon collapse.",
+          abTitle: "Live 4x P300c Real-Silicon Generation Collapse A/B Evidence",
+          abNote: "Exact verbatim greedy outputs measured live on 4x Blackhole P300c at 3.49 bpw (6.1 GiB) and 4.80 bpw (8.3 GiB). Switch prompts to inspect how uniform_3.5 collapses into Korean loops, Simplified Chinese leakage, and Python syntax loops while GSQ-RCO stays fluent and executable.",
+          abPrompts: {
+            ko_hist: "KO_HIST · Hunminjeongeum",
+            ko_reason: "KO_REASON · Korean Math",
+            code_intervals: "CODE_INTERVALS · Python"
+          },
+          abColTitles: {
+            uniform_3_5: "uniform_3.5 (6.10 GiB · Baseline)",
+            bh_mem_3_5: "bh_mem_3.5 (6.12 GiB · GSQ-RCO)",
+            bh_hw_4_8: "bh_hw_4.8 (8.33 GiB · 100% HW King)"
+          },
+          causalIntro: "Running the exact same Blackhole quantization primitives across two structurally contrasting MoE designs (Qwen4-35B-A3B with 4-stream Hyper-Connections + PLE + Hybrid GDN vs MiniCPM5-15B-A2.5B with standard Pre-Norm Gated GQA and zero Hyper-Connections) turns our two studies into a controlled causal ablation.",
+          causalHeaders: ["Phenomenon / Metric", "Qwen4-35B-A3B (4-Stream HC + Hybrid MoE)", "MiniCPM5-15B-A2.5B (Standard Pre-Norm MoE)", "Causal Conclusion"],
+          causalRows: [
+            [
+              "Sim-to-Silicon KL_top64 R²",
+              "0.9995 (5 BFP8-backbone RCOs) · 0.8642 (all 7)",
+              "0.99984 (all 8 configs, all 6 real HW formats)",
+              "Bit-exact Blackhole hardware fidelity once Hyper-Connection FPU compounding is accounted for."
+            ],
+            [
+              "uniform_BFP4 Silicon vs Sim KL Gap",
+              "+0.105 KL penalty (0.209 -> 0.318 on silicon)",
+              "-0.0015 KL gap (0.2703 -> 0.2688 on silicon)",
+              "PROVEN: 4-stream Hyper-Connections cause Qwen4's 1-phase HiFi2 FPU compounding penalty."
+            ],
+            [
+              "Local Act_MSE Proxy Rank (Spearman rho)",
+              "+0.029 to +0.113 (completely collapsed)",
+              "+0.581 to +0.668 (recovered without HC)",
+              "PROVEN: Hyper-Connection residual mixing (L01.hc 370x/param) breaks single-layer Act_MSE."
+            ],
+            [
+              "Local 1 - Weight_Cos Proxy (Spearman rho)",
+              "-0.440 to -0.077 (fails negatively)",
+              "-0.425 to +0.132 (fails on all formats)",
+              "UNIVERSAL LAW: Weight cosine fails on both architectures; end-to-end suffix-KL is mandatory."
+            ],
+            [
+              "Korean & Code vs Math Sensitivity",
+              "2.5x to 3.0x (ista_3.5 leaks 72 Hanzi chars)",
+              "3.19x to 3.21x (uniform_3.5 69 Hanzi & 495 KO PPL)",
+              "UNIVERSAL LAW: Korean and Code degrade 2.5x-3.2x faster than Math under quantization."
+            ],
+            [
+              "Pure BFP4_gsq vs BFP4_round Free Gain",
+              "-4.98% KL · 0 extra bytes · 0.0 tok/s delta",
+              "-3.99% real-silicon KL (-0.121 PPL) · identical speed",
+              "UNIVERSAL FREE LUNCH: Always enable block-internal gsq_opt on Blackhole BFP4_b."
+            ],
+            [
+              "0-Cycle HW vs On-Chip BH-IQ3 Speed",
+              "13.3x to 16.0x faster (Chip-0 microbench)",
+              "4.19x to 4.21x faster real full-model B=1 (73.8 vs 17.6 t/s)",
+              "UNIVERSAL SWEET SPOT: 0-cycle BFP8 non-MoE + BFP4_gsq MoE (bh_hw_4.8) dominates QB2."
+            ]
+          ],
+          causalNote: "All metrics sourced directly from models/qwen4-35b-a3b/receipts/phase_c_silicon_validation.json and models/minicpm5-15b-a2.5b/receipts/minicpm5_silicon_validation.json.",
+          causalTakeaways: [
+            {
+              title: "When BFP8 Backbone Protection Is Non-Negotiable",
+              spec: "Qwen4 +0.105 KL (4-Stream HC) vs MiniCPM5 -0.0015 KL (Pre-Norm)",
+              body: "Because Hyper-Connections circulate quantized activations across four parallel residual streams through 40 layers, lowering non-MoE projections to 1-phase HiFi2 BFP4C compounds accumulation error by +0.105 KL. Keeping steep-slope non-MoE groups (~7.4% of weights) in 2-phase BFP8 eliminates both quantization distortion and FPU compounding."
+            },
+            {
+              title: "Universal Production Recipe for Blackhole Silicon",
+              spec: "bh_hw_4.8: 100% 0-Cycle UNPACR · -80.8% KL · 4.19x Faster than BH-IQ3",
+              body: "On both 35B hybrid MoE and 15B Pre-Norm MoE, spending ~7.4% of parameters on BFP8 for lm_head and sensitive Attention/HC blocks while packing MoE experts in 0-cycle BFP4_gsq delivers near-BF16 accuracy (0 Hanzi, 100% executable code) at maximum hardware-native decode throughput."
+            }
+          ],
+          sourcesTitle: "Primary Sources & Reproducible Artifacts",
+          sources: [
+            { label: "MiniCPM5-15B-A2.5B Complete Standalone QB2 Report (Markdown)", url: "https://github.com/controlguy-ys/tt-notes/blob/main/models/minicpm5-15b-a2.5b/reports/minicpm5_standalone_qb2_gsq_rco_report.md" },
+            { label: "MiniCPM5-15B-A2.5B Sanitized JSON Receipts (9 Files: Pass 0-3, Latency, Codebook, Silicon Validation)", url: "https://github.com/controlguy-ys/tt-notes/tree/main/models/minicpm5-15b-a2.5b/receipts" },
+            { label: "Qwen4-35B-A3B Blackhole-Native GSQ-RCO & Phase C Silicon Study", url: "./qwen4-gsq-rco.html?lang=en" },
+            { label: "Hy4.1-flash 220B Zero-BFP2 & DFly2.1 Deployment Report", url: "./hy4.html?lang=en" },
+            { label: "QuietBox 2 Technical Observatory Hub", url: "./index.html?lang=en" }
+          ],
+          footerLead: "Tenstorrent QuietBox 2 · Blackhole-Native GSQ-RCO Principles & MiniCPM5-15B Standalone Validation"
+        },
+
+        ko: {
+          pageTitle: "Blackhole 네이티브 GSQ-RCO 원리 및 100% QB2 단독 MiniCPM5-15B 실리콘 검증",
+          h1: "Blackhole 네이티브 GSQ-RCO 원리 및 100% QB2 단독 MiniCPM5-15B 검증",
+          subtitle: "강화학습(RL)·ISTA 매핑·외부 NVIDIA GPU 없이 동작하는 결정론적 율-왜곡(Rate-Distortion) 양자화 원리를 인터랙티브 도구로 시각화하고, 미학습 모델 openbmb/MiniCPM5-15B-A2.5B를 QuietBox 2 단독 4x Blackhole P300c 실리콘에서 6종 전 포맷 실측 검증했습니다.",
+          meta: [
+            "100% QB2 단독 수행: 외부 GPU 0% · ISTA 배분표 0% · 신규 RISC-V 펌웨어 0건",
+            "MiniCPM5-15B-A2.5B: 28층 · 111그룹 x 6포맷 = 666회 정확 접미사 KL 스왑",
+            "실제 4x P300c 실리콘: 8개 구성 · 실제 온칩 BH-IQ3·TQ1_75 포함 6종 전 포맷",
+            "열·정합성 검증: 최고 37.65°C (<= 85°C) · PPL R² = 0.99992 · KL R² = 0.99984"
+          ],
+          links: {
+            hub: "QuietBox 2 대시보드",
+            qwenGsq: "Qwen4 GSQ-RCO 연구 →",
+            receipts: "원본 실측 리시트 (GitHub) ↗"
+          },
+          tocHeading: "목차",
+          toc: {
+            overview: "개요 및 핵심 지표",
+            principles: "GSQ-RCO 원리 시각화",
+            "viz-gsq": "블록 내부 GSQ 탐색기",
+            "viz-mckp": "실시간 111그룹 MCKP 배분기",
+            theory: "수학적 정식화 및 물리 원리",
+            silicon: "4x P300c 실리콘 실측",
+            "collapse-ab": "실리콘 한국어 붕괴 A/B",
+            causal: "교차 아키텍처 인과 증명"
+          },
+          tocMetaTitle: "실측 검증 요약",
+          tocMeta: [
+            "모델: openbmb/MiniCPM5-15B-A2.5B (총 15.00B · 활성 2.5B)",
+            "타일 정렬: 13,157/13,157 텐서 32x32 정렬 (패딩 0)",
+            "BF16 교사: 보정 PPL 4.8931 · 평가 PPL 4.3034",
+            "실리콘 실측: 8개 구성 · 최고 37.65°C · ETH 재연결 0회"
+          ],
+          kpis: [
+            { label: "시뮬-실리콘 PPL 일치", value: "R² = 0.99992", tone: "good", sub: "6종 실제 HW 포맷·8개 구성 전체 (KL_t64 R²=0.99984, rho=1.000)" },
+            { label: "bh_hw_4.8 vs 균일 BFP4", value: "실리콘 KL -80.8%", tone: "good", sub: "Si KL 0.0538 vs 0.2800 (Top-1 +12.04 pp) · 8.33 GiB · 73.8-80.0 tok/s" },
+            { label: "0-사이클 HW vs 온칩 BH-IQ3", value: "4.19배 빠른 디코드", tone: "accent", sub: "bh_hw_4.8 (73.76 t/s) vs bh_mem_4.0 (17.59 t/s, 실제 BH-IQ3 83.2%)" },
+            { label: "3.49 bpw 한국어 붕괴 구제", value: "한국어 PPL 36.6배 개선", tone: "warn", sub: "bh_mem_3.5 13.54 (한자 0자) vs uniform_3.5 495.04 (간체자 69자 붕괴)" }
+          ],
+          overviewProse: [
+            "Blackhole 네이티브 GSQ-RCO는 불안정한 블랙박스 강화학습(RL) 탐색이나 CUDA 기준 배분표를 버리고, 정보이론과 Tenstorrent Tensix 하드웨어 물리에 기반한 4단계 결정론적 최적화(블록 내부 격자 탐색 GSQ, 정확 접미사 재실행 KL 민감도, 다중 선택 배낭 MCKP 볼록 껍질 해법, 0-사이클 UNPACR 대 소프트웨어 LUT 지연 모델)로 양자화 문제를 해결합니다.",
+            "이 원리가 외부 NVIDIA GPU나 ISTA-DASLab 참조 맵 없이 완전히 새로운 아키텍처에도 그대로 통하는지 검증하기 위해, 표준 Pre-Norm MoE 모델 openbmb/MiniCPM5-15B-A2.5B를 QuietBox 2(Ryzen 7 9700X + 4x Blackhole P300c) 단독으로 끝까지 실행하고 실제 온칩 BH-IQ3와 5코어 TQ1_75를 포함한 6종 전 포맷을 실리콘에서 직접 검증했습니다."
+          ],
+          sec: {
+            principles: "GSQ-RCO 핵심 원리 시각화 및 인터랙티브 워크벤치",
+            theory: "수학적 정식화 및 Blackhole 하드웨어 물리",
+            silicon: "100% QB2 단독 MiniCPM5-15B-A2.5B 실제 4x P300c 실측 결과",
+            causal: "교차 아키텍처 인과 증명 (Qwen4-35B-A3B vs MiniCPM5-15B-A2.5B)"
+          },
+          principlesIntro: "미시적 16원소 블록 스케일 탐색(Visualizer A)과 거시적 111개 전체 그룹 MCKP 율-왜곡 배분(Visualizer B)을 실제 MiniCPM5 실측 데이터 위에서 직접 조작하며 확인해 보세요.",
+          svgPrinciplesCap: "Blackhole 네이티브 GSQ-RCO 5단계 파이프라인(상단), 16원소 공유 지수 블록에서의 블록 내부 GSQ 스케일 탐색(좌하단), 기울기가 가파른 핵심 병목에 BFP8을 우선 투자하는 MCKP 율-왜곡 하부 볼록 껍질(우하단).",
+          viza: {
+            title: "블록 내부 GSQ 탐색기 (16원소 공유 지수 스트립)",
+            note: "포맷을 전환하거나 이상치 슬라이더 w[3]를 움직여 Blackhole BFP4_gsq가 후보 공유 지수 e0-1, e0, e0+1 중 스트립 MSE를 최소화하는 지수를 찾아 추가 바이트 0·추가 사이클 0으로 오차를 줄이는 과정을 확인하세요.",
+            presetLbl: "가중치 스트립",
+            presets: {
+              heavy_tail: "헤비테일 단일 이상치 (e0-1 탐색 발동)",
+              near_clip: "이중 피크 클리핑 구간 (e0+1 탐색 발동)",
+              moe_gauss: "밀집 MoE 내부 분포 (비균일 IQ3 유리)"
+            },
+            sliderLbl: "이상치 크기 |w[3]|",
+            legendOrig: "원본 BF16 가중치 w[i]",
+            legendQuant: "양자화 복원값 q[i]",
+            legendErr: "잔차 오차 |w[i] - q[i]|",
+            legendGrid: "하드웨어 양자화 격자",
+            kpis: ["블록 SQNR", "BFP4_round 대비 이득", "공유 지수 및 스텝", "실리콘 런타임 비용"],
+            hwCost: {
+              BFP4_round: "추가 0 B · 0-사이클 UNPACR",
+              BFP4_gsq: "추가 0 B · 0-사이클 UNPACR",
+              BFP2_gsq: "추가 0 B · 0-사이클 UNPACR",
+              "BH-IQ3": "3.75 bpw · 1코어 SFPU LUT"
+            }
+          },
+          vizb: {
+            title: "실시간 MCKP 율-왜곡 배분기 (MiniCPM5 실제 111개 그룹)",
+            note: "목표 비트 예산 슬라이더(2.50~8.50 bpw)와 최적화 목적을 바꿔가며 브라우저에서 즉시 111개 실제 MiniCPM5 그룹의 MCKP 볼록 껍질 해를 풀어 보세요. 28층 그리드의 각 셀이나 lm_head를 클릭하면 Pass 2 실측값을 볼 수 있습니다.",
+            objs: {
+              hwnative: "0-사이클 HW 전용",
+              memory: "메모리 최적",
+              latency: "지연 반영 최적",
+              uniform: "균일 비트폭 기준"
+            },
+            snapLbl: "프리셋 예산",
+            snaps: {
+              "3.50": "3.50 bpw (초경량)",
+              "4.00": "4.00 bpw (경량)",
+              "4.50": "4.50 bpw (BFP4 동급)",
+              "4.80": "4.80 bpw (프로덕션 킹)",
+              "8.50": "8.50 bpw (무손실 BFP8)",
+              "custom": "사용자 지정"
+            },
+            bpwLbl: "목표 비트 예산",
+            kpis: ["GDDR6 가중치 (4칩)", "예측 합산 ΔKL", "0-사이클 HW 비율", "예측 B=1 처리 속도"],
+            kpiSubs: {
+              chip: "GiB/칩 · 실효",
+              sumKl: "111그룹 Pass-2 ΔKL 합산",
+              hw100: "100% 0-사이클 UNPACR",
+              hwLut: "SW SFPU LUT 그룹 포함",
+              speedFit: "실측 보정 B=1 · Zero-PCIe 상한"
+            },
+            rows: [
+              { id: "attn", label: "Gated 어텐션" },
+              { id: "shared", label: "공유 / L00 MLP" },
+              { id: "moe_gate_up", label: "MoE Gate+Up" },
+              { id: "moe_down", label: "MoE Down" }
+            ],
+            headLabel: "lm_head (267.4M · 전체 1위 병목)",
+            insp: {
+              group: "선택 그룹 및 배정 포맷",
+              kl: "배정 ΔKL (초과 / 원시)",
+              dom: "도메인별 ΔKL (한국어 · 영어 · 코드 · 수학)",
+              cost: "4칩 바이트 및 B=1 지연",
+              sweep: "6종 전 포맷 정확 ΔKL 실측",
+              note: "MCKP 배분 의미"
+            }
+          },
+          theoryCards: [
+            {
+              title: "율-왜곡 및 MCKP가 강화학습(RL)을 압도하는 이유",
+              spec: "결정론적 O(G log G) 볼록 껍질 vs 6^111 = 10^86 RL 탐색 공간",
+              tex: "\\min_{x_{g,f}\\in\\{0,1\\}} \\sum_{g=1}^{111} \\sum_{f} x_{g,f}\\,\\Delta D_g(f) \\quad \\text{s.t.} \\quad \\sum_{g,f} x_{g,f}\\,R_g(f) \\le B",
+              body: "작은 그룹별 KL 섭동이 실제 실리콘에서 거의 선형 합산(R^2 = 0.99984)되므로, 라그랑주 완화가 각 그룹의 정확한 하부 볼록 껍질을 추적해 한계 기울기(-Delta D / Delta R)가 가장 가파른 모듈부터 탐욕적으로 승격합니다. 전체 파라미터의 7.4%만 BFP8로 보호해도 총 KL의 80% 이상이 사라집니다."
+            },
+            {
+              title: "블록 내부 GSQ와 스케일 결합 BH-IQ3 코드북",
+              spec: "공짜 KL -3.99% ~ -4.98% · 검증 IQ3 SQNR 16.744 dB",
+              tex: "e^* = \\arg\\min_{e'\\in\\{e_0-1,e_0,e_0+1\\}} \\|\\mathbf{w} - Q_{e'}(\\mathbf{w})\\|_2^2, \\quad \\Delta\\text{bytes} = 0,\\; \\Delta\\text{cyc} = 0",
+              body: "16원소 스트립마다 후보 공유 지수를 탐색해 단일 이상치의 제한된 클리핑 대신 나머지 15개 내부 가중치의 해상도를 2배로 끌어올립니다. 하드웨어 BFP4_b 비트 배치가 100% 동일하므로 추가 메모리와 런타임 지연이 0입니다. BH-IQ3는 MiniCPM5 자체 BF16에서 32회 스케일 결합 Lloyd-Max를 수행해 단순 최대정규화 대비 +0.574 dB를 얻었습니다."
+            },
+            {
+              title: "정확 접미사 재실행이 국소 프록시를 이기는 이유",
+              spec: "1 - Weight_Cos rho = -0.425 ~ +0.132 (두 모델 모두 실패)",
+              tex: "\\Delta D_g(f) = \\max\\!\\big(0,\\; D_{\\mathrm{KL}}(P_{\\mathrm{BF16}}\\|P_{g\\leftarrow f}) - D_{\\mathrm{KL}}(P_{\\mathrm{BF16}}\\|P_{g\\leftarrow \\mathrm{BFP8}})\\big)",
+              body: "BF16 교사 모델의 층별 입력을 한 번만 캐시(40.9초, 접미사 오차 0.00000000)해 두면 666개 그룹-포맷 조합을 CPU만으로 로짓까지 정확히 재실행할 수 있습니다. 국소 가중치 코사인은 어텐션 누적 증폭과 MoE 라우터 플립을 놓쳐 Qwen4와 MiniCPM5 모두에서 순위를 오판합니다."
+            },
+            {
+              title: "100% QB2 단독 수행 및 신규 펌웨어 0건 네이티브 엔진",
+              spec: "Ryzen 7 9700X + 4x P300c · 13,157/13,157 타일 정렬 · libbh_hy4_fw.a",
+              tex: "t_{\\text{step}} = \\max\\!\\big(t_{\\mathrm{DRAM}},\\; t_{\\mathrm{FPU}} + t_{\\mathrm{SW\\text{-}unpack}}\\big), \\quad \\mathrm{lat\\_per\\_w}:\\; \\mathrm{BFP4}=5.16\\;\\text{vs}\\;\\mathrm{IQ3}=220.05",
+              body: "MiniCPM5-15B-A2.5B는 13,157개 비라우터 선형 텐서가 100% 32x32 타일 정렬(패딩 0)되어 있으며 4x P300c GDDR6에 6.12~14.68 GiB로 상주합니다. 검증된 libbh_hy4_fw.a에 그대로 링크해 실제 온칩 BH-IQ3와 5코어 TQ1_75까지 신규 RISC-V 펌웨어 작성 없이 실행했습니다."
+            }
+          ],
+          siliconIntro: "Pass 0 BF16 교사 추출부터 Pass 3 파레토 탐색, 실제 4x Blackhole P300c 실리콘 측정까지 전 과정을 외부 GPU와 ISTA-DASLab 매핑 없이 QuietBox 2 단독으로 완료했습니다. 6종 실제 하드웨어 포맷을 망라하는 8개 대표 구성을 분리된 eval_8x512(4,088 토큰, BF16 교사 PPL = 4.3034)에서 AICLK 1,350 MHz, 최고 온도 37.65°C로 실측했습니다.",
+          corrKpis: [
+            { label: "전 8구성 PPL 정합성", value: "R² = 0.99992", tone: "good", sub: "피어슨 r = 0.99996 · 스피어만 rho = 1.0000 · MAE 0.081" },
+            { label: "전 8구성 KL_top64 정합성", value: "R² = 0.99984", tone: "good", sub: "r = 0.99992 · rho = 1.0000 · MAE 0.00555 (HW 5종 0.00121)" },
+            { label: "전 8구성 Top-1 일치", value: "R² = 0.99935", tone: "accent", sub: "r = 0.99968 · rho = 1.0000 · MAE 0.22 pp (61.2%~96.8% 구간)" },
+            { label: "B=1 속도 및 온도", value: "R² = 0.98571", tone: "good", sub: "r = 0.99283 · rho = 0.9940 · 최고 37.65°C (<= 85°C 상한)" }
+          ],
+          svgMinicpm5Cap: "실제 4x Blackhole P300c 8개 구성 실측 결과(좌: 실제 실리콘 KL_t64 대 B=1 디코드 속도, 4.19배 HW 대 IQ3 격차 및 3.5 bpw 붕괴 구제)와 Qwen4-35B-A3B 대 MiniCPM5-15B-A2.5B 교차 아키텍처 인과 매트릭스(우).",
+          siTableTitle: "8개 구성 실제 4x Blackhole P300c 정합성 · 속도 · GDDR6 실측표",
+          siHeaders: ["구성 (실제 4x P300c)", "포맷 구성", "bpw", "GDDR6", "실리콘 PPL (시뮬)", "실리콘 KL (시뮬)", "Top-1", "한국어 PPL", "실측 B=1", "최고 °C"],
+          siTableNote: "8개 구성 모두 실제 4x Blackhole P300c에서 에뮬레이션 없이 온칩 BFP8, BFP4_round, BFP4_gsq, BFP2_gsq, BH-IQ3(1코어 LUT), TQ1_75(5코어 TCM LUT)로 직접 실행했습니다. 초록 강조 행은 bh_hw_4.8 최적점, 빨강 행은 uniform_3.5 붕괴 기준선입니다.",
+          abTitle: "실제 4x P300c 실리콘 생성 붕괴 A/B 실증",
+          abNote: "동일 3.49 bpw(6.1 GiB)와 4.80 bpw(8.3 GiB)에서 실제 4x Blackhole P300c가 그리디 생성한 원문 그대로의 출력입니다. 프롬프트를 전환해 uniform_3.5의 한국어 무한 반복·중국어 간체자 69자 누출·Python 문법 무한 루프를 GSQ-RCO와 비교해 보세요.",
+          abPrompts: {
+            ko_hist: "KO_HIST · 훈민정음",
+            ko_reason: "KO_REASON · 한국어 수학",
+            code_intervals: "CODE_INTERVALS · Python"
+          },
+          abColTitles: {
+            uniform_3_5: "uniform_3.5 (6.10 GiB · 균일 기준선)",
+            bh_mem_3_5: "bh_mem_3.5 (6.12 GiB · GSQ-RCO)",
+            bh_hw_4_8: "bh_hw_4.8 (8.33 GiB · 100% HW 킹)"
+          },
+          causalIntro: "동일한 Blackhole 양자화 연산을 구조가 정반대인 두 MoE 모델(4-스트림 Hyper-Connections + PLE + 하이브리드 GDN 기반 Qwen4-35B-A3B 대 표준 Pre-Norm Gated GQA 기반 MiniCPM5-15B-A2.5B)에 적용해 깔끔한 통제 인과 비교를 완성했습니다.",
+          causalHeaders: ["현상 / 지표", "Qwen4-35B-A3B (4-스트림 HC + 하이브리드 MoE)", "MiniCPM5-15B-A2.5B (표준 Pre-Norm MoE)", "인과 결론"],
+          causalRows: [
+            [
+              "시뮬-실리콘 KL_top64 R²",
+              "0.9995 (BFP8 백본 5종) · 0.8642 (전 7종)",
+              "0.99984 (전 8개 구성, 실제 6종 전 포맷)",
+              "HC 누적 효과를 분리하면 Blackhole 하드웨어 시뮬레이터는 사실상 비트 일치 수준."
+            ],
+            [
+              "uniform_BFP4 실리콘-시뮬 KL 차이",
+              "+0.105 KL 페널티 (0.209 -> 실리콘 0.318)",
+              "-0.0015 KL 차이 (0.2703 -> 실리콘 0.2688)",
+              "인과 입증: 4-스트림 Hyper-Connections가 Qwen4의 1-Phase HiFi2 FPU 누적 페널티를 유발."
+            ],
+            [
+              "국소 Act_MSE 프록시 순위 (rho)",
+              "+0.029 ~ +0.113 (완전 붕괴)",
+              "+0.581 ~ +0.668 (HC 제거 시 회복)",
+              "인과 입증: HC 잔차 혼합(L01.hc 파라미터당 370배)이 단일층 Act_MSE 순위를 파괴."
+            ],
+            [
+              "국소 1 - Weight_Cos 프록시 (rho)",
+              "-0.440 ~ -0.077 (음의 상관 실패)",
+              "-0.425 ~ +0.132 (전 포맷 실패)",
+              "보편 법칙: 가중치 코사인은 두 아키텍처 모두 실패하며 종단간 접미사 KL이 필수."
+            ],
+            [
+              "한국어·코드 대 수학 민감도 배율",
+              "2.5배 ~ 3.0배 (ista_3.5 한자 72자 붕괴)",
+              "3.19배 ~ 3.21배 (uniform_3.5 한자 69자·KO PPL 495)",
+              "보편 법칙: 한국어와 코드는 수학 대비 양자화에 2.5~3.2배 더 취약."
+            ],
+            [
+              "순수 BFP4_gsq 대 BFP4_round 공짜 이득",
+              "KL -4.98% · 추가 바이트 0 · 속도 차 0.0 tok/s",
+              "실리콘 KL -3.99% (PPL -0.121) · 동일 속도",
+              "보편 공짜 점심: Blackhole BFP4_b에서는 항상 블록 내부 gsq_opt 활성화 필수."
+            ],
+            [
+              "0-사이클 HW 대 온칩 BH-IQ3 속도",
+              "13.3배 ~ 16.0배 빠름 (Chip-0 마이크로벤치)",
+              "실제 전체 모델 B=1 4.19~4.21배 빠름 (73.8 vs 17.6 t/s)",
+              "보편 스위트스폿: 0-사이클 BFP8 비MoE + BFP4_gsq MoE(bh_hw_4.8)가 QB2 최적점."
+            ]
+          ],
+          causalNote: "모든 수치는 models/qwen4-35b-a3b/receipts/phase_c_silicon_validation.json과 models/minicpm5-15b-a2.5b/receipts/minicpm5_silicon_validation.json에서 직접 추출했습니다.",
+          causalTakeaways: [
+            {
+              title: "BFP8 백본 보호가 필수적인 하드웨어 이유",
+              spec: "Qwen4 +0.105 KL (4-스트림 HC) 대 MiniCPM5 -0.0015 KL (Pre-Norm)",
+              body: "Hyper-Connections는 양자화된 활성값을 4개 병렬 잔차 스트림으로 40층 동안 순환시키므로 비MoE 경로를 1-phase HiFi2 BFP4C로 낮추면 +0.105 KL의 FPU 누적 페널티가 발생합니다. 기울기가 가파른 비MoE 그룹(약 7.4%)을 2-phase BFP8로 유지하면 양자화 왜곡과 FPU 누적을 동시에 차단합니다."
+            },
+            {
+              title: "Blackhole 실리콘의 보편적 프로덕션 레시피",
+              spec: "bh_hw_4.8: 100% 0-사이클 UNPACR · KL -80.8% · BH-IQ3 대비 4.19배 빠름",
+              body: "35B 하이브리드 MoE와 15B Pre-Norm MoE 양쪽 모두에서 lm_head와 핵심 어텐션/HC(약 7.4%)에 BFP8을 배정하고 MoE 전문가에 0-사이클 BFP4_gsq를 채우는 bh_hw_4.8이 한자 누출 0자·실행 가능 코드 100%와 최고 디코드 속도를 동시에 달성했습니다."
+            }
+          ],
+          sourcesTitle: "1차 출처 및 재현 산출물",
+          sources: [
+            { label: "MiniCPM5-15B-A2.5B 100% QB2 단독 실리콘 검증 전문 리포트 (Markdown)", url: "https://github.com/controlguy-ys/tt-notes/blob/main/models/minicpm5-15b-a2.5b/reports/minicpm5_standalone_qb2_gsq_rco_report.md" },
+            { label: "MiniCPM5-15B-A2.5B 정제 JSON 실측 리시트 9종 (Pass 0-3, 지연 모델, 코드북, 실리콘 검증)", url: "https://github.com/controlguy-ys/tt-notes/tree/main/models/minicpm5-15b-a2.5b/receipts" },
+            { label: "Qwen4-35B-A3B Blackhole 네이티브 GSQ-RCO 및 Phase C 실리콘 연구", url: "./qwen4-gsq-rco.html?lang=ko" },
+            { label: "Hy4.1-flash 220B Zero-BFP2 및 DFly2.1 배포 리포트", url: "./hy4.html?lang=ko" },
+            { label: "QuietBox 2 통합 기술 대시보드", url: "./index.html?lang=ko" }
+          ],
+          footerLead: "Tenstorrent QuietBox 2 · Blackhole 네이티브 GSQ-RCO 원리 및 MiniCPM5-15B 단독 검증"
+        }
+      };
+
+      function resolveLang() {
+        var qs = new URLSearchParams(window.location.search).get("lang");
+        if (qs === "ko" || qs === "en") return qs;
+        try {
+          var saved = localStorage.getItem("qb2_lang");
+          if (saved === "ko" || saved === "en") return saved;
+        } catch (e) {}
+        return "en";
+      }
+
+      var state = {
+        lang: resolveLang(),
+        vizaFmt: "BFP4_gsq",
+        vizaPreset: "heavy_tail",
+        vizaOutlier: 1.12,
+        vizbObj: "hwnative",
+        vizbBpw: 4.80,
+        vizbSelected: "lm_head",
+        abPrompt: "ko_hist"
+      };
+
+      var langBtns = document.querySelectorAll(".lang-btn[data-lang]");
+
+      function el(tag, cls, text) {
+        var n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (text !== undefined && text !== null) n.textContent = text;
+        return n;
+      }
+
+      /* =====================================================================
+       * Visualizer A: Bit-Exact Blackhole 16-Weight Shared-Exponent Quantizer
+       * Matches bh_gsq_quant.cpp (pack_strip_bfp4, pack_strip_bfp2, BH-IQ3)
+       * ===================================================================== */
+      function quantizeStrip(weights, fmt) {
+        var n = weights.length;
+        var maxAbs = 0;
+        var sigSq = 0;
+        for (var i = 0; i < n; i++) {
+          var av = Math.abs(weights[i]);
+          if (av > maxAbs) maxAbs = av;
+          sigSq += weights[i] * weights[i];
+        }
+        var e0 = maxAbs > 0 ? Math.floor(Math.log2(maxAbs)) + 127 : 127;
+
+        function evalBfp4(candE) {
+          var step = Math.pow(2, candE - 129);
+          var inv = 1.0 / step;
+          var q = new Array(n);
+          var errSq = 0;
+          for (var j = 0; j < n; j++) {
+            var sgn = weights[j] < 0 ? -1 : 1;
+            var m = Math.floor(Math.abs(weights[j]) * inv + 0.5);
+            if (m > 7) m = 7;
+            q[j] = m === 0 ? 0 : sgn * m * step;
+            var d = weights[j] - q[j];
+            errSq += d * d;
+          }
+          var levels = [];
+          for (var k = -7; k <= 7; k++) levels.push(k * step);
+          return { q: q, errSq: errSq, exp: candE, step: step, levels: levels, e0: e0 };
+        }
+
+        function evalBfp2(candE) {
+          var step = Math.pow(2, candE - 127);
+          var q = new Array(n);
+          var errSq = 0;
+          for (var j = 0; j < n; j++) {
+            var av = Math.abs(weights[j]);
+            var sgn = weights[j] < 0 ? -1 : 1;
+            var val = av >= 0.5 * step ? sgn * step : 0;
+            q[j] = val;
+            var d = weights[j] - val;
+            errSq += d * d;
+          }
+          return { q: q, errSq: errSq, exp: candE, step: step, levels: [-step, 0, step], e0: e0 };
+        }
+
+        function evalIq3() {
+          /* Scale-coupled Lloyd-Max projection with exact MiniCPM5 8 centroids */
+          var s = maxAbs > 0 ? maxAbs : 1.0;
+          var idx = new Array(n);
+          for (var iter = 0; iter < 6; iter++) {
+            var num = 0, den = 0;
+            for (var j = 0; j < n; j++) {
+              var bestC = 0, bestD = 1e9;
+              for (var c = 0; c < IQ3_C.length; c++) {
+                var diff = weights[j] - s * IQ3_C[c];
+                if (diff * diff < bestD) { bestD = diff * diff; bestC = c; }
+              }
+              idx[j] = bestC;
+              num += weights[j] * IQ3_C[bestC];
+              den += IQ3_C[bestC] * IQ3_C[bestC];
+            }
+            if (den > 1e-12) s = num / den;
+          }
+          var q = new Array(n);
+          var errSq = 0;
+          for (var j = 0; j < n; j++) {
+            q[j] = s * IQ3_C[idx[j]];
+            var d = weights[j] - q[j];
+            errSq += d * d;
+          }
+          var levels = IQ3_C.map(function (c) { return s * c; });
+          return { q: q, errSq: errSq, exp: null, scale: s, step: null, levels: levels, e0: e0 };
+        }
+
+        var res;
+        if (fmt === "BFP4_round") {
+          res = evalBfp4(e0);
+        } else if (fmt === "BFP4_gsq") {
+          var best = null;
+          for (var ce = e0 - 1; ce <= e0 + 1; ce++) {
+            var cand = evalBfp4(ce);
+            if (!best || cand.errSq < best.errSq) best = cand;
+          }
+          res = best;
+        } else if (fmt === "BFP2_gsq") {
+          var best2 = null;
+          for (var ce2 = e0 - 3; ce2 <= e0 + 1; ce2++) {
+            var cand2 = evalBfp2(ce2);
+            if (!best2 || cand2.errSq < best2.errSq) best2 = cand2;
+          }
+          res = best2;
+        } else {
+          res = evalIq3();
+        }
+
+        var mse = res.errSq / n;
+        var sqnr = res.errSq > 1e-15 ? 10 * Math.log10(sigSq / res.errSq) : 99.0;
+        res.mse = mse;
+        res.sqnr = sqnr;
+        return res;
+      }
+
+      function renderVisualizerA() {
+        var c = COPY[state.lang].viza;
+        var base = STRIP_PRESETS[state.vizaPreset].slice();
+        base[3] = state.vizaOutlier;
+
+        var res = quantizeStrip(base, state.vizaFmt);
+        var refRound = quantizeStrip(base, "BFP4_round");
+
+        var isDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        try {
+          var cs = document.querySelector('meta[name="color-scheme"]').getAttribute("content");
+          if (cs === "light") isDark = false;
+          if (cs === "dark") isDark = true;
+        } catch (e) {}
+
+        var colAxis = isDark ? "#71717a" : "#94a3b8";
+        var colGrid = isDark ? "rgba(148,163,184,0.18)" : "rgba(100,116,139,0.20)";
+        var colText = isDark ? "#d4d4d8" : "#334155";
+        var colOrig = isDark ? "#f4f4f5" : "#111827";
+        var colQuant = state.vizaFmt === "BFP4_gsq" ? "#0e7c5b"
+          : state.vizaFmt === "BH-IQ3" ? "#b45309"
+          : state.vizaFmt === "BFP2_gsq" ? "#c83e2b"
+          : "#0052cc";
+        var colErr = "#dc2626";
+
+        /* Legend */
+        var leg = document.getElementById("viza-legend");
+        leg.innerHTML =
+          '<span class="gsq-legend-item"><span class="gsq-dot" style="background:' + colOrig + '"></span>' + c.legendOrig + '</span>' +
+          '<span class="gsq-legend-item"><span class="gsq-sq" style="background:' + colQuant + '"></span>' + c.legendQuant + ' (' + state.vizaFmt + ')</span>' +
+          '<span class="gsq-legend-item"><span class="gsq-sq" style="height:3px;width:14px;background:' + colErr + '"></span>' + c.legendErr + '</span>' +
+          '<span class="gsq-legend-item"><span class="gsq-sq" style="height:2px;width:14px;background:' + colAxis + '"></span>' + c.legendGrid + '</span>';
+
+        /* Plot bounds */
+        var yLim = Math.max(1.25, state.vizaOutlier * 1.12);
+        var W = 880, H = 264, padL = 54, padR = 22, padT = 18, padB = 30;
+        var plotW = W - padL - padR, plotH = H - padT - padB;
+        function yOf(v) {
+          var clamped = Math.max(-yLim, Math.min(yLim, v));
+          return padT + (1 - (clamped + yLim) / (2 * yLim)) * plotH;
+        }
+        function xOf(idx) {
+          return padL + ((idx + 0.5) / 16) * plotW;
+        }
+
+        var parts = [];
+        /* Quantization grid lines */
+        res.levels.forEach(function (lv) {
+          if (Math.abs(lv) > yLim * 1.02) return;
+          var y = yOf(lv);
+          parts.push('<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y.toFixed(1) + '" stroke="' + colGrid + '" stroke-width="1" stroke-dasharray="3,3" />');
+        });
+
+        /* Zero baseline */
+        var y0 = yOf(0);
+        parts.push('<line x1="' + padL + '" y1="' + y0.toFixed(1) + '" x2="' + (W - padR) + '" y2="' + y0.toFixed(1) + '" stroke="' + colAxis + '" stroke-width="1.2" />');
+
+        /* Y ticks */
+        [-yLim, -yLim / 2, 0, yLim / 2, yLim].forEach(function (tv) {
+          var y = yOf(tv);
+          parts.push('<text x="' + (padL - 8) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" fill="' + colText + '">' + (tv >= 0 ? "+" : "") + tv.toFixed(2) + '</text>');
+        });
+
+        /* 16 weights + quantized values + residual error bars */
+        for (var i = 0; i < 16; i++) {
+          var x = xOf(i);
+          var yw = yOf(base[i]);
+          var yq = yOf(res.q[i]);
+          /* Stem from zero */
+          parts.push('<line x1="' + x.toFixed(1) + '" y1="' + y0.toFixed(1) + '" x2="' + x.toFixed(1) + '" y2="' + yw.toFixed(1) + '" stroke="' + colAxis + '" stroke-opacity="0.45" stroke-width="1.5" />');
+          /* Error segment */
+          if (Math.abs(yw - yq) > 0.8) {
+            parts.push('<line x1="' + (x + 5).toFixed(1) + '" y1="' + yw.toFixed(1) + '" x2="' + (x + 5).toFixed(1) + '" y2="' + yq.toFixed(1) + '" stroke="' + colErr + '" stroke-width="2.4" />');
+          }
+          /* Original weight dot */
+          var rDot = i === 3 ? 5.5 : 4.2;
+          parts.push('<circle cx="' + x.toFixed(1) + '" cy="' + yw.toFixed(1) + '" r="' + rDot + '" fill="' + colOrig + '" />');
+          /* Quantized square */
+          parts.push('<rect x="' + (x + 1.5).toFixed(1) + '" y="' + (yq - 3.5).toFixed(1) + '" width="7" height="7" rx="1.2" fill="' + colQuant + '" />');
+          /* X index label */
+          parts.push('<text x="' + x.toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="' + (i === 3 ? "700" : "500") + '" fill="' + (i === 3 ? colErr : colText) + '">w' + i + '</text>');
+        }
+
+        document.getElementById("viza-svg").innerHTML = parts.join("");
+
+        /* KPI readout */
+        var gainDb = res.sqnr - refRound.sqnr;
+        var msePct = refRound.mse > 0 ? ((res.mse - refRound.mse) / refRound.mse) * 100 : 0;
+        var expStr = res.exp !== null
+          ? ("e*=" + res.exp + " (e0=" + res.e0 + (res.exp !== res.e0 ? (res.exp > res.e0 ? ", +1" : ", " + (res.exp - res.e0)) : ", 0") + ") · Δ=" + res.step.toFixed(4))
+          : ("s*=" + res.scale.toFixed(3) + " · 8 centroids");
+
+        var isKo = state.lang === "ko";
+        var kpiVals = [
+          { lbl: c.kpis[0], val: res.sqnr.toFixed(2) + " dB", tone: res.sqnr >= refRound.sqnr ? "good" : "warn", sub: "MSE = " + res.mse.toExponential(2) },
+          { lbl: c.kpis[1], val: (gainDb >= 0 ? "+" : "") + gainDb.toFixed(2) + " dB", tone: gainDb > 0.05 ? "good" : (gainDb < -0.5 ? "warn" : "accent"), sub: "MSE " + (msePct >= 0 ? "+" : "") + msePct.toFixed(1) + (isKo ? "% (단순 반올림 대비)" : "% vs naive round") },
+          { lbl: c.kpis[2], val: res.exp !== null ? ("e* = " + res.exp) : ("s* = " + res.scale.toFixed(3)), tone: "accent", sub: expStr },
+          { lbl: c.kpis[3], val: c.hwCost[state.vizaFmt], tone: state.vizaFmt === "BH-IQ3" ? "warn" : "good", sub: state.vizaFmt === "BFP4_gsq" ? (isKo ? "전체 모델 실측: 공짜 KL -3.99% ~ -4.98%" : "Measured full-model: -3.99% to -4.98% free KL") : (state.vizaFmt === "BH-IQ3" ? (isKo ? "MiniCPM5 검증 SQNR: 16.744 dB" : "Heldout MiniCPM5 SQNR: 16.744 dB") : (isKo ? "하드웨어 네이티브 0-사이클 언팩" : "Hardware-native 0-cycle unpack")) }
+        ];
+
+        var kWrap = document.getElementById("viza-kpis");
+        kWrap.innerHTML = "";
+        kpiVals.forEach(function (k) {
+          var item = el("div", "metric-item");
+          item.appendChild(el("div", "metric-label", k.lbl));
+          item.appendChild(el("div", "metric-value " + k.tone, k.val));
+          item.appendChild(el("div", "metric-sub", k.sub));
+          kWrap.appendChild(item);
+        });
+
+        /* Context-sensitive explanation */
+        var expBox = document.getElementById("viza-explain");
+        if (state.vizaFmt === "BFP4_gsq") {
+          if (res.exp < res.e0) {
+            expBox.textContent = state.lang === "ko"
+              ? ("GSQ가 공유 지수를 e0=" + res.e0 + "에서 e*=" + res.exp + "로 한 단계 내려 단일 이상치 w3(" + state.vizaOutlier.toFixed(2) + ")를 소폭 클리핑하는 대신 나머지 15개 내부 가중치의 양자화 스텝을 절반(Δ=" + res.step.toFixed(4) + ")으로 줄여 +" + gainDb.toFixed(2) + " dB SQNR 이득(MSE " + msePct.toFixed(1) + "%)을 공짜로 확보했습니다.")
+              : ("GSQ shifts the shared exponent down from e0=" + res.e0 + " to e*=" + res.exp + ": accepting small clipping on lone outlier w3 (" + state.vizaOutlier.toFixed(2) + ") halves the quantization step (Δ=" + res.step.toFixed(4) + ") for all 15 inner weights, gaining +" + gainDb.toFixed(2) + " dB SQNR (MSE " + msePct.toFixed(1) + "%) at 0 extra bytes and 0 extra cycles.");
+          } else if (res.exp > res.e0) {
+            expBox.textContent = state.lang === "ko"
+              ? ("이상치 크기가 BFP4 최대 표현치(1.75 * 2^(e0-127))를 넘어서자 GSQ가 지수를 e*=" + res.exp + "(e0+1)로 상향해 치명적 클리핑을 해소하며 +" + gainDb.toFixed(2) + " dB SQNR을 회복했습니다.")
+              : ("Because weights exceed BFP4 max magnitude (1.75 * 2^(e0-127)), GSQ raises the exponent to e*=" + res.exp + " (e0+1), eliminating severe tail clipping and recovering +" + gainDb.toFixed(2) + " dB SQNR at 0 extra bytes.");
+          } else {
+            expBox.textContent = state.lang === "ko"
+              ? ("현재 스트립 분포에서는 e0=" + res.e0 + "가 이미 최적 지수입니다. 이상치 슬라이더 |w[3]|를 1.05~1.25 또는 1.85 이상으로 움직이면 GSQ가 즉시 e0-1 또는 e0+1로 전환하는 모습을 볼 수 있습니다.")
+              : ("For this exact outlier amplitude, e0=" + res.e0 + " is already optimal. Drag |w[3]| to 1.05-1.25 (triggers e0-1) or above 1.85 (triggers e0+1) to watch GSQ adapt live.");
+          }
+        } else if (state.vizaFmt === "BH-IQ3") {
+          expBox.textContent = state.lang === "ko"
+            ? ("BH-IQ3(3.75 bpw)는 MiniCPM5 BF16 가중치에서 직접 피팅한 8개 비균일 센트로이드([-1.0, -0.610, -0.336, -0.106, ...])를 연속 스케일 s*=" + res.scale.toFixed(3) + "와 결합해 3비트 수준에서도 높은 SQNR(" + res.sqnr.toFixed(2) + " dB)을 유지하지만, Blackhole 실리콘에서는 1코어 SFPU LUT 언팩 지연이 발생합니다.")
+            : ("BH-IQ3 (3.75 bpw) pairs 8 non-uniform centroids fitted directly on MiniCPM5 BF16 weights with continuous scale s*=" + res.scale.toFixed(3) + " for high 3-bit fidelity (" + res.sqnr.toFixed(2) + " dB SQNR), at the cost of 1-core SFPU LUT unpack latency on Blackhole silicon.");
+        } else if (state.vizaFmt === "BFP2_gsq") {
+          expBox.textContent = state.lang === "ko"
+            ? ("BFP2_gsq(2.50 bpw)는 3개 대칭 레벨({-Δ, 0, +Δ})을 0-사이클 UNPACR로 처리해 대역폭을 극대화합니다. 단, 민감도가 높은 어텐션·lm_head에 적용하면 오차가 폭증하므로 MCKP가 둔감한 MoE 층에만 선별 배치해야 합니다.")
+            : ("BFP2_gsq (2.50 bpw) uses 3 symmetric levels ({-Δ, 0, +Δ}) in 0-cycle UNPACR hardware for maximum memory bandwidth, but must be restricted by MCKP to low-sensitivity MoE blocks.");
+        } else {
+          expBox.textContent = state.lang === "ko"
+            ? ("단순 BFP4_round는 공유 지수를 e0=" + res.e0 + "에 고정합니다. BFP4_gsq로 전환하면 동일한 4.50 bpw·0-사이클 하드웨어 포맷 안에서 공유 지수만 최적화해 즉시 오차를 줄일 수 있습니다.")
+            : ("Naive BFP4_round locks the shared exponent to e0=" + res.e0 + ". Switch to BFP4_gsq to see how searching e0-1..e0+1 reduces MSE inside the exact same 4.50 bpw 0-cycle hardware format.");
+        }
+      }
+
+      /* =====================================================================
+       * Visualizer B: Live 111-Group MCKP Rate-Distortion Convex-Hull Solver
+       * ===================================================================== */
+      var GROUPS_BY_ID = {};
+      var TOTAL_QUANT_PARAMS = 0;
+      DATA.groups.forEach(function (g) {
+        GROUPS_BY_ID[g.id] = g;
+        TOTAL_QUANT_PARAMS += g.p;
+      });
+
+      function solveMCKP(targetBpw, objective) {
+        var budgetBytes = (TOTAL_QUANT_PARAMS * targetBpw) / 8.0;
+        var alloc = {};
+        var allowed;
+
+        if (objective === "hwnative") {
+          allowed = ["BFP2_gsq", "BFP4_gsq", "BFP8"];
+        } else if (objective === "memory" || objective === "latency") {
+          allowed = ["TQ1_75", "BFP2_gsq", "BH-IQ3", "BFP4_gsq", "BFP8"];
+        } else {
+          /* Uniform baseline: protect lm_head only above 3.2 bpw? Match exact uniform baseline:
+             interpolate all 111 groups uniformly across the two bracketing formats without sensitivity ranking */
+          var ladder = ["TQ1_75", "BFP2_gsq", "BH-IQ3", "BFP4_gsq", "BFP8"];
+          var bpws = [1.75, 2.50, 3.75, 4.50, 8.50];
+          var loIdx = 0;
+          for (var i = 0; i < bpws.length - 1; i++) {
+            if (targetBpw >= bpws[i]) loIdx = i;
+          }
+          var hiIdx = Math.min(bpws.length - 1, loIdx + 1);
+          var loFmt = ladder[loIdx], hiFmt = ladder[hiIdx];
+          var curB = 0;
+          DATA.groups.forEach(function (g) {
+            alloc[g.id] = loFmt;
+            curB += g.f[loFmt].b;
+          });
+          /* Upgrade in plain layer order (ignoring sensitivity) until budget met */
+          if (hiFmt !== loFmt) {
+            for (var gi = 0; gi < DATA.groups.length; gi++) {
+              var g = DATA.groups[gi];
+              var addB = g.f[hiFmt].b - g.f[loFmt].b;
+              if (curB + addB <= budgetBytes + 1e6) {
+                alloc[g.id] = hiFmt;
+                curB += addB;
+              }
+            }
+          }
+          return summarizeAlloc(alloc);
+        }
+
+        /* Build lower convex hull per group */
+        var hulls = [];
+        var curIdx = [];
+        var totalBytes = 0;
+
+        for (var gi = 0; gi < DATA.groups.length; gi++) {
+          var grp = DATA.groups[gi];
+          var pts = allowed.map(function (fn) {
+            var fd = grp.f[fn];
+            return { fmt: fn, b: fd.b, kl: fd.kl, u: fd.u };
+          }).sort(function (a, b) { return a.b - b.b; });
+
+          /* Keep strictly decreasing KL envelope */
+          var env = [pts[0]];
+          for (var k = 1; k < pts.length; k++) {
+            if (pts[k].kl < env[env.length - 1].kl - 1e-9) {
+              env.push(pts[k]);
+            }
+          }
+
+          /* Lower convex hull of (cost, kl) */
+          function effCost(pt) {
+            if (objective !== "latency") return pt.b;
+            /* Penalize SW unpack latency strongly (1 ms = ~180 MB byte-equivalent) */
+            return pt.b + pt.u * 180000.0;
+          }
+          var hull = [];
+          for (var k = 0; k < env.length; k++) {
+            while (hull.length >= 2) {
+              var a = hull[hull.length - 2];
+              var b = hull[hull.length - 1];
+              var c = env[k];
+              var slopeAB = (a.kl - b.kl) / Math.max(1, effCost(b) - effCost(a));
+              var slopeBC = (b.kl - c.kl) / Math.max(1, effCost(c) - effCost(b));
+              if (slopeBC >= slopeAB) hull.pop();
+              else break;
+            }
+            hull.push(env[k]);
+          }
+          hulls.push(hull);
+          curIdx.push(0);
+          totalBytes += hull[0].b;
+        }
+
+        /* Greedy steepest marginal slope upgrades */
+        var steps = [];
+        for (var gi = 0; gi < hulls.length; gi++) {
+          var h = hulls[gi];
+          for (var s = 0; s < h.length - 1; s++) {
+            var db = h[s + 1].b - h[s].b;
+            var du = Math.max(0, h[s + 1].u - h[s].u);
+            var dkl = Math.max(0, h[s].kl - h[s + 1].kl);
+            var denom = objective === "latency" ? (db + du * 180000.0) : db;
+            steps.push({ gi: gi, from: s, to: s + 1, db: db, slope: dkl / Math.max(1, denom) });
+          }
+        }
+        steps.sort(function (a, b) { return b.slope - a.slope; });
+
+        for (var si = 0; si < steps.length; si++) {
+          var st = steps[si];
+          if (curIdx[st.gi] === st.from && totalBytes + st.db <= budgetBytes) {
+            curIdx[st.gi] = st.to;
+            totalBytes += st.db;
+          }
+        }
+
+        for (var gi = 0; gi < DATA.groups.length; gi++) {
+          alloc[DATA.groups[gi].id] = hulls[gi][curIdx[gi]].fmt;
+        }
+        return summarizeAlloc(alloc);
+      }
+
+      function summarizeAlloc(alloc) {
+        var totalBytes = 0, sumKl = 0, mvUs = 0, hwParams = 0;
+        var fmtParams = {};
+        FMT_ORDER.forEach(function (f) { fmtParams[f] = 0; });
+
+        DATA.groups.forEach(function (g) {
+          var f = alloc[g.id];
+          var fd = g.f[f];
+          totalBytes += fd.b;
+          sumKl += fd.kl;
+          mvUs += fd.u;
+          fmtParams[f] += g.p;
+          if (DATA.formats[f].hw_native) hwParams += g.p;
+        });
+
+        var quantGib = totalBytes / (1024 * 1024 * 1024);
+        var totalGib = quantGib + DATA.meta.non_quant_gib;
+        var avgBpw = (totalBytes * 8.0) / TOTAL_QUANT_PARAMS;
+        var hwPct = (hwParams / TOTAL_QUANT_PARAMS) * 100.0;
+        var mvMs = mvUs / 1000.0;
+        var siMs = DATA.meta.runner_fit.intercept_ms + DATA.meta.runner_fit.slope * mvMs;
+        var siTps = 1000.0 / siMs;
+        var zpcieTps = 1000.0 / (DATA.meta.fixed_overhead_us.zpcie / 1000.0 + mvMs);
+
+        var fmtPct = {};
+        FMT_ORDER.forEach(function (f) { fmtPct[f] = (fmtParams[f] / TOTAL_QUANT_PARAMS) * 100.0; });
+
+        return {
+          alloc: alloc,
+          avgBpw: avgBpw,
+          totalGib: totalGib,
+          perChipGib: totalGib / 4.0,
+          sumKl: sumKl,
+          hwPct: hwPct,
+          siTps: siTps,
+          zpcieTps: zpcieTps,
+          mvMs: mvMs,
+          fmtPct: fmtPct
+        };
+      }
+
+      function renderVisualizerB() {
+        var c = COPY[state.lang].vizb;
+        var sol = solveMCKP(state.vizbBpw, state.vizbObj);
+
+        /* KPI Strip */
+        var kWrap = document.getElementById("vizb-kpis");
+        kWrap.innerHTML = "";
+        var ks = c.kpiSubs;
+        var kpis = [
+          { lbl: c.kpis[0], val: sol.totalGib.toFixed(2) + " GiB", tone: "accent", sub: sol.perChipGib.toFixed(2) + " " + ks.chip + " " + sol.avgBpw.toFixed(2) + " bpw" },
+          { lbl: c.kpis[1], val: sol.sumKl.toFixed(4), tone: sol.sumKl < 0.25 ? "good" : (sol.sumKl > 0.85 ? "warn" : "accent"), sub: ks.sumKl },
+          { lbl: c.kpis[2], val: sol.hwPct.toFixed(1) + "%", tone: sol.hwPct >= 99.9 ? "good" : (sol.hwPct < 25 ? "warn" : "accent"), sub: sol.hwPct >= 99.9 ? ks.hw100 : ks.hwLut },
+          { lbl: c.kpis[3], val: sol.siTps.toFixed(1) + " tok/s", tone: sol.siTps >= 65 ? "good" : "warn", sub: ks.speedFit + " " + sol.zpcieTps.toFixed(0) + " t/s" }
+        ];
+        kpis.forEach(function (k) {
+          var item = el("div", "metric-item");
+          item.appendChild(el("div", "metric-label", k.lbl));
+          item.appendChild(el("div", "metric-value " + k.tone, k.val));
+          item.appendChild(el("div", "metric-sub", k.sub));
+          kWrap.appendChild(item);
+        });
+
+        /* Composition bar & legend */
+        var bar = document.getElementById("vizb-comp-bar");
+        var leg = document.getElementById("vizb-comp-legend");
+        bar.innerHTML = "";
+        leg.innerHTML = "";
+        FMT_ORDER.forEach(function (f) {
+          var pct = sol.fmtPct[f];
+          if (pct < 0.05) return;
+          var seg = el("div", "mckp-comp-seg fmt-" + f);
+          seg.style.width = pct.toFixed(2) + "%";
+          seg.title = f + ": " + pct.toFixed(1) + "%";
+          bar.appendChild(seg);
+
+          var li = el("span", "mckp-comp-item");
+          li.appendChild(el("span", "mckp-swatch fmt-" + f));
+          li.appendChild(document.createTextNode(f + " " + pct.toFixed(1) + "%"));
+          leg.appendChild(li);
+        });
+
+        /* 28L x 4M Allocation Grid */
+        var grid = document.getElementById("vizb-grid");
+        grid.innerHTML = "";
+        grid.appendChild(el("div", "mckp-col-hdr", ""));
+        for (var L = 0; L < 28; L++) {
+          var hdr = el("div", "mckp-col-hdr" + (L === 0 ? " is-dense" : ""), String(L));
+          hdr.title = "L" + (L < 10 ? "0" + L : L) + (L === 0 ? " Dense" : " MoE 160E");
+          grid.appendChild(hdr);
+        }
+
+        c.rows.forEach(function (rowSpec) {
+          grid.appendChild(el("div", "mckp-row-lbl", rowSpec.label));
+          for (var L = 0; L < 28; L++) {
+            (function (layerIdx) {
+              var pfx = "L" + (layerIdx < 10 ? "0" + layerIdx : layerIdx) + ".";
+              var gname = null;
+              if (layerIdx === 0) {
+                if (rowSpec.id === "attn") gname = "L00.attn";
+                else if (rowSpec.id === "shared") gname = "L00.dense_mlp";
+              } else {
+                gname = pfx + rowSpec.id;
+              }
+              if (!gname || !GROUPS_BY_ID[gname]) {
+                grid.appendChild(el("div", "mckp-cell-empty"));
+                return;
+              }
+              var fmt = sol.alloc[gname];
+              var cell = el("div", "mckp-cell fmt-" + fmt + (gname === state.vizbSelected ? " is-selected" : ""), FMT_SHORT[fmt] || "?");
+              cell.setAttribute("tabindex", "0");
+              cell.setAttribute("role", "button");
+              cell.title = gname + " -> " + fmt + " (ΔKL=" + GROUPS_BY_ID[gname].f[fmt].kl.toFixed(4) + ")";
+              var pick = function () { state.vizbSelected = gname; renderVisualizerB(); };
+              cell.addEventListener("click", pick);
+              cell.addEventListener("keydown", function (ev) {
+                if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); pick(); }
+              });
+              grid.appendChild(cell);
+            })(L);
+          }
+        });
+
+        /* Standalone lm_head tile */
+        var headRow = document.getElementById("vizb-head-row");
+        headRow.innerHTML = "";
+        var lmFmt = sol.alloc["lm_head"];
+        var lmTile = el("div", "mckp-head-tile" + (state.vizbSelected === "lm_head" ? " is-selected" : ""));
+        lmTile.setAttribute("tabindex", "0");
+        lmTile.setAttribute("role", "button");
+        lmTile.appendChild(el("span", "mckp-swatch fmt-" + lmFmt));
+        lmTile.appendChild(el("strong", "", c.headLabel));
+        lmTile.appendChild(el("span", "", "-> " + lmFmt + " (ΔKL " + GROUPS_BY_ID["lm_head"].f[lmFmt].kl.toFixed(4) + ")"));
+        var pickLm = function () { state.vizbSelected = "lm_head"; renderVisualizerB(); };
+        lmTile.addEventListener("click", pickLm);
+        lmTile.addEventListener("keydown", function (ev) {
+          if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); pickLm(); }
+        });
+        headRow.appendChild(lmTile);
+
+        /* Selected Group Inspector */
+        var grp = GROUPS_BY_ID[state.vizbSelected] || GROUPS_BY_ID["lm_head"];
+        var af = sol.alloc[grp.id];
+        var fd = grp.f[af];
+        var insp = document.getElementById("vizb-inspector");
+        insp.innerHTML = "";
+        var lbl = c.insp;
+
+        var sweepStr = ["BFP8", "BFP4_gsq", "BH-IQ3", "BFP2_gsq", "TQ1_75"].map(function (fn) {
+          return fn + ": " + grp.f[fn].kl.toFixed(4);
+        }).join(" · ");
+
+        var noteStr = "";
+        if (grp.id === "lm_head") {
+          noteStr = state.lang === "ko"
+            ? "전체 111그룹 중 BFP2 초과 KL 1위(0.5993). 기울기가 가장 가파르므로 MCKP가 최우선으로 BFP8을 배정합니다."
+            : "#1 overall BFP2 excess KL bottleneck (0.5993). Steepest rate-distortion slope, so MCKP locks lm_head at BFP8 first.";
+        } else if (grp.k === "attn") {
+          noteStr = state.lang === "ko"
+            ? "26.2M 소형 파라미터로 Gated GQA Q/K/V/O를 담당합니다. BFP8 승격 비용이 작아 MCKP가 최우선 보호 대상으로 선택합니다."
+            : "Compact 26.2M Gated GQA block. Tiny upgrade byte cost with high sensitivity, making BFP8 protection almost free.";
+        } else if (grp.k === "dense_mlp") {
+          noteStr = state.lang === "ko"
+            ? "유일한 밀집 MLP(L00, 50.3M)로 전체 7위 민감도(BFP2 0.1234)를 기록하며 모든 토큰이 통과하므로 BFP8 보호 효과가 큽니다."
+            : "Only dense MLP layer (L00, 50.3M, #7 sensitivity at 0.1234 BFP2). Active on 100% of tokens, so BFP8 yields strong payoff.";
+        } else if (grp.k === "shared") {
+          noteStr = state.lang === "ko"
+            ? "모든 토큰에 항상 활성화되는 3.1M 공유 전문가입니다. 메모리 비중이 극히 작아 BFP8로 보호하는 것이 유리합니다."
+            : "Always-active 3.1M shared expert. Negligible GDDR6 cost makes protecting it at BFP8 nearly free.";
+        } else {
+          noteStr = state.lang === "ko"
+            ? "160개 전문가(Top-16 활성)를 담은 대용량 MoE 블록입니다. 0-사이클 BFP4_gsq가 속도(4.19배)와 품질을 동시에 지키는 핵심 지점입니다."
+            : "Large 160-expert (Top-16) MoE weight block. Packing at 0-cycle BFP4_gsq captures 4.19x faster decode than 1-core BH-IQ3.";
+        }
+
+        var boxes = [
+          [lbl.group, grp.id + " (" + (grp.p / 1e6).toFixed(2) + "M) -> " + af],
+          [lbl.kl, "Excess " + fd.ex.toFixed(5) + " · Raw " + fd.kl.toFixed(5) + " · Top-1 " + fd.t1.toFixed(1) + "%"],
+          [lbl.dom, "KO " + fd.dom[0].toFixed(4) + " · EN " + fd.dom[1].toFixed(4) + " · Code " + fd.dom[2].toFixed(4) + " · Math " + fd.dom[3].toFixed(4)],
+          [lbl.cost, (fd.b / (1024 * 1024)).toFixed(1) + " MiB (4-chip) · " + fd.u.toFixed(1) + " µs (B=1)"],
+          [lbl.sweep, sweepStr],
+          [lbl.note, noteStr]
+        ];
+        boxes.forEach(function (b) {
+          var box = el("div", "mckp-insp-box");
+          box.appendChild(el("span", "", b[0]));
+          box.appendChild(el("strong", "", b[1]));
+          insp.appendChild(box);
+        });
+      }
+
+      /* =====================================================================
+       * Section 2: 8-Config Real Silicon Table & Live Collapse A/B Evidence
+       * ===================================================================== */
+      function renderSiliconSection() {
+        var c = COPY[state.lang];
+        document.getElementById("sec-silicon").textContent = c.sec.silicon;
+        document.getElementById("silicon-intro").textContent = c.siliconIntro;
+        document.getElementById("svg-minicpm5-cap").textContent = c.svgMinicpm5Cap;
+        document.getElementById("si-table-title").textContent = c.siTableTitle;
+        document.getElementById("si-table-note").textContent = c.siTableNote;
+
+        var cWrap = document.getElementById("silicon-corr-kpis");
+        cWrap.innerHTML = "";
+        c.corrKpis.forEach(function (k) {
+          var item = el("div", "metric-item");
+          item.appendChild(el("div", "metric-label", k.label));
+          item.appendChild(el("div", "metric-value " + k.tone, k.value));
+          item.appendChild(el("div", "metric-sub", k.sub));
+          cWrap.appendChild(item);
+        });
+
+        var th = document.getElementById("si-thead");
+        var tb = document.getElementById("si-tbody");
+        th.innerHTML = "";
+        c.siHeaders.forEach(function (h, i) {
+          th.appendChild(el("th", i >= 2 ? "num" : "", h));
+        });
+        tb.innerHTML = "";
+
+        var fmtAbbr = { "BFP8": "BFP8", "BFP4_gsq": "BFP4g", "BFP4_round": "BFP4r", "BFP2_gsq": "BFP2g", "BH-IQ3": "IQ3", "TQ1_75": "TQ1" };
+        DATA.silicon_8.forEach(function (r) {
+          var tr = document.createElement("tr");
+          if (r.run_id === "bh_hw_4.8" || r.run_id === "anchor_BFP8") tr.className = "hit-row";
+          else if (r.run_id === "uniform_3.5") tr.className = "ds-fail-row";
+
+          var mixStr = Object.keys(r.fmt_frac).map(function (k) {
+            return (fmtAbbr[k] || k) + " " + r.fmt_frac[k].toFixed(0) + "%";
+          }).join(" + ");
+
+          var cells = [
+            { text: r.name, bold: true },
+            { text: mixStr },
+            { text: r.avg_bpw.toFixed(2), num: true },
+            { text: r.gddr6_gib.toFixed(2) + " GiB", num: true },
+            { text: r.si_ppl.toFixed(4), sub: "sim " + r.sim_ppl.toFixed(4), bold: true, num: true },
+            { text: r.si_kl.toFixed(5), sub: "sim " + r.sim_kl.toFixed(5), bold: true, num: true },
+            { text: r.si_top1.toFixed(2) + "%", num: true },
+            { text: r.si_ko_ppl.toFixed(2), warn: r.si_ko_ppl > 100, num: true },
+            { text: r.si_b1_tps.toFixed(2) + " t/s", bold: true, num: true },
+            { text: r.peak_temp_c.toFixed(1) + "°C", num: true }
+          ];
+          cells.forEach(function (cell) {
+            var td = el("td", cell.num ? "num" : "");
+            if (cell.warn) {
+              td.appendChild(el("span", "status-warn", cell.text));
+            } else if (cell.bold) {
+              td.appendChild(el("strong", "", cell.text));
+            } else {
+              td.textContent = cell.text;
+            }
+            if (cell.sub) td.appendChild(el("span", "si-sim-sub", cell.sub));
+            tr.appendChild(td);
+          });
+          tb.appendChild(tr);
+        });
+
+        renderCollapseAB();
+      }
+
+      function renderCollapseAB() {
+        var c = COPY[state.lang];
+        document.getElementById("ab-title").textContent = c.abTitle;
+        document.getElementById("ab-note").textContent = c.abNote;
+        document.getElementById("lbl-ab-hist").textContent = c.abPrompts.ko_hist;
+        document.getElementById("lbl-ab-reason").textContent = c.abPrompts.ko_reason;
+        document.getElementById("lbl-ab-code").textContent = c.abPrompts.code_intervals;
+
+        var ev = DATA.gen_evidence[state.abPrompt];
+        var grid = document.getElementById("ab-grid");
+        grid.innerHTML = "";
+
+        var cols = [
+          { key: "uniform_3.5", title: c.abColTitles.uniform_3_5, isFail: true },
+          { key: "bh_mem_3.5", title: c.abColTitles.bh_mem_3_5, isGood: true },
+          { key: "bh_hw_4.8", title: c.abColTitles.bh_hw_4_8, isGood: true }
+        ];
+
+        cols.forEach(function (colSpec) {
+          var d = ev[colSpec.key];
+          var box = el("div", "ab-col" + (colSpec.isFail ? " is-fail" : (colSpec.isGood ? " is-good" : "")));
+          var head = el("div", "ab-head");
+          head.appendChild(el("strong", "", colSpec.title));
+          head.appendChild(el("span", "ab-meta", d.b1_tps.toFixed(1) + " tok/s"));
+          box.appendChild(head);
+
+          var verdictTxt = "";
+          if (state.abPrompt === "ko_hist") {
+            verdictTxt = d.rep_collapse
+              ? (state.lang === "ko" ? "붕괴: 무한 반복 루프 (rep_collapse=true)" : "COLLAPSE: Infinite repetition loop (rep_collapse=true)")
+              : (state.lang === "ko" ? "정상: 유창한 한국어 (한자 0자, 한글 " + d.hangul + "자)" : "PASS: Fluent Korean (0 Hanzi, " + d.hangul + " Hangul)");
+          } else if (state.abPrompt === "ko_reason") {
+            verdictTxt = d.hanzi > 0
+              ? (state.lang === "ko" ? "붕괴: 중국어 간체자 " + d.hanzi + "자 누출 (한글 " + d.hangul + "자)" : "COLLAPSE: " + d.hanzi + " Simplified Chinese Hanzi leaked (" + d.hangul + " Hangul)")
+              : (state.lang === "ko" ? "정상: 한국어 유지 (한자 0자, 한글 " + d.hangul + "자)" : "CLEAN: Pure Korean preserved (0 Hanzi, " + d.hangul + " Hangul)");
+          } else {
+            verdictTxt = d.passed
+              ? (state.lang === "ko" ? "통과: 실행 가능 Python 통과 (exec_pass)" : "PASS: Executable Python passed unit tests (exec_pass)")
+              : (state.lang === "ko" ? "붕괴: Python SyntaxError 무한 반복 루프" : "COLLAPSE: Python SyntaxError infinite repetition loop");
+          }
+          box.appendChild(el("div", "ab-verdict " + (colSpec.isFail ? "is-fail" : "is-good"), verdictTxt));
+          box.appendChild(el("pre", "ab-pre", d.text));
+          grid.appendChild(box);
+        });
+      }
+
+      /* =====================================================================
+       * Section 3: Cross-Architecture Causal Proof & Sources
+       * ===================================================================== */
+      function renderCausalSection() {
+        var c = COPY[state.lang];
+        document.getElementById("sec-causal").textContent = c.sec.causal;
+        document.getElementById("causal-intro").textContent = c.causalIntro;
+        document.getElementById("causal-note").textContent = c.causalNote;
+
+        var th = document.getElementById("causal-thead");
+        var tb = document.getElementById("causal-tbody");
+        th.innerHTML = "";
+        c.causalHeaders.forEach(function (h) { th.appendChild(el("th", "", h)); });
+        tb.innerHTML = "";
+        c.causalRows.forEach(function (row, idx) {
+          var tr = document.createElement("tr");
+          if (idx === 1 || idx === 2) tr.className = "hit-row";
+          row.forEach(function (cell, ci) {
+            var td = el("td");
+            if (ci === 0 || ci === 3) td.appendChild(el("strong", "", cell));
+            else td.textContent = cell;
+            tr.appendChild(td);
+          });
+          tb.appendChild(tr);
+        });
+
+        var tWrap = document.getElementById("causal-takeaways");
+        tWrap.innerHTML = "";
+        c.causalTakeaways.forEach(function (tk) {
+          var card = el("div", "flat-item");
+          card.appendChild(el("h3", "", tk.title));
+          card.appendChild(el("p", "flat-item-spec", tk.spec));
+          card.appendChild(el("p", "", tk.body));
+          tWrap.appendChild(card);
+        });
+
+        document.getElementById("sources-title").textContent = c.sourcesTitle;
+        var rList = document.getElementById("ref-list");
+        rList.innerHTML = "";
+        c.sources.forEach(function (s) {
+          var li = document.createElement("li");
+          var a = el("a", "", s.label);
+          a.href = s.url;
+          if (/^https?:/.test(s.url)) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+          li.appendChild(a);
+          rList.appendChild(li);
+        });
+      }
+
+      /* =====================================================================
+       * Master Language Render
+       * ===================================================================== */
+      function renderLanguage(lang, persist) {
+        state.lang = lang === "ko" ? "ko" : "en";
+        var c = COPY[state.lang];
+        document.documentElement.lang = state.lang;
+        document.title = c.pageTitle;
+        if (persist) {
+          try { localStorage.setItem("qb2_lang", state.lang); } catch (e) {}
+        }
+
+        langBtns.forEach(function (b) {
+          b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === state.lang));
+        });
+
+        document.getElementById("page-h1").textContent = c.h1;
+        document.getElementById("page-subtitle").textContent = c.subtitle;
+        var meta = document.getElementById("page-meta");
+        meta.innerHTML = "";
+        c.meta.forEach(function (m) { meta.appendChild(el("span", "", m)); });
+
+        document.getElementById("link-hub").textContent = c.links.hub;
+        document.getElementById("link-hub").href = "./index.html?lang=" + state.lang;
+        document.getElementById("link-qwen-gsq").textContent = c.links.qwenGsq;
+        document.getElementById("link-qwen-gsq").href = "./qwen4-gsq-rco.html?lang=" + state.lang;
+        document.getElementById("link-receipts").textContent = c.links.receipts;
+
+        document.getElementById("toc-heading").textContent = c.tocHeading;
+        document.querySelectorAll("#toc-links a[data-toc]").forEach(function (a) {
+          var k = a.getAttribute("data-toc");
+          if (c.toc[k]) a.textContent = c.toc[k];
+        });
+        var tm = document.getElementById("toc-meta");
+        tm.innerHTML = "";
+        tm.appendChild(el("strong", "", c.tocMetaTitle));
+        c.tocMeta.forEach(function (it) { tm.appendChild(el("div", "", it)); });
+
+        var kpiStrip = document.getElementById("kpi-strip");
+        kpiStrip.innerHTML = "";
+        c.kpis.forEach(function (k) {
+          var item = el("div", "metric-item");
+          item.appendChild(el("div", "metric-label", k.label));
+          item.appendChild(el("div", "metric-value " + k.tone, k.value));
+          item.appendChild(el("div", "metric-sub", k.sub));
+          kpiStrip.appendChild(item);
+        });
+
+        var prose = document.getElementById("overview-prose");
+        prose.innerHTML = "";
+        c.overviewProse.forEach(function (p) { prose.appendChild(el("p", "prose-wide", p)); });
+
+        document.getElementById("sec-principles").textContent = c.sec.principles;
+        document.getElementById("principles-intro").textContent = c.principlesIntro;
+        document.getElementById("svg-principles-cap").textContent = c.svgPrinciplesCap;
+
+        /* Visualizer A labels */
+        document.getElementById("viza-title").textContent = c.viza.title;
+        document.getElementById("viza-note").textContent = c.viza.note;
+        document.getElementById("viza-preset-lbl").textContent = c.viza.presetLbl;
+        document.getElementById("viza-slider-lbl").textContent = c.viza.sliderLbl;
+        var pSel = document.getElementById("viza-preset");
+        Array.from(pSel.options).forEach(function (opt) {
+          if (c.viza.presets[opt.value]) opt.textContent = c.viza.presets[opt.value];
+        });
+
+        /* Visualizer B labels */
+        document.getElementById("vizb-title").textContent = c.vizb.title;
+        document.getElementById("vizb-note").textContent = c.vizb.note;
+        document.getElementById("lbl-vo-hw").textContent = c.vizb.objs.hwnative;
+        document.getElementById("lbl-vo-mem").textContent = c.vizb.objs.memory;
+        document.getElementById("lbl-vo-lat").textContent = c.vizb.objs.latency;
+        document.getElementById("lbl-vo-uni").textContent = c.vizb.objs.uniform;
+        document.getElementById("vizb-snap-lbl").textContent = c.vizb.snapLbl;
+        document.getElementById("vizb-bpw-lbl").textContent = c.vizb.bpwLbl;
+        var snapSel = document.getElementById("vizb-snap");
+        Array.from(snapSel.options).forEach(function (opt) {
+          if (c.vizb.snaps && c.vizb.snaps[opt.value]) opt.textContent = c.vizb.snaps[opt.value];
+        });
+
+        /* Theory KaTeX cards */
+        document.getElementById("sec-theory").textContent = c.sec.theory;
+        var tGrid = document.getElementById("theory-grid");
+        tGrid.innerHTML = "";
+        c.theoryCards.forEach(function (tc) {
+          var card = el("div", "flat-item");
+          card.appendChild(el("h3", "", tc.title));
+          card.appendChild(el("p", "flat-item-spec", tc.spec));
+          var fBox = el("div", "flat-formula");
+          if (window.katex && window.katex.render) {
+            try { window.katex.render(tc.tex, fBox, { displayMode: false, throwOnError: false }); }
+            catch (e) { fBox.textContent = tc.tex; }
+          } else {
+            fBox.textContent = tc.tex;
+          }
+          card.appendChild(fBox);
+          card.appendChild(el("p", "", tc.body));
+          tGrid.appendChild(card);
+        });
+
+        document.getElementById("footer-lead").textContent = c.footerLead;
+
+        document.querySelectorAll("img[data-svg-en][data-svg-ko]").forEach(function (img) {
+          img.src = state.lang === "ko" ? img.getAttribute("data-svg-ko") : img.getAttribute("data-svg-en");
+        });
+
+        renderVisualizerA();
+        renderVisualizerB();
+        renderSiliconSection();
+        renderCausalSection();
+      }
+
+      /* Event bindings */
+      document.querySelectorAll('input[name="viza-fmt"]').forEach(function (inp) {
+        inp.addEventListener("change", function () { state.vizaFmt = inp.value; renderVisualizerA(); });
+      });
+      document.getElementById("viza-preset").addEventListener("change", function (e) {
+        state.vizaPreset = e.target.value;
+        state.vizaOutlier = STRIP_PRESETS[state.vizaPreset][3];
+        document.getElementById("viza-outlier").value = state.vizaOutlier.toFixed(2);
+        document.getElementById("viza-outlier-val").textContent = state.vizaOutlier.toFixed(2);
+        renderVisualizerA();
+      });
+      document.getElementById("viza-outlier").addEventListener("input", function (e) {
+        state.vizaOutlier = parseFloat(e.target.value);
+        document.getElementById("viza-outlier-val").textContent = state.vizaOutlier.toFixed(2);
+        renderVisualizerA();
+      });
+
+      document.querySelectorAll('input[name="vizb-obj"]').forEach(function (inp) {
+        inp.addEventListener("change", function () { state.vizbObj = inp.value; renderVisualizerB(); });
+      });
+      document.getElementById("vizb-bpw").addEventListener("input", function (e) {
+        state.vizbBpw = parseFloat(e.target.value);
+        document.getElementById("vizb-bpw-val").textContent = state.vizbBpw.toFixed(2) + " bpw";
+        var sSel = document.getElementById("vizb-snap");
+        var key = state.vizbBpw.toFixed(2);
+        var match = Array.from(sSel.options).some(function (o) { return o.value === key; });
+        sSel.value = match ? key : "custom";
+        renderVisualizerB();
+      });
+      document.getElementById("vizb-snap").addEventListener("change", function (e) {
+        state.vizbBpw = parseFloat(e.target.value);
+        document.getElementById("vizb-bpw").value = state.vizbBpw.toFixed(2);
+        document.getElementById("vizb-bpw-val").textContent = state.vizbBpw.toFixed(2) + " bpw";
+        renderVisualizerB();
+      });
+
+      document.querySelectorAll('input[name="ab-prompt"]').forEach(function (inp) {
+        inp.addEventListener("change", function () { state.abPrompt = inp.value; renderCollapseAB(); });
+      });
+
+      langBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var next = btn.getAttribute("data-lang");
+          if (next && next !== state.lang) renderLanguage(next, true);
+        });
+      });
+
+      if ("IntersectionObserver" in window) {
+        var tocLinks = Array.from(document.querySelectorAll("#toc-links a"));
+        var secs = tocLinks.map(function (a) { return document.querySelector(a.getAttribute("href")); }).filter(Boolean);
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (!en.isIntersecting) return;
+            var id = "#" + en.target.id;
+            tocLinks.forEach(function (a) { a.classList.toggle("active", a.getAttribute("href") === id); });
+          });
+        }, { rootMargin: "-20% 0px -65% 0px", threshold: 0 });
+        secs.forEach(function (s) { obs.observe(s); });
+      }
+
+      renderLanguage(state.lang, false);
+      window.addEventListener("load", function () {
+        if (window.katex) renderLanguage(state.lang, false);
+      });
+    })();
+  </script>
+  <script src="./data/qb2-suite.js"></script>
+  <script src="./assets/qb2-mobile.js"></script>
+</body>
+</html>

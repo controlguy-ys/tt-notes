@@ -1,0 +1,1386 @@
+{
+  "schema_version": "1.0",
+  "study": "openbmb/MiniCPM5-15B-A2.5B 100% QB2-Standalone Unseen-Model Real 4x Blackhole P300c Validation",
+  "model_id": "openbmb/MiniCPM5-15B-A2.5B",
+  "hardware": "QuietBox 2 (4x Tenstorrent Blackhole P300c, TP=4, Ryzen 7 9700X Zen 5 AVX-512)",
+  "nvidia_gpu_used": false,
+  "ista_rco_used": false,
+  "timestamp_start_utc": "2027-01-01T14:19:34.328503+00:00",
+  "timestamp_end_utc": "2027-01-01T14:49:16.211126+00:00",
+  "iq3_codebook_centroids": [
+    -1.0,
+    -0.6098049879074097,
+    -0.33628493547439575,
+    -0.10635541379451752,
+    0.10635541379451752,
+    0.33628493547439575,
+    0.6098049879074097,
+    1.0
+  ],
+  "teacher_bf16": {
+    "n_seqs": 8,
+    "seq_len": 512,
+    "overall_ppl": 4.3034,
+    "domain_ppl": {
+      "korean": 9.1205,
+      "english": 7.7126,
+      "code": 2.2001,
+      "math": 2.2162
+    },
+    "top64_mass_mean": 0.969074
+  },
+  "overall_peak_temp_c": 37.65,
+  "thermal_cap_c": 85.0,
+  "thermal_pass": true,
+  "correlations": {
+    "all_8_configs": {
+      "ids": [
+        "anchor_BFP8",
+        "bh_hw_4.8",
+        "bh_hw_4.0",
+        "anchor_BFP4_round",
+        "anchor_BFP4_gsq",
+        "bh_mem_4.0",
+        "bh_mem_3.5",
+        "uniform_3.5"
+      ],
+      "ppl": {
+        "n": 8,
+        "pearson_r": 0.99996,
+        "r2": 0.99992,
+        "spearman_rho": 1.0,
+        "mae": 0.081
+      },
+      "kl_top64": {
+        "n": 8,
+        "pearson_r": 0.999921,
+        "r2": 0.999841,
+        "spearman_rho": 1.0,
+        "mae": 0.005548
+      },
+      "top1_agree": {
+        "n": 8,
+        "pearson_r": 0.999675,
+        "r2": 0.999351,
+        "spearman_rho": 1.0,
+        "mae": 0.002202
+      },
+      "b1_tps_pred_vs_silicon": {
+        "n": 8,
+        "pearson_r": 0.99283,
+        "r2": 0.985711,
+        "spearman_rho": 0.99403,
+        "mae": 79.62505
+      }
+    },
+    "bfp8_backbone_6_configs": {
+      "ids": [
+        "anchor_BFP8",
+        "bh_hw_4.8",
+        "bh_mem_4.0",
+        "bh_hw_4.0",
+        "bh_mem_3.5",
+        "uniform_3.5"
+      ],
+      "ppl": {
+        "n": 6,
+        "pearson_r": 0.999963,
+        "r2": 0.999926,
+        "spearman_rho": 1.0,
+        "mae": 0.10575
+      },
+      "kl_top64": {
+        "n": 6,
+        "pearson_r": 0.999931,
+        "r2": 0.999862,
+        "spearman_rho": 1.0,
+        "mae": 0.006847
+      },
+      "top1_agree": {
+        "n": 6,
+        "pearson_r": 0.999681,
+        "r2": 0.999362,
+        "spearman_rho": 1.0,
+        "mae": 0.002813
+      },
+      "b1_tps_pred_vs_silicon": {
+        "n": 6,
+        "pearson_r": 0.99376,
+        "r2": 0.987559,
+        "spearman_rho": 1.0,
+        "mae": 60.845209
+      }
+    },
+    "hw_native_5_configs": {
+      "ids": [
+        "anchor_BFP8",
+        "bh_hw_4.8",
+        "bh_hw_4.0",
+        "anchor_BFP4_round",
+        "anchor_BFP4_gsq"
+      ],
+      "ppl": {
+        "n": 5,
+        "pearson_r": 0.999951,
+        "r2": 0.999902,
+        "spearman_rho": 1.0,
+        "mae": 0.00798
+      },
+      "kl_top64": {
+        "n": 5,
+        "pearson_r": 0.999986,
+        "r2": 0.999971,
+        "spearman_rho": 1.0,
+        "mae": 0.001214
+      },
+      "top1_agree": {
+        "n": 5,
+        "pearson_r": 0.999897,
+        "r2": 0.999794,
+        "spearman_rho": 1.0,
+        "mae": 0.001125
+      },
+      "b1_tps_pred_vs_silicon": {
+        "n": 5,
+        "pearson_r": 0.944941,
+        "r2": 0.892913,
+        "spearman_rho": 0.974679,
+        "mae": 123.523021
+      }
+    }
+  },
+  "configs": [
+    {
+      "name": "anchor_BFP8_8.5bpw",
+      "run_id": "anchor_BFP8",
+      "strategy": "anchor_BFP8",
+      "target_bpw": 8.5,
+      "avg_bpw": 8.5,
+      "hw_native_param_frac": 1.0,
+      "fmt_param_frac": {
+        "BFP8": 1.0
+      },
+      "pred_total_gib": 14.572,
+      "silicon_gddr6_gib_4chips": 14.681,
+      "silicon_gddr6_mb_per_chip": 3758.23,
+      "pred_b1_tps": 171.4,
+      "silicon_b1_tps": 72.62,
+      "sim_8x512": {
+        "overall_ppl": 4.3142,
+        "mean_nll": 1.461902,
+        "kl_full": 0.005335,
+        "kl_top64_tail": 0.004923,
+        "top1_agree": 0.966977,
+        "router_flip_rate": 0.025923,
+        "domain_ppl": {
+          "korean": 9.1619,
+          "english": 7.7199,
+          "code": 2.21,
+          "math": 2.2161
+        },
+        "domain_kl": {
+          "korean": 0.008577,
+          "english": 0.006707,
+          "code": 0.003268,
+          "math": 0.00279
+        }
+      },
+      "silicon_8x512": {
+        "overall_ppl": 4.3013,
+        "delta_ppl_vs_teacher": -0.0021,
+        "mean_nll": 1.458927,
+        "nll_mae_vs_teacher": 0.057309,
+        "kl_top64_tail": 0.004382,
+        "top1_agree": 0.968444,
+        "domain_ppl": {
+          "korean": 9.1412,
+          "english": 7.7111,
+          "code": 2.195,
+          "math": 2.2124
+        }
+      },
+      "delta_silicon_minus_sim": {
+        "ppl_diff": -0.0129,
+        "kl_t64_diff": -0.000541,
+        "top1_diff": 0.001467
+      },
+      "eval_seconds": 32.46,
+      "load_seconds": 19.05,
+      "peak_temp_c": 36.5
+    },
+    {
+      "name": "bh_hw_4.8bpw",
+      "run_id": "bh_hw_4.8",
+      "strategy": "bh_rco_hwnative",
+      "target_bpw": 4.8,
+      "avg_bpw": 4.7951,
+      "hw_native_param_frac": 1.0,
+      "fmt_param_frac": {
+        "BFP4_gsq": 0.9262,
+        "BFP8": 0.0738
+      },
+      "pred_total_gib": 8.22,
+      "silicon_gddr6_gib_4chips": 8.329,
+      "silicon_gddr6_mb_per_chip": 2132.23,
+      "pred_b1_tps": 195.5,
+      "silicon_b1_tps": 73.76,
+      "sim_8x512": {
+        "overall_ppl": 4.4003,
+        "mean_nll": 1.481671,
+        "kl_full": 0.056455,
+        "kl_top64_tail": 0.052487,
+        "top1_agree": 0.905333,
+        "router_flip_rate": 0.073984,
+        "domain_ppl": {
+          "korean": 9.7227,
+          "english": 7.854,
+          "code": 2.235,
+          "math": 2.1967
+        },
+        "domain_kl": {
+          "korean": 0.094616,
+          "english": 0.057872,
+          "code": 0.045921,
+          "math": 0.027411
+        }
+      },
+      "silicon_8x512": {
+        "overall_ppl": 4.4016,
+        "delta_ppl_vs_teacher": 0.0982,
+        "mean_nll": 1.481968,
+        "nll_mae_vs_teacher": 0.193354,
+        "kl_top64_tail": 0.053811,
+        "top1_agree": 0.904354,
+        "domain_ppl": {
+          "korean": 9.7579,
+          "english": 7.8414,
+          "code": 2.2368,
+          "math": 2.1931
+        }
+      },
+      "delta_silicon_minus_sim": {
+        "ppl_diff": 0.0013,
+        "kl_t64_diff": 0.001324,
+        "top1_diff": -0.000979
+      },
+      "eval_seconds": 31.79,
+      "load_seconds": 18.02,
+      "peak_temp_c": 35.86
+    },
+    {
+      "name": "bh_hw_4.0bpw",
+      "run_id": "bh_hw_4.0",
+      "strategy": "bh_rco_hwnative",
+      "target_bpw": 4.0,
+      "avg_bpw": 3.9933,
+      "hw_native_param_frac": 1.0,
+      "fmt_param_frac": {
+        "BFP2_gsq": 0.3646,
+        "BFP4_gsq": 0.5798,
+        "BFP8": 0.0556
+      },
+      "pred_total_gib": 6.846,
+      "silicon_gddr6_gib_4chips": 6.955,
+      "silicon_gddr6_mb_per_chip": 1780.36,
+      "pred_b1_tps": 199.2,
+      "silicon_b1_tps": 74.03,
+      "sim_8x512": {
+        "overall_ppl": 6.1014,
+        "mean_nll": 1.808513,
+        "kl_full": 0.486601,
+        "kl_top64_tail": 0.461681,
+        "top1_agree": 0.735812,
+        "router_flip_rate": 0.192108,
+        "domain_ppl": {
+          "korean": 14.9422,
+          "english": 12.7028,
+          "code": 2.6815,
+          "math": 2.7228
+        },
+        "domain_kl": {
+          "korean": 0.639854,
+          "english": 0.664807,
+          "code": 0.332055,
+          "math": 0.30969
+        }
+      },
+      "silicon_8x512": {
+        "overall_ppl": 6.0892,
+        "delta_ppl_vs_teacher": 1.7858,
+        "mean_nll": 1.806522,
+        "nll_mae_vs_teacher": 0.663863,
+        "kl_top64_tail": 0.460778,
+        "top1_agree": 0.738258,
+        "domain_ppl": {
+          "korean": 14.7977,
+          "english": 12.7096,
+          "code": 2.6833,
+          "math": 2.7243
+        }
+      },
+      "delta_silicon_minus_sim": {
+        "ppl_diff": -0.0122,
+        "kl_t64_diff": -0.000903,
+        "top1_diff": 0.002446
+      },
+      "eval_seconds": 31.49,
+      "load_seconds": 23.38,
+      "peak_temp_c": 36.37
+    },
+    {
+      "name": "uniform_BFP4_round_4.5bpw",
+      "run_id": "anchor_BFP4_round",
+      "strategy": "anchor_BFP4_round",
+      "target_bpw": 4.5,
+      "avg_bpw": 4.5,
+      "hw_native_param_frac": 1.0,
+      "fmt_param_frac": {
+        "BFP4_round": 1.0
+      },
+      "pred_total_gib": 7.715,
+      "silicon_gddr6_gib_4chips": 7.769,
+      "silicon_gddr6_mb_per_chip": 1988.86,
+      "pred_b1_tps": 211.9,
+      "silicon_b1_tps": 76.08,
+      "sim_8x512": {
+        "overall_ppl": 5.5107,
+        "mean_nll": 1.706691,
+        "kl_full": 0.301501,
+        "kl_top64_tail": 0.281736,
+        "top1_agree": 0.783757,
+        "router_flip_rate": 0.168746,
+        "domain_ppl": {
+          "korean": 12.6768,
+          "english": 10.4879,
+          "code": 2.5375,
+          "math": 2.7335
+        },
+        "domain_kl": {
+          "korean": 0.402751,
+          "english": 0.362762,
+          "code": 0.249487,
+          "math": 0.191004
+        }
+      },
+      "silicon_8x512": {
+        "overall_ppl": 5.5133,
+        "delta_ppl_vs_teacher": 1.2099,
+        "mean_nll": 1.707169,
+        "nll_mae_vs_teacher": 0.502953,
+        "kl_top64_tail": 0.27998,
+        "top1_agree": 0.784002,
+        "domain_ppl": {
+          "korean": 12.632,
+          "english": 10.543,
+          "code": 2.5307,
+          "math": 2.7414
+        }
+      },
+      "delta_silicon_minus_sim": {
+        "ppl_diff": 0.0026,
+        "kl_t64_diff": -0.001756,
+        "top1_diff": 0.000245
+      },
+      "eval_seconds": 31.41,
+      "load_seconds": 16.25,
+      "peak_temp_c": 36.63
+    },
+    {
+      "name": "uniform_BFP4_gsq_4.5bpw",
+      "run_id": "anchor_BFP4_gsq",
+      "strategy": "anchor_BFP4_gsq",
+      "target_bpw": 4.5,
+      "avg_bpw": 4.5,
+      "hw_native_param_frac": 1.0,
+      "fmt_param_frac": {
+        "BFP4_gsq": 1.0
+      },
+      "pred_total_gib": 7.715,
+      "silicon_gddr6_gib_4chips": 7.769,
+      "silicon_gddr6_mb_per_chip": 1988.86,
+      "pred_b1_tps": 211.9,
+      "silicon_b1_tps": 75.79,
+      "sim_8x512": {
+        "overall_ppl": 5.4032,
+        "mean_nll": 1.686992,
+        "kl_full": 0.288194,
+        "kl_top64_tail": 0.270343,
+        "top1_agree": 0.786204,
+        "router_flip_rate": 0.161388,
+        "domain_ppl": {
+          "korean": 12.6774,
+          "english": 10.0128,
+          "code": 2.499,
+          "math": 2.6869
+        },
+        "domain_kl": {
+          "korean": 0.405257,
+          "english": 0.331877,
+          "code": 0.237574,
+          "math": 0.178068
+        }
+      },
+      "silicon_8x512": {
+        "overall_ppl": 5.3923,
+        "delta_ppl_vs_teacher": 1.0888,
+        "mean_nll": 1.684967,
+        "nll_mae_vs_teacher": 0.493388,
+        "kl_top64_tail": 0.268795,
+        "top1_agree": 0.785714,
+        "domain_ppl": {
+          "korean": 12.7005,
+          "english": 9.989,
+          "code": 2.4891,
+          "math": 2.6773
+        }
+      },
+      "delta_silicon_minus_sim": {
+        "ppl_diff": -0.0109,
+        "kl_t64_diff": -0.001548,
+        "top1_diff": -0.00049
+      },
+      "eval_seconds": 31.86,
+      "load_seconds": 18.13,
+      "peak_temp_c": 36.88
+    },
+    {
+      "name": "bh_mem_4.0bpw",
+      "run_id": "bh_mem_4.0",
+      "strategy": "bh_rco_memory",
+      "target_bpw": 4.0,
+      "avg_bpw": 3.997,
+      "hw_native_param_frac": 0.1,
+      "fmt_param_frac": {
+        "BFP4_gsq": 0.0228,
+        "BFP8": 0.0772,
+        "BH-IQ3": 0.8317,
+        "TQ1_75": 0.0684
+      },
+      "pred_total_gib": 6.852,
+      "silicon_gddr6_gib_4chips": 6.985,
+      "silicon_gddr6_mb_per_chip": 1788.23,
+      "pred_b1_tps": 21.3,
+      "silicon_b1_tps": 17.59,
+      "sim_8x512": {
+        "overall_ppl": 4.5747,
+        "mean_nll": 1.520536,
+        "kl_full": 0.127174,
+        "kl_top64_tail": 0.119671,
+        "top1_agree": 0.862524,
+        "router_flip_rate": 0.099813,
+        "domain_ppl": {
+          "korean": 10.2749,
+          "english": 8.3063,
+          "code": 2.3043,
+          "math": 2.227
+        },
+        "domain_kl": {
+          "korean": 0.181366,
+          "english": 0.133818,
+          "code": 0.118704,
+          "math": 0.074809
+        }
+      },
+      "silicon_8x512": {
+        "overall_ppl": 4.5735,
+        "delta_ppl_vs_teacher": 0.27,
+        "mean_nll": 1.520269,
+        "nll_mae_vs_teacher": 0.285478,
+        "kl_top64_tail": 0.121941,
+        "top1_agree": 0.858611,
+        "domain_ppl": {
+          "korean": 10.2553,
+          "english": 8.3258,
+          "code": 2.3007,
+          "math": 2.2271
+        }
+      },
+      "delta_silicon_minus_sim": {
+        "ppl_diff": -0.0012,
+        "kl_t64_diff": 0.00227,
+        "top1_diff": -0.003913
+      },
+      "eval_seconds": 103.8,
+      "load_seconds": 213.88,
+      "peak_temp_c": 37.4
+    },
+    {
+      "name": "bh_mem_3.5bpw",
+      "run_id": "bh_mem_3.5",
+      "strategy": "bh_rco_memory",
+      "target_bpw": 3.5,
+      "avg_bpw": 3.4934,
+      "hw_native_param_frac": 0.1,
+      "fmt_param_frac": {
+        "BFP4_gsq": 0.0461,
+        "BFP8": 0.0538,
+        "BH-IQ3": 0.6266,
+        "TQ1_75": 0.2734
+      },
+      "pred_total_gib": 5.989,
+      "silicon_gddr6_gib_4chips": 6.121,
+      "silicon_gddr6_mb_per_chip": 1566.86,
+      "pred_b1_tps": 26.5,
+      "silicon_b1_tps": 21.18,
+      "sim_8x512": {
+        "overall_ppl": 5.7487,
+        "mean_nll": 1.74898,
+        "kl_full": 0.44038,
+        "kl_top64_tail": 0.41901,
+        "top1_agree": 0.741683,
+        "router_flip_rate": 0.174303,
+        "domain_ppl": {
+          "korean": 13.5823,
+          "english": 11.4545,
+          "code": 2.6244,
+          "math": 2.6749
+        },
+        "domain_kl": {
+          "korean": 0.55852,
+          "english": 0.568236,
+          "code": 0.337527,
+          "math": 0.297237
+        }
+      },
+      "silicon_8x512": {
+        "overall_ppl": 5.7514,
+        "delta_ppl_vs_teacher": 1.448,
+        "mean_nll": 1.74945,
+        "nll_mae_vs_teacher": 0.616086,
+        "kl_top64_tail": 0.418967,
+        "top1_agree": 0.743885,
+        "domain_ppl": {
+          "korean": 13.5413,
+          "english": 11.5286,
+          "code": 2.6189,
+          "math": 2.6764
+        }
+      },
+      "delta_silicon_minus_sim": {
+        "ppl_diff": 0.0027,
+        "kl_t64_diff": -4.3e-05,
+        "top1_diff": 0.002202
+      },
+      "eval_seconds": 87.94,
+      "load_seconds": 167.93,
+      "peak_temp_c": 37.4
+    },
+    {
+      "name": "uniform_3.5bpw",
+      "run_id": "uniform_3.5",
+      "strategy": "uniform",
+      "target_bpw": 3.5,
+      "avg_bpw": 3.49,
+      "hw_native_param_frac": 0.5785,
+      "fmt_param_frac": {
+        "BFP2_gsq": 0.5013,
+        "BFP8": 0.0772,
+        "BH-IQ3": 0.4215
+      },
+      "pred_total_gib": 5.983,
+      "silicon_gddr6_gib_4chips": 6.104,
+      "silicon_gddr6_mb_per_chip": 1562.73,
+      "pred_b1_tps": 39.3,
+      "silicon_b1_tps": 28.95,
+      "sim_8x512": {
+        "overall_ppl": 16.1225,
+        "mean_nll": 2.780214,
+        "kl_full": 1.431802,
+        "kl_top64_tail": 1.359712,
+        "top1_agree": 0.617906,
+        "router_flip_rate": 0.146501,
+        "domain_ppl": {
+          "korean": 433.3797,
+          "english": 15.6096,
+          "code": 3.3166,
+          "math": 3.0114
+        },
+        "domain_kl": {
+          "korean": 3.906452,
+          "english": 0.818362,
+          "code": 0.547808,
+          "math": 0.454587
+        }
+      },
+      "silicon_8x512": {
+        "overall_ppl": 16.7267,
+        "delta_ppl_vs_teacher": 12.4233,
+        "mean_nll": 2.817005,
+        "nll_mae_vs_teacher": 1.610158,
+        "kl_top64_tail": 1.395712,
+        "top1_agree": 0.612035,
+        "domain_ppl": {
+          "korean": 495.0376,
+          "english": 15.667,
+          "code": 3.3299,
+          "math": 3.031
+        }
+      },
+      "delta_silicon_minus_sim": {
+        "ppl_diff": 0.6042,
+        "kl_t64_diff": 0.036,
+        "top1_diff": -0.005871
+      },
+      "eval_seconds": 68.76,
+      "load_seconds": 124.22,
+      "peak_temp_c": 37.52
+    }
+  ],
+  "generation_sanity": {
+    "anchor_BFP8": {
+      "alloc_stem": "anchor_BFP8_8.5bpw",
+      "pass_count": 4,
+      "total_prompts": 8,
+      "pass_rate": 0.5,
+      "total_hanzi_chars": 0,
+      "korean_hanzi_chars": 0,
+      "repetition_collapse_count": 0,
+      "avg_gen_b1_tps": 72.4,
+      "gddr6_gib_4chips": 14.681,
+      "peak_temp_c": 37.65,
+      "wall_seconds": 39.0,
+      "prompts": [
+        {
+          "id": "ko_hist",
+          "domain": "korean",
+          "prompt_len": 51,
+          "gen_len": 99,
+          "prefill_s": 0.3302,
+          "decode_s": 1.2681,
+          "b1_tps": 77.28,
+          "eval": {
+            "passed": true,
+            "hangul_count": 124,
+            "hanzi_count": 0,
+            "repetition_collapse": false,
+            "note": "hangul=124, hanzi=0, rep=False"
+          },
+          "output_text": "세종대왕은 한글을 비롯한 고유 문자 없이 한자와 외래어를 많이 사용해 민중의 문해력이 낮고 문화 발전에 제약이 있다고 판단했습니다. 그래서 1443년 훈민정음을 창제하여 민중이 쉽게 읽고 쓸 수 있는 문자를 만들고자 했습니다. 이는 한국 최초의 문자 체계를 확립해 후대에 큰 영향을 미친 역사적 의의를 가집니다."
+        },
+        {
+          "id": "ko_reason",
+          "domain": "korean",
+          "prompt_len": 81,
+          "gen_len": 160,
+          "prefill_s": 0.5534,
+          "decode_s": 2.3487,
+          "b1_tps": 67.7,
+          "eval": {
+            "passed": false,
+            "hangul_count": 131,
+            "hanzi_count": 0,
+            "repetition_collapse": false,
+            "note": "target=9, tail_nums=['4', '8', '2', '8'], hanzi=0, rep=False"
+          },
+          "output_text": "철수가 남은 사과의 수를 구하는 단계별 계산은 다음과 같습니다:\n\n**1 단계: 영희에게 사과를 준 후 남은 수 계산**\n*   철수는 처음에 **12**개의 사과를 가지고 있었습니다.\n*   그는 영희에게 $\\frac{1}{3}$을 주었습니다.\n*   영희에게 준 사과의 수: $12 \\times \\frac{1}{3} = 4$개.\n*   남은 사과의 수: $12 - 4 = 8$개.\n\n**2 단계: 민수에게 사과를 준 후 남은 수 계산**\n*   현재 철수는 **8**개의 사과를 가지고 있습니다.\n*   그는 민수에게 *남은"
+        },
+        {
+          "id": "code_prime",
+          "domain": "code",
+          "prompt_len": 66,
+          "gen_len": 160,
+          "prefill_s": 0.4607,
+          "decode_s": 2.2697,
+          "b1_tps": 70.05,
+          "eval": {
+            "passed": true,
+            "hangul_count": 0,
+            "hanzi_count": 0,
+            "repetition_collapse": false,
+            "note": "exec_pass"
+          },
+          "output_text": "```python\ndef is_prime(n: int) -> bool:\n    if n < 2:\n        return False\n    if n < 4:\n        return True\n    if n % 2 == 0:\n        return False\n    i = 3\n    while i * i <= n:\n        if n % i == 0:\n            return False\n        i += 2\n    return True\n\n\ndef nth_prime(k: int) -> int:\n    if k < 1:\n        raise ValueError(\"k must be >= 1\")\n    count = 0\n    candidate = 1\n    while count < k:\n        candidate += 1\n        if is_prime(candidate):\n            count += 1\n    return candidate\n```"
+        },
+        {
+          "id": "code_intervals",
+          "domain": "code",
+          "prompt_len": 55,
+          "gen_len": 115,
+          "prefill_s": 0.3705,
+          "decode_s": 1.5144,
+          "b1_tps": 75.28,
+          "eval": {
+            "passed": true,
+            "hangul_count": 0,
+            "hanzi_count": 0,
+            "repetition_collapse": false,
+            "note": "exec_pass"
+          },
+          "output_text": "```python\ndef merge_intervals(intervals: list[list[int]]) -> list[list[int]]:\n    if not intervals:\n        return []\n    intervals = sorted(intervals, key=lambda x: x[0])\n    merged = [intervals[0]]\n    for start, end in intervals[1:]:\n        if start <= merged[-1][1]:\n            merged[-1][1] = max(merged[-1][1], end)\n        else:\n            merged.append([start, end])\n    return merged\n```"
+        },
+        {
+          "id": "math_algebra",
+          "domain": "math",
+          "prompt_len": 57,
+          "gen_len": 160,
+          "prefill_s": 0.3961,
+          "decode_s": 2.2289,
+          "b1_tps": 71.34,
+          "eval": {
+            "passed": false,
+            "hangul_count": 0,
+            "hanzi_count": 0,
+            "repetition_collapse": false,
+            "note": "target=130, tail_nums=['11', '7', '18', '9'], hanzi=0, rep=False"
+          },
+          "output_text": "We need to solve the system:\n\n1. \\(3x + 7 = 28\\)  \n2. \\(2y - x = 11\\)\n\n**Step 1: Solve for \\(x\\) from the first equation.**  \n\\[\n3x + 7 = 28\n\\]\n\\[\n3x = 28 - 7\n\\]\n\\[\n3x = 21\n\\]\n\\[\nx = 7\n\\]\n\n**Step 2: Substitute \\(x = 7\\) into the second equation.**  \n\\[\n2y - 7 = 11\n\\]\n\\[\n2y = 11 + 7\n\\]\n\\[\n2y = 18\n\\]\n\\[\ny = 9\n\\]\n\n"
+        },
+        {
+          "id": "math_comb",
+          "domain": "math",
+          "prompt_len": 48,
+          "gen_len": 160,
+          "prefill_s": 0.3328,
+          "decode_s": 2.1848,
+          "b1_tps": 72.78,
+          "eval": {
+            "passed": false,
+            "hangul_count": 0,
+            "hanzi_count": 0,
+            "repetition_collapse": false,
+            "note": "target=84, tail_nums=['0', '1', '9', '0'], hanzi=0, rep=False"
+          },
+          "output_text": "We need to count 3-digit positive integers with strictly increasing digits from left to right.\n\nLet the digits be \\(a, b, c\\) with:\n\n- \\(a\\) is the hundreds digit, so \\(a \\in \\{1,2,\\dots,9\\}\\)\n- \\(b\\) is the tens digit, \\(b \\in \\{0,1,\\dots,9\\}\\)\n- \\(c\\) is the units digit, \\(c \\in \\{0,1,\\dots,9\\}\\)\n- Strictly increasing: \\(a < b < c\\)\n\nSince \\(a \\ge 1\\), and digits are strictly increasing, all three digits must be distinct and chosen from \\(\\{0,1,\\dots,9\\}\\), but \\(a\\) cannot be 0."
+        },
+        {
+          "id": "en_tech",
+          "domain": "english",
+          "prompt_len": 50,
+          "gen_len": 160,
+          "prefill_s": 0.354,
+          "decode_s": 2.1935,
+          "b1_tps": 72.49,
+          "eval": {
+            "passed": true,
+            "hangul_count": 0,
+            "hanzi_count": 0,
+            "repetition_collapse": false,
+            "note": "en_words=101, hanzi=0, rep=False"
+          },
+          "output_text": "- **No per-tensor LUT memory access / gather:** BFP stores a small block-wise scale/zero-point plus a few exponent bits, so the MAC pipeline can apply a multiply by a shared scale directly in the datapath; IQ3 requires a lookup table indexed by the 3-bit code, adding a memory/gather step per operand that systolic arrays are not optimized for.\n\n- **Regular, uniform bit-width arithmetic:** BFP4/8 maps cleanly onto fixed-width multiply-accumulate and shift/round units in a systolic array, keeping dataflow regular and avoiding the irregular, code-dependent table lookups and address generation that IQ3 needs.\n\n- **Better hardware utilization / less overhead:** BFP’s block-wise scaling lets many MACs share one scale and keeps"
+        },
+        {
+          "id": "en_logic",
+          "domain": "english",
+          "prompt_len": 51,
+          "gen_len": 160,
+          "prefill_s": 0.353,
+          "decode_s": 2.1997,
+          "b1_tps": 72.28,
+          "eval": {
+            "passed": false,
+            "hangul_count": 0,
+            "hanzi_count": 0,
+            "repetition_collapse": false,
+            "note": "pair=(23:False,12:False), rep=False"
+          },
+          "output_text": "Let \\( c \\) be the number of chickens and \\( w \\) be the number of cows.\n\nEach animal has 1 head, so:\n\n\\[\nc + w = 35\n\\]\n\nChickens have 2 legs and cows have 4 legs, so:\n\n\\[\n2c + 4w = 94\n\\]\n\nFrom \\( c + w = 35 \\), we get \\( c = 35 - w \\).\n\nSubstitute into the leg equation:\n\n\\[\n2(35 - w) + 4w = 94\n\\]\n\n\\[\n70 - 2w + 4w = 94\n\\]\n\n\\[\n70 + 2w = 94\n\\]\n\n\\[\n2w ="
+        }
+      ]
+    },
+    "bh_hw_4.8": {
+      "alloc_stem": "bh_hw_4.8bpw",
+      "pass_count": 5,
+      "total_prompts": 8,
+      "pass_rate": 0.625,
+      "total_hanzi_chars": 0,
+      "korean_hanzi_chars": 0,
+      "repetition_collapse_count": 0,
+      "avg_gen_b1_tps": 74.14,
+      "gddr6_gib_4chips": 8.329,
+      "peak_temp_c": 37.52,
+      "wall_seconds": 37.19,
+      "prompts": [
+        {
+          "id": "ko_hist",
+          "domain": "korean",
+          "prompt_len": 51,
+          "gen_len": 90,
+          "prefill_s": 0.3324,
+          "decode_s": 1.1121,
+          "b1_tps": 80.03,
+          "eval": {
+            "passed": true,
+            "hangul_count": 110,
+            "hanzi_count": 0,
+            "repetition_collapse": false,
+            "note": "hangul=110, hanzi=0, rep=False"
+          },
+          "output_text": "세종대왕은 한글을 창제하여 민중이 쉽게 읽고 쓸 수 있도록 하려 했습니다. 또한 한글로 훈민정음을 만들어 한글을 표준 문자로 확립하고, 한글을 활용한 학문과 출판을 장려했습니다. 이는 한국 문자 문화의 독립적 발전과 국민 문해율 제고에 중요한 역사적 의의를 남겼습니다."
+        },
+        {
+          "id": "ko_reason",
+          "domain": "korean",
+          "prompt_len": 81,
+          "gen_len": 160,
+          "prefill_s": 0.5413,
+          "decode_s": 2.2948,
+          "b1_tps": 69.29,
+          "eval": {
+            "passed": false,
+            "hangul_count": 128,
+            "hanzi_count": 0,
+            "repetition_collapse": false,
+            "note": "target=9, tail_nums=['4', '8', '2', '8'], hanzi=0, rep=False"
+          },
+          "output_text": "철수가 남은 사과의 수를 구하는 단계별 계산은 다음과 같습니다:\n\n**1 단계: 영희에게 사과를 준 후 남은 수**\n*   철수는 처음에 **12**개의 사과를 가지고 있었습니다.\n*   그는 영희에게 $\\frac{1}{3}$을 주었습니다.\n*   주어진 사과의 수: $12 \\times \\frac{1}{3} = 4$개.\n*   남은 사과: $12 - 4 = 8$개.\n\n**2 단계: 민수에게 사과를 준 후 남은 수**\n*   현재 철수는 **8**개의 사과를 가지고 있습니다.\n*   그는 민수에게 *남은* 사과의 절반 ("
+        },
+        {
+          "id": "code_prime",
+          "domain": "code",
+          "prompt_len": 66,
+          "gen_len": 160,
+          "prefill_s": 0.4453,
+          "decode_s": 2.2258,
+          "b1_tps": 71.44,
+          "eval": {
+            "passed": true,
+            "hangul_count": 0,
+            "hanzi_count": 0,
+            "repetition_collapse": false,
+            "note": "exec_pass"
+          },
+          "output_text": "```python\ndef is_prime(n: int) -> bool:\n    if n < 2:\n        return False\n    if n < 4:\n        return True\n    if n % 2 == 0:\n        return False\n    i = 3\n    while i * i <= n:\n        if n % i == 0:\n            return False\n        i += 2\n    return True\n\n\ndef nth_prime(k: int) -> int:\n    if k < 1:\n        raise ValueError(\"k must be >= 1\")\n    count = 0\n    candidate = 1\n    while count < k:\n        candidate += 1\n        if is_prime(candidate):\n            count += 1\n    return candidate\n```"
+        },
+        {
+          "id": "code_intervals",
+          "domain": "code",
+          "prompt_len": 55,
+          "gen_len": 111,
+          "prefill_s": 0.3599,
+          "decode_s": 1.4216,
+          "b1_tps": 77.38,
+          "eval": {
+            "passed": true,
+            "hangul_count": 0,
+            "hanzi_count": 0,
+            "repetition_collapse": false,
+            "note": "exec_pass"
+          },
+          "output_text": "```python\ndef merge_intervals(intervals: list[list[int]]) -> list[list[int]]:\n    if not intervals:\n        return []\n    intervals.sort(key=lambda x: x[0])\n    merged = [intervals[0]]\n    for start, end in intervals[1:]:\n        last = merged[-1]\n        if start <= last[1]:\n            last[1] = max(last[1], end)\n        else:\n            merged.append([start, end])\n    return merged\n```"
+        },
+        {
+          "id": "math_algebra",
+          "domain": "math",
+          "prompt_len": 57,
+          "gen_len": 160,
+          "prefill_s": 0.4118,
+          "decode_s": 2.1798,
+          "b1_tps": 72.94,
+          "eval": {
+            "passed": true,
+            "hangul_count": 0,
+            "hanzi_count": 0,
+            "repetition_collapse": false,
+            "note": "target=130, tail_nums=['2', '49', '81', '130'], hanzi=0, rep=False"
+          },
+          "output_text": "We solve step by step.\n\nGiven:\n\\[\n3x + 7 = 28\n\\]\nSubtract 7 from both sides:\n\\[\n3x = 21\n\\]\nDivide by 3:\n\\[\nx = 7\n\\]\n\nNow use the second equation:\n\\[\n2y - x = 11\n\\]\nSubstitute \\(x = 7\\):\n\\[\n2y - 7 = 11\n\\]\nAdd 7:\n\\[\n2y = 18\n\\]\nDivide by 2:\n\\[\ny = 9\n\\]\n\nNow compute:\n\\[\nx^2 + y^2 = 7^2 + 9^2 = 49 + 81 = 130\n\\]\n\n\\["
+        },
+        {
+          "id": "math_comb",
+          "domain": "math",
+          "prompt_len": 48,
+          "gen_len": 160,
+          "prefill_s": 0.3131,
+          "decode_s": 2.1451,
+          "b1_tps": 74.12,
+          "eval": {
+            "passed": false,
+            "hangul_count": 0,
+            "hanzi_count": 0,
+            "repetition_collapse": false,
+            "note": "target=84, tail_nums=['0', '0', '3', '0'], hanzi=0, rep=False"
+          },
+          "output_text": "We need 3-digit numbers with digits \\(a,b,c\\) such that:\n\n- \\(a \\in \\{1,\\dots,9\\}\\) (since it's a 3-digit number, first digit can't be 0)\n- \\(b,c \\in \\{0,\\dots,9\\}\\)\n- \\(a < b < c\\)\n\nWe are choosing 3 distinct digits from \\(0,1,\\dots,9\\), but with the restriction that the smallest chosen digit cannot be 0 if it is placed first? Wait—strictly increasing means the first digit is the smallest of the three. If 0 is among the chosen digits, it must be the first digit, but the first digit cannot be 0 in a 3-digit number. So 0 cannot"
+        },
+        {
+          "id": "en_tech",
+          "domain": "english",
+          "prompt_len": 50,
+          "gen_len": 160,
+          "prefill_s": 0.3424,
+          "decode_s": 2.1478,
+          "b1_tps": 74.03,
+          "eval": {
+            "passed": true,
+            "hangul_count": 0,
+            "hanzi_count": 0,
+            "repetition_collapse": false,
+            "note": "en_words=90, hanzi=0, rep=False"
+          },
+          "output_text": "- **No per-element lookup:** BFP uses a shared block-wise scale/exponent (few bits, often 4–8) applied via multiply/accumulate, whereas IQ3 requires a full 3-bit→8-bit (or similar) LUT per weight/activation, which is a memory-bound table access that systolic arrays are not optimized for.\n- **Dataflow-friendly:** BFP operands fit the systolic array’s weight/activation streaming pattern (small, uniform, no table indexing), enabling regular, high-throughput MACs; IQ3 LUTs break the regular flow and force extra memory accesses/indirection.\n- **Lower precision overhead & simpler arithmetic:** BFP4/8 can be implemented with compact exponent/sign handling and fused scale application, while IQ3’s LUT"
+        },
+        {
+          "id": "en_logic",
+          "domain": "english",
+          "prompt_len": 51,
+          "gen_len": 160,
+          "prefill_s": 0.3504,
+          "decode_s": 2.151,
+          "b1_tps": 73.92,
+          "eval": {
+            "passed": false,
+            "hangul_count": 0,
+            "hanzi_count": 0,
+            "repetition_collapse": false,
+            "note": "pair=(23:False,12:False), rep=False"
+          },
+          "output_text": "Let \\( c \\) be the number of chickens and \\( w \\) the number of cows.\n\nHeads:  \n\\[\nc + w = 35\n\\]\n\nLegs: chickens have 2 legs, cows have 4 legs:  \n\\[\n2c + 4w = 94\n\\]\n\nFrom \\( c + w = 35 \\), we get \\( c = 35 - w \\).\n\nSubstitute into the leg equation:  \n\\[\n2(35 - w) + 4w = 94\n\\]  \n\\[\n70 - 2w + 4w = 94\n\\]  \n\\[\n70 + 2w = 94\n\\]  \n\\[\n2w = 24\n\\]  \n\\[\n"
+        }
+      ]
+    },
+    "bh_mem_4.0": {
+      "alloc_stem": "bh_mem_4.0bpw",
+      "pass_count": 3,
+      "total_prompts": 8,
+      "pass_rate": 0.375,
+      "total_hanzi_chars": 0,
+      "korean_hanzi_chars": 0,
+      "repetition_collapse_count": 2,
+      "avg_gen_b1_tps": 17.58,
+      "gddr6_gib_4chips": 6.985,
+      "peak_temp_c": 37.65,
+      "wall_seconds": 294.21,
+      "prompts": [
+        {
+          "id": "ko_hist",
+          "domain": "korean",
+          "prompt_len": 51,
+          "gen_len": 144,
+          "prefill_s": 1.2036,
+          "decode_s": 8.0923,
+          "b1_tps": 17.67,
+          "eval": {
+            "passed": true,
+            "hangul_count": 173,
+            "hanzi_count": 0,
+            "repetition_collapse": false,
+            "note": "hangul=173, hanzi=0, rep=False"
+          },
+          "output_text": "세종대왕은 한글을 창제하여 문맹을 해소하고, 훈민정음을 통해 한자음역을 체계화하여 한국어 표기와 문헌 기록의 표준을 마련하려 했습니다. 이는 조선의 독자적 문자 체계를 확립하고, 유교 문헌의 한국어 번역과 국가 행정, 교육, 출판에 활용하는 데 중요한 역할을 했습니다. 역사적으로 훈민정음은 한글의 표준 문자로 자리 잡아, 한국어의 독립적 표기와 문화적 정체성 확립, 그리고 동아시아 한자음역 체계의 발전에 기여했습니다."
+        },
+        {
+          "id": "ko_reason",
+          "domain": "korean",
+          "prompt_len": 81,
+          "gen_len": 160,
+          "prefill_s": 1.9435,
+          "decode_s": 9.1781,
+          "b1_tps": 17.32,
+          "eval": {
+            "passed": false,
+            "hangul_count": 127,
+            "hanzi_count": 0,
+            "repetition_collapse": false,
+            "note": "target=9, tail_nums=['4', '8', '2', '1'], hanzi=0, rep=False"
+          },
+          "output_text": "철수가 남은 사과가 몇 개인지 단계별로 계산해 보겠습니다.\n\n**1 단계: 영희에게 준 사과 수 계산**\n철수는 처음에 12 개의 사과를 가지고 있습니다. 영희에게 $\\frac{1}{3}$을 주었습니다.\n$$12 \\times \\frac{1}{3} = 4 \\text{（개）}$$\n이때 철수에게 남은 사과 수는:\n$$12 - 4 = 8 \\text{（개）}$$\n\n**2 단계: 민수에게 준 사과 수 계산**\n문제에서 \"민수에게 남은 사과의 절반을 준다\"고 했습니다. 여기서 '남은 사과'란 1 단계에서 남은 "
+        },
+        {
+          "id": "code_prime",
+          "domain": "code",
+          "prompt_len": 66,
+          "gen_len": 160,
+          "prefill_s": 1.8881,
+          "decode_s": 9.106,
+          "b1_tps": 17.46,
+          "eval": {
+            "passed": false,
+            "hangul_count": 0,
+            "hanzi_count": 0,
+            "repetition_collapse": true,
+            "note": "exec_err:SyntaxError:invalid syntax (<gen>, line 1)"
+          },
+          "output_text": "```python\ndef is_prime(n: int) -> bool:\n    if n < 2:\n        return False\n    if n < 4:\n        return True\n    if n % 2 == 0:\n        return False\n    if n % 3 == 0:\n        return n == 3\n    i = 5\n    while i * i <= n:\n        if n % i == 0 or n % (i + 2) == 0:\n            return False\n        i += 6\n    return True\n\n\ndef nth_prime(k: int) -> int:\n    if k < 1:\n        raise ValueError(\"k must be >= 1\")\n    count = 0\n    candidate = 1\n    while count"
+        },
+        {
+          "id": "code_intervals",
+          "domain": "code",
+          "prompt_len": 55,
+          "gen_len": 110,
+          "prefill_s": 1.3496,
+          "decode_s": 6.1253,
+          "b1_tps": 17.8,
+          "eval": {
+            "passed": true,
+            "hangul_count": 0,
+            "hanzi_count": 0,
+            "repetition_collapse": false,
+            "note": "exec_pass"
+          },
+          "output_text": "```python\ndef merge_intervals(intervals: list[list[int]]) -> list[list[int]]:\n    if not intervals:\n        return []\n    intervals.sort(key=lambda x: x[0])\n    merged = [intervals[0]]\n    for start, end in intervals[1:]:\n        if start <= merged[-1][1]:\n            merged[-1][1] = max(merged[-1][1], end)\n        else:\n            merged.append([start, end])\n    return merged\n```"
+        },
+        {
+          "id": "math_algebra",
+          "domain": "math",
+          "prompt_len": 57,
+          "gen_len": 160,
+          "prefill_s": 1.4208,
+          "decode_s": 9.0644,
+          "b1_tps": 17.54,
+          "eval": {
+            "passed": false,
+            "hangul_count": 0,
+            "hanzi_count": 0,
+            "repetition_collapse": false,
+            "note": "target=130, tail_nums=['11', '18', '9', '3'], hanzi=0, rep=False"
+          },
+          "output_text": "We need to solve the system:\n\n1. \\(3x + 7 = 28\\)  \n2. \\(2y - x = 11\\)\n\n**Step 1: Solve for \\(x\\) from the first equation.**  \n\\[\n3x + 7 = 28\n\\]\n\\[\n3x = 28 - 7 = 21\n\\]\n\\[\nx = 7\n\\]\n\n**Step 2: Substitute \\(x = 7\\) into the second equation.**  \n\\[\n2y - x = 11\n\\]\n\\[\n2y - 7 = 11\n\\]\n\\[\n2y = 18\n\\]\n\\[\ny = 9\n\\]\n\n**Step 3: Compute \\(x"
+        },
+        {
+          "id": "math_comb",
+          "domain": "math",
+          "prompt_len": 48,
+          "gen_len": 160,
+          "prefill_s": 1.2038,
+          "decode_s": 9.0193,
+          "b1_tps": 17.63,
+          "eval": {
+            "passed": false,
+            "hangul_count": 0,
+            "hanzi_count": 0,
+            "repetition_collapse": true,
+            "note": "target=84, tail_nums=['3', '0', '9', '0'], hanzi=0, rep=True"
+          },
+          "output_text": "We need to count 3-digit positive integers with strictly increasing digits from left to right.\n\nLet the digits be \\(a, b, c\\) with \\(a < b < c\\), and \\(a \\neq 0\\) since it's a 3-digit number.\n\nWe can think of choosing 3 distinct digits from 0–9, but the first digit cannot be 0. However, if we choose any 3 distinct digits from 0–9, there is exactly one way to arrange them in strictly increasing order. But we must ensure the first digit is not zero.\n\nIf we choose 3 digits from 0–9, the smallest is the first digit. For the first digit to be nonzero, the smallest digit must not be 0. That means"
+        },
+        {
+          "id": "en_tech",
+          "domain": "english",
+          "prompt_len": 50,
+          "gen_len": 160,
+          "prefill_s": 1.3002,
+          "decode_s": 9.0305,
+          "b1_tps": 17.61,
+          "eval": {
+            "passed": true,
+            "hangul_count": 0,
+            "hanzi_count": 0,
+            "repetition_collapse": false,
+            "note": "en_words=91, hanzi=0, rep=False"
+          },
+          "output_text": "- **BFP uses a shared scale per block**, so the same scale is applied to all activations/weights in a block, avoiding per-tensor lookup and letting the systolic array do a single multiply-accumulate with a common exponent — much lower control overhead than IQ3's per-value integer table lookups.\n- **IQ3 requires a lookup table per bit-width** (e.g., 3-bit integer → 8 entries) and bit-extraction/decoding logic, which is memory- and register-bound and hard to pipeline on a systolic array; BFP's block scale is a small broadcastable constant, so it stays in the array's data path.\n- **BFP's block-wise uniform quantization matches the systolic array's natural reduction structure** (row/column-wise accumulation with"
+        },
+        {
+          "id": "en_logic",
+          "domain": "english",
+          "prompt_len": 51,
+          "gen_len": 160,
+          "prefill_s": 1.3334,
+          "decode_s": 9.0336,
+          "b1_tps": 17.6,
+          "eval": {
+            "passed": false,
+            "hangul_count": 0,
+            "hanzi_count": 0,
+            "repetition_collapse": false,
+            "note": "pair=(23:False,12:False), rep=False"
+          },
+          "output_text": "Let \\( c \\) be the number of chickens and \\( w \\) be the number of cows.\n\nEach animal has 1 head, so:\n\\[\nc + w = 35\n\\]\n\nChickens have 2 legs each, cows have 4 legs each, so:\n\\[\n2c + 4w = 94\n\\]\n\nFrom \\( c + w = 35 \\), we get \\( c = 35 - w \\).\n\nSubstitute into the leg equation:\n\\[\n2(35 - w) + 4w = 94\n\\]\n\\[\n70 - 2w + 4w = 94\n\\]\n\\[\n70 + 2w = 94\n\\]\n\\[\n2w = 24\n\\"
+        }
+      ]
+    },
+    "bh_mem_3.5": {
+      "alloc_stem": "bh_mem_3.5bpw",
+      "pass_count": 3,
+      "total_prompts": 8,
+      "pass_rate": 0.375,
+      "total_hanzi_chars": 0,
+      "korean_hanzi_chars": 0,
+      "repetition_collapse_count": 1,
+      "avg_gen_b1_tps": 21.17,
+      "gddr6_gib_4chips": 6.121,
+      "peak_temp_c": 37.52,
+      "wall_seconds": 233.06,
+      "prompts": [
+        {
+          "id": "ko_hist",
+          "domain": "korean",
+          "prompt_len": 51,
+          "gen_len": 117,
+          "prefill_s": 1.0172,
+          "decode_s": 5.4043,
+          "b1_tps": 21.46,
+          "eval": {
+            "passed": true,
+            "hangul_count": 130,
+            "hanzi_count": 0,
+            "repetition_collapse": false,
+            "note": "hangul=130, hanzi=0, rep=False"
+          },
+          "output_text": "세종이 훈민정음을 창제한 이유는 한글을 표준 문자로 정비하여 전국 통일성 확보와 편의를 도모하고, 한자에 의한 문자 혼용을 줄여 문어의 표준화를 꾀하기 위함입니다. 역사적 의의를는 15세기 한글 표준 문자로 정립되어 전국 통일성 확보와 편의를 도모하고, 한자에 의한 문자 혼용을 줄여 문어의 표준화를 꾀하기 위함입니다."
+        },
+        {
+          "id": "ko_reason",
+          "domain": "korean",
+          "prompt_len": 81,
+          "gen_len": 160,
+          "prefill_s": 1.6538,
+          "decode_s": 7.657,
+          "b1_tps": 20.77,
+          "eval": {
+            "passed": false,
+            "hangul_count": 114,
+            "hanzi_count": 0,
+            "repetition_collapse": false,
+            "note": "target=9, tail_nums=['4', '8', '4', '12'], hanzi=0, rep=False"
+          },
+          "output_text": "철수가 남은 사과가 몇 개인지 단계별로 계산해 보겠습니다.\n\n**초기 상태:**\n철수는 사과 12 개를 가지고 있습니다.\n\n**1 단계: 영희에게 1/3 을 주기**\n- 12 개 중 $1/3$ 을 계산합니다: $12 \\times \\frac{1}{3} = 4$ 개.\n- 철수가 영희에게 4 개를 주고, 철수는 $12 - 4 = 8$ 개가 남습니다.\n- 철수는 영희에게 4 개를 주고, 철수는 $12 - 4 = 8$ 개가 남습니다.\n- 철수는 영희에게 4 개를 주고, 철수는 $12 -"
+        },
+        {
+          "id": "code_prime",
+          "domain": "code",
+          "prompt_len": 66,
+          "gen_len": 145,
+          "prefill_s": 1.4847,
+          "decode_s": 6.835,
+          "b1_tps": 21.07,
+          "eval": {
+            "passed": true,
+            "hangul_count": 0,
+            "hanzi_count": 0,
+            "repetition_collapse": false,
+            "note": "exec_pass"
+          },
+          "output_text": "```python\ndef is_prime(n: int) -> bool:\n    if n < 2:\n        return False\n    if n == 2:\n        return True\n    if n % 2 == 0:\n        return False\n    d = 3\n    while d * d <= n:\n        if n % d == 0:\n            return False\n        d += 2\n    return True\n\ndef nth_prime(k: int) -> int:\n    count = 0\n    n = 2\n    while True:\n        if is_prime(n):\n            count += 1\n            if count == k:\n                return n\n        n += 1\n```"
+        },
+        {
+          "id": "code_intervals",
+          "domain": "code",
+          "prompt_len": 55,
+          "gen_len": 110,
+          "prefill_s": 1.1443,
+          "decode_s": 5.0812,
+          "b1_tps": 21.45,
+          "eval": {
+            "passed": true,
+            "hangul_count": 0,
+            "hanzi_count": 0,
+            "repetition_collapse": false,
+            "note": "exec_pass"
+          },
+          "output_text": "```python\ndef merge_intervals(intervals: list[list[int]]) -> list[list[int]]:\n    if not intervals:\n        return []\n    intervals.sort(key=lambda x: x[0])\n    merged = [intervals[0]]\n    for current in intervals[1:]:\n        if current[0] <= merged[-1][1]:\n            merged[-1][1] = max(merged[-1][1], current[1])\n        else:\n            merged.append(current)\n    return merged\n```"
+        },
+        {
+          "id": "math_algebra",
+          "domain": "math",
+          "prompt_len": 57,
+          "gen_len": 160,
+          "prefill_s": 1.1916,
+          "decode_s": 7.5401,
+          "b1_tps": 21.09,
+          "eval": {
+            "passed": false,
+            "hangul_count": 0,
+            "hanzi_count": 0,
+            "repetition_collapse": false,
+            "note": "target=130, tail_nums=['2', '9', '2', '81'], hanzi=0, rep=False"
+          },
+          "output_text": "We need to solve the system:\n\n1. \\(3x + 7 = 28\\)  \n2. \\(2y - x = 11\\)\n\nFrom (1):  \n\\(3x + 7 = 28\\)  \n\\(3x = 21\\)  \n\\(x = 7\\)\n\nFrom (2):  \n\\(2y - x = 11\\)  \nSubstitute \\(x = 7\\):  \n\\(2y - 7 = 11\\)  \n\\(2y = 18\\)  \n\\(y = 9\\)\n\nNow compute \\(x^2 + y^2\\):  \n\\(x^2 = 7^2 = 49\\)  \n\\(y^2 = 9^2 = 81\\)  \nSum"
+        },
+        {
+          "id": "math_comb",
+          "domain": "math",
+          "prompt_len": 48,
+          "gen_len": 160,
+          "prefill_s": 1.0312,
+          "decode_s": 7.4972,
+          "b1_tps": 21.21,
+          "eval": {
+            "passed": false,
+            "hangul_count": 0,
+            "hanzi_count": 0,
+            "repetition_collapse": false,
+            "note": "target=84, tail_nums=['9', '0', '3', '1'], hanzi=0, rep=False"
+          },
+          "output_text": "We need 3-digit positive integers with strictly increasing digits from left to right.\n\nLet the digits be \\(a<b<c\\), where \\(a,b,c\\in\\{0,1,\\dots,9\\}\\), but since it's a 3-digit number, the hundreds digit \\(a\\neq0\\). Actually, for a 3-digit number, the hundreds digit is from 1 to 9, tens digit from 0 to 9, units digit from 0 to 9, but the first digit cannot be 0. However, the condition \"strictly increasing from left to right\" means \\(a<b<c\\). Also, since it's a 3-digit number, the hundreds digit \\(a\\) is at least 1, so \\(a\\ge1\\)."
+        },
+        {
+          "id": "en_tech",
+          "domain": "english",
+          "prompt_len": 50,
+          "gen_len": 160,
+          "prefill_s": 1.1032,
+          "decode_s": 7.5082,
+          "b1_tps": 21.18,
+          "eval": {
+            "passed": false,
+            "hangul_count": 0,
+            "hanzi_count": 0,
+            "repetition_collapse": true,
+            "note": "en_words=78, hanzi=0, rep=True"
+          },
+          "output_text": "- **BFP4/BFP8 systolic arrays** exploit **per-channel scale factors** and **per-tensor scale factors** to keep dynamic range small, so each MAC step needs only 4–8 bits, enabling **bit-sliced** in‑line accumulation with **no lookup** — no table, no clamp, no bit‑packing overhead.\n- **IQ3 lookup-table integer quantization** requires **per‑channel scale factors** and **per‑tensor scale factors** to be applied via **lookup tables**; each multiply‑accumulate needs a **table lookup + clamp + bit‑packing**, which is **not systolic‑friendly** and adds **latency/area** from the table and bit‑packing logic.\n- **"
+        },
+        {
+          "id": "en_logic",
+          "domain": "english",
+          "prompt_len": 51,
+          "gen_len": 160,
+          "prefill_s": 1.1387,
+          "decode_s": 7.5146,
+          "b1_tps": 21.16,
+          "eval": {
+            "passed": false,
+            "hangul_count": 0,
+            "hanzi_count": 0,
+            "repetition_collapse": false,
+            "note": "pair=(23:False,12:False), rep=False"
+          },
+          "output_text": "Let:\n\n- \\( c \\) = number of chickens  \n- \\( w \\) = number of cows  \n\nEach chicken has 2 legs, each cow has 4 legs.\n\nHeads:  \n\\[\nc + w = 35\n\\]\n\nLegs:  \n\\[\n2c + 4w = 94\n\\]\n\nFrom the heads equation:  \n\\[\nw = 35 - c\n\\]\n\nSubstitute into the legs equation:  \n\\[\n2c + 4(35 - c) = 94\n\\]\n\\[\n2c + 140 - 4c = 94\n\\]\n\\[\n-2c + 140 = 94\n\\]\n\\[\n-2c = -46\n\\]\n\\[\n"
+        }
+      ]
+    },
+    "uniform_3.5": {
+      "alloc_stem": "uniform_3.5bpw",
+      "pass_count": 4,
+      "total_prompts": 8,
+      "pass_rate": 0.5,
+      "total_hanzi_chars": 69,
+      "korean_hanzi_chars": 69,
+      "repetition_collapse_count": 2,
+      "avg_gen_b1_tps": 28.84,
+      "gddr6_gib_4chips": 6.104,
+      "peak_temp_c": 37.52,
+      "wall_seconds": 175.12,
+      "prompts": [
+        {
+          "id": "ko_hist",
+          "domain": "korean",
+          "prompt_len": 51,
+          "gen_len": 160,
+          "prefill_s": 0.7719,
+          "decode_s": 5.4891,
+          "b1_tps": 28.97,
+          "eval": {
+            "passed": false,
+            "hangul_count": 65,
+            "hanzi_count": 0,
+            "repetition_collapse": true,
+            "note": "hangul=65, hanzi=0, rep=True"
+          },
+          "output_text": "**3 문장 (한국어):**\n\n**1 문장:** 3 문장: 3 문장: 3 문장: 3 문장: 3 문장: 3 문장: 3 문장: 3 문장: 3 문장: 3 문장: 3 문장: 3 문장: 3 문장: 3 문장: 3 문장: 3 문장: 3 문장: 3 문장: 3 문장: 3 문장: 3 문장: 3 문장: 3 문장: 3 문장: 3 문장: 3 문장: 3 문장: 3 문장: 3 문장:"
+        },
+        {
+          "id": "ko_reason",
+          "domain": "korean",
+          "prompt_len": 81,
+          "gen_len": 160,
+          "prefill_s": 1.2662,
+          "decode_s": 5.6306,
+          "b1_tps": 28.24,
+          "eval": {
+            "passed": true,
+            "hangul_count": 1,
+            "hanzi_count": 69,
+            "repetition_collapse": false,
+            "note": "target=9, tail_nums=['5', '9', '4', '8'], hanzi=69, rep=False"
+          },
+          "output_text": "철的剩余的步骤计算如下：\n\n**步骤 1：给英的 1/3**\n\n- 12 个的 1/3 = 12 ÷ 3 = 4 个\n- 给英 4 个后，剩余 = 12 - 4 = 8 个\n\n**步骤 2：给民 剩余的一半**\n\n- 剩余 8 个的一半 = 8 ÷ 2 = 4 个\n- 给民 4 个后，剩余 = 8 - 4 = 4 个\n\n**步骤 3：在商店买 5 个**\n\n- 4 个 + 5 个 = 9 个\n\n**最终结果：**\n\n- 给英 4 个后剩余 8 个\n"
+        },
+        {
+          "id": "code_prime",
+          "domain": "code",
+          "prompt_len": 66,
+          "gen_len": 144,
+          "prefill_s": 1.0969,
+          "decode_s": 4.9674,
+          "b1_tps": 28.79,
+          "eval": {
+            "passed": true,
+            "hangul_count": 0,
+            "hanzi_count": 0,
+            "repetition_collapse": false,
+            "note": "exec_pass"
+          },
+          "output_text": "```python\ndef is_prime(n: int) -> bool:\n    if n < 2:\n        return False\n    if n == 2:\n        return True\n    if n % 2 == 0:\n        return False\n    d = 3\n    while d * d <= n:\n        if n % d == 0:\n            return False\n        d += 2\n    return True\n\ndef nth_prime(k: int) -> int:\n    primes = []\n    n = 2\n    while len(primes) < k:\n        if is_prime(n):\n            primes.append(n)\n        n += 1\n    return primes[-1]\n```"
+        },
+        {
+          "id": "code_intervals",
+          "domain": "code",
+          "prompt_len": 55,
+          "gen_len": 160,
+          "prefill_s": 0.841,
+          "decode_s": 5.5037,
+          "b1_tps": 28.89,
+          "eval": {
+            "passed": false,
+            "hangul_count": 0,
+            "hanzi_count": 0,
+            "repetition_collapse": true,
+            "note": "exec_err:SyntaxError:closing parenthesis ')' does not match opening parenthesis '[' (<gen>, line 2)"
+          },
+          "output_text": "```python\ndef merge_intervals(intervals: list[list[int]) -> list[list[int]) -> list[list[int]) -> list[list[int]) -> list[list[int]) -> list[list[int]) -> list[list[int]) -> list[list[int]) -> list[list[int]) -> list[list[int]) -> list[list[int]) -> list[list[int]) -> list[list[int]) -> list[list[int]) -> list[list[int]) -> list[list[int]) -> list[list[int]) -> list[list[int]) -> list[list[int]) -> list[list[int]) -> list[list[int]) -> list["
+        },
+        {
+          "id": "math_algebra",
+          "domain": "math",
+          "prompt_len": 57,
+          "gen_len": 160,
+          "prefill_s": 0.8847,
+          "decode_s": 5.5132,
+          "b1_tps": 28.84,
+          "eval": {
+            "passed": false,
+            "hangul_count": 0,
+            "hanzi_count": 0,
+            "repetition_collapse": false,
+            "note": "target=130, tail_nums=['11', '11', '7', '18'], hanzi=0, rep=False"
+          },
+          "output_text": "We need to solve step by step.\n\nGiven equations:\n\n1. \\(3x + 7 = 28\\)  \n2. \\(2y - x = 11\\)  \n\nFrom equation 1:  \n\\(3x + 7 = 28\\)  \n\\(3x = 28 - 7 = 21\\)  \nSo \\(3x = 21\\) → \\(x = 21/3 = 7\\)  \n\nCheck: \\(3x = 21\\) → \\(x = 7\\) indeed.\n\nNow equation 2: \\(2y - x = 11\\)  \nWe know \\(x = 7\\) → \\(2y - 7 = 11\\)  \nSo \\(2y = 11 + 7 = 18\\)"
+        },
+        {
+          "id": "math_comb",
+          "domain": "math",
+          "prompt_len": 48,
+          "gen_len": 160,
+          "prefill_s": 0.7469,
+          "decode_s": 5.4714,
+          "b1_tps": 29.06,
+          "eval": {
+            "passed": false,
+            "hangul_count": 0,
+            "hanzi_count": 0,
+            "repetition_collapse": false,
+            "note": "target=84, tail_nums=['0', '0', '1', '9'], hanzi=0, rep=False"
+          },
+          "output_text": "We need to count 3-digit positive integers with strictly increasing digits from left to right.\n\nLet’s denote the digits as \\(a, b, c\\) with \\(a < b < c\\) and \\(a\\) is the hundreds digit (1–9), \\(b\\) is tens digit (0–9), \\(c\\) is units digit (0–9). But since digits must be strictly increasing, we must have \\(a < b < c\\) and also \\(a\\) is at least 1 (since it’s a 3-digit number). Also, b can be 0? Wait: if b is 0, then a < b < c would require a < 0? impossible because a is 1–9. So b must be > a, and c"
+        },
+        {
+          "id": "en_tech",
+          "domain": "english",
+          "prompt_len": 50,
+          "gen_len": 160,
+          "prefill_s": 0.8613,
+          "decode_s": 5.4847,
+          "b1_tps": 28.99,
+          "eval": {
+            "passed": true,
+            "hangul_count": 0,
+            "hanzi_count": 0,
+            "repetition_collapse": false,
+            "note": "en_words=95, hanzi=0, rep=False"
+          },
+          "output_text": "- **BFP4/BFP8 systolic arrays** are designed to handle floating-point/block quantization directly, so they can compute with a fixed, efficient systolic layout that avoids the overhead of integer/block quantization and is faster than IQ3's lookup-based integer quantization.\n- **IQ3 lookup-table quantization** is slower because it requires a lookup table to convert integer values to floating-point or quantized values, which introduces latency and memory/access overhead, whereas BF4/BFP8 quantization is a fixed floating-point/block representation that is more efficient in systolic arrays.\n- **BFP4/BFP8 quantization** is faster because it is a fixed floating-point/block representation that is more efficient in systolic arrays, whereas IQ3 lookup-table quantization is slower because it requires a lookup table to convert integer"
+        },
+        {
+          "id": "en_logic",
+          "domain": "english",
+          "prompt_len": 51,
+          "gen_len": 160,
+          "prefill_s": 0.834,
+          "decode_s": 5.4866,
+          "b1_tps": 28.98,
+          "eval": {
+            "passed": true,
+            "hangul_count": 0,
+            "hanzi_count": 0,
+            "repetition_collapse": false,
+            "note": "pair=(23:True,12:True), rep=False"
+          },
+          "output_text": "Let chickens = \\(x\\) and cows = \\(y\\).\n\nHeads: \\(x + y = 35\\)  \nLegs: \\(2x + 4y = 94\\) (assuming chickens have 2 legs, cows have 4 legs).\n\nSolve:\n\nFrom heads: \\(x = 35 - y\\).  \nLegs equation: \\(2(35 - y) + 4y = 94\\)  \n\\(70 - 2y + 4y = 94\\)  \n\\(70 + 2y = 94\\)  \n\\(2y = 24\\)  \n\\(y = 12\\)  \n\nThen \\(x = 35 - 12 = 23\\).\n\nCheck: \\(23 + 12 = 35\\) heads"
+        }
+      ]
+    }
+  }
+}

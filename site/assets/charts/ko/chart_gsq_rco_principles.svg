@@ -1,0 +1,271 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" width="960" height="580" role="img">
+  <title>Blackhole 네이티브 GSQ-RCO 원리: 블록 그리드 탐색, Suffix-KL 및 MCKP 볼록 껍질</title>
+  <defs>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#94A3B8"/>
+    </marker>
+  </defs>
+  <style>
+    .t-head  { font: 700 17.8px/1.25 'Pretendard', 'Noto Sans KR', 'Noto Sans CJK KR', -apple-system, BlinkMacSystemFont, sans-serif; fill: #111111; letter-spacing: -0.02em; }
+    .t-sec   { font: 700 12.8px/1.25 'Pretendard', 'Noto Sans KR', 'Noto Sans CJK KR', -apple-system, BlinkMacSystemFont, sans-serif; fill: #111111; }
+    .t-sec-b { font: 700 12.8px/1.25 'Pretendard', 'Noto Sans KR', 'Noto Sans CJK KR', -apple-system, BlinkMacSystemFont, sans-serif; fill: #0052CC; }
+    .t-sec-g { font: 700 12.8px/1.25 'Pretendard', 'Noto Sans KR', 'Noto Sans CJK KR', -apple-system, BlinkMacSystemFont, sans-serif; fill: #0E7C5B; }
+    .t-step  { font: 700 11.8px/1.25 'Pretendard', 'Noto Sans KR', 'Noto Sans CJK KR', -apple-system, BlinkMacSystemFont, sans-serif; fill: #111111; }
+    .t-lbl   { font: 600 11.0px/1.25 'Pretendard', 'Noto Sans KR', 'Noto Sans CJK KR', -apple-system, BlinkMacSystemFont, sans-serif; fill: #111111; font-variant-numeric: tabular-nums; }
+    .t-note  { font: 400 10.2px/1.3 'Pretendard', 'Noto Sans KR', 'Noto Sans CJK KR', -apple-system, BlinkMacSystemFont, sans-serif; fill: #575B5F; font-variant-numeric: tabular-nums; }
+    .t-tiny  { font: 400 9.6px/1.25 'Pretendard', 'Noto Sans KR', 'Noto Sans CJK KR', -apple-system, BlinkMacSystemFont, sans-serif; fill: #575B5F; font-variant-numeric: tabular-nums; }
+    .t-val   { font: 700 11.0px/1.25 'Pretendard', 'Noto Sans KR', 'Noto Sans CJK KR', -apple-system, BlinkMacSystemFont, sans-serif; fill: #111111; font-variant-numeric: tabular-nums; }
+    .t-val-b { font: 700 11.0px/1.25 'Pretendard', 'Noto Sans KR', 'Noto Sans CJK KR', -apple-system, BlinkMacSystemFont, sans-serif; fill: #0052CC; font-variant-numeric: tabular-nums; }
+    .t-val-g { font: 700 11.0px/1.25 'Pretendard', 'Noto Sans KR', 'Noto Sans CJK KR', -apple-system, BlinkMacSystemFont, sans-serif; fill: #0E7C5B; font-variant-numeric: tabular-nums; }
+    .t-val-r { font: 700 11.0px/1.25 'Pretendard', 'Noto Sans KR', 'Noto Sans CJK KR', -apple-system, BlinkMacSystemFont, sans-serif; fill: #C83E2B; font-variant-numeric: tabular-nums; }
+    .t-stat  { font: 700 11.8px/1.25 'Pretendard', 'Noto Sans KR', 'Noto Sans CJK KR', -apple-system, BlinkMacSystemFont, sans-serif; fill: #0052CC; font-variant-numeric: tabular-nums; }
+    .t-bar-w { font: 700 10.2px/1.2 'Pretendard', 'Noto Sans KR', 'Noto Sans CJK KR', -apple-system, BlinkMacSystemFont, sans-serif; fill: #FFFFFF; font-variant-numeric: tabular-nums; }
+    .halo    { paint-order: stroke; stroke: #FFFFFF; stroke-width: 3.5px; stroke-linejoin: round; }
+    .rule    { stroke: #D8DCE0; stroke-width: 1; }
+    .grid    { stroke: #E5E9EE; stroke-width: 1; }
+    .axis    { stroke: #94A3B8; stroke-width: 1; }
+    .leader  { stroke: #94A3B8; stroke-width: 1; fill: none; }
+</style>
+  <rect width="960" height="580" fill="#FFFFFF"/>
+
+  <text x="24" y="34" class="t-head">Blackhole 네이티브 GSQ-RCO 원리: 블록 그리드 탐색, Suffix-KL 및 MCKP 볼록 껍질</text>
+
+  <!-- Band 1: 5-Step Pipeline -->
+  <text x="24" y="64" class="t-sec">확정적 5단계 최적화 파이프라인 (강화학습 RL 0% · ISTA 맵 0% · 외부 NVIDIA GPU 0%)</text>
+  <line x1="24.0" y1="80" x2="184.0" y2="80" stroke="#475569" stroke-width="2.6"/>
+  <text x="24.0" y="99" class="t-step">1. BF16 교사</text>
+  <text x="24.0" y="116" class="t-note">QB2 CPU 정밀 로짓</text>
+  <text x="24.0" y="131" class="t-note">4-도메인 2K 보정셋</text>
+  <line x1="189.0" y1="103" x2="207.0" y2="103" stroke="#94A3B8" stroke-width="1.3" marker-end="url(#arr-g)"/>
+  <line x1="212.0" y1="80" x2="372.0" y2="80" stroke="#0052CC" stroke-width="2.6"/>
+  <text x="212.0" y="99" class="t-step">2. 블록 GSQ 탐색</text>
+  <text x="212.0" y="116" class="t-note">16행 공유지수 최적화</text>
+  <text x="212.0" y="131" class="t-note">Lloyd-Max IQ3 코드북</text>
+  <line x1="377.0" y1="103" x2="395.0" y2="103" stroke="#94A3B8" stroke-width="1.3" marker-end="url(#arr-g)"/>
+  <line x1="400.0" y1="80" x2="560.0" y2="80" stroke="#0052CC" stroke-width="2.6"/>
+  <text x="400.0" y="99" class="t-step">3. Suffix-KL 측정</text>
+  <text x="400.0" y="116" class="t-note">1그룹 치환·후단 재실행</text>
+  <text x="400.0" y="131" class="t-note">국소 프록시 한계 극복</text>
+  <line x1="565.0" y1="103" x2="583.0" y2="103" stroke="#94A3B8" stroke-width="1.3" marker-end="url(#arr-g)"/>
+  <line x1="588.0" y1="80" x2="748.0" y2="80" stroke="#0E7C5B" stroke-width="2.6"/>
+  <text x="588.0" y="99" class="t-step">4. MCKP 볼록 껍질</text>
+  <text x="588.0" y="116" class="t-note">min ΣΔKL + λ·T_tok</text>
+  <text x="588.0" y="131" class="t-note">라그랑주 기울기 매칭</text>
+  <line x1="753.0" y1="103" x2="771.0" y2="103" stroke="#94A3B8" stroke-width="1.3" marker-end="url(#arr-g)"/>
+  <line x1="776.0" y1="80" x2="936.0" y2="80" stroke="#0E7C5B" stroke-width="2.6"/>
+  <text x="776.0" y="99" class="t-step">5. 0-사이클 실리콘</text>
+  <text x="776.0" y="116" class="t-note">BFP8/4/2 HW UNPACR</text>
+  <text x="776.0" y="131" class="t-note">vs SFPU LUT 4.2–16×</text>
+  <line x1="24" y1="154" x2="936" y2="154" class="rule"/>
+
+  <!-- Band 2 Left: Block-Internal GSQ vs Naive Round -->
+  <text x="24" y="182" class="t-sec-b">블록 내부 GSQ vs 단순 반올림 (16-원소 공유지수 열, BFP4)</text>
+  <text x="24" y="212.0" class="t-lbl">BFP4_round (단순 E = E_max · 간격 0.125)</text>
+  <text x="456" y="212.0" text-anchor="end" class="t-val-r">SQNR 15.8 dB</text>
+  <line x1="46.0" y1="252.0" x2="456.0" y2="252.0" class="axis"/>
+  <line x1="236.4" y1="234.0" x2="236.4" y2="268.0" class="grid"/>
+  <line x1="53.3" y1="243.0" x2="53.3" y2="261.0" stroke="#94A3B8" stroke-width="1.3" opacity="0.65"/>
+  <line x1="89.9" y1="243.0" x2="89.9" y2="261.0" stroke="#94A3B8" stroke-width="1.3" opacity="0.65"/>
+  <line x1="126.5" y1="243.0" x2="126.5" y2="261.0" stroke="#94A3B8" stroke-width="1.3" opacity="0.65"/>
+  <line x1="163.1" y1="243.0" x2="163.1" y2="261.0" stroke="#94A3B8" stroke-width="1.3" opacity="0.65"/>
+  <line x1="199.8" y1="243.0" x2="199.8" y2="261.0" stroke="#94A3B8" stroke-width="1.3" opacity="0.65"/>
+  <line x1="236.4" y1="243.0" x2="236.4" y2="261.0" stroke="#94A3B8" stroke-width="1.3" opacity="0.65"/>
+  <line x1="273.0" y1="243.0" x2="273.0" y2="261.0" stroke="#94A3B8" stroke-width="1.3" opacity="0.65"/>
+  <line x1="309.6" y1="243.0" x2="309.6" y2="261.0" stroke="#94A3B8" stroke-width="1.3" opacity="0.65"/>
+  <line x1="346.2" y1="243.0" x2="346.2" y2="261.0" stroke="#94A3B8" stroke-width="1.3" opacity="0.65"/>
+  <line x1="382.8" y1="243.0" x2="382.8" y2="261.0" stroke="#94A3B8" stroke-width="1.3" opacity="0.65"/>
+  <line x1="419.4" y1="243.0" x2="419.4" y2="261.0" stroke="#94A3B8" stroke-width="1.3" opacity="0.65"/>
+  <line x1="456.0" y1="243.0" x2="456.0" y2="261.0" stroke="#94A3B8" stroke-width="1.3" opacity="0.65"/>
+  <line x1="145.6" y1="237.0" x2="163.1" y2="264.0" stroke="#C83E2B" stroke-width="1.1" opacity="0.85"/>
+  <circle cx="145.6" cy="234.0" r="2.7" fill="#111111"/>
+  <rect x="160.8" y="264.7" width="4.6" height="4.6" fill="#94A3B8"/>
+  <line x1="160.2" y1="237.0" x2="163.1" y2="264.0" stroke="#94A3B8" stroke-width="1.1" opacity="0.85"/>
+  <circle cx="160.2" cy="234.0" r="2.7" fill="#111111"/>
+  <rect x="160.8" y="264.7" width="4.6" height="4.6" fill="#94A3B8"/>
+  <line x1="174.9" y1="237.0" x2="163.1" y2="264.0" stroke="#C83E2B" stroke-width="1.1" opacity="0.85"/>
+  <circle cx="174.9" cy="234.0" r="2.7" fill="#111111"/>
+  <rect x="160.8" y="264.7" width="4.6" height="4.6" fill="#94A3B8"/>
+  <line x1="186.6" y1="237.0" x2="199.8" y2="264.0" stroke="#C83E2B" stroke-width="1.1" opacity="0.85"/>
+  <circle cx="186.6" cy="234.0" r="2.7" fill="#111111"/>
+  <rect x="197.5" y="264.7" width="4.6" height="4.6" fill="#94A3B8"/>
+  <line x1="204.1" y1="237.0" x2="199.8" y2="264.0" stroke="#94A3B8" stroke-width="1.1" opacity="0.85"/>
+  <circle cx="204.1" cy="234.0" r="2.7" fill="#111111"/>
+  <rect x="197.5" y="264.7" width="4.6" height="4.6" fill="#94A3B8"/>
+  <line x1="218.8" y1="237.0" x2="236.4" y2="264.0" stroke="#C83E2B" stroke-width="1.1" opacity="0.85"/>
+  <circle cx="218.8" cy="234.0" r="2.7" fill="#111111"/>
+  <rect x="234.1" y="264.7" width="4.6" height="4.6" fill="#94A3B8"/>
+  <line x1="230.5" y1="237.0" x2="236.4" y2="264.0" stroke="#94A3B8" stroke-width="1.1" opacity="0.85"/>
+  <circle cx="230.5" cy="234.0" r="2.7" fill="#111111"/>
+  <rect x="234.1" y="264.7" width="4.6" height="4.6" fill="#94A3B8"/>
+  <line x1="245.1" y1="237.0" x2="236.4" y2="264.0" stroke="#94A3B8" stroke-width="1.1" opacity="0.85"/>
+  <circle cx="245.1" cy="234.0" r="2.7" fill="#111111"/>
+  <rect x="234.1" y="264.7" width="4.6" height="4.6" fill="#94A3B8"/>
+  <line x1="256.9" y1="237.0" x2="273.0" y2="264.0" stroke="#C83E2B" stroke-width="1.1" opacity="0.85"/>
+  <circle cx="256.9" cy="234.0" r="2.7" fill="#111111"/>
+  <rect x="270.7" y="264.7" width="4.6" height="4.6" fill="#94A3B8"/>
+  <line x1="271.5" y1="237.0" x2="273.0" y2="264.0" stroke="#94A3B8" stroke-width="1.1" opacity="0.85"/>
+  <circle cx="271.5" cy="234.0" r="2.7" fill="#111111"/>
+  <rect x="270.7" y="264.7" width="4.6" height="4.6" fill="#94A3B8"/>
+  <line x1="289.1" y1="237.0" x2="273.0" y2="264.0" stroke="#C83E2B" stroke-width="1.1" opacity="0.85"/>
+  <circle cx="289.1" cy="234.0" r="2.7" fill="#111111"/>
+  <rect x="270.7" y="264.7" width="4.6" height="4.6" fill="#94A3B8"/>
+  <line x1="300.8" y1="237.0" x2="309.6" y2="264.0" stroke="#94A3B8" stroke-width="1.1" opacity="0.85"/>
+  <circle cx="300.8" cy="234.0" r="2.7" fill="#111111"/>
+  <rect x="307.3" y="264.7" width="4.6" height="4.6" fill="#94A3B8"/>
+  <line x1="318.4" y1="237.0" x2="309.6" y2="264.0" stroke="#94A3B8" stroke-width="1.1" opacity="0.85"/>
+  <circle cx="318.4" cy="234.0" r="2.7" fill="#111111"/>
+  <rect x="307.3" y="264.7" width="4.6" height="4.6" fill="#94A3B8"/>
+  <line x1="333.0" y1="237.0" x2="346.2" y2="264.0" stroke="#C83E2B" stroke-width="1.1" opacity="0.85"/>
+  <circle cx="333.0" cy="234.0" r="2.7" fill="#111111"/>
+  <rect x="343.9" y="264.7" width="4.6" height="4.6" fill="#94A3B8"/>
+  <line x1="341.8" y1="237.0" x2="346.2" y2="264.0" stroke="#94A3B8" stroke-width="1.1" opacity="0.85"/>
+  <circle cx="341.8" cy="234.0" r="2.7" fill="#111111"/>
+  <rect x="343.9" y="264.7" width="4.6" height="4.6" fill="#94A3B8"/>
+  <line x1="400.4" y1="237.0" x2="382.8" y2="264.0" stroke="#94A3B8" stroke-width="1.5" opacity="0.85"/>
+  <circle cx="400.4" cy="234.0" r="3.8" fill="#C83E2B"/>
+  <rect x="380.5" y="264.7" width="4.6" height="4.6" fill="#94A3B8"/>
+  <text x="398.4" y="224" text-anchor="end" class="t-tiny halo">단일 이상치(+0.56)가 지수를 끌어올림</text>
+  <text x="207.1" y="290" text-anchor="middle" class="t-val-r">중심부 15개 원소에 거친 격자 오차 집중</text>
+  <text x="24" y="332.0" class="t-lbl">BFP4_gsq (최적 E = E_max−1 · 간격 0.0625)</text>
+  <text x="456" y="332.0" text-anchor="end" class="t-val-b">SQNR 16.9 dB (+1.2 dB)</text>
+  <line x1="46.0" y1="372.0" x2="456.0" y2="372.0" class="axis"/>
+  <line x1="236.4" y1="354.0" x2="236.4" y2="388.0" class="grid"/>
+  <line x1="108.2" y1="363.0" x2="108.2" y2="381.0" stroke="#0052CC" stroke-width="1.3" opacity="0.65"/>
+  <line x1="126.5" y1="363.0" x2="126.5" y2="381.0" stroke="#0052CC" stroke-width="1.3" opacity="0.65"/>
+  <line x1="144.8" y1="363.0" x2="144.8" y2="381.0" stroke="#0052CC" stroke-width="1.3" opacity="0.65"/>
+  <line x1="163.1" y1="363.0" x2="163.1" y2="381.0" stroke="#0052CC" stroke-width="1.3" opacity="0.65"/>
+  <line x1="181.4" y1="363.0" x2="181.4" y2="381.0" stroke="#0052CC" stroke-width="1.3" opacity="0.65"/>
+  <line x1="199.8" y1="363.0" x2="199.8" y2="381.0" stroke="#0052CC" stroke-width="1.3" opacity="0.65"/>
+  <line x1="218.1" y1="363.0" x2="218.1" y2="381.0" stroke="#0052CC" stroke-width="1.3" opacity="0.65"/>
+  <line x1="236.4" y1="363.0" x2="236.4" y2="381.0" stroke="#0052CC" stroke-width="1.3" opacity="0.65"/>
+  <line x1="254.7" y1="363.0" x2="254.7" y2="381.0" stroke="#0052CC" stroke-width="1.3" opacity="0.65"/>
+  <line x1="273.0" y1="363.0" x2="273.0" y2="381.0" stroke="#0052CC" stroke-width="1.3" opacity="0.65"/>
+  <line x1="291.3" y1="363.0" x2="291.3" y2="381.0" stroke="#0052CC" stroke-width="1.3" opacity="0.65"/>
+  <line x1="309.6" y1="363.0" x2="309.6" y2="381.0" stroke="#0052CC" stroke-width="1.3" opacity="0.65"/>
+  <line x1="327.9" y1="363.0" x2="327.9" y2="381.0" stroke="#0052CC" stroke-width="1.3" opacity="0.65"/>
+  <line x1="346.2" y1="363.0" x2="346.2" y2="381.0" stroke="#0052CC" stroke-width="1.3" opacity="0.65"/>
+  <line x1="364.5" y1="363.0" x2="364.5" y2="381.0" stroke="#0052CC" stroke-width="1.3" opacity="0.65"/>
+  <line x1="145.6" y1="357.0" x2="144.8" y2="384.0" stroke="#94A3B8" stroke-width="1.1" opacity="0.85"/>
+  <circle cx="145.6" cy="354.0" r="2.7" fill="#111111"/>
+  <rect x="142.5" y="384.7" width="4.6" height="4.6" fill="#0052CC"/>
+  <line x1="160.2" y1="357.0" x2="163.1" y2="384.0" stroke="#94A3B8" stroke-width="1.1" opacity="0.85"/>
+  <circle cx="160.2" cy="354.0" r="2.7" fill="#111111"/>
+  <rect x="160.8" y="384.7" width="4.6" height="4.6" fill="#0052CC"/>
+  <line x1="174.9" y1="357.0" x2="181.4" y2="384.0" stroke="#94A3B8" stroke-width="1.1" opacity="0.85"/>
+  <circle cx="174.9" cy="354.0" r="2.7" fill="#111111"/>
+  <rect x="179.1" y="384.7" width="4.6" height="4.6" fill="#0052CC"/>
+  <line x1="186.6" y1="357.0" x2="181.4" y2="384.0" stroke="#94A3B8" stroke-width="1.1" opacity="0.85"/>
+  <circle cx="186.6" cy="354.0" r="2.7" fill="#111111"/>
+  <rect x="179.1" y="384.7" width="4.6" height="4.6" fill="#0052CC"/>
+  <line x1="204.1" y1="357.0" x2="199.8" y2="384.0" stroke="#94A3B8" stroke-width="1.1" opacity="0.85"/>
+  <circle cx="204.1" cy="354.0" r="2.7" fill="#111111"/>
+  <rect x="197.5" y="384.7" width="4.6" height="4.6" fill="#0052CC"/>
+  <line x1="218.8" y1="357.0" x2="218.1" y2="384.0" stroke="#94A3B8" stroke-width="1.1" opacity="0.85"/>
+  <circle cx="218.8" cy="354.0" r="2.7" fill="#111111"/>
+  <rect x="215.8" y="384.7" width="4.6" height="4.6" fill="#0052CC"/>
+  <line x1="230.5" y1="357.0" x2="236.4" y2="384.0" stroke="#94A3B8" stroke-width="1.1" opacity="0.85"/>
+  <circle cx="230.5" cy="354.0" r="2.7" fill="#111111"/>
+  <rect x="234.1" y="384.7" width="4.6" height="4.6" fill="#0052CC"/>
+  <line x1="245.1" y1="357.0" x2="236.4" y2="384.0" stroke="#94A3B8" stroke-width="1.1" opacity="0.85"/>
+  <circle cx="245.1" cy="354.0" r="2.7" fill="#111111"/>
+  <rect x="234.1" y="384.7" width="4.6" height="4.6" fill="#0052CC"/>
+  <line x1="256.9" y1="357.0" x2="254.7" y2="384.0" stroke="#94A3B8" stroke-width="1.1" opacity="0.85"/>
+  <circle cx="256.9" cy="354.0" r="2.7" fill="#111111"/>
+  <rect x="252.4" y="384.7" width="4.6" height="4.6" fill="#0052CC"/>
+  <line x1="271.5" y1="357.0" x2="273.0" y2="384.0" stroke="#94A3B8" stroke-width="1.1" opacity="0.85"/>
+  <circle cx="271.5" cy="354.0" r="2.7" fill="#111111"/>
+  <rect x="270.7" y="384.7" width="4.6" height="4.6" fill="#0052CC"/>
+  <line x1="289.1" y1="357.0" x2="291.3" y2="384.0" stroke="#94A3B8" stroke-width="1.1" opacity="0.85"/>
+  <circle cx="289.1" cy="354.0" r="2.7" fill="#111111"/>
+  <rect x="289.0" y="384.7" width="4.6" height="4.6" fill="#0052CC"/>
+  <line x1="300.8" y1="357.0" x2="309.6" y2="384.0" stroke="#94A3B8" stroke-width="1.1" opacity="0.85"/>
+  <circle cx="300.8" cy="354.0" r="2.7" fill="#111111"/>
+  <rect x="307.3" y="384.7" width="4.6" height="4.6" fill="#0052CC"/>
+  <line x1="318.4" y1="357.0" x2="309.6" y2="384.0" stroke="#94A3B8" stroke-width="1.1" opacity="0.85"/>
+  <circle cx="318.4" cy="354.0" r="2.7" fill="#111111"/>
+  <rect x="307.3" y="384.7" width="4.6" height="4.6" fill="#0052CC"/>
+  <line x1="333.0" y1="357.0" x2="327.9" y2="384.0" stroke="#94A3B8" stroke-width="1.1" opacity="0.85"/>
+  <circle cx="333.0" cy="354.0" r="2.7" fill="#111111"/>
+  <rect x="325.6" y="384.7" width="4.6" height="4.6" fill="#0052CC"/>
+  <line x1="341.8" y1="357.0" x2="346.2" y2="384.0" stroke="#94A3B8" stroke-width="1.1" opacity="0.85"/>
+  <circle cx="341.8" cy="354.0" r="2.7" fill="#111111"/>
+  <rect x="343.9" y="384.7" width="4.6" height="4.6" fill="#0052CC"/>
+  <line x1="400.4" y1="357.0" x2="364.5" y2="384.0" stroke="#D97706" stroke-width="1.5" opacity="0.85"/>
+  <circle cx="400.4" cy="354.0" r="3.8" fill="#C83E2B"/>
+  <rect x="362.2" y="384.7" width="4.6" height="4.6" fill="#0052CC"/>
+  <text x="212.9" y="410" text-anchor="middle" class="t-val-b">2× 촘촘한 중심 격자 → 전체 블록 MSE 최소화</text>
+  <text x="382.8" y="344" text-anchor="middle" class="t-tiny halo">이상치 소폭 클리핑</text>
+  <text x="89.9" y="432" text-anchor="middle" class="t-tiny">-0.50</text>
+  <text x="163.1" y="432" text-anchor="middle" class="t-tiny">-0.25</text>
+  <text x="236.4" y="432" text-anchor="middle" class="t-tiny">+0.00</text>
+  <text x="309.6" y="432" text-anchor="middle" class="t-tiny">+0.25</text>
+  <text x="382.8" y="432" text-anchor="middle" class="t-tiny">+0.50</text>
+  <circle cx="30" cy="456" r="3.2" fill="#111111"/><text x="38" y="460" class="t-tiny">원본 BF16 가중치 (16개)</text>
+  <rect x="176" y="453" width="5.5" height="5.5" fill="#0052CC"/><text x="186" y="460" class="t-tiny">양자화 그리드 점</text>
+  <circle cx="300" cy="456" r="3.6" fill="#C83E2B"/><text x="308" y="460" class="t-tiny">열 이상치 (Outlier)</text>
+  <line x1="24" y1="478" x2="462" y2="478" class="rule"/>
+  <text x="24" y="500" class="t-val-b">0 추가 바이트 · 0 추가 사이클 무료 품질 이득 (동일 BFP4 와이어):</text>
+  <text x="24" y="520" class="t-note">• Qwen4-35B (4.5b): 평가 KL 0.220 → 0.209 (-4.98%)</text>
+  <text x="24" y="538" class="t-note">• MiniCPM5-15B 실리콘 (4.5b): KL 0.280 → 0.269 (-3.99% · +0.37 dB)</text>
+
+  <!-- Center Divider -->
+  <line x1="484" y1="168" x2="484" y2="562" class="rule"/>
+
+  <!-- Band 2 Right: Rate-Distortion Convex Hull -->
+  <text x="504" y="182" class="t-sec-g">Rate-Distortion 볼록 껍질 (MCKP, MiniCPM5 실측)</text>
+  <line x1="556.0" y1="472.0" x2="926.0" y2="472.0" class="axis"/>
+  <text x="549.0" y="475.5" text-anchor="end" class="t-tiny">0.00</text>
+  <line x1="556.0" y1="389.3" x2="926.0" y2="389.3" class="grid"/>
+  <text x="549.0" y="392.8" text-anchor="end" class="t-tiny">0.25</text>
+  <line x1="556.0" y1="306.7" x2="926.0" y2="306.7" class="grid"/>
+  <text x="549.0" y="310.2" text-anchor="end" class="t-tiny">0.50</text>
+  <line x1="556.0" y1="224.0" x2="926.0" y2="224.0" class="grid"/>
+  <text x="549.0" y="227.5" text-anchor="end" class="t-tiny">0.75</text>
+  <line x1="585.6" y1="224.0" x2="585.6" y2="472.0" class="grid"/>
+  <text x="585.6" y="487.0" text-anchor="middle" class="t-tiny">2 bpw</text>
+  <line x1="684.3" y1="224.0" x2="684.3" y2="472.0" class="grid"/>
+  <text x="684.3" y="487.0" text-anchor="middle" class="t-tiny">4 bpw</text>
+  <line x1="782.9" y1="224.0" x2="782.9" y2="472.0" class="grid"/>
+  <text x="782.9" y="487.0" text-anchor="middle" class="t-tiny">6 bpw</text>
+  <line x1="881.6" y1="224.0" x2="881.6" y2="472.0" class="grid"/>
+  <text x="881.6" y="487.0" text-anchor="middle" class="t-tiny">8 bpw</text>
+  <line x1="556.0" y1="224.0" x2="556.0" y2="472.0" class="axis"/>
+  <polyline points="573.3,236.6 610.3,273.8 671.9,453.5 708.9,461.8 906.3,472.0" fill="none" stroke="#C83E2B" stroke-width="1.2" stroke-dasharray="3 2" opacity="0.55"/>
+  <polyline points="573.3,236.6 671.9,453.5 708.9,461.8 906.3,472.0" fill="none" stroke="#C83E2B" stroke-width="2.2"/>
+  <polyline points="573.3,350.4 610.3,395.3 671.9,463.9 708.9,467.7 906.3,472.0" fill="none" stroke="#0052CC" stroke-width="1.2" stroke-dasharray="3 2" opacity="0.55"/>
+  <polyline points="573.3,350.4 671.9,463.9 708.9,467.7 906.3,472.0" fill="none" stroke="#0052CC" stroke-width="2.2"/>
+  <polyline points="573.3,466.4 610.3,467.0 671.9,471.4 708.9,471.6 906.3,472.0" fill="none" stroke="#0E7C5B" stroke-width="2.2"/>
+  <circle cx="573.3" cy="236.6" r="4.2" fill="#C83E2B" stroke="#C83E2B" stroke-width="1.5"/>
+  <circle cx="610.3" cy="273.8" r="3.6" fill="#FFFFFF" stroke="#C83E2B" stroke-width="1.5"/>
+  <circle cx="671.9" cy="453.5" r="4.2" fill="#C83E2B" stroke="#C83E2B" stroke-width="1.5"/>
+  <circle cx="708.9" cy="461.8" r="4.2" fill="#C83E2B" stroke="#C83E2B" stroke-width="1.5"/>
+  <circle cx="906.3" cy="472.0" r="4.2" fill="#C83E2B" stroke="#C83E2B" stroke-width="1.5"/>
+  <circle cx="573.3" cy="350.4" r="4.2" fill="#0052CC" stroke="#0052CC" stroke-width="1.5"/>
+  <circle cx="610.3" cy="395.3" r="3.6" fill="#FFFFFF" stroke="#0052CC" stroke-width="1.5"/>
+  <circle cx="671.9" cy="463.9" r="4.2" fill="#0052CC" stroke="#0052CC" stroke-width="1.5"/>
+  <circle cx="708.9" cy="467.7" r="4.2" fill="#0052CC" stroke="#0052CC" stroke-width="1.5"/>
+  <circle cx="906.3" cy="472.0" r="4.2" fill="#0052CC" stroke="#0052CC" stroke-width="1.5"/>
+  <circle cx="573.3" cy="466.4" r="3.8" fill="#0E7C5B" stroke="#FFFFFF" stroke-width="0.9"/>
+  <circle cx="610.3" cy="467.0" r="3.8" fill="#0E7C5B" stroke="#FFFFFF" stroke-width="0.9"/>
+  <circle cx="671.9" cy="471.4" r="3.8" fill="#0E7C5B" stroke="#FFFFFF" stroke-width="0.9"/>
+  <circle cx="708.9" cy="471.6" r="3.8" fill="#0E7C5B" stroke="#FFFFFF" stroke-width="0.9"/>
+  <circle cx="906.3" cy="472.0" r="3.8" fill="#0E7C5B" stroke="#FFFFFF" stroke-width="0.9"/>
+  <circle cx="906.3" cy="472.0" r="9.0" fill="none" stroke="#C83E2B" stroke-width="1.6"/>
+  <circle cx="708.9" cy="471.6" r="8.5" fill="none" stroke="#0E7C5B" stroke-width="1.6"/>
+  <text x="620.3" y="271.6" class="t-val-r halo">lm_head (267M · BFP2: 0.599)</text>
+  <text x="624.3" y="366.2" class="t-val-b halo">L27.attn (26M · 140×/MB)</text>
+  <text x="624.3" y="380.2" class="t-tiny halo">가파른 기울기 → BFP8 보호</text>
+  <line x1="614.3" y1="391.3" x2="624.3" y2="384.2" class="leader"/>
+  <text x="773.1" y="323.2" class="t-tiny halo">실선: R-D 하단 볼록 껍질</text>
+  <line x1="691.7" y1="455.5" x2="770.6" y2="326.2" class="leader"/>
+  <line x1="712.9" y1="462.6" x2="745.9" y2="392.6" class="leader"/>
+  <text x="748.4" y="388.6" class="t-val-g halo">L14.moe_gate_up (336M)</text>
+  <text x="748.4" y="402.6" class="t-tiny halo">완만한 기울기 → BFP4_gsq (ΔKL 0.001)</text>
+  <line x1="906.3" y1="462.0" x2="906.3" y2="444.9" class="leader"/>
+  <text x="912.2" y="438.9" text-anchor="end" class="t-val-r halo">7.4% 비-MoE → BFP8</text>
+  <text x="550.0" y="212" class="t-tiny">초과 ΔKL</text>
+  <line x1="504" y1="500" x2="936" y2="500" class="rule"/>
+  <text x="504" y="520" class="t-val-g">MCKP 등기울기 배분 (7.4% BFP8 + 92.6% BFP4_gsq = 4.80 bpw):</text>
+  <text x="504" y="538" class="t-note">• MiniCPM5 실리콘 KL -80.8% (vs 4.5b 균일) · 3.5b KL -69.98% (vs 균일)</text>
+  <text x="504" y="555" class="t-note">• 203/111 그룹 정밀 배낭 해법 (보상 추정·RL 탐색 불필요, &lt;10 ms 수렴)</text>
+</svg>

@@ -23,6 +23,7 @@
         linkHy4: "Hy4.1-flash 220B →",
         linkQwen: "Qwen4 1M X-Ray →",
         linkQwenGsq: "Qwen4 GSQ-RCO Study →",
+        linkMinicpm5: "GSQ-RCO & MiniCPM5 →",
         linkMuse: "Muse 45-Subj KMMLU →",
         openFullDs: "Open Full DeepSeek Report →",
         canvasHint: "Click any hardware block on the canvas to inspect specs and equations."
@@ -45,6 +46,8 @@
         qwenDesc: "Interactive 1M stage breakdown workbench, linear/log context scaling SVG, SFPU strip_max + 512 Min-Heap firmware diagrams, and profile selector.",
         qwenGsqTitle: "Qwen4-35B-A3B Blackhole GSQ-RCO Study",
         qwenGsqDesc: "Interactive 40-layer x 5-module sensitivity heatmap, 30-config Pareto workbench, and Phase C 4x P300c silicon validation with 1-phase FPU & live Korean collapse proof.",
+        minicpm5Title: "GSQ-RCO Principles & MiniCPM5 Standalone",
+        minicpm5Desc: "Interactive Block-Internal GSQ & 111-group MCKP visualizers, 100% QB2-standalone 4x P300c validation (all 6 real HW formats), and Qwen4 vs MiniCPM5 causal proof.",
         museTitle: "Muse-Glimmer-1.5 45-Subject KMMLU Matrix",
         museDesc: "Original BF16 vs GSQ-RCO vs lm_head BFP8 vs BFP4 accuracy & speed charts, 4-domain breakdown, and searchable 45-subject KMMLU & HARD table.",
         svgGalleryTitle: "Verified Architecture & Scaling SVG Charts (Auto EN / KO)",
@@ -56,7 +59,9 @@
         svg6: "Hy4.1-flash Matched-32K (100% AIME25 / 96% GPQA) & Korean KMMLU vs Muse",
         svg7: "Qwen4-35B-A3B 40-Layer Pure-BF16 Sensitivity & Proxy Failure Map",
         svg8: "Qwen4-35B-A3B Quality vs Bitwidth & DFlash Throughput Pareto Frontier",
-        svg9: "Phase C Real 4x P300c Validation (R²=0.9995 KL, 511.7 tok/s DFlash-2, 1-Phase FPU & Chip-0 Microbench)"
+        svg9: "Phase C Real 4x P300c Validation (R²=0.9995 KL, 511.7 tok/s DFlash-2, 1-Phase FPU & Chip-0 Microbench)",
+        svg10: "Blackhole-Native GSQ-RCO Principles: 5-Stage Pipeline, Block-Internal GSQ & MCKP Convex Hull",
+        svg11: "100% QB2-Standalone MiniCPM5-15B Real Silicon (R²=0.99992) & Qwen4 vs MiniCPM5 Causal Matrix"
       },
       ctrl: { play: "Play", pause: "Pause", step: "+1 Step", model: "Model", stage: "Mode", dvfs: "AICLK DVFS", format: "Format", copy: "Copy", copied: "Copied" },
       badge: { measured: "Measured", spec: "Official Spec", derived: "Derived" },
@@ -160,6 +165,7 @@
         linkHy4: "Hy4.1-flash 220B →",
         linkQwen: "Qwen4 1M 최적화 리포트 →",
         linkQwenGsq: "Qwen4 GSQ-RCO 연구 →",
+        linkMinicpm5: "GSQ-RCO 원리 · MiniCPM5 →",
         linkMuse: "Muse 45과목 KMMLU →",
         openFullDs: "DeepSeek 전체 리포트 보기 →",
         canvasHint: "캔버스의 하드웨어 블록을 클릭하면 오른쪽 패널에서 사양과 수식을 확인할 수 있습니다."
@@ -182,6 +188,8 @@
         qwenDesc: "1M 구간별 실측 프로파일 탐색기, 선형·로그 스케일링 차트, SFPU strip_max·512 최소 힙 구조도와 프로파일 전환 명령.",
         qwenGsqTitle: "Qwen4-35B-A3B Blackhole GSQ-RCO 연구",
         qwenGsqDesc: "40층 x 5모듈 민감도 히트맵, 30개 파레토 워크벤치, Phase C 4x P300c 실리콘 실측(R²=0.9995, 511.7 tok/s, 1-Phase FPU 및 한국어 붕괴 실증).",
+        minicpm5Title: "GSQ-RCO 원리 · MiniCPM5 단독 실측",
+        minicpm5Desc: "블록 내부 GSQ·실시간 111그룹 MCKP 시각화, 100% QB2 단독 4x P300c 6종 전 포맷 실측(PPL R²=0.99992), Qwen4 대 MiniCPM5 인과 증명.",
         museTitle: "Muse-Glimmer-1.5 45과목 KMMLU 벤치마크",
         museDesc: "원본 BF16 · GSQ-RCO · lm_head BFP8 · BFP4 정확도와 속도 비교 차트, 4대 도메인 요약, 45과목 검색·필터 표.",
         svgGalleryTitle: "실측 아키텍처 및 스케일링 차트 (한/영 자동 전환)",
@@ -193,7 +201,9 @@
         svg6: "Hy4.1-flash Matched-32K (AIME25 100% / GPQA 96%) 및 한국어 KMMLU 비교",
         svg7: "Qwen4-35B-A3B 40층 순수 BF16 민감도 및 국소 프록시 오류 맵",
         svg8: "Qwen4-35B-A3B 비트폭·DFlash 처리량 대비 품질 파레토 프론티어",
-        svg9: "Phase C 4x P300c 실리콘 실측 검증 (R²=0.9995 KL, 511.7 tok/s DFlash-2, 1-Phase FPU)"
+        svg9: "Phase C 4x P300c 실리콘 실측 검증 (R²=0.9995 KL, 511.7 tok/s DFlash-2, 1-Phase FPU)",
+        svg10: "Blackhole 네이티브 GSQ-RCO 원리: 5단계 파이프라인 · 블록 내부 GSQ · MCKP 볼록 껍질",
+        svg11: "100% QB2 단독 MiniCPM5-15B 실리콘 실측(R²=0.99992) 및 Qwen4 대 MiniCPM5 인과 매트릭스"
       },
       ctrl: { play: "재생", pause: "일시정지", step: "+1 스텝", model: "모델", stage: "모드", dvfs: "AICLK 클럭", format: "포맷", copy: "복사", copied: "복사됨" },
       badge: { measured: "실측", spec: "공식 스펙", derived: "계산치" },
@@ -297,6 +307,7 @@
         linkHy4: "Hy4.1-flash 220B →",
         linkQwen: "Qwen4 1M X-Ray →",
         linkQwenGsq: "Qwen4 GSQ-RCO 研究 →",
+        linkMinicpm5: "GSQ-RCO 原理・MiniCPM5 →",
         linkMuse: "Muse 45科目 KMMLU →",
         openFullDs: "DeepSeek 詳細レポートを開く →",
         canvasHint: "キャンバス上のハードウェアブロックをクリックすると詳細仕様と数式が表示されます。"
@@ -319,6 +330,8 @@
         qwenDesc: "1M ステージ別プロファイル探索機、線形/対数スケーリング SVG、SFPU strip_max＋512 最小ヒープ図解。",
         qwenGsqTitle: "Qwen4-35B-A3B Blackhole GSQ-RCO 研究",
         qwenGsqDesc: "40層 x 5モジュール感度ヒートマップ、30構成パレート比較ワークベンチ、プロキシ誤順位の実証、Phase C 推奨配分。",
+        minicpm5Title: "GSQ-RCO 原理 & MiniCPM5 単独実測",
+        minicpm5Desc: "ブロック内 GSQ・111 グループ MCKP ライブ可視化、100% QB2 単独 4x P300c 全 6 形式実測（PPL R²=0.99992）と因果検証。",
         museTitle: "Muse-Glimmer-1.5 45科目 KMMLU マトリクス",
         museDesc: "BF16 vs GSQ-RCO vs lm_head BFP8 vs BFP4 精度・速度グラフと 45 科目検索・フィルタ対応表。",
         svgGalleryTitle: "検証済みアーキテクチャ・スケーリング SVG チャート",
@@ -330,7 +343,9 @@
         svg6: "Hy4.1-flash Matched-32K（AIME25 100% / GPQA 96%）& 韓国語 KMMLU 比較",
         svg7: "Qwen4-35B-A3B 40層純 BF16 感度マップとプロキシ誤差",
         svg8: "Qwen4-35B-A3B ビット幅・DFlash 処理量 対 品質パレート境界",
-        svg9: "Phase C 実 4x P300c シリコン検証（R²=0.9995 KL・511.7 tok/s DFlash-2・1-Phase FPU）"
+        svg9: "Phase C 実 4x P300c シリコン検証（R²=0.9995 KL・511.7 tok/s DFlash-2・1-Phase FPU）",
+        svg10: "Blackhole ネイティブ GSQ-RCO 原理：5 段階パイプライン・ブロック内 GSQ・MCKP 凸包",
+        svg11: "100% QB2 単独 MiniCPM5-15B 実シリコン検証（R²=0.99992）と Qwen4 対 MiniCPM5 因果マトリクス"
       },
       ctrl: { play: "再生", pause: "一時停止", step: "+1 ステップ", model: "モデル", stage: "モード", dvfs: "AICLK DVFS", format: "フォーマット", copy: "コピー", copied: "コピー済" },
       badge: { measured: "実測", spec: "公式仕様", derived: "算出" },
@@ -434,6 +449,7 @@
         linkHy4: "Hy4.1-flash 220B →",
         linkQwen: "Qwen4 1M X-Ray →",
         linkQwenGsq: "Qwen4 GSQ-RCO 研究 →",
+        linkMinicpm5: "GSQ-RCO 原理与 MiniCPM5 →",
         linkMuse: "Muse 45 科 KMMLU →",
         openFullDs: "打开 DeepSeek 完整报告 →",
         canvasHint: "点击画布中的任意硬件模块，可在右侧检查实测规格与公式。"
@@ -456,6 +472,8 @@
         qwenDesc: "1M 上下文阶段耗时探索器、线性/对数缩放 SVG、SFPU strip_max + 512 最小堆固件图与配置切换器。",
         qwenGsqTitle: "Qwen4-35B-A3B Blackhole GSQ-RCO 研究",
         qwenGsqDesc: "40 层 x 5 模块后缀 KL 敏感度热力图、30 组独立帕累托对比台、局部代理失效验证与 Phase C 推荐方案。",
+        minicpm5Title: "GSQ-RCO 原理与 MiniCPM5 独立实测",
+        minicpm5Desc: "交互式块内 GSQ 与 111 组实时 MCKP 求解器、100% QB2 独立 4x P300c 全 6 格式实硅验证（PPL R²=0.99992）及跨架构因果证明。",
         museTitle: "Muse-Glimmer-1.5 45 科 KMMLU 评测矩阵",
         museDesc: "原始 BF16 对比 GSQ-RCO、lm_head BFP8、BFP4 精度与吞吐柱状图及可检索 45 学科成绩表。",
         svgGalleryTitle: "实测架构与扩展曲线 SVG 图表（自动切换 EN / KO）",
@@ -467,7 +485,9 @@
         svg6: "Hy4.1-flash Matched-32K（AIME25 100% / GPQA 96%）与韩语 KMMLU 对比",
         svg7: "Qwen4-35B-A3B 40 层纯 BF16 敏感度与局部代理误判图",
         svg8: "Qwen4-35B-A3B 位宽与 DFlash 吞吐-质量帕累托前沿",
-        svg9: "Phase C 4x P300c 实硅验证（R²=0.9995 KL、511.7 tok/s DFlash-2、1-Phase FPU）"
+        svg9: "Phase C 4x P300c 实硅验证（R²=0.9995 KL、511.7 tok/s DFlash-2、1-Phase FPU）",
+        svg10: "Blackhole 原生 GSQ-RCO 原理：5 阶段流水线、块内 GSQ 与 MCKP 凸包",
+        svg11: "100% QB2 独立 MiniCPM5-15B 实硅验证（R²=0.99992）与 Qwen4 对比 MiniCPM5 因果矩阵"
       },
       ctrl: { play: "播放", pause: "暂停", step: "+1 步", model: "模型", stage: "模式", dvfs: "AICLK DVFS", format: "格式", copy: "复制", copied: "已复制" },
       badge: { measured: "实测", spec: "官方规格", derived: "推导" },

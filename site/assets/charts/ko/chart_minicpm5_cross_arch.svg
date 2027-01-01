@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img">
+  <title>MiniCPM5-15B 단독 QB2 실리콘 검증 (R²=0.9999) 및 아키텍처 교차 인과 분해</title>
+  <defs>
+    <marker id="arr-e" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#0E7C5B"/>
+    </marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="#0052CC"/>
+    </marker>
+  </defs>
+  <style>
+    .t-head  { font: 700 17.8px/1.25 'Pretendard', 'Noto Sans KR', 'Noto Sans CJK KR', -apple-system, BlinkMacSystemFont, sans-serif; fill: #111111; letter-spacing: -0.02em; }
+    .t-sec   { font: 700 12.8px/1.25 'Pretendard', 'Noto Sans KR', 'Noto Sans CJK KR', -apple-system, BlinkMacSystemFont, sans-serif; fill: #111111; }
+    .t-sec-b { font: 700 12.8px/1.25 'Pretendard', 'Noto Sans KR', 'Noto Sans CJK KR', -apple-system, BlinkMacSystemFont, sans-serif; fill: #0052CC; }
+    .t-sec-g { font: 700 12.8px/1.25 'Pretendard', 'Noto Sans KR', 'Noto Sans CJK KR', -apple-system, BlinkMacSystemFont, sans-serif; fill: #0E7C5B; }
+    .t-step  { font: 700 11.8px/1.25 'Pretendard', 'Noto Sans KR', 'Noto Sans CJK KR', -apple-system, BlinkMacSystemFont, sans-serif; fill: #111111; }
+    .t-lbl   { font: 600 11.0px/1.25 'Pretendard', 'Noto Sans KR', 'Noto Sans CJK KR', -apple-system, BlinkMacSystemFont, sans-serif; fill: #111111; font-variant-numeric: tabular-nums; }
+    .t-note  { font: 400 10.2px/1.3 'Pretendard', 'Noto Sans KR', 'Noto Sans CJK KR', -apple-system, BlinkMacSystemFont, sans-serif; fill: #575B5F; font-variant-numeric: tabular-nums; }
+    .t-tiny  { font: 400 9.6px/1.25 'Pretendard', 'Noto Sans KR', 'Noto Sans CJK KR', -apple-system, BlinkMacSystemFont, sans-serif; fill: #575B5F; font-variant-numeric: tabular-nums; }
+    .t-val   { font: 700 11.0px/1.25 'Pretendard', 'Noto Sans KR', 'Noto Sans CJK KR', -apple-system, BlinkMacSystemFont, sans-serif; fill: #111111; font-variant-numeric: tabular-nums; }
+    .t-val-b { font: 700 11.0px/1.25 'Pretendard', 'Noto Sans KR', 'Noto Sans CJK KR', -apple-system, BlinkMacSystemFont, sans-serif; fill: #0052CC; font-variant-numeric: tabular-nums; }
+    .t-val-g { font: 700 11.0px/1.25 'Pretendard', 'Noto Sans KR', 'Noto Sans CJK KR', -apple-system, BlinkMacSystemFont, sans-serif; fill: #0E7C5B; font-variant-numeric: tabular-nums; }
+    .t-val-r { font: 700 11.0px/1.25 'Pretendard', 'Noto Sans KR', 'Noto Sans CJK KR', -apple-system, BlinkMacSystemFont, sans-serif; fill: #C83E2B; font-variant-numeric: tabular-nums; }
+    .t-stat  { font: 700 11.8px/1.25 'Pretendard', 'Noto Sans KR', 'Noto Sans CJK KR', -apple-system, BlinkMacSystemFont, sans-serif; fill: #0052CC; font-variant-numeric: tabular-nums; }
+    .t-bar-w { font: 700 10.2px/1.2 'Pretendard', 'Noto Sans KR', 'Noto Sans CJK KR', -apple-system, BlinkMacSystemFont, sans-serif; fill: #FFFFFF; font-variant-numeric: tabular-nums; }
+    .halo    { paint-order: stroke; stroke: #FFFFFF; stroke-width: 3.5px; stroke-linejoin: round; }
+    .rule    { stroke: #D8DCE0; stroke-width: 1; }
+    .grid    { stroke: #E5E9EE; stroke-width: 1; }
+    .axis    { stroke: #94A3B8; stroke-width: 1; }
+    .leader  { stroke: #94A3B8; stroke-width: 1; fill: none; }
+</style>
+  <rect width="960" height="560" fill="#FFFFFF"/>
+
+  <text x="24" y="34" class="t-head">MiniCPM5-15B 단독 QB2 실리콘 검증 (R²=0.9999) 및 아키텍처 교차 인과 분해</text>
+
+  <!-- LEFT PANEL -->
+  <text x="24" y="66" class="t-sec-g">실측 4x P300c 실리콘 KL_top64 vs B=1 처리량 (8종·6포맷 전체)</text>
+  <polygon points="30,82 35,87 30,92 25,87" fill="#0E7C5B"/><text x="39" y="90.5" class="t-tiny">0-사이클 HW (72–76 t/s)</text>
+  <circle cx="174" cy="87" r="4" fill="#0052CC"/><text x="182" y="90.5" class="t-tiny">실칩 IQ3/TQ1 (18–21 t/s)</text>
+  <polygon points="326,82 331,91 321,91" fill="#C83E2B"/><text x="335" y="90.5" class="t-tiny">붕괴 (Uniform 3.5b)</text>
+
+  <text x="24" y="109" class="t-tiny">실측 KL_top64 (0.55 // 1.40 절단)</text>
+  <line x1="68.0" y1="478.0" x2="462.0" y2="478.0" class="axis"/>
+  <text x="61.0" y="481.5" text-anchor="end" class="t-tiny">0.00</text>
+  <line x1="68.0" y1="401.6" x2="462.0" y2="401.6" class="grid"/>
+  <text x="61.0" y="405.1" text-anchor="end" class="t-tiny">0.15</text>
+  <line x1="68.0" y1="325.3" x2="462.0" y2="325.3" class="grid"/>
+  <text x="61.0" y="328.8" text-anchor="end" class="t-tiny">0.30</text>
+  <line x1="68.0" y1="248.9" x2="462.0" y2="248.9" class="grid"/>
+  <text x="61.0" y="252.4" text-anchor="end" class="t-tiny">0.45</text>
+  <line x1="68.0" y1="132.0" x2="462.0" y2="132.0" class="grid"/>
+  <text x="61.0" y="135.5" text-anchor="end" class="t-val-r">1.40</text>
+  <line x1="68.0" y1="120" x2="68.0" y2="478.0" class="axis"/>
+  <text x="68.0" y="493.0" text-anchor="middle" class="t-tiny">0</text>
+  <line x1="160.7" y1="120" x2="160.7" y2="478.0" class="grid"/>
+  <text x="160.7" y="493.0" text-anchor="middle" class="t-tiny">20</text>
+  <line x1="253.4" y1="120" x2="253.4" y2="478.0" class="grid"/>
+  <text x="253.4" y="493.0" text-anchor="middle" class="t-tiny">40</text>
+  <line x1="346.1" y1="120" x2="346.1" y2="478.0" class="grid"/>
+  <text x="346.1" y="493.0" text-anchor="middle" class="t-tiny">60</text>
+  <line x1="438.8" y1="120" x2="438.8" y2="478.0" class="grid"/>
+  <text x="438.8" y="493.0" text-anchor="middle" class="t-tiny">80</text>
+  <rect x="62.0" y="164" width="12" height="14" fill="#FFFFFF"/>
+  <line x1="63.0" y1="168" x2="73.0" y2="163" stroke="#575B5F" stroke-width="1.3"/>
+  <line x1="63.0" y1="175" x2="73.0" y2="170" stroke="#575B5F" stroke-width="1.3"/>
+  <line x1="157.5" y1="417.9" x2="397.9" y2="451.6" stroke="#0E7C5B" stroke-width="1.6" stroke-dasharray="4 2" marker-end="url(#arr-e)"/>
+  <text x="257.7" y="397.9" text-anchor="middle" class="t-val-g halo">4.19× 고속 · KL -55.9%</text>
+  <line x1="198.2" y1="139.3" x2="170.2" y2="256.7" stroke="#0052CC" stroke-width="1.6" marker-end="url(#arr-b)"/>
+  <text x="210.2" y="200" class="t-val-b halo">-69.98% KL · 한국어 PPL 36.6×</text>
+  <polygon points="404.6,470.3 410.1,475.8 404.6,481.3 399.1,475.8" fill="#0E7C5B" stroke="#FFFFFF" stroke-width="1"/>
+  <circle cx="409.9" cy="450.6" r="9.0" fill="none" stroke="#0052CC" stroke-width="1.5"/>
+  <polygon points="409.9,445.1 415.4,450.6 409.9,456.1 404.4,450.6" fill="#0E7C5B" stroke="#FFFFFF" stroke-width="1"/>
+  <polygon points="411.2,237.9 416.7,243.4 411.2,248.9 405.7,243.4" fill="#0E7C5B" stroke="#FFFFFF" stroke-width="1"/>
+  <circle cx="422.7" cy="335.5" r="4.5" fill="#FFFFFF" stroke="#64748B" stroke-width="1.6"/>
+  <circle cx="417.3" cy="341.2" r="4.5" fill="#475569" stroke="#FFFFFF" stroke-width="1"/>
+  <circle cx="149.5" cy="415.9" r="5.0" fill="#0052CC" stroke="#FFFFFF" stroke-width="1.1"/>
+  <circle cx="166.2" cy="264.7" r="5.0" fill="#0052CC" stroke="#FFFFFF" stroke-width="1.1"/>
+  <polygon points="202.2,126.8 207.7,136.8 196.7,136.8" fill="#C83E2B" stroke="#FFFFFF" stroke-width="1"/>
+  <text x="395.6" y="473.8" text-anchor="end" class="t-lbl halo">anchor_BFP8 (0.004 · 72.6 t/s)</text>
+  <line x1="409.9" y1="440.6" x2="409.9" y2="424.6" class="leader"/>
+  <text x="413.9" y="407.6" text-anchor="end" class="t-val-b halo">bh_hw_4.8 (0.054 · 73.8 t/s · 최적)</text>
+  <text x="413.9" y="420.6" text-anchor="end" class="t-tiny halo">4.5b 균일 대비 KL -80.8%</text>
+  <text x="409.3" y="337.2" text-anchor="end" class="t-lbl halo">uniform_BFP4_gsq (0.269 · 75.8)</text>
+  <text x="409.3" y="351.2" text-anchor="end" class="t-tiny halo">round 0.280 → gsq -4.0% 무료</text>
+  <text x="401.2" y="247.4" text-anchor="end" class="t-val-g halo">bh_hw_4.0 (0.461 · 74.0 t/s)</text>
+  <line x1="149.5" y1="408.9" x2="149.5" y2="389.9" class="leader"/>
+  <text x="80" y="371.9" class="t-val-b halo">bh_mem_4.0 (0.122)</text>
+  <text x="80" y="385.9" class="t-tiny halo">83% 실칩 IQ3 · 17.6 t/s</text>
+  <text x="176.2" y="262.7" class="t-val-b halo">bh_mem_3.5 (0.419 · 21.2 t/s)</text>
+  <text x="176.2" y="276.7" class="t-tiny halo">한국어 PPL 13.5 · 한자 0자</text>
+  <text x="212.2" y="130.3" class="t-val-r halo">uniform_3.5 (1.396 · 29.0 t/s)</text>
+  <text x="212.2" y="144.3" class="t-tiny halo">한국어 PPL 495.0 · 한자 69자 붕괴</text>
+  <text x="74" y="520" class="t-stat">Sim ↔ Silicon (8종·6포맷): PPL R²=0.99992</text>
+  <text x="74" y="536" class="t-note">KL R²=0.99984 · Top-1 R²=0.99935 · ρ=1.00</text>
+  <text x="265" y="504" text-anchor="middle" class="t-tiny">실측 4x P300c B=1 디코드 속도 (tok/s · 우하단이 최적)</text>
+
+  <!-- Center Divider -->
+  <line x1="488" y1="54" x2="488" y2="540" class="rule"/>
+
+  <!-- RIGHT PANEL -->
+  <text x="506" y="66" class="t-sec-b">교차 인과 분해: Qwen4 (HC+MoE) vs MiniCPM5 (Pre-Norm)</text>
+  <rect x="506" y="80" width="10" height="8" rx="1.5" fill="#C83E2B"/><text x="520" y="88" class="t-tiny">Qwen4-35B (4-스트림 HC)</text>
+  <rect x="668" y="80" width="10" height="8" rx="1.5" fill="#0052CC"/><text x="682" y="88" class="t-tiny">MiniCPM5-15B (표준 Pre-Norm)</text>
+  <text x="506" y="114.0" class="t-lbl">1. 1-Phase HiFi2 FPU 누적 페널티 (균일 BFP4 실리콘−시뮬 ΔKL)</text>
+  <line x1="606.0" y1="124.0" x2="606.0" y2="166.0" class="axis"/>
+  <text x="600.0" y="138.0" text-anchor="end" class="t-tiny">Qwen4 (HC)</text>
+  <rect x="606.0" y="127.0" width="189.0" height="14" rx="2" fill="#C83E2B"/>
+  <text x="801.0" y="138.0" class="t-val-r">+0.105 KL</text>
+  <text x="600.0" y="159.0" text-anchor="end" class="t-tiny">MiniCPM5</text>
+  <rect x="603.0" y="148.0" width="3.5" height="14" rx="1" fill="#0E7C5B"/>
+  <text x="612.0" y="159.0" class="t-val-g">-0.0016 KL (페널티 0)</text>
+  <text x="506" y="184.0" class="t-note">→ HC 다중 스트림 잔차 혼합이 Qwen4 FPU 누적 오차의 직접 원인임을 입증</text>
+  <line x1="506" y1="196.0" x2="936" y2="196.0" class="rule"/>
+  <text x="506" y="214.0" class="t-lbl">2. 국소 Act_MSE 프록시 순위 상관 (고정 포맷 Spearman ρ)</text>
+  <line x1="606.0" y1="224.0" x2="606.0" y2="266.0" class="axis"/>
+  <line x1="822.0" y1="224.0" x2="822.0" y2="266.0" class="grid"/>
+  <text x="600.0" y="238.0" text-anchor="end" class="t-tiny">Qwen4 (HC)</text>
+  <rect x="612.5" y="227.0" width="17.3" height="14" rx="2" fill="#C83E2B"/>
+  <text x="635.8" y="238.0" class="t-val-r">+0.03..+0.11 (붕괴)</text>
+  <text x="600.0" y="259.0" text-anchor="end" class="t-tiny">MiniCPM5</text>
+  <rect x="606.0" y="251.0" width="125.3" height="8" rx="1" fill="#BFDBFE"/>
+  <rect x="731.3" y="248.0" width="19.4" height="14" rx="2" fill="#0052CC"/>
+  <text x="756.7" y="259.0" class="t-val-b">+0.58..+0.67 (복원)</text>
+  <text x="506" y="284.0" class="t-note">→ HC 제거 시 복원되나, Suffix-KL 대비 여전히 33–42% 순위 오차 잔존</text>
+  <line x1="506" y1="296.0" x2="936" y2="296.0" class="rule"/>
+  <text x="506" y="314.0" class="t-lbl">3. 1 − Weight_Cos 프록시 순위 상관 (Spearman ρ · 중심 0)</text>
+  <line x1="724.8" y1="324.0" x2="724.8" y2="366.0" class="axis"/>
+  <text x="724.8" y="375.0" text-anchor="middle" class="t-tiny">0</text>
+  <text x="600.0" y="338.0" text-anchor="end" class="t-tiny">Qwen4 (HC)</text>
+  <rect x="629.8" y="327.0" width="77.8" height="14" rx="2" fill="#C83E2B"/>
+  <text x="729.1" y="338.0" class="t-val-r">-0.44..-0.08</text>
+  <text x="600.0" y="359.0" text-anchor="end" class="t-tiny">MiniCPM5</text>
+  <rect x="638.4" y="348.0" width="110.2" height="14" rx="2" fill="#C83E2B" opacity="0.75"/>
+  <text x="752.9" y="359.0" class="t-val-r">-0.40..+0.11</text>
+  <text x="506" y="388.0" class="t-note">→ 두 아키텍처 모두 보편적 실패: 가중치 코사인만으로 RCO 배분 불가</text>
+  <line x1="506" y1="400.0" x2="936" y2="400.0" class="rule"/>
+  <text x="506" y="418.0" class="t-lbl">4. 도메인 감도 비대칭 (한국어·코드 vs 수학 BFP2 KL 배율)</text>
+  <line x1="606.0" y1="428.0" x2="606.0" y2="472.0" class="axis"/>
+  <line x1="666.0" y1="428.0" x2="666.0" y2="472.0" stroke="#94A3B8" stroke-width="1.1" stroke-dasharray="3 2"/>
+  <text x="666.0" y="483.0" text-anchor="middle" class="t-tiny">1.0× Math</text>
+  <text x="600.0" y="442.0" text-anchor="end" class="t-tiny">Qwen4 (35B)</text>
+  <rect x="606.0" y="431.0" width="150.0" height="14" rx="2" fill="#2B7DE9"/>
+  <rect x="756.0" y="431.0" width="30.0" height="14" rx="2" fill="#0052CC"/>
+  <text x="792.0" y="442.0" class="t-val-b">2.5–3.0×</text>
+  <text x="600.0" y="464.0" text-anchor="end" class="t-tiny">MiniCPM5</text>
+  <rect x="606.0" y="453.0" width="192.0" height="14" rx="2" fill="#0052CC"/>
+  <text x="804.0" y="464.0" class="t-val-b">3.2×</text>
+  <text x="506" y="500.0" class="t-note">→ 보편 법칙: 저비트 붕괴는 두 모델 모두 한국어에서 최초 발현 (최고 37.7 °C)</text>
+</svg>

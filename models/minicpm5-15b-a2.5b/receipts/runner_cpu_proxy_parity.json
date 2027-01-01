@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "n_tokens": 16,
+  "n_positions": 15,
+  "bf16_28L_parity": {
+    "mean_cos": 0.9993397,
+    "min_cos": 0.9979345,
+    "top1_agree": 1.0,
+    "top1_exact_matches": 15,
+    "hf_mean_nll": 3.052302,
+    "runner_mean_nll": 3.047477,
+    "nll_mae": 0.035336,
+    "kl_full": 0.001393,
+    "max_abs_logit": 0.7379,
+    "kl_top64_tail_vs_pass0_ref": 0.001318,
+    "nll_mae_vs_pass0_ref": 0.04986
+  },
+  "all_6_formats_2L_smoke": {
+    "BFP8": 14.2062,
+    "BFP4_round": 14.0191,
+    "BFP4_gsq": 14.1476,
+    "BH-IQ3": 13.7499,
+    "BFP2_gsq": 12.3376,
+    "TQ1_75": 13.6705
+  },
+  "mixed_alloc_generate_smoke": "PASS"
+}

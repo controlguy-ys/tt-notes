@@ -3,7 +3,7 @@
 [← Back to Root Router](../README.md) · [Previous Unified Report (2026-12-29)](./QB2_Unified_Benchmark_Report_2026-12-29.md)
 
 > **Hardware**: Tenstorrent QuietBox Blackhole (`2× P300c` = 4 Blackhole ASICs, 480 Tensix tiles, 2,400 RISC-V cores, 130.56 GiB GDDR6, 8-link Ethernet Ring @ 1350 MHz AICLK; Ryzen 7 9700X Zen 5 AVX-512, 249 GiB DDR5)
-> **Scope**: Two major milestones delivered on 2027-01-01 — (1) end-to-end 220B `tencent/Hy4.1-flash` Custom GSQ-RCO bare-metal port, unbiased Matched-32K & Korean KMMLU verification, and public `tt-model-manager` v5.1 release; and (2) exhaustive pure-BF16 Blackhole-Native GSQ-RCO sensitivity, Rate-Distortion Pareto study, and **Phase C real 4× Blackhole P300c silicon validation** on `Qwen/Qwen4-35B-A3B`.
+> **Scope**: Three major milestones delivered on 2027-01-01 — (1) end-to-end 220B `tencent/Hy4.1-flash` Custom GSQ-RCO bare-metal port, unbiased Matched-32K & Korean KMMLU verification, and public `tt-model-manager` v5.1 release; (2) exhaustive pure-BF16 Blackhole-Native GSQ-RCO sensitivity, Rate-Distortion Pareto study, and **Phase C real 4× Blackhole P300c silicon validation** on `Qwen/Qwen4-35B-A3B`; and (3) **100% QB2-Standalone unseen-model validation** on `openbmb/MiniCPM5-15B-A2.5B` (`0%` NVIDIA GPU, `0%` ISTA RCO, all `6` real HW formats on live 4× P300c) plus controlled cross-architecture causal ablation.
 
 ---
 
@@ -62,8 +62,29 @@ All 7 key allocations were pre-packed directly from pure BF16 `Qwen/Qwen4-35B-A3
 
 ---
 
-## 3. Cross-Model Implications for Blackhole Silicon
+## 3. Track 3 — 100% QB2-Standalone `openbmb/MiniCPM5-15B-A2.5B` Validation & Cross-Architecture Causal Proof
 
-1. **Direct BF16 Zero-Double-Quantization & 2-Phase `BFP8C` Backbone Rule Across Scales (`30B`, `35B`, `220B`)**: Packing directly from BF16 into 2-phase `BFP8_b` for sensitive backbones (`HC / Attn / PLE / Shared / lm_head`) plus 0-cycle `BFP4_b (gsq_opt)` / `BFP2_b` MoE avoids both double-quantization loss and the newly discovered `+0.105 KL` 1-phase HiFi2 FPU compounding penalty — delivering `100%` AIME25 / `96%` GPQA-Diamond on `Hy4.1-flash (220B)` and **`511.7 tok/s` peak DFlash-2** (`PPL 3.9785`) on `Qwen4-35B-A3B`.
-2. **Exact Suffix-KL Replaces Local Proxies on HC + MoE**: Hyper-Connection streams (`L01.hc`, `370×`/param) and Top-K MoE router cascades render local weight-cosine (`rho = -0.08 .. -0.44`) unreliable for per-layer bit allocation; suffix-KL sensitivity maps unlock **`-27.36%` real-silicon KL** (`-18.5%` to `-38.5%` across `2.5–4.0 bpw`) and prevent Korean-to-Chinese generation collapse on real hardware.
-3. **Standalone QB2 Deployment Without External GPUs**: All published packages (`9` public repositories under `huggingface.co/yunsooJ`) and Phase C allocation maps pack directly from upstream BF16 weights on host CPU and execute 100% on-chip across 4× Blackhole P300c.
+- **Model Route & Full Principles Report**: [`models/minicpm5-15b-a2.5b/`](../models/minicpm5-15b-a2.5b/README.md) · [`minicpm5_standalone_qb2_gsq_rco_report.md`](../models/minicpm5-15b-a2.5b/reports/minicpm5_standalone_qb2_gsq_rco_report.md)
+- **Protocol**: `0%` NVIDIA GPU compute (all Pass 0–3 suffix-replay sweeps on QB2 Ryzen 7 9700X `avx512_bf16`), `0%` ISTA-DASLab RCO maps, `0` new RISC-V firmware (reused `libbh_hy4_fw.a` natively supporting all `6` real Blackhole formats incl. on-chip `BH-IQ3` & 5-core `TQ1_75`, peak temp `37.65°C <= 85°C`).
+
+### Real 4× Blackhole P300c Silicon Results (`minicpm5_silicon_validation.json`, `eval_8x512` BF16 Teacher `PPL = 4.3034`)
+
+| Config | Avg bpw | Real GDDR6 | Sim PPL | **Si PPL** | **Si `KL_t64`** (Sim) | **Si Top-1** | **Si KO PPL** | **Real Si `B1`** | Key Finding |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| **`anchor_BFP8`** | `8.50` | `14.68 GiB` | `4.3142` | **`4.3013`** | **`0.00438`** (`0.00492`) | **`96.84%`** | `9.14` | **`72.62 t/s`** | Lossless BF16 parity (`0` Hanzi, `2/2` Python) |
+| **`bh_hw_4.8`** (**Prod King**) | `4.80` | **`8.33 GiB`** | `4.4003` | **`4.4016`** | **`0.05381`** (`0.05249`) | **`90.44%`** | **`9.76`** | **`73.76 t/s`** | **`-80.8%` KL** vs `uniform_BFP4`; **`4.19×`** faster than `BH-IQ3` |
+| **`bh_mem_4.0`** (`83%` real `BH-IQ3`) | `4.00` | `6.99 GiB` | `4.5747` | **`4.5735`** | **`0.12194`** (`0.11967`) | **`85.86%`** | `10.26` | `17.59 t/s` | Real on-chip `BH-IQ3` `4.21×` slower than `bh_hw_4.0` |
+| `uniform_BFP4_{round,gsq}` | `4.50` | `7.77 GiB` | `5.51 / 5.40` | **`5.51 / 5.39`** | **`0.280 / 0.269`** (`0.282 / 0.270`) | `78.4 / 78.6%` | `12.6 / 12.7` | `76.1 / 75.8 t/s` | **`-3.99%` free GSQ KL**; **`-0.0015 KL`** sim gap (zero HC!) |
+| **`bh_mem_3.5`** (`63% IQ3 + 27% TQ1`) | `3.49` | `6.12 GiB` | `5.7487` | **`5.7514`** | **`0.41897`** (`0.41901`) | **`74.39%`** | **`13.54`** | `21.18 t/s` | **`-69.98%` KL**, **`36.6×` better KO PPL**, `0` Hanzi, `2/2` Python |
+| `uniform_3.5` (Collapse) | `3.49` | `6.10 GiB` | `16.1225` | **`16.7267`** | **`1.39571`** (`1.35971`) | `61.20%` | **`495.04`** | `28.95 t/s` | Severe collapse: KO loop + **69 Hanzi** + Python `SyntaxError` |
+
+- **Sim-to-Silicon Fidelity Across All 8 Configs & All 6 Real HW Formats**: `PPL` **$R^2 = 0.99992$**, `KL_top64` **$R^2 = 0.99984$** (`MAE = 0.00555`), `Top-1` **$R^2 = 0.99935$**, `B=1` Speed **$R^2 = 0.9857$** (`\rho = 0.9940`).
+- **Controlled Causal Proof (`Qwen4 HC+MoE` vs `MiniCPM5 Pre-Norm MoE`)**: Removing Hyper-Connections eliminates the `+0.105 KL` 1-phase HiFi2 FPU compounding penalty (`-0.0015 KL` on MiniCPM5) and restores `Act_MSE` proxy rank (`+0.03..+0.11 -> +0.58..+0.67`), while `1 - Weight_Cos` failure (`-0.44..+0.13`) and Korean/Code `2.5–3.2×` fragility hold as universal cross-architecture laws.
+
+---
+
+## 4. Cross-Model Implications for Blackhole Silicon
+
+1. **Direct BF16 Zero-Double-Quantization & 2-Phase `BFP8C` Backbone Rule Across Scales (`15B`, `30B`, `35B`, `220B`)**: Packing directly from BF16 into 2-phase `BFP8_b` for sensitive backbones (`HC / Attn / PLE / Shared / lm_head`) plus 0-cycle `BFP4_b (gsq_opt)` / `BFP2_b` MoE avoids double-quantization loss, Hyper-Connection HiFi2 compounding, and software-LUT slowdowns (`4.19×` faster than real on-chip `BH-IQ3`) — delivering `100%` AIME25 / `96%` GPQA-Diamond on `Hy4.1-flash (220B)`, `511.7 tok/s` peak DFlash-2 on `Qwen4-35B-A3B`, and `-80.8%` real KL on `MiniCPM5-15B-A2.5B`.
+2. **Exact Suffix-KL Replaces Local Proxies on MoE Architectures**: Weight cosine (`1 - Weight_Cos`, `rho = -0.44..+0.13`) fails universally across both Hyper-Connected and standard Pre-Norm MoE architectures; deterministic suffix-KL + MCKP cuts real-silicon KL by `-27.36%` (vs ISTA on Qwen4) and `-69.98%` to `-80.8%` (vs Uniform on MiniCPM5) while eliminating Korean-to-Chinese generation collapse.
+3. **100% Standalone QB2 Calibration & Deployment Without External GPUs**: Both calibration (exact suffix-KL on QB2 Ryzen 7 9700X `avx512_bf16`) and inference (`9` public repositories under `huggingface.co/yunsooJ` plus unseen-model MiniCPM5 validation) run 100% natively on QuietBox 2 with zero NVIDIA GPUs and zero external sensitivity maps.

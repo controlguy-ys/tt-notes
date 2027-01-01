@@ -1,0 +1,30 @@
+{
+  "pass": 0,
+  "elapsed_s": 40.9,
+  "model_id": "openbmb/MiniCPM5-15B-A2.5B",
+  "vocab_size": 130560,
+  "suffix_exact_max_diff": 0.0,
+  "calib": {
+    "n_seqs": 8,
+    "seq_len": 256,
+    "overall_ppl": 4.8931,
+    "domain_ppl": {
+      "korean": 8.6678,
+      "english": 4.9602,
+      "code": 6.3469,
+      "math": 2.1008
+    }
+  },
+  "eval": {
+    "n_seqs": 8,
+    "seq_len": 512,
+    "overall_ppl": 4.3034,
+    "domain_ppl": {
+      "korean": 9.1205,
+      "english": 7.7126,
+      "code": 2.2001,
+      "math": 2.2162
+    },
+    "top64_mass_mean": 0.969074
+  }
+}

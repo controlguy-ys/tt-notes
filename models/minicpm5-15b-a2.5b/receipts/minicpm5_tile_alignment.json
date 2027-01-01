@@ -1,0 +1,22 @@
+{
+  "model": "openbmb/MiniCPM5-15B-A2.5B",
+  "total_params": 15002556640,
+  "quantizable_linear_params": 14726201344,
+  "total_linear_tensors": 13184,
+  "non_router_linear_tensors": 13157,
+  "all_non_router_tile32_aligned": true,
+  "all_non_router_k64_aligned": true,
+  "all_non_router_tp4_row_tile32_aligned": true,
+  "all_non_router_tp4_col_tile32_aligned": true,
+  "unaligned_linear_tensors": [],
+  "unique_quantizable_shapes": {
+    "[512, 2048]": 8694,
+    "[2048, 512]": 4347,
+    "[130560, 2048]": 1,
+    "[2048, 8192]": 1,
+    "[8192, 2048]": 30,
+    "[256, 2048]": 56,
+    "[2048, 4096]": 28
+  },
+  "elapsed_seconds": 15.982
+}

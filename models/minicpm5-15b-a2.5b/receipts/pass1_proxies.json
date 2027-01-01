@@ -1,0 +1,4891 @@
+{
+  "pass": 1,
+  "elapsed_s": 763.57,
+  "n_groups": 111,
+  "groups": {
+    "L00.attn": {
+      "layer": 0,
+      "kind": "attn",
+      "n_params": 26214400,
+      "active_frac": 1.0,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 1.9430457562918945e-08,
+          "weight_snr_db": 42.429,
+          "act_mse": 0.83
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993328,
+          "weight_mse": 4.5674221473746e-06,
+          "weight_snr_db": 18.717,
+          "act_mse": 187.1569
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993877,
+          "weight_mse": 4.152082792643341e-06,
+          "weight_snr_db": 19.131,
+          "act_mse": 172.9955
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989435,
+          "weight_mse": 7.1452504380431496e-06,
+          "weight_snr_db": 16.774,
+          "act_mse": 306.5232
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.899275,
+          "weight_mse": 6.503154552774504e-05,
+          "weight_snr_db": 7.183,
+          "act_mse": 1852.5775
+        },
+        "TQ1_75": {
+          "weight_cos": 0.888309,
+          "weight_mse": 7.169553762651049e-05,
+          "weight_snr_db": 6.759,
+          "act_mse": 4595.1057
+        }
+      }
+    },
+    "L00.dense_mlp": {
+      "layer": 0,
+      "kind": "dense_mlp",
+      "n_params": 50331648,
+      "active_frac": 1.0,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.99997,
+          "weight_mse": 1.219179453689397e-08,
+          "weight_snr_db": 42.212,
+          "act_mse": 0.1906
+        },
+        "BFP4_round": {
+          "weight_cos": 0.992961,
+          "weight_mse": 2.873492273162507e-06,
+          "weight_snr_db": 18.488,
+          "act_mse": 44.9424
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993618,
+          "weight_mse": 2.5814298775609736e-06,
+          "weight_snr_db": 18.954,
+          "act_mse": 40.2858
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989122,
+          "weight_mse": 4.38985701597024e-06,
+          "weight_snr_db": 16.648,
+          "act_mse": 69.3216
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.898113,
+          "weight_mse": 3.927644502255134e-05,
+          "weight_snr_db": 7.131,
+          "act_mse": 614.2801
+        },
+        "TQ1_75": {
+          "weight_cos": 0.890169,
+          "weight_mse": 4.25645872989359e-05,
+          "weight_snr_db": 6.782,
+          "act_mse": 663.461
+        }
+      }
+    },
+    "L01.attn": {
+      "layer": 1,
+      "kind": "attn",
+      "n_params": 26214400,
+      "active_frac": 1.0,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 1.8129536343280962e-08,
+          "weight_snr_db": 42.357,
+          "act_mse": 0.613
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993216,
+          "weight_mse": 4.262321835994953e-06,
+          "weight_snr_db": 18.644,
+          "act_mse": 142.5189
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993767,
+          "weight_mse": 3.878490642819088e-06,
+          "weight_snr_db": 19.054,
+          "act_mse": 129.5486
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989368,
+          "weight_mse": 6.597946594411042e-06,
+          "weight_snr_db": 16.747,
+          "act_mse": 252.3972
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.898149,
+          "weight_mse": 6.031028169672936e-05,
+          "weight_snr_db": 7.137,
+          "act_mse": 2822.6775
+        },
+        "TQ1_75": {
+          "weight_cos": 0.883866,
+          "weight_mse": 6.829792575445026e-05,
+          "weight_snr_db": 6.597,
+          "act_mse": 3824.4332
+        }
+      }
+    },
+    "L01.moe_gate_up": {
+      "layer": 1,
+      "kind": "moe_gate_up",
+      "n_params": 335544320,
+      "active_frac": 0.1,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 1.1504464225708943e-08,
+          "weight_snr_db": 42.423,
+          "act_mse": 0.0381
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993292,
+          "weight_mse": 2.7111100280308165e-06,
+          "weight_snr_db": 18.7,
+          "act_mse": 8.9742
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993973,
+          "weight_mse": 2.415303242742084e-06,
+          "weight_snr_db": 19.202,
+          "act_mse": 8.0053
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.98959,
+          "weight_mse": 4.162438563071191e-06,
+          "weight_snr_db": 16.838,
+          "act_mse": 13.7944
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.901752,
+          "weight_mse": 3.764650318771601e-05,
+          "weight_snr_db": 7.274,
+          "act_mse": 125.0133
+        },
+        "TQ1_75": {
+          "weight_cos": 0.897647,
+          "weight_mse": 3.966285439673811e-05,
+          "weight_snr_db": 7.047,
+          "act_mse": 132.1738
+        }
+      }
+    },
+    "L01.moe_down": {
+      "layer": 1,
+      "kind": "moe_down",
+      "n_params": 167772160,
+      "active_frac": 0.1,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 1.1826654144897476e-08,
+          "weight_snr_db": 42.353,
+          "act_mse": 0.1984
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993177,
+          "weight_mse": 2.7900592613150366e-06,
+          "weight_snr_db": 18.625,
+          "act_mse": 46.8094
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.99386,
+          "weight_mse": 2.4887964173103684e-06,
+          "weight_snr_db": 19.122,
+          "act_mse": 41.7551
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.98945,
+          "weight_mse": 4.267328040441498e-06,
+          "weight_snr_db": 16.78,
+          "act_mse": 71.5939
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.900359,
+          "weight_mse": 3.858471463900059e-05,
+          "weight_snr_db": 7.217,
+          "act_mse": 647.3441
+        },
+        "TQ1_75": {
+          "weight_cos": 0.895548,
+          "weight_mse": 4.0880899177864194e-05,
+          "weight_snr_db": 6.966,
+          "act_mse": 685.8677
+        }
+      }
+    },
+    "L01.shared": {
+      "layer": 1,
+      "kind": "shared",
+      "n_params": 3145728,
+      "active_frac": 1.0,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999965,
+          "weight_mse": 5.993264255247747e-09,
+          "weight_snr_db": 41.571,
+          "act_mse": 0.0082
+        },
+        "BFP4_round": {
+          "weight_cos": 0.991864,
+          "weight_mse": 1.4099094111467518e-06,
+          "weight_snr_db": 17.856,
+          "act_mse": 1.8967
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.992508,
+          "weight_mse": 1.285257629509336e-06,
+          "weight_snr_db": 18.258,
+          "act_mse": 1.7341
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.987701,
+          "weight_mse": 2.103780502693553e-06,
+          "weight_snr_db": 16.118,
+          "act_mse": 2.9388
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.891803,
+          "weight_mse": 1.7614185708225705e-05,
+          "weight_snr_db": 6.889,
+          "act_mse": 24.7921
+        },
+        "TQ1_75": {
+          "weight_cos": 0.864788,
+          "weight_mse": 2.1708334315917455e-05,
+          "weight_snr_db": 5.981,
+          "act_mse": 33.1606
+        }
+      }
+    },
+    "L02.attn": {
+      "layer": 2,
+      "kind": "attn",
+      "n_params": 26214400,
+      "active_frac": 1.0,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 2.0964529880984627e-08,
+          "weight_snr_db": 42.333,
+          "act_mse": 0.8264
+        },
+        "BFP4_round": {
+          "weight_cos": 0.99318,
+          "weight_mse": 4.927783975290368e-06,
+          "weight_snr_db": 18.622,
+          "act_mse": 180.0258
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993732,
+          "weight_mse": 4.485976642172318e-06,
+          "weight_snr_db": 19.03,
+          "act_mse": 163.6023
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989261,
+          "weight_mse": 7.664659860893153e-06,
+          "weight_snr_db": 16.703,
+          "act_mse": 311.7566
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.898332,
+          "weight_mse": 6.92454568343237e-05,
+          "weight_snr_db": 7.144,
+          "act_mse": 2720.1719
+        },
+        "TQ1_75": {
+          "weight_cos": 0.882736,
+          "weight_mse": 7.921242679003625e-05,
+          "weight_snr_db": 6.56,
+          "act_mse": 3835.8379
+        }
+      }
+    },
+    "L02.moe_gate_up": {
+      "layer": 2,
+      "kind": "moe_gate_up",
+      "n_params": 335544320,
+      "active_frac": 0.1,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 1.1558535106814815e-08,
+          "weight_snr_db": 42.426,
+          "act_mse": 0.0543
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993298,
+          "weight_mse": 2.7234571462031452e-06,
+          "weight_snr_db": 18.704,
+          "act_mse": 12.7787
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993979,
+          "weight_mse": 2.425784259685315e-06,
+          "weight_snr_db": 19.206,
+          "act_mse": 11.392
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989607,
+          "weight_mse": 4.178108429186977e-06,
+          "weight_snr_db": 16.845,
+          "act_mse": 19.6135
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.901906,
+          "weight_mse": 3.7799333222210406e-05,
+          "weight_snr_db": 7.28,
+          "act_mse": 176.8096
+        },
+        "TQ1_75": {
+          "weight_cos": 0.897956,
+          "weight_mse": 3.9796583587303756e-05,
+          "weight_snr_db": 7.056,
+          "act_mse": 186.518
+        }
+      }
+    },
+    "L02.moe_down": {
+      "layer": 2,
+      "kind": "moe_down",
+      "n_params": 167772160,
+      "active_frac": 0.1,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 1.177103854388406e-08,
+          "weight_snr_db": 42.404,
+          "act_mse": 0.1975
+        },
+        "BFP4_round": {
+          "weight_cos": 0.99326,
+          "weight_mse": 2.7753405447583647e-06,
+          "weight_snr_db": 18.679,
+          "act_mse": 46.5625
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993943,
+          "weight_mse": 2.4727200070628896e-06,
+          "weight_snr_db": 19.18,
+          "act_mse": 41.4854
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989577,
+          "weight_mse": 4.245776653988287e-06,
+          "weight_snr_db": 16.832,
+          "act_mse": 71.2323
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.901554,
+          "weight_mse": 3.843202721327543e-05,
+          "weight_snr_db": 7.265,
+          "act_mse": 644.7824
+        },
+        "TQ1_75": {
+          "weight_cos": 0.897619,
+          "weight_mse": 4.049049457535148e-05,
+          "weight_snr_db": 7.039,
+          "act_mse": 679.3178
+        }
+      }
+    },
+    "L02.shared": {
+      "layer": 2,
+      "kind": "shared",
+      "n_params": 3145728,
+      "active_frac": 1.0,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999967,
+          "weight_mse": 4.415106058530682e-09,
+          "weight_snr_db": 41.74,
+          "act_mse": 0.0062
+        },
+        "BFP4_round": {
+          "weight_cos": 0.992181,
+          "weight_mse": 1.0373255652969722e-06,
+          "weight_snr_db": 18.031,
+          "act_mse": 1.4406
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.992853,
+          "weight_mse": 9.389964740573001e-07,
+          "weight_snr_db": 18.463,
+          "act_mse": 1.3146
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.988112,
+          "weight_mse": 1.557826938854608e-06,
+          "weight_snr_db": 16.265,
+          "act_mse": 2.2337
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.894255,
+          "weight_mse": 1.3209026292315684e-05,
+          "weight_snr_db": 6.981,
+          "act_mse": 18.7703
+        },
+        "TQ1_75": {
+          "weight_cos": 0.872476,
+          "weight_mse": 1.5856857620140847e-05,
+          "weight_snr_db": 6.188,
+          "act_mse": 23.2109
+        }
+      }
+    },
+    "L03.attn": {
+      "layer": 3,
+      "kind": "attn",
+      "n_params": 26214400,
+      "active_frac": 1.0,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 1.9671641311447275e-08,
+          "weight_snr_db": 42.315,
+          "act_mse": 1.1152
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993156,
+          "weight_mse": 4.620737672667019e-06,
+          "weight_snr_db": 18.607,
+          "act_mse": 233.4274
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993712,
+          "weight_mse": 4.204964170639869e-06,
+          "weight_snr_db": 19.016,
+          "act_mse": 213.1585
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989242,
+          "weight_mse": 7.174514830694534e-06,
+          "weight_snr_db": 16.696,
+          "act_mse": 459.8236
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.897905,
+          "weight_mse": 6.49606014485471e-05,
+          "weight_snr_db": 7.127,
+          "act_mse": 3481.1293
+        },
+        "TQ1_75": {
+          "weight_cos": 0.883928,
+          "weight_mse": 7.331036613322794e-05,
+          "weight_snr_db": 6.602,
+          "act_mse": 4389.4997
+        }
+      }
+    },
+    "L03.moe_gate_up": {
+      "layer": 3,
+      "kind": "moe_gate_up",
+      "n_params": 335544320,
+      "active_frac": 0.1,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 1.1568020852337213e-08,
+          "weight_snr_db": 42.425,
+          "act_mse": 0.0678
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993297,
+          "weight_mse": 2.7254434826318173e-06,
+          "weight_snr_db": 18.703,
+          "act_mse": 15.9716
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993978,
+          "weight_mse": 2.4279830540763215e-06,
+          "weight_snr_db": 19.205,
+          "act_mse": 14.2206
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989602,
+          "weight_mse": 4.1828679968602955e-06,
+          "weight_snr_db": 16.843,
+          "act_mse": 24.496
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.901854,
+          "weight_mse": 3.7840328877791764e-05,
+          "weight_snr_db": 7.278,
+          "act_mse": 220.0411
+        },
+        "TQ1_75": {
+          "weight_cos": 0.897807,
+          "weight_mse": 3.987006493844092e-05,
+          "weight_snr_db": 7.051,
+          "act_mse": 231.8984
+        }
+      }
+    },
+    "L03.moe_down": {
+      "layer": 3,
+      "kind": "moe_down",
+      "n_params": 167772160,
+      "active_frac": 0.1,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 1.1706063673955214e-08,
+          "weight_snr_db": 42.4,
+          "act_mse": 0.1964
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993255,
+          "weight_mse": 2.759359631454572e-06,
+          "weight_snr_db": 18.676,
+          "act_mse": 46.2944
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993938,
+          "weight_mse": 2.458619019307662e-06,
+          "weight_snr_db": 19.177,
+          "act_mse": 41.2488
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989564,
+          "weight_mse": 4.223207361064851e-06,
+          "weight_snr_db": 16.827,
+          "act_mse": 70.8537
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.901444,
+          "weight_mse": 3.8217846304178237e-05,
+          "weight_snr_db": 7.261,
+          "act_mse": 641.1891
+        },
+        "TQ1_75": {
+          "weight_cos": 0.897443,
+          "weight_mse": 4.025837406516075e-05,
+          "weight_snr_db": 7.035,
+          "act_mse": 675.4234
+        }
+      }
+    },
+    "L03.shared": {
+      "layer": 3,
+      "kind": "shared",
+      "n_params": 3145728,
+      "active_frac": 1.0,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999965,
+          "weight_mse": 5.264565080172663e-09,
+          "weight_snr_db": 41.567,
+          "act_mse": 0.008
+        },
+        "BFP4_round": {
+          "weight_cos": 0.99201,
+          "weight_mse": 1.2140833784239173e-06,
+          "weight_snr_db": 17.938,
+          "act_mse": 1.8374
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.992646,
+          "weight_mse": 1.1069521027214553e-06,
+          "weight_snr_db": 18.34,
+          "act_mse": 1.6917
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.987533,
+          "weight_mse": 1.871321614999033e-06,
+          "weight_snr_db": 16.059,
+          "act_mse": 2.8906
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.895372,
+          "weight_mse": 1.4979817933635786e-05,
+          "weight_snr_db": 7.026,
+          "act_mse": 23.6506
+        },
+        "TQ1_75": {
+          "weight_cos": 0.86953,
+          "weight_mse": 1.850613443821203e-05,
+          "weight_snr_db": 6.108,
+          "act_mse": 30.9052
+        }
+      }
+    },
+    "L04.attn": {
+      "layer": 4,
+      "kind": "attn",
+      "n_params": 26214400,
+      "active_frac": 1.0,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 1.9506679080905087e-08,
+          "weight_snr_db": 42.328,
+          "act_mse": 0.894
+        },
+        "BFP4_round": {
+          "weight_cos": 0.99317,
+          "weight_mse": 4.585229144140612e-06,
+          "weight_snr_db": 18.616,
+          "act_mse": 193.9018
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.99373,
+          "weight_mse": 4.1696522384881974e-06,
+          "weight_snr_db": 19.028,
+          "act_mse": 184.3579
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989266,
+          "weight_mse": 7.118260000424925e-06,
+          "weight_snr_db": 16.706,
+          "act_mse": 437.7261
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.897895,
+          "weight_mse": 6.460382661316544e-05,
+          "weight_snr_db": 7.127,
+          "act_mse": 3486.8396
+        },
+        "TQ1_75": {
+          "weight_cos": 0.883736,
+          "weight_mse": 7.301323144929483e-05,
+          "weight_snr_db": 6.595,
+          "act_mse": 4199.8601
+        }
+      }
+    },
+    "L04.moe_gate_up": {
+      "layer": 4,
+      "kind": "moe_gate_up",
+      "n_params": 335544320,
+      "active_frac": 0.1,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 1.1488754125821287e-08,
+          "weight_snr_db": 42.416,
+          "act_mse": 0.0978
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993282,
+          "weight_mse": 2.7076017431681977e-06,
+          "weight_snr_db": 18.693,
+          "act_mse": 23.0514
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.99396,
+          "weight_mse": 2.413609399809502e-06,
+          "weight_snr_db": 19.192,
+          "act_mse": 20.5674
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989565,
+          "weight_mse": 4.160526805208064e-06,
+          "weight_snr_db": 16.828,
+          "act_mse": 35.4674
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.901527,
+          "weight_mse": 3.761192783713341e-05,
+          "weight_snr_db": 7.266,
+          "act_mse": 325.3125
+        },
+        "TQ1_75": {
+          "weight_cos": 0.897143,
+          "weight_mse": 3.967778466176242e-05,
+          "weight_snr_db": 7.034,
+          "act_mse": 346.9629
+        }
+      }
+    },
+    "L04.moe_down": {
+      "layer": 4,
+      "kind": "moe_down",
+      "n_params": 167772160,
+      "active_frac": 0.1,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 1.1424740620213925e-08,
+          "weight_snr_db": 42.401,
+          "act_mse": 0.1917
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993259,
+          "weight_mse": 2.6926161808660252e-06,
+          "weight_snr_db": 18.678,
+          "act_mse": 45.1746
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993938,
+          "weight_mse": 2.4004339138627984e-06,
+          "weight_snr_db": 19.177,
+          "act_mse": 40.2726
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.98953,
+          "weight_mse": 4.136966890655458e-06,
+          "weight_snr_db": 16.813,
+          "act_mse": 69.4068
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.901266,
+          "weight_mse": 3.7360677379183474e-05,
+          "weight_snr_db": 7.256,
+          "act_mse": 626.8082
+        },
+        "TQ1_75": {
+          "weight_cos": 0.896805,
+          "weight_mse": 3.939229645766318e-05,
+          "weight_snr_db": 7.026,
+          "act_mse": 660.8931
+        }
+      }
+    },
+    "L04.shared": {
+      "layer": 4,
+      "kind": "shared",
+      "n_params": 3145728,
+      "active_frac": 1.0,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999964,
+          "weight_mse": 6.147419018276423e-09,
+          "weight_snr_db": 41.368,
+          "act_mse": 0.0112
+        },
+        "BFP4_round": {
+          "weight_cos": 0.991701,
+          "weight_mse": 1.4062420253443027e-06,
+          "weight_snr_db": 17.774,
+          "act_mse": 2.5212
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.992336,
+          "weight_mse": 1.28678315528911e-06,
+          "weight_snr_db": 18.16,
+          "act_mse": 2.3283
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.986945,
+          "weight_mse": 2.185118811818635e-06,
+          "weight_snr_db": 15.86,
+          "act_mse": 4.0421
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.895345,
+          "weight_mse": 1.671023892413359e-05,
+          "weight_snr_db": 7.025,
+          "act_mse": 31.7685
+        },
+        "TQ1_75": {
+          "weight_cos": 0.863554,
+          "weight_mse": 2.1437301863140117e-05,
+          "weight_snr_db": 5.943,
+          "act_mse": 43.1037
+        }
+      }
+    },
+    "L05.attn": {
+      "layer": 5,
+      "kind": "attn",
+      "n_params": 26214400,
+      "active_frac": 1.0,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 2.0466287793396986e-08,
+          "weight_snr_db": 42.305,
+          "act_mse": 0.7795
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993142,
+          "weight_mse": 4.805536154890433e-06,
+          "weight_snr_db": 18.598,
+          "act_mse": 159.3877
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993701,
+          "weight_mse": 4.3719426503230354e-06,
+          "weight_snr_db": 19.009,
+          "act_mse": 151.028
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989196,
+          "weight_mse": 7.477820945496205e-06,
+          "weight_snr_db": 16.678,
+          "act_mse": 355.4562
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.898113,
+          "weight_mse": 6.729337503202259e-05,
+          "weight_snr_db": 7.136,
+          "act_mse": 2704.5737
+        },
+        "TQ1_75": {
+          "weight_cos": 0.884298,
+          "weight_mse": 7.586169027490542e-05,
+          "weight_snr_db": 6.615,
+          "act_mse": 3468.4299
+        }
+      }
+    },
+    "L05.moe_gate_up": {
+      "layer": 5,
+      "kind": "moe_gate_up",
+      "n_params": 335544320,
+      "active_frac": 0.1,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999972,
+          "weight_mse": 1.0982751774690768e-08,
+          "weight_snr_db": 42.451,
+          "act_mse": 0.1139
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993338,
+          "weight_mse": 2.587114977359306e-06,
+          "weight_snr_db": 18.73,
+          "act_mse": 26.8681
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.994021,
+          "weight_mse": 2.302664324815851e-06,
+          "weight_snr_db": 19.236,
+          "act_mse": 23.9228
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989582,
+          "weight_mse": 4.002974310424179e-06,
+          "weight_snr_db": 16.835,
+          "act_mse": 41.6361
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.902077,
+          "weight_mse": 3.604536759667098e-05,
+          "weight_snr_db": 7.29,
+          "act_mse": 384.4705
+        },
+        "TQ1_75": {
+          "weight_cos": 0.89804,
+          "weight_mse": 3.777398087549955e-05,
+          "weight_snr_db": 7.087,
+          "act_mse": 406.5265
+        }
+      }
+    },
+    "L05.moe_down": {
+      "layer": 5,
+      "kind": "moe_down",
+      "n_params": 167772160,
+      "active_frac": 0.1,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 1.102714151102191e-08,
+          "weight_snr_db": 42.422,
+          "act_mse": 0.185
+        },
+        "BFP4_round": {
+          "weight_cos": 0.99329,
+          "weight_mse": 2.5987825210904703e-06,
+          "weight_snr_db": 18.699,
+          "act_mse": 43.6003
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993973,
+          "weight_mse": 2.314719677087851e-06,
+          "weight_snr_db": 19.202,
+          "act_mse": 38.8346
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989535,
+          "weight_mse": 4.01013603550382e-06,
+          "weight_snr_db": 16.815,
+          "act_mse": 67.2789
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.901532,
+          "weight_mse": 3.612927976064384e-05,
+          "weight_snr_db": 7.268,
+          "act_mse": 606.1487
+        },
+        "TQ1_75": {
+          "weight_cos": 0.897357,
+          "weight_mse": 3.78989294404164e-05,
+          "weight_snr_db": 7.06,
+          "act_mse": 635.8385
+        }
+      }
+    },
+    "L05.shared": {
+      "layer": 5,
+      "kind": "shared",
+      "n_params": 3145728,
+      "active_frac": 1.0,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999963,
+          "weight_mse": 6.8719174054857985e-09,
+          "weight_snr_db": 41.272,
+          "act_mse": 0.0126
+        },
+        "BFP4_round": {
+          "weight_cos": 0.991388,
+          "weight_mse": 1.5959518577801646e-06,
+          "weight_snr_db": 17.612,
+          "act_mse": 2.8602
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.992044,
+          "weight_mse": 1.4602508902801976e-06,
+          "weight_snr_db": 17.998,
+          "act_mse": 2.6442
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.986811,
+          "weight_mse": 2.4132499068703814e-06,
+          "weight_snr_db": 15.816,
+          "act_mse": 4.4447
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.893352,
+          "weight_mse": 1.8595977356502164e-05,
+          "weight_snr_db": 6.948,
+          "act_mse": 36.2001
+        },
+        "TQ1_75": {
+          "weight_cos": 0.858685,
+          "weight_mse": 2.4193827509103965e-05,
+          "weight_snr_db": 5.805,
+          "act_mse": 48.0774
+        }
+      }
+    },
+    "L06.attn": {
+      "layer": 6,
+      "kind": "attn",
+      "n_params": 26214400,
+      "active_frac": 1.0,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 2.0945899166235906e-08,
+          "weight_snr_db": 42.317,
+          "act_mse": 0.7249
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993141,
+          "weight_mse": 4.932987922074972e-06,
+          "weight_snr_db": 18.597,
+          "act_mse": 164.2007
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993708,
+          "weight_mse": 4.4815414548793346e-06,
+          "weight_snr_db": 19.014,
+          "act_mse": 150.9212
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989212,
+          "weight_mse": 7.66335131629603e-06,
+          "weight_snr_db": 16.684,
+          "act_mse": 308.7019
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.897632,
+          "weight_mse": 6.937026424566283e-05,
+          "weight_snr_db": 7.116,
+          "act_mse": 2428.0376
+        },
+        "TQ1_75": {
+          "weight_cos": 0.882617,
+          "weight_mse": 7.894324196968228e-05,
+          "weight_snr_db": 6.555,
+          "act_mse": 2971.0199
+        }
+      }
+    },
+    "L06.moe_gate_up": {
+      "layer": 6,
+      "kind": "moe_gate_up",
+      "n_params": 335544320,
+      "active_frac": 0.1,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 1.1259844967526078e-08,
+          "weight_snr_db": 42.427,
+          "act_mse": 0.1507
+        },
+        "BFP4_round": {
+          "weight_cos": 0.9933,
+          "weight_mse": 2.6529169190325774e-06,
+          "weight_snr_db": 18.705,
+          "act_mse": 35.5346
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.99398,
+          "weight_mse": 2.3636737751075996e-06,
+          "weight_snr_db": 19.207,
+          "act_mse": 31.6934
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989561,
+          "weight_mse": 4.089493450010195e-06,
+          "weight_snr_db": 16.826,
+          "act_mse": 54.9053
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.901667,
+          "weight_mse": 3.6897248355671765e-05,
+          "weight_snr_db": 7.272,
+          "act_mse": 508.0679
+        },
+        "TQ1_75": {
+          "weight_cos": 0.897288,
+          "weight_mse": 3.884871839545667e-05,
+          "weight_snr_db": 7.049,
+          "act_mse": 541.8074
+        }
+      }
+    },
+    "L06.moe_down": {
+      "layer": 6,
+      "kind": "moe_down",
+      "n_params": 167772160,
+      "active_frac": 0.1,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 1.1488323536923417e-08,
+          "weight_snr_db": 42.381,
+          "act_mse": 0.1927
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993222,
+          "weight_mse": 2.7094265533378348e-06,
+          "weight_snr_db": 18.654,
+          "act_mse": 45.4566
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993903,
+          "weight_mse": 2.4163173293345608e-06,
+          "weight_snr_db": 19.152,
+          "act_mse": 40.5391
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989499,
+          "weight_mse": 4.152226028963923e-06,
+          "weight_snr_db": 16.8,
+          "act_mse": 69.6628
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.90093,
+          "weight_mse": 3.750536416191608e-05,
+          "weight_snr_db": 7.242,
+          "act_mse": 629.2356
+        },
+        "TQ1_75": {
+          "weight_cos": 0.896234,
+          "weight_mse": 3.963955095969141e-05,
+          "weight_snr_db": 7.002,
+          "act_mse": 665.0413
+        }
+      }
+    },
+    "L06.shared": {
+      "layer": 6,
+      "kind": "shared",
+      "n_params": 3145728,
+      "active_frac": 1.0,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999963,
+          "weight_mse": 6.887161507762585e-09,
+          "weight_snr_db": 41.297,
+          "act_mse": 0.0145
+        },
+        "BFP4_round": {
+          "weight_cos": 0.991424,
+          "weight_mse": 1.602319040709214e-06,
+          "weight_snr_db": 17.63,
+          "act_mse": 3.3667
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.992078,
+          "weight_mse": 1.4658808140666224e-06,
+          "weight_snr_db": 18.017,
+          "act_mse": 3.1013
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.986915,
+          "weight_mse": 2.4138994376698975e-06,
+          "weight_snr_db": 15.851,
+          "act_mse": 5.1361
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.892487,
+          "weight_mse": 1.8891623767558485e-05,
+          "weight_snr_db": 6.915,
+          "act_mse": 41.2938
+        },
+        "TQ1_75": {
+          "weight_cos": 0.85783,
+          "weight_mse": 2.452395104531509e-05,
+          "weight_snr_db": 5.782,
+          "act_mse": 54.9282
+        }
+      }
+    },
+    "L07.attn": {
+      "layer": 7,
+      "kind": "attn",
+      "n_params": 26214400,
+      "active_frac": 1.0,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 2.2192085680217132e-08,
+          "weight_snr_db": 42.389,
+          "act_mse": 0.5819
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993267,
+          "weight_mse": 5.215537312324159e-06,
+          "weight_snr_db": 18.678,
+          "act_mse": 130.6671
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993818,
+          "weight_mse": 4.744388606923167e-06,
+          "weight_snr_db": 19.089,
+          "act_mse": 122.1322
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989337,
+          "weight_mse": 8.160585311998147e-06,
+          "weight_snr_db": 16.734,
+          "act_mse": 248.7345
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.898727,
+          "weight_mse": 7.39752675872296e-05,
+          "weight_snr_db": 7.16,
+          "act_mse": 1906.7866
+        },
+        "TQ1_75": {
+          "weight_cos": 0.885219,
+          "weight_mse": 8.327237243065611e-05,
+          "weight_snr_db": 6.646,
+          "act_mse": 2447.5262
+        }
+      }
+    },
+    "L07.moe_gate_up": {
+      "layer": 7,
+      "kind": "moe_gate_up",
+      "n_params": 335544320,
+      "active_frac": 0.1,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 1.1470646654743177e-08,
+          "weight_snr_db": 42.422,
+          "act_mse": 0.1685
+        },
+        "BFP4_round": {
+          "weight_cos": 0.99329,
+          "weight_mse": 2.703400059544947e-06,
+          "weight_snr_db": 18.699,
+          "act_mse": 39.7209
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993972,
+          "weight_mse": 2.408041837043129e-06,
+          "weight_snr_db": 19.201,
+          "act_mse": 35.4162
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.98958,
+          "weight_mse": 4.153635745751671e-06,
+          "weight_snr_db": 16.834,
+          "act_mse": 61.1668
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.901732,
+          "weight_mse": 3.753216587938368e-05,
+          "weight_snr_db": 7.274,
+          "act_mse": 561.2419
+        },
+        "TQ1_75": {
+          "weight_cos": 0.897589,
+          "weight_mse": 3.9514288073405626e-05,
+          "weight_snr_db": 7.05,
+          "act_mse": 599.4557
+        }
+      }
+    },
+    "L07.moe_down": {
+      "layer": 7,
+      "kind": "moe_down",
+      "n_params": 167772160,
+      "active_frac": 0.1,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 1.166215852776986e-08,
+          "weight_snr_db": 42.373,
+          "act_mse": 0.1957
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993212,
+          "weight_mse": 2.7501358999870717e-06,
+          "weight_snr_db": 18.648,
+          "act_mse": 46.1396
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993893,
+          "weight_mse": 2.452504850225523e-06,
+          "weight_snr_db": 19.145,
+          "act_mse": 41.1462
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989513,
+          "weight_mse": 4.202700074529275e-06,
+          "weight_snr_db": 16.806,
+          "act_mse": 70.5096
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.900912,
+          "weight_mse": 3.8025208050385116e-05,
+          "weight_snr_db": 7.24,
+          "act_mse": 637.9571
+        },
+        "TQ1_75": {
+          "weight_cos": 0.896392,
+          "weight_mse": 4.019706975668669e-05,
+          "weight_snr_db": 6.999,
+          "act_mse": 674.3949
+        }
+      }
+    },
+    "L07.shared": {
+      "layer": 7,
+      "kind": "shared",
+      "n_params": 3145728,
+      "active_frac": 1.0,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999963,
+          "weight_mse": 7.371454557869583e-09,
+          "weight_snr_db": 41.271,
+          "act_mse": 0.016
+        },
+        "BFP4_round": {
+          "weight_cos": 0.99156,
+          "weight_mse": 1.6772884994982935e-06,
+          "weight_snr_db": 17.7,
+          "act_mse": 3.6361
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.992179,
+          "weight_mse": 1.5399494562492084e-06,
+          "weight_snr_db": 18.071,
+          "act_mse": 3.351
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.986543,
+          "weight_mse": 2.640473136731695e-06,
+          "weight_snr_db": 15.73,
+          "act_mse": 5.7788
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.894392,
+          "weight_mse": 1.9762908171590727e-05,
+          "weight_snr_db": 6.988,
+          "act_mse": 44.855
+        },
+        "TQ1_75": {
+          "weight_cos": 0.860949,
+          "weight_mse": 2.557099408780535e-05,
+          "weight_snr_db": 5.869,
+          "act_mse": 59.3452
+        }
+      }
+    },
+    "L08.attn": {
+      "layer": 8,
+      "kind": "attn",
+      "n_params": 26214400,
+      "active_frac": 1.0,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 2.2187205885870752e-08,
+          "weight_snr_db": 42.396,
+          "act_mse": 0.5858
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993284,
+          "weight_mse": 5.209880782786058e-06,
+          "weight_snr_db": 18.689,
+          "act_mse": 124.3383
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993833,
+          "weight_mse": 4.739739397336962e-06,
+          "weight_snr_db": 19.1,
+          "act_mse": 115.4428
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989365,
+          "weight_mse": 8.150815465342021e-06,
+          "weight_snr_db": 16.745,
+          "act_mse": 229.7729
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.89903,
+          "weight_mse": 7.386980374576524e-05,
+          "weight_snr_db": 7.173,
+          "act_mse": 1834.7607
+        },
+        "TQ1_75": {
+          "weight_cos": 0.885702,
+          "weight_mse": 8.303398702992126e-05,
+          "weight_snr_db": 6.665,
+          "act_mse": 2327.895
+        }
+      }
+    },
+    "L08.moe_gate_up": {
+      "layer": 8,
+      "kind": "moe_gate_up",
+      "n_params": 335544320,
+      "active_frac": 0.1,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 1.17488468731608e-08,
+          "weight_snr_db": 42.402,
+          "act_mse": 0.1932
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993259,
+          "weight_mse": 2.7690743081620894e-06,
+          "weight_snr_db": 18.678,
+          "act_mse": 45.6038
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993935,
+          "weight_mse": 2.469957144057844e-06,
+          "weight_snr_db": 19.175,
+          "act_mse": 40.7282
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989568,
+          "weight_mse": 4.23932979174424e-06,
+          "weight_snr_db": 16.829,
+          "act_mse": 69.991
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.901344,
+          "weight_mse": 3.840883728116751e-05,
+          "weight_snr_db": 7.257,
+          "act_mse": 648.4745
+        },
+        "TQ1_75": {
+          "weight_cos": 0.897046,
+          "weight_mse": 4.057589976582676e-05,
+          "weight_snr_db": 7.019,
+          "act_mse": 694.6133
+        }
+      }
+    },
+    "L08.moe_down": {
+      "layer": 8,
+      "kind": "moe_down",
+      "n_params": 167772160,
+      "active_frac": 0.1,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 1.1959308210407471e-08,
+          "weight_snr_db": 42.367,
+          "act_mse": 0.2006
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993204,
+          "weight_mse": 2.8200956876389682e-06,
+          "weight_snr_db": 18.642,
+          "act_mse": 47.3134
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993876,
+          "weight_mse": 2.5185308913933113e-06,
+          "weight_snr_db": 19.133,
+          "act_mse": 42.2539
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989523,
+          "weight_mse": 4.299451029510238e-06,
+          "weight_snr_db": 16.81,
+          "act_mse": 72.1328
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.900671,
+          "weight_mse": 3.9029482286423446e-05,
+          "weight_snr_db": 7.23,
+          "act_mse": 654.8061
+        },
+        "TQ1_75": {
+          "weight_cos": 0.896013,
+          "weight_mse": 4.141842073295266e-05,
+          "weight_snr_db": 6.972,
+          "act_mse": 694.8858
+        }
+      }
+    },
+    "L08.shared": {
+      "layer": 8,
+      "kind": "shared",
+      "n_params": 3145728,
+      "active_frac": 1.0,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999965,
+          "weight_mse": 6.65599457031855e-09,
+          "weight_snr_db": 41.551,
+          "act_mse": 0.0158
+        },
+        "BFP4_round": {
+          "weight_cos": 0.991993,
+          "weight_mse": 1.533884642412886e-06,
+          "weight_snr_db": 17.925,
+          "act_mse": 3.626
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.992585,
+          "weight_mse": 1.4065612958802376e-06,
+          "weight_snr_db": 18.301,
+          "act_mse": 3.3874
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.98738,
+          "weight_mse": 2.3857091946410947e-06,
+          "weight_snr_db": 16.006,
+          "act_mse": 5.6629
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.894649,
+          "weight_mse": 1.8987342627951875e-05,
+          "weight_snr_db": 6.998,
+          "act_mse": 46.7795
+        },
+        "TQ1_75": {
+          "weight_cos": 0.866802,
+          "weight_mse": 2.3672141954496812e-05,
+          "weight_snr_db": 6.04,
+          "act_mse": 59.5457
+        }
+      }
+    },
+    "L09.attn": {
+      "layer": 9,
+      "kind": "attn",
+      "n_params": 26214400,
+      "active_frac": 1.0,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 2.2342480576753588e-08,
+          "weight_snr_db": 42.374,
+          "act_mse": 0.5934
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993239,
+          "weight_mse": 5.25480012584012e-06,
+          "weight_snr_db": 18.66,
+          "act_mse": 130.7142
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993794,
+          "weight_mse": 4.7780987915757575e-06,
+          "weight_snr_db": 19.073,
+          "act_mse": 119.5517
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989358,
+          "weight_mse": 8.171537974703824e-06,
+          "weight_snr_db": 16.743,
+          "act_mse": 232.1384
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.898496,
+          "weight_mse": 7.437893480528147e-05,
+          "weight_snr_db": 7.151,
+          "act_mse": 1965.1809
+        },
+        "TQ1_75": {
+          "weight_cos": 0.885288,
+          "weight_mse": 8.347563183633611e-05,
+          "weight_snr_db": 6.65,
+          "act_mse": 2407.9881
+        }
+      }
+    },
+    "L09.moe_gate_up": {
+      "layer": 9,
+      "kind": "moe_gate_up",
+      "n_params": 335544320,
+      "active_frac": 0.1,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 1.17746516536954e-08,
+          "weight_snr_db": 42.382,
+          "act_mse": 0.2433
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993227,
+          "weight_mse": 2.7763886464526878e-06,
+          "weight_snr_db": 18.657,
+          "act_mse": 57.3694
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993901,
+          "weight_mse": 2.4784212655504234e-06,
+          "weight_snr_db": 19.15,
+          "act_mse": 51.348
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989527,
+          "weight_mse": 4.246377648087218e-06,
+          "weight_snr_db": 16.812,
+          "act_mse": 88.1598
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.900886,
+          "weight_mse": 3.8484905962832273e-05,
+          "weight_snr_db": 7.239,
+          "act_mse": 833.7341
+        },
+        "TQ1_75": {
+          "weight_cos": 0.896259,
+          "weight_mse": 4.0748907485976817e-05,
+          "weight_snr_db": 6.991,
+          "act_mse": 907.533
+        }
+      }
+    },
+    "L09.moe_down": {
+      "layer": 9,
+      "kind": "moe_down",
+      "n_params": 167772160,
+      "active_frac": 0.1,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 1.1889736839520992e-08,
+          "weight_snr_db": 42.355,
+          "act_mse": 0.1995
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993184,
+          "weight_mse": 2.8038946766173465e-06,
+          "weight_snr_db": 18.629,
+          "act_mse": 47.0415
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993851,
+          "weight_mse": 2.5068158720387148e-06,
+          "weight_snr_db": 19.115,
+          "act_mse": 42.0574
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989488,
+          "weight_mse": 4.2761337681440635e-06,
+          "weight_snr_db": 16.796,
+          "act_mse": 71.7416
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.900289,
+          "weight_mse": 3.881643351633102e-05,
+          "weight_snr_db": 7.216,
+          "act_mse": 651.2317
+        },
+        "TQ1_75": {
+          "weight_cos": 0.895151,
+          "weight_mse": 4.132074245717376e-05,
+          "weight_snr_db": 6.945,
+          "act_mse": 693.247
+        }
+      }
+    },
+    "L09.shared": {
+      "layer": 9,
+      "kind": "shared",
+      "n_params": 3145728,
+      "active_frac": 1.0,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999966,
+          "weight_mse": 6.541147771580806e-09,
+          "weight_snr_db": 41.661,
+          "act_mse": 0.0167
+        },
+        "BFP4_round": {
+          "weight_cos": 0.992087,
+          "weight_mse": 1.5273418133195567e-06,
+          "weight_snr_db": 17.978,
+          "act_mse": 3.9712
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.992697,
+          "weight_mse": 1.3962417900377961e-06,
+          "weight_snr_db": 18.368,
+          "act_mse": 3.6588
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.987713,
+          "weight_mse": 2.3419844031498846e-06,
+          "weight_snr_db": 16.122,
+          "act_mse": 6.1463
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.894143,
+          "weight_mse": 1.9229006284149364e-05,
+          "weight_snr_db": 6.978,
+          "act_mse": 53.7509
+        },
+        "TQ1_75": {
+          "weight_cos": 0.867704,
+          "weight_mse": 2.373377537878696e-05,
+          "weight_snr_db": 6.064,
+          "act_mse": 67.4877
+        }
+      }
+    },
+    "L10.attn": {
+      "layer": 10,
+      "kind": "attn",
+      "n_params": 26214400,
+      "active_frac": 1.0,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 2.2810753179669518e-08,
+          "weight_snr_db": 42.328,
+          "act_mse": 0.4984
+        },
+        "BFP4_round": {
+          "weight_cos": 0.99317,
+          "weight_mse": 5.362255760701373e-06,
+          "weight_snr_db": 18.616,
+          "act_mse": 112.8954
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993726,
+          "weight_mse": 4.879930875176797e-06,
+          "weight_snr_db": 19.025,
+          "act_mse": 104.1908
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989244,
+          "weight_mse": 8.341969332832377e-06,
+          "weight_snr_db": 16.697,
+          "act_mse": 211.4085
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.897736,
+          "weight_mse": 7.566479718661866e-05,
+          "weight_snr_db": 7.12,
+          "act_mse": 1670.1015
+        },
+        "TQ1_75": {
+          "weight_cos": 0.884429,
+          "weight_mse": 8.492795575875788e-05,
+          "weight_snr_db": 6.619,
+          "act_mse": 2153.0521
+        }
+      }
+    },
+    "L10.moe_gate_up": {
+      "layer": 10,
+      "kind": "moe_gate_up",
+      "n_params": 335544320,
+      "active_frac": 0.1,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 1.2109971692098043e-08,
+          "weight_snr_db": 42.344,
+          "act_mse": 0.2638
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993165,
+          "weight_mse": 2.8567206754814834e-06,
+          "weight_snr_db": 18.617,
+          "act_mse": 62.1643
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993832,
+          "weight_mse": 2.5549477868480606e-06,
+          "weight_snr_db": 19.102,
+          "act_mse": 55.7571
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989467,
+          "weight_mse": 4.353597614681348e-06,
+          "weight_snr_db": 16.787,
+          "act_mse": 95.3251
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.900129,
+          "weight_mse": 3.9511366048827766e-05,
+          "weight_snr_db": 7.208,
+          "act_mse": 902.3199
+        },
+        "TQ1_75": {
+          "weight_cos": 0.894689,
+          "weight_mse": 4.217969544697553e-05,
+          "weight_snr_db": 6.925,
+          "act_mse": 986.7115
+        }
+      }
+    },
+    "L10.moe_down": {
+      "layer": 10,
+      "kind": "moe_down",
+      "n_params": 167772160,
+      "active_frac": 0.1,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 1.2335991073086915e-08,
+          "weight_snr_db": 42.342,
+          "act_mse": 0.207
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993166,
+          "weight_mse": 2.908468741225079e-06,
+          "weight_snr_db": 18.617,
+          "act_mse": 48.796
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993821,
+          "weight_mse": 2.6062465622089802e-06,
+          "weight_snr_db": 19.093,
+          "act_mse": 43.7256
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989479,
+          "weight_mse": 4.427529347594827e-06,
+          "weight_snr_db": 16.792,
+          "act_mse": 74.2816
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.899922,
+          "weight_mse": 4.029019910376519e-05,
+          "weight_snr_db": 7.202,
+          "act_mse": 675.9574
+        },
+        "TQ1_75": {
+          "weight_cos": 0.894016,
+          "weight_mse": 4.328028007876128e-05,
+          "weight_snr_db": 6.891,
+          "act_mse": 726.1226
+        }
+      }
+    },
+    "L10.shared": {
+      "layer": 10,
+      "kind": "shared",
+      "n_params": 3145728,
+      "active_frac": 1.0,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999965,
+          "weight_mse": 6.878630998130575e-09,
+          "weight_snr_db": 41.576,
+          "act_mse": 0.0194
+        },
+        "BFP4_round": {
+          "weight_cos": 0.992011,
+          "weight_mse": 1.5901265821109216e-06,
+          "weight_snr_db": 17.937,
+          "act_mse": 4.4618
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.992602,
+          "weight_mse": 1.4587419248831186e-06,
+          "weight_snr_db": 18.312,
+          "act_mse": 4.1154
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.987482,
+          "weight_mse": 2.460272071402869e-06,
+          "weight_snr_db": 16.042,
+          "act_mse": 6.96
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.893777,
+          "weight_mse": 1.989455813600216e-05,
+          "weight_snr_db": 6.964,
+          "act_mse": 59.1256
+        },
+        "TQ1_75": {
+          "weight_cos": 0.866925,
+          "weight_mse": 2.460617179167457e-05,
+          "weight_snr_db": 6.041,
+          "act_mse": 72.7406
+        }
+      }
+    },
+    "L11.attn": {
+      "layer": 11,
+      "kind": "attn",
+      "n_params": 26214400,
+      "active_frac": 1.0,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 2.269442205715677e-08,
+          "weight_snr_db": 42.363,
+          "act_mse": 0.4917
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993225,
+          "weight_mse": 5.334330107871211e-06,
+          "weight_snr_db": 18.651,
+          "act_mse": 106.5918
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993773,
+          "weight_mse": 4.857143649132922e-06,
+          "weight_snr_db": 19.058,
+          "act_mse": 100.306
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989322,
+          "weight_mse": 8.305542251036967e-06,
+          "weight_snr_db": 16.728,
+          "act_mse": 203.6368
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.898209,
+          "weight_mse": 7.555124437203631e-05,
+          "weight_snr_db": 7.139,
+          "act_mse": 1831.7041
+        },
+        "TQ1_75": {
+          "weight_cos": 0.883456,
+          "weight_mse": 8.582849288359285e-05,
+          "weight_snr_db": 6.586,
+          "act_mse": 2179.7189
+        }
+      }
+    },
+    "L11.moe_gate_up": {
+      "layer": 11,
+      "kind": "moe_gate_up",
+      "n_params": 335544320,
+      "active_frac": 0.1,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 1.2024072759686533e-08,
+          "weight_snr_db": 42.329,
+          "act_mse": 0.324
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993138,
+          "weight_mse": 2.837834836100228e-06,
+          "weight_snr_db": 18.599,
+          "act_mse": 76.5693
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993804,
+          "weight_mse": 2.5394747353857383e-06,
+          "weight_snr_db": 19.082,
+          "act_mse": 68.8005
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.98942,
+          "weight_mse": 4.3263222323730585e-06,
+          "weight_snr_db": 16.768,
+          "act_mse": 117.5763
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.899734,
+          "weight_mse": 3.9225956425070765e-05,
+          "weight_snr_db": 7.193,
+          "act_mse": 1136.3893
+        },
+        "TQ1_75": {
+          "weight_cos": 0.893858,
+          "weight_mse": 4.1957362554967403e-05,
+          "weight_snr_db": 6.901,
+          "act_mse": 1269.7979
+        }
+      }
+    },
+    "L11.moe_down": {
+      "layer": 11,
+      "kind": "moe_down",
+      "n_params": 167772160,
+      "active_frac": 0.1,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 1.2160521123405487e-08,
+          "weight_snr_db": 42.348,
+          "act_mse": 0.204
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993175,
+          "weight_mse": 2.867528201022651e-06,
+          "weight_snr_db": 18.622,
+          "act_mse": 48.1091
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993827,
+          "weight_mse": 2.569958451204002e-06,
+          "weight_snr_db": 19.098,
+          "act_mse": 43.1167
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989467,
+          "weight_mse": 4.375422213342972e-06,
+          "weight_snr_db": 16.787,
+          "act_mse": 73.4074
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.89988,
+          "weight_mse": 3.977978485636413e-05,
+          "weight_snr_db": 7.201,
+          "act_mse": 667.394
+        },
+        "TQ1_75": {
+          "weight_cos": 0.893703,
+          "weight_mse": 4.276448744349182e-05,
+          "weight_snr_db": 6.887,
+          "act_mse": 717.469
+        }
+      }
+    },
+    "L11.shared": {
+      "layer": 11,
+      "kind": "shared",
+      "n_params": 3145728,
+      "active_frac": 1.0,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999963,
+          "weight_mse": 7.93426139604018e-09,
+          "weight_snr_db": 41.339,
+          "act_mse": 0.0255
+        },
+        "BFP4_round": {
+          "weight_cos": 0.991729,
+          "weight_mse": 1.7964523143139861e-06,
+          "weight_snr_db": 17.79,
+          "act_mse": 5.9299
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.992361,
+          "weight_mse": 1.6443593722215155e-06,
+          "weight_snr_db": 18.174,
+          "act_mse": 5.416
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.986689,
+          "weight_mse": 2.855810559291664e-06,
+          "weight_snr_db": 15.777,
+          "act_mse": 8.7935
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.895082,
+          "weight_mse": 2.1473898110950056e-05,
+          "weight_snr_db": 7.015,
+          "act_mse": 70.8846
+        },
+        "TQ1_75": {
+          "weight_cos": 0.865319,
+          "weight_mse": 2.717853143015721e-05,
+          "weight_snr_db": 5.992,
+          "act_mse": 88.4445
+        }
+      }
+    },
+    "L12.attn": {
+      "layer": 12,
+      "kind": "attn",
+      "n_params": 26214400,
+      "active_frac": 1.0,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 2.3129895154738734e-08,
+          "weight_snr_db": 42.388,
+          "act_mse": 0.4805
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993271,
+          "weight_mse": 5.431635945569724e-06,
+          "weight_snr_db": 18.681,
+          "act_mse": 106.4217
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993822,
+          "weight_mse": 4.940023209201172e-06,
+          "weight_snr_db": 19.093,
+          "act_mse": 98.6234
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989396,
+          "weight_mse": 8.456757095700595e-06,
+          "weight_snr_db": 16.758,
+          "act_mse": 174.6434
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.899059,
+          "weight_mse": 7.684557815082371e-05,
+          "weight_snr_db": 7.174,
+          "act_mse": 1622.6873
+        },
+        "TQ1_75": {
+          "weight_cos": 0.885918,
+          "weight_mse": 8.626164810266346e-05,
+          "weight_snr_db": 6.672,
+          "act_mse": 1922.1572
+        }
+      }
+    },
+    "L12.moe_gate_up": {
+      "layer": 12,
+      "kind": "moe_gate_up",
+      "n_params": 335544320,
+      "active_frac": 0.1,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 1.1740981165075936e-08,
+          "weight_snr_db": 42.354,
+          "act_mse": 0.3378
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993181,
+          "weight_mse": 2.7692825824487954e-06,
+          "weight_snr_db": 18.627,
+          "act_mse": 79.669
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993849,
+          "weight_mse": 2.476037843734957e-06,
+          "weight_snr_db": 19.113,
+          "act_mse": 71.4635
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989455,
+          "weight_mse": 4.235543383401819e-06,
+          "weight_snr_db": 16.782,
+          "act_mse": 122.7569
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.900169,
+          "weight_mse": 3.836931136902422e-05,
+          "weight_snr_db": 7.211,
+          "act_mse": 1183.4243
+        },
+        "TQ1_75": {
+          "weight_cos": 0.894642,
+          "weight_mse": 4.0862432797439396e-05,
+          "weight_snr_db": 6.938,
+          "act_mse": 1314.4716
+        }
+      }
+    },
+    "L12.moe_down": {
+      "layer": 12,
+      "kind": "moe_down",
+      "n_params": 167772160,
+      "active_frac": 0.1,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 1.2141224203787714e-08,
+          "weight_snr_db": 42.344,
+          "act_mse": 0.2037
+        },
+        "BFP4_round": {
+          "weight_cos": 0.99317,
+          "weight_mse": 2.8625509003177285e-06,
+          "weight_snr_db": 18.619,
+          "act_mse": 48.0256
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993825,
+          "weight_mse": 2.564466376497876e-06,
+          "weight_snr_db": 19.097,
+          "act_mse": 43.0246
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989472,
+          "weight_mse": 4.362851541372947e-06,
+          "weight_snr_db": 16.789,
+          "act_mse": 73.1965
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.899922,
+          "weight_mse": 3.9669638499617574e-05,
+          "weight_snr_db": 7.202,
+          "act_mse": 665.5461
+        },
+        "TQ1_75": {
+          "weight_cos": 0.893972,
+          "weight_mse": 4.256872343830764e-05,
+          "weight_snr_db": 6.896,
+          "act_mse": 714.1847
+        }
+      }
+    },
+    "L12.shared": {
+      "layer": 12,
+      "kind": "shared",
+      "n_params": 3145728,
+      "active_frac": 1.0,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999966,
+          "weight_mse": 7.2991617194873015e-09,
+          "weight_snr_db": 41.7,
+          "act_mse": 0.0239
+        },
+        "BFP4_round": {
+          "weight_cos": 0.992187,
+          "weight_mse": 1.697941684142279e-06,
+          "weight_snr_db": 18.034,
+          "act_mse": 5.56
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.992805,
+          "weight_mse": 1.5489400008542968e-06,
+          "weight_snr_db": 18.433,
+          "act_mse": 5.1836
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.987713,
+          "weight_mse": 2.6369840876820185e-06,
+          "weight_snr_db": 16.122,
+          "act_mse": 8.8219
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.893727,
+          "weight_mse": 2.17299536113084e-05,
+          "weight_snr_db": 6.962,
+          "act_mse": 75.7693
+        },
+        "TQ1_75": {
+          "weight_cos": 0.87168,
+          "weight_mse": 2.5981571525335312e-05,
+          "weight_snr_db": 6.186,
+          "act_mse": 90.5943
+        }
+      }
+    },
+    "L13.attn": {
+      "layer": 13,
+      "kind": "attn",
+      "n_params": 26214400,
+      "active_frac": 1.0,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 2.5139127970419395e-08,
+          "weight_snr_db": 42.352,
+          "act_mse": 0.4784
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993215,
+          "weight_mse": 5.902801804040791e-06,
+          "weight_snr_db": 18.645,
+          "act_mse": 106.345
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993769,
+          "weight_mse": 5.370680955820717e-06,
+          "weight_snr_db": 19.055,
+          "act_mse": 99.9243
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989305,
+          "weight_mse": 9.192504421662306e-06,
+          "weight_snr_db": 16.721,
+          "act_mse": 203.1817
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.898283,
+          "weight_mse": 8.34287001634948e-05,
+          "weight_snr_db": 7.142,
+          "act_mse": 1670.8475
+        },
+        "TQ1_75": {
+          "weight_cos": 0.884054,
+          "weight_mse": 9.438712266273796e-05,
+          "weight_snr_db": 6.606,
+          "act_mse": 2050.8698
+        }
+      }
+    },
+    "L13.moe_gate_up": {
+      "layer": 13,
+      "kind": "moe_gate_up",
+      "n_params": 335544320,
+      "active_frac": 0.1,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 1.1929591892112512e-08,
+          "weight_snr_db": 42.35,
+          "act_mse": 0.3221
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993173,
+          "weight_mse": 2.8144015232101084e-06,
+          "weight_snr_db": 18.622,
+          "act_mse": 75.9136
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993839,
+          "weight_mse": 2.5171546440105884e-06,
+          "weight_snr_db": 19.107,
+          "act_mse": 68.1157
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989468,
+          "weight_mse": 4.293712845537812e-06,
+          "weight_snr_db": 16.787,
+          "act_mse": 116.4834
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.900095,
+          "weight_mse": 3.8977840449661014e-05,
+          "weight_snr_db": 7.208,
+          "act_mse": 1107.6823
+        },
+        "TQ1_75": {
+          "weight_cos": 0.894683,
+          "weight_mse": 4.1543893166817726e-05,
+          "weight_snr_db": 6.931,
+          "act_mse": 1218.6691
+        }
+      }
+    },
+    "L13.moe_down": {
+      "layer": 13,
+      "kind": "moe_down",
+      "n_params": 167772160,
+      "active_frac": 0.1,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 1.233398450040113e-08,
+          "weight_snr_db": 42.334,
+          "act_mse": 0.2069
+        },
+        "BFP4_round": {
+          "weight_cos": 0.99315,
+          "weight_mse": 2.9097589504090136e-06,
+          "weight_snr_db": 18.606,
+          "act_mse": 48.8177
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993805,
+          "weight_mse": 2.6074210836668497e-06,
+          "weight_snr_db": 19.083,
+          "act_mse": 43.7453
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989463,
+          "weight_mse": 4.4251803046790885e-06,
+          "weight_snr_db": 16.785,
+          "act_mse": 74.2422
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.899744,
+          "weight_mse": 4.0272320620715615e-05,
+          "weight_snr_db": 7.195,
+          "act_mse": 675.6574
+        },
+        "TQ1_75": {
+          "weight_cos": 0.893638,
+          "weight_mse": 4.331675299908966e-05,
+          "weight_snr_db": 6.878,
+          "act_mse": 726.7345
+        }
+      }
+    },
+    "L13.shared": {
+      "layer": 13,
+      "kind": "shared",
+      "n_params": 3145728,
+      "active_frac": 1.0,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999967,
+          "weight_mse": 7.0246296187311446e-09,
+          "weight_snr_db": 41.761,
+          "act_mse": 0.0227
+        },
+        "BFP4_round": {
+          "weight_cos": 0.9923,
+          "weight_mse": 1.633784639428389e-06,
+          "weight_snr_db": 18.096,
+          "act_mse": 5.2317
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.992919,
+          "weight_mse": 1.4879842638038099e-06,
+          "weight_snr_db": 18.502,
+          "act_mse": 4.8801
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.987884,
+          "weight_mse": 2.538175749577931e-06,
+          "weight_snr_db": 16.182,
+          "act_mse": 8.4146
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.893885,
+          "weight_mse": 2.11796705116285e-05,
+          "weight_snr_db": 6.968,
+          "act_mse": 71.6454
+        },
+        "TQ1_75": {
+          "weight_cos": 0.873779,
+          "weight_mse": 2.496785600669682e-05,
+          "weight_snr_db": 6.254,
+          "act_mse": 83.9788
+        }
+      }
+    },
+    "L14.attn": {
+      "layer": 14,
+      "kind": "attn",
+      "n_params": 26214400,
+      "active_frac": 1.0,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 2.3965524107438795e-08,
+          "weight_snr_db": 42.344,
+          "act_mse": 0.5855
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993205,
+          "weight_mse": 5.626882502838271e-06,
+          "weight_snr_db": 18.638,
+          "act_mse": 130.6879
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993752,
+          "weight_mse": 5.124778199387947e-06,
+          "weight_snr_db": 19.044,
+          "act_mse": 119.2682
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989307,
+          "weight_mse": 8.746823914407286e-06,
+          "weight_snr_db": 16.722,
+          "act_mse": 221.2842
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.898064,
+          "weight_mse": 7.955600623972714e-05,
+          "weight_snr_db": 7.134,
+          "act_mse": 1958.8212
+        },
+        "TQ1_75": {
+          "weight_cos": 0.883272,
+          "weight_mse": 9.039458178449423e-05,
+          "weight_snr_db": 6.579,
+          "act_mse": 2321.6668
+        }
+      }
+    },
+    "L14.moe_gate_up": {
+      "layer": 14,
+      "kind": "moe_gate_up",
+      "n_params": 335544320,
+      "active_frac": 0.1,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 1.2071814126102254e-08,
+          "weight_snr_db": 42.345,
+          "act_mse": 0.3293
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993169,
+          "weight_mse": 2.8469043172663077e-06,
+          "weight_snr_db": 18.619,
+          "act_mse": 77.6354
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993831,
+          "weight_mse": 2.547939402575139e-06,
+          "weight_snr_db": 19.101,
+          "act_mse": 69.6451
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989472,
+          "weight_mse": 4.338653525337577e-06,
+          "weight_snr_db": 16.789,
+          "act_mse": 118.6631
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.899996,
+          "weight_mse": 3.94393689930439e-05,
+          "weight_snr_db": 7.204,
+          "act_mse": 1121.3035
+        },
+        "TQ1_75": {
+          "weight_cos": 0.894515,
+          "weight_mse": 4.210761690046638e-05,
+          "weight_snr_db": 6.919,
+          "act_mse": 1234.8389
+        }
+      }
+    },
+    "L14.moe_down": {
+      "layer": 14,
+      "kind": "moe_down",
+      "n_params": 167772160,
+      "active_frac": 0.1,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 1.2465629595226346e-08,
+          "weight_snr_db": 42.324,
+          "act_mse": 0.2091
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993135,
+          "weight_mse": 2.9405444365693255e-06,
+          "weight_snr_db": 18.597,
+          "act_mse": 49.3341
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993789,
+          "weight_mse": 2.6360925403423607e-06,
+          "weight_snr_db": 19.071,
+          "act_mse": 44.2263
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989458,
+          "weight_mse": 4.464554513106122e-06,
+          "weight_snr_db": 16.783,
+          "act_mse": 74.9028
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.899595,
+          "weight_mse": 4.066895635332912e-05,
+          "weight_snr_db": 7.188,
+          "act_mse": 682.3119
+        },
+        "TQ1_75": {
+          "weight_cos": 0.89345,
+          "weight_mse": 4.3790030758827925e-05,
+          "weight_snr_db": 6.867,
+          "act_mse": 734.6748
+        }
+      }
+    },
+    "L14.shared": {
+      "layer": 14,
+      "kind": "shared",
+      "n_params": 3145728,
+      "active_frac": 1.0,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999967,
+          "weight_mse": 7.458875147155672e-09,
+          "weight_snr_db": 41.796,
+          "act_mse": 0.025
+        },
+        "BFP4_round": {
+          "weight_cos": 0.992289,
+          "weight_mse": 1.7509536670938057e-06,
+          "weight_snr_db": 18.09,
+          "act_mse": 5.9723
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.992932,
+          "weight_mse": 1.5894735649150486e-06,
+          "weight_snr_db": 18.51,
+          "act_mse": 5.4365
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.988082,
+          "weight_mse": 2.6725613603654588e-06,
+          "weight_snr_db": 16.254,
+          "act_mse": 8.9284
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.893707,
+          "weight_mse": 2.270445232473624e-05,
+          "weight_snr_db": 6.962,
+          "act_mse": 81.0861
+        },
+        "TQ1_75": {
+          "weight_cos": 0.874596,
+          "weight_mse": 2.652788377114727e-05,
+          "weight_snr_db": 6.286,
+          "act_mse": 94.8312
+        }
+      }
+    },
+    "L15.attn": {
+      "layer": 15,
+      "kind": "attn",
+      "n_params": 26214400,
+      "active_frac": 1.0,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 2.4691152162859e-08,
+          "weight_snr_db": 42.32,
+          "act_mse": 0.553
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993154,
+          "weight_mse": 5.807607358292444e-06,
+          "weight_snr_db": 18.605,
+          "act_mse": 120.0902
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993713,
+          "weight_mse": 5.282635574985761e-06,
+          "weight_snr_db": 19.016,
+          "act_mse": 112.2838
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989284,
+          "weight_mse": 8.978908917924855e-06,
+          "weight_snr_db": 16.713,
+          "act_mse": 230.1428
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.897575,
+          "weight_mse": 8.186690334696322e-05,
+          "weight_snr_db": 7.114,
+          "act_mse": 1905.4177
+        },
+        "TQ1_75": {
+          "weight_cos": 0.883375,
+          "weight_mse": 9.25387826282531e-05,
+          "weight_snr_db": 6.582,
+          "act_mse": 2384.0403
+        }
+      }
+    },
+    "L15.moe_gate_up": {
+      "layer": 15,
+      "kind": "moe_gate_up",
+      "n_params": 335544320,
+      "active_frac": 0.1,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 1.229809782898883e-08,
+          "weight_snr_db": 42.323,
+          "act_mse": 0.3523
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993131,
+          "weight_mse": 2.9020218789810313e-06,
+          "weight_snr_db": 18.594,
+          "act_mse": 83.2639
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993787,
+          "weight_mse": 2.6006771804532034e-06,
+          "weight_snr_db": 19.07,
+          "act_mse": 74.7753
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989437,
+          "weight_mse": 4.412085399962962e-06,
+          "weight_snr_db": 16.775,
+          "act_mse": 127.2199
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.899521,
+          "weight_mse": 4.014884470961988e-05,
+          "weight_snr_db": 7.185,
+          "act_mse": 1203.1485
+        },
+        "TQ1_75": {
+          "weight_cos": 0.893457,
+          "weight_mse": 4.310887306928635e-05,
+          "weight_snr_db": 6.876,
+          "act_mse": 1337.1609
+        }
+      }
+    },
+    "L15.moe_down": {
+      "layer": 15,
+      "kind": "moe_down",
+      "n_params": 167772160,
+      "active_frac": 0.1,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 1.2654558645408543e-08,
+          "weight_snr_db": 42.316,
+          "act_mse": 0.2123
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993121,
+          "weight_mse": 2.9855717002646996e-06,
+          "weight_snr_db": 18.588,
+          "act_mse": 50.0896
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993772,
+          "weight_mse": 2.6781750420923346e-06,
+          "weight_snr_db": 19.06,
+          "act_mse": 44.9323
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989447,
+          "weight_mse": 4.528349745669402e-06,
+          "weight_snr_db": 16.779,
+          "act_mse": 75.9731
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.899421,
+          "weight_mse": 4.1274382965639234e-05,
+          "weight_snr_db": 7.181,
+          "act_mse": 692.4692
+        },
+        "TQ1_75": {
+          "weight_cos": 0.892918,
+          "weight_mse": 4.459755728021264e-05,
+          "weight_snr_db": 6.845,
+          "act_mse": 748.2229
+        }
+      }
+    },
+    "L15.shared": {
+      "layer": 15,
+      "kind": "shared",
+      "n_params": 3145728,
+      "active_frac": 1.0,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999965,
+          "weight_mse": 8.675280493974924e-09,
+          "weight_snr_db": 41.571,
+          "act_mse": 0.0316
+        },
+        "BFP4_round": {
+          "weight_cos": 0.992018,
+          "weight_mse": 2.001112534344429e-06,
+          "weight_snr_db": 17.941,
+          "act_mse": 7.3506
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.992656,
+          "weight_mse": 1.8238092707179021e-06,
+          "weight_snr_db": 18.344,
+          "act_mse": 6.8714
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.987527,
+          "weight_mse": 3.0881184329700773e-06,
+          "weight_snr_db": 16.057,
+          "act_mse": 11.2198
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.893053,
+          "weight_mse": 2.5219695695947546e-05,
+          "weight_snr_db": 6.937,
+          "act_mse": 92.9683
+        },
+        "TQ1_75": {
+          "weight_cos": 0.868417,
+          "weight_mse": 3.062742992672914e-05,
+          "weight_snr_db": 6.093,
+          "act_mse": 111.9447
+        }
+      }
+    },
+    "L16.attn": {
+      "layer": 16,
+      "kind": "attn",
+      "n_params": 26214400,
+      "active_frac": 1.0,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.99997,
+          "weight_mse": 2.4722388118902927e-08,
+          "weight_snr_db": 42.282,
+          "act_mse": 0.5703
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993152,
+          "weight_mse": 5.765636124124285e-06,
+          "weight_snr_db": 18.604,
+          "act_mse": 128.978
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993695,
+          "weight_mse": 5.258867604425177e-06,
+          "weight_snr_db": 19.004,
+          "act_mse": 119.8828
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989103,
+          "weight_mse": 9.062555036507547e-06,
+          "weight_snr_db": 16.64,
+          "act_mse": 242.8488
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.897833,
+          "weight_mse": 8.106583758490161e-05,
+          "weight_snr_db": 7.124,
+          "act_mse": 2049.3988
+        },
+        "TQ1_75": {
+          "weight_cos": 0.882485,
+          "weight_mse": 9.249595401342958e-05,
+          "weight_snr_db": 6.551,
+          "act_mse": 2439.0407
+        }
+      }
+    },
+    "L16.moe_gate_up": {
+      "layer": 16,
+      "kind": "moe_gate_up",
+      "n_params": 335544320,
+      "active_frac": 0.1,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 1.2463058851608367e-08,
+          "weight_snr_db": 42.298,
+          "act_mse": 0.3956
+        },
+        "BFP4_round": {
+          "weight_cos": 0.99309,
+          "weight_mse": 2.941552520496771e-06,
+          "weight_snr_db": 18.568,
+          "act_mse": 93.6099
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993747,
+          "weight_mse": 2.6376037567388266e-06,
+          "weight_snr_db": 19.042,
+          "act_mse": 84.1445
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989391,
+          "weight_mse": 4.46470694441814e-06,
+          "weight_snr_db": 16.756,
+          "act_mse": 142.395
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.899122,
+          "weight_mse": 4.060132778249681e-05,
+          "weight_snr_db": 7.169,
+          "act_mse": 1355.0044
+        },
+        "TQ1_75": {
+          "weight_cos": 0.892453,
+          "weight_mse": 4.38108661910519e-05,
+          "weight_snr_db": 6.838,
+          "act_mse": 1518.9912
+        }
+      }
+    },
+    "L16.moe_down": {
+      "layer": 16,
+      "kind": "moe_down",
+      "n_params": 167772160,
+      "active_frac": 0.1,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 1.2719068820388202e-08,
+          "weight_snr_db": 42.327,
+          "act_mse": 0.2134
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993143,
+          "weight_mse": 2.9992308554938065e-06,
+          "weight_snr_db": 18.602,
+          "act_mse": 50.3187
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993791,
+          "weight_mse": 2.6910038286587223e-06,
+          "weight_snr_db": 19.072,
+          "act_mse": 45.1476
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989474,
+          "weight_mse": 4.551534584606998e-06,
+          "weight_snr_db": 16.79,
+          "act_mse": 76.3621
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.899617,
+          "weight_mse": 4.1520633385516706e-05,
+          "weight_snr_db": 7.189,
+          "act_mse": 696.6006
+        },
+        "TQ1_75": {
+          "weight_cos": 0.893254,
+          "weight_mse": 4.486038233153522e-05,
+          "weight_snr_db": 6.853,
+          "act_mse": 752.6323
+        }
+      }
+    },
+    "L16.shared": {
+      "layer": 16,
+      "kind": "shared",
+      "n_params": 3145728,
+      "active_frac": 1.0,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999966,
+          "weight_mse": 8.423204060174308e-09,
+          "weight_snr_db": 41.69,
+          "act_mse": 0.0344
+        },
+        "BFP4_round": {
+          "weight_cos": 0.992131,
+          "weight_mse": 1.9694944815758695e-06,
+          "weight_snr_db": 18.001,
+          "act_mse": 8.0015
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.992768,
+          "weight_mse": 1.792185988354807e-06,
+          "weight_snr_db": 18.411,
+          "act_mse": 7.4266
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.987899,
+          "weight_mse": 2.9901060922081038e-06,
+          "weight_snr_db": 16.188,
+          "act_mse": 11.7954
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.892681,
+          "weight_mse": 2.524702540540602e-05,
+          "weight_snr_db": 6.922,
+          "act_mse": 99.7248
+        },
+        "TQ1_75": {
+          "weight_cos": 0.869302,
+          "weight_mse": 3.036705796451618e-05,
+          "weight_snr_db": 6.121,
+          "act_mse": 121.8941
+        }
+      }
+    },
+    "L17.attn": {
+      "layer": 17,
+      "kind": "attn",
+      "n_params": 26214400,
+      "active_frac": 1.0,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 2.3836012985611888e-08,
+          "weight_snr_db": 42.338,
+          "act_mse": 0.5661
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993184,
+          "weight_mse": 5.606945142062614e-06,
+          "weight_snr_db": 18.623,
+          "act_mse": 125.6189
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.99373,
+          "weight_mse": 5.1074326438538265e-06,
+          "weight_snr_db": 19.028,
+          "act_mse": 115.5272
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989336,
+          "weight_mse": 8.662885702506174e-06,
+          "weight_snr_db": 16.734,
+          "act_mse": 220.3899
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.897736,
+          "weight_mse": 7.925084093585611e-05,
+          "weight_snr_db": 7.12,
+          "act_mse": 2039.5109
+        },
+        "TQ1_75": {
+          "weight_cos": 0.883483,
+          "weight_mse": 8.967772359028459e-05,
+          "weight_snr_db": 6.584,
+          "act_mse": 2465.4863
+        }
+      }
+    },
+    "L17.moe_gate_up": {
+      "layer": 17,
+      "kind": "moe_gate_up",
+      "n_params": 335544320,
+      "active_frac": 0.1,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.99997,
+          "weight_mse": 1.2755499767536094e-08,
+          "weight_snr_db": 42.259,
+          "act_mse": 0.5162
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993027,
+          "weight_mse": 3.0116381822153928e-06,
+          "weight_snr_db": 18.528,
+          "act_mse": 122.1923
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993683,
+          "weight_mse": 2.7028967451769858e-06,
+          "weight_snr_db": 18.998,
+          "act_mse": 110.2094
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989316,
+          "weight_mse": 4.561411333270371e-06,
+          "weight_snr_db": 16.725,
+          "act_mse": 185.8372
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.898547,
+          "weight_mse": 4.140361270401627e-05,
+          "weight_snr_db": 7.146,
+          "act_mse": 1782.0715
+        },
+        "TQ1_75": {
+          "weight_cos": 0.890562,
+          "weight_mse": 4.513885942287743e-05,
+          "weight_snr_db": 6.771,
+          "act_mse": 2040.9711
+        }
+      }
+    },
+    "L17.moe_down": {
+      "layer": 17,
+      "kind": "moe_down",
+      "n_params": 167772160,
+      "active_frac": 0.1,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 1.2675627658609301e-08,
+          "weight_snr_db": 42.338,
+          "act_mse": 0.2127
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993159,
+          "weight_mse": 2.9893213650211693e-06,
+          "weight_snr_db": 18.612,
+          "act_mse": 50.1525
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993806,
+          "weight_mse": 2.6816895115189253e-06,
+          "weight_snr_db": 19.083,
+          "act_mse": 44.9913
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989491,
+          "weight_mse": 4.539867586572655e-06,
+          "weight_snr_db": 16.797,
+          "act_mse": 76.1663
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.899754,
+          "weight_mse": 4.142791440244764e-05,
+          "weight_snr_db": 7.195,
+          "act_mse": 695.0451
+        },
+        "TQ1_75": {
+          "weight_cos": 0.893547,
+          "weight_mse": 4.4702441664412616e-05,
+          "weight_snr_db": 6.864,
+          "act_mse": 749.9825
+        }
+      }
+    },
+    "L17.shared": {
+      "layer": 17,
+      "kind": "shared",
+      "n_params": 3145728,
+      "active_frac": 1.0,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999966,
+          "weight_mse": 9.653737217026523e-09,
+          "weight_snr_db": 41.638,
+          "act_mse": 0.0535
+        },
+        "BFP4_round": {
+          "weight_cos": 0.992221,
+          "weight_mse": 2.2034922343057892e-06,
+          "weight_snr_db": 18.054,
+          "act_mse": 11.927
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.992862,
+          "weight_mse": 2.003185954890796e-06,
+          "weight_snr_db": 18.468,
+          "act_mse": 11.1353
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.987586,
+          "weight_mse": 3.4734011933323927e-06,
+          "weight_snr_db": 16.077,
+          "act_mse": 19.4728
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.894394,
+          "weight_mse": 2.816158909505854e-05,
+          "weight_snr_db": 6.988,
+          "act_mse": 174.7549
+        },
+        "TQ1_75": {
+          "weight_cos": 0.870519,
+          "weight_mse": 3.409638641945397e-05,
+          "weight_snr_db": 6.158,
+          "act_mse": 235.3008
+        }
+      }
+    },
+    "L18.attn": {
+      "layer": 18,
+      "kind": "attn",
+      "n_params": 26214400,
+      "active_frac": 1.0,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 2.6387916420844704e-08,
+          "weight_snr_db": 42.368,
+          "act_mse": 1.1383
+        },
+        "BFP4_round": {
+          "weight_cos": 0.99323,
+          "weight_mse": 6.206283505889587e-06,
+          "weight_snr_db": 18.654,
+          "act_mse": 294.3639
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993783,
+          "weight_mse": 5.6463933651684785e-06,
+          "weight_snr_db": 19.065,
+          "act_mse": 274.1858
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989308,
+          "weight_mse": 9.683193238743116e-06,
+          "weight_snr_db": 16.722,
+          "act_mse": 485.4096
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.898324,
+          "weight_mse": 8.786878519458697e-05,
+          "weight_snr_db": 7.144,
+          "act_mse": 5130.7861
+        },
+        "TQ1_75": {
+          "weight_cos": 0.884863,
+          "weight_mse": 9.880692407023162e-05,
+          "weight_snr_db": 6.635,
+          "act_mse": 6385.1387
+        }
+      }
+    },
+    "L18.moe_gate_up": {
+      "layer": 18,
+      "kind": "moe_gate_up",
+      "n_params": 335544320,
+      "active_frac": 0.1,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.99997,
+          "weight_mse": 1.3026856038322876e-08,
+          "weight_snr_db": 42.228,
+          "act_mse": 0.5905
+        },
+        "BFP4_round": {
+          "weight_cos": 0.992974,
+          "weight_mse": 3.0766688723815607e-06,
+          "weight_snr_db": 18.495,
+          "act_mse": 139.6785
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993629,
+          "weight_mse": 2.763721568044275e-06,
+          "weight_snr_db": 18.961,
+          "act_mse": 126.2862
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989259,
+          "weight_mse": 4.649032052839175e-06,
+          "weight_snr_db": 16.703,
+          "act_mse": 212.7806
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.898115,
+          "weight_mse": 4.21443983213976e-05,
+          "weight_snr_db": 7.129,
+          "act_mse": 2143.2352
+        },
+        "TQ1_75": {
+          "weight_cos": 0.889758,
+          "weight_mse": 4.610374744515866e-05,
+          "weight_snr_db": 6.739,
+          "act_mse": 2494.4957
+        }
+      }
+    },
+    "L18.moe_down": {
+      "layer": 18,
+      "kind": "moe_down",
+      "n_params": 167772160,
+      "active_frac": 0.1,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 1.2852149211539654e-08,
+          "weight_snr_db": 42.347,
+          "act_mse": 0.2156
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993177,
+          "weight_mse": 3.0295901524368674e-06,
+          "weight_snr_db": 18.623,
+          "act_mse": 50.8281
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993816,
+          "weight_mse": 2.720504198805429e-06,
+          "weight_snr_db": 19.09,
+          "act_mse": 45.6425
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989501,
+          "weight_mse": 4.608628296409734e-06,
+          "weight_snr_db": 16.801,
+          "act_mse": 77.32
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.899811,
+          "weight_mse": 4.206574230920523e-05,
+          "weight_snr_db": 7.197,
+          "act_mse": 705.746
+        },
+        "TQ1_75": {
+          "weight_cos": 0.893091,
+          "weight_mse": 4.5627684448845686e-05,
+          "weight_snr_db": 6.844,
+          "act_mse": 765.5055
+        }
+      }
+    },
+    "L18.shared": {
+      "layer": 18,
+      "kind": "shared",
+      "n_params": 3145728,
+      "active_frac": 1.0,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999967,
+          "weight_mse": 9.527740374437599e-09,
+          "weight_snr_db": 41.791,
+          "act_mse": 0.044
+        },
+        "BFP4_round": {
+          "weight_cos": 0.992255,
+          "weight_mse": 2.2453448309533997e-06,
+          "weight_snr_db": 18.068,
+          "act_mse": 10.189
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.992893,
+          "weight_mse": 2.039314267676673e-06,
+          "weight_snr_db": 18.486,
+          "act_mse": 9.4387
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.98815,
+          "weight_mse": 3.390225288057991e-06,
+          "weight_snr_db": 16.278,
+          "act_mse": 15.7473
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.891497,
+          "weight_mse": 2.9535420859853428e-05,
+          "weight_snr_db": 6.877,
+          "act_mse": 146.3633
+        },
+        "TQ1_75": {
+          "weight_cos": 0.868218,
+          "weight_mse": 3.544924948073458e-05,
+          "weight_snr_db": 6.085,
+          "act_mse": 186.5955
+        }
+      }
+    },
+    "L19.attn": {
+      "layer": 19,
+      "kind": "attn",
+      "n_params": 26214400,
+      "active_frac": 1.0,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 2.4513781369250865e-08,
+          "weight_snr_db": 42.327,
+          "act_mse": 0.4754
+        },
+        "BFP4_round": {
+          "weight_cos": 0.99317,
+          "weight_mse": 5.762786568084266e-06,
+          "weight_snr_db": 18.615,
+          "act_mse": 111.9608
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993722,
+          "weight_mse": 5.246674954832997e-06,
+          "weight_snr_db": 19.023,
+          "act_mse": 101.5052
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989227,
+          "weight_mse": 8.977758225228172e-06,
+          "weight_snr_db": 16.69,
+          "act_mse": 184.892
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.897691,
+          "weight_mse": 8.133690687827766e-05,
+          "weight_snr_db": 7.119,
+          "act_mse": 1764.6884
+        },
+        "TQ1_75": {
+          "weight_cos": 0.882619,
+          "weight_mse": 9.25831327913329e-05,
+          "weight_snr_db": 6.556,
+          "act_mse": 2061.0695
+        }
+      }
+    },
+    "L19.moe_gate_up": {
+      "layer": 19,
+      "kind": "moe_gate_up",
+      "n_params": 335544320,
+      "active_frac": 0.1,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.99997,
+          "weight_mse": 1.3205421112161276e-08,
+          "weight_snr_db": 42.223,
+          "act_mse": 0.7237
+        },
+        "BFP4_round": {
+          "weight_cos": 0.992968,
+          "weight_mse": 3.118595850537531e-06,
+          "weight_snr_db": 18.491,
+          "act_mse": 170.9831
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.99362,
+          "weight_mse": 2.802749804686755e-06,
+          "weight_snr_db": 18.955,
+          "act_mse": 154.9323
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989252,
+          "weight_mse": 4.71124512841925e-06,
+          "weight_snr_db": 16.7,
+          "act_mse": 261.1031
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.897983,
+          "weight_mse": 4.272932419553399e-05,
+          "weight_snr_db": 7.124,
+          "act_mse": 2678.341
+        },
+        "TQ1_75": {
+          "weight_cos": 0.889122,
+          "weight_mse": 4.6893965918570754e-05,
+          "weight_snr_db": 6.72,
+          "act_mse": 3129.1605
+        }
+      }
+    },
+    "L19.moe_down": {
+      "layer": 19,
+      "kind": "moe_down",
+      "n_params": 167772160,
+      "active_frac": 0.1,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 1.3140881094386714e-08,
+          "weight_snr_db": 42.342,
+          "act_mse": 0.2205
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993169,
+          "weight_mse": 3.0976218113210054e-06,
+          "weight_snr_db": 18.618,
+          "act_mse": 51.9695
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993799,
+          "weight_mse": 2.7856454835273326e-06,
+          "weight_snr_db": 19.079,
+          "act_mse": 46.7354
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989477,
+          "weight_mse": 4.7170949983410536e-06,
+          "weight_snr_db": 16.791,
+          "act_mse": 79.1397
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.899583,
+          "weight_mse": 4.303854366298765e-05,
+          "weight_snr_db": 7.189,
+          "act_mse": 722.0669
+        },
+        "TQ1_75": {
+          "weight_cos": 0.891743,
+          "weight_mse": 4.702779115177691e-05,
+          "weight_snr_db": 6.804,
+          "act_mse": 788.9954
+        }
+      }
+    },
+    "L19.shared": {
+      "layer": 19,
+      "kind": "shared",
+      "n_params": 3145728,
+      "active_frac": 1.0,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999966,
+          "weight_mse": 9.425684233121956e-09,
+          "weight_snr_db": 41.657,
+          "act_mse": 0.0462
+        },
+        "BFP4_round": {
+          "weight_cos": 0.991958,
+          "weight_mse": 2.236195769000915e-06,
+          "weight_snr_db": 17.905,
+          "act_mse": 10.9133
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.992623,
+          "weight_mse": 2.030130265969395e-06,
+          "weight_snr_db": 18.325,
+          "act_mse": 10.1287
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.987883,
+          "weight_mse": 3.325017094842527e-06,
+          "weight_snr_db": 16.182,
+          "act_mse": 16.7244
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.888999,
+          "weight_mse": 2.8947070859430823e-05,
+          "weight_snr_db": 6.784,
+          "act_mse": 182.9894
+        },
+        "TQ1_75": {
+          "weight_cos": 0.862209,
+          "weight_mse": 3.5425387977738865e-05,
+          "weight_snr_db": 5.907,
+          "act_mse": 242.2209
+        }
+      }
+    },
+    "L20.attn": {
+      "layer": 20,
+      "kind": "attn",
+      "n_params": 26214400,
+      "active_frac": 1.0,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 2.4162103926528288e-08,
+          "weight_snr_db": 42.353,
+          "act_mse": 0.4043
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993224,
+          "weight_mse": 5.668251069437247e-06,
+          "weight_snr_db": 18.65,
+          "act_mse": 97.2263
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993772,
+          "weight_mse": 5.161302506166976e-06,
+          "weight_snr_db": 19.057,
+          "act_mse": 88.5192
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989297,
+          "weight_mse": 8.844576659612358e-06,
+          "weight_snr_db": 16.718,
+          "act_mse": 152.5663
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.898748,
+          "weight_mse": 7.986099401023239e-05,
+          "weight_snr_db": 7.161,
+          "act_mse": 1562.271
+        },
+        "TQ1_75": {
+          "weight_cos": 0.88204,
+          "weight_mse": 9.22208500560373e-05,
+          "weight_snr_db": 6.536,
+          "act_mse": 1838.8681
+        }
+      }
+    },
+    "L20.moe_gate_up": {
+      "layer": 20,
+      "kind": "moe_gate_up",
+      "n_params": 335544320,
+      "active_frac": 0.1,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.99997,
+          "weight_mse": 1.2860782305779139e-08,
+          "weight_snr_db": 42.287,
+          "act_mse": 0.8531
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993072,
+          "weight_mse": 3.0360675737028942e-06,
+          "weight_snr_db": 18.557,
+          "act_mse": 201.3612
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993727,
+          "weight_mse": 2.723451325437054e-06,
+          "weight_snr_db": 19.028,
+          "act_mse": 181.8065
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989379,
+          "weight_mse": 4.600822649081238e-06,
+          "weight_snr_db": 16.751,
+          "act_mse": 308.8971
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.89895,
+          "weight_mse": 4.186304868198931e-05,
+          "weight_snr_db": 7.161,
+          "act_mse": 3148.0479
+        },
+        "TQ1_75": {
+          "weight_cos": 0.891355,
+          "weight_mse": 4.554373736027628e-05,
+          "weight_snr_db": 6.795,
+          "act_mse": 3627.3523
+        }
+      }
+    },
+    "L20.moe_down": {
+      "layer": 20,
+      "kind": "moe_down",
+      "n_params": 167772160,
+      "active_frac": 0.1,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 1.2849881159127108e-08,
+          "weight_snr_db": 42.343,
+          "act_mse": 0.2156
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993171,
+          "weight_mse": 3.0289054848253725e-06,
+          "weight_snr_db": 18.619,
+          "act_mse": 50.8166
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993813,
+          "weight_mse": 2.7186555598746053e-06,
+          "weight_snr_db": 19.088,
+          "act_mse": 45.6115
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989507,
+          "weight_mse": 4.6007255150470884e-06,
+          "weight_snr_db": 16.803,
+          "act_mse": 77.1874
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.899901,
+          "weight_mse": 4.1990476893261076e-05,
+          "weight_snr_db": 7.2,
+          "act_mse": 704.4833
+        },
+        "TQ1_75": {
+          "weight_cos": 0.893703,
+          "weight_mse": 4.538352659437806e-05,
+          "weight_snr_db": 6.863,
+          "act_mse": 761.4092
+        }
+      }
+    },
+    "L20.shared": {
+      "layer": 20,
+      "kind": "shared",
+      "n_params": 3145728,
+      "active_frac": 1.0,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999966,
+          "weight_mse": 8.052723821094787e-09,
+          "weight_snr_db": 41.722,
+          "act_mse": 0.0438
+        },
+        "BFP4_round": {
+          "weight_cos": 0.992097,
+          "weight_mse": 1.9054875413833845e-06,
+          "weight_snr_db": 17.982,
+          "act_mse": 10.1044
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.992732,
+          "weight_mse": 1.7349024119539536e-06,
+          "weight_snr_db": 18.389,
+          "act_mse": 10.4278
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.987959,
+          "weight_mse": 2.8658164789400567e-06,
+          "weight_snr_db": 16.209,
+          "act_mse": 16.9252
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.889749,
+          "weight_mse": 2.4947676744583685e-05,
+          "weight_snr_db": 6.811,
+          "act_mse": 251.7569
+        },
+        "TQ1_75": {
+          "weight_cos": 0.864529,
+          "weight_mse": 3.02461551958307e-05,
+          "weight_snr_db": 5.975,
+          "act_mse": 424.2738
+        }
+      }
+    },
+    "L21.attn": {
+      "layer": 21,
+      "kind": "attn",
+      "n_params": 26214400,
+      "active_frac": 1.0,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 2.3521497496403754e-08,
+          "weight_snr_db": 42.356,
+          "act_mse": 0.5747
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993222,
+          "weight_mse": 5.5228851852007214e-06,
+          "weight_snr_db": 18.649,
+          "act_mse": 142.1564
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993769,
+          "weight_mse": 5.029366620874498e-06,
+          "weight_snr_db": 19.055,
+          "act_mse": 135.881
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.98929,
+          "weight_mse": 8.619850486866198e-06,
+          "weight_snr_db": 16.715,
+          "act_mse": 243.2451
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.898621,
+          "weight_mse": 7.787757902406157e-05,
+          "weight_snr_db": 7.156,
+          "act_mse": 4584.3497
+        },
+        "TQ1_75": {
+          "weight_cos": 0.883182,
+          "weight_mse": 8.901815279386937e-05,
+          "weight_snr_db": 6.575,
+          "act_mse": 6102.4991
+        }
+      }
+    },
+    "L21.moe_gate_up": {
+      "layer": 21,
+      "kind": "moe_gate_up",
+      "n_params": 335544320,
+      "active_frac": 0.1,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 1.2567737428526016e-08,
+          "weight_snr_db": 42.322,
+          "act_mse": 0.9455
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993131,
+          "weight_mse": 2.9648184863617643e-06,
+          "weight_snr_db": 18.595,
+          "act_mse": 223.0583
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.99379,
+          "weight_mse": 2.6561205231701023e-06,
+          "weight_snr_db": 19.072,
+          "act_mse": 201.2668
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989449,
+          "weight_mse": 4.503148738876917e-06,
+          "weight_snr_db": 16.78,
+          "act_mse": 342.4748
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.8997,
+          "weight_mse": 4.0960722253657876e-05,
+          "weight_snr_db": 7.191,
+          "act_mse": 3531.3488
+        },
+        "TQ1_75": {
+          "weight_cos": 0.893267,
+          "weight_mse": 4.4172545312903824e-05,
+          "weight_snr_db": 6.863,
+          "act_mse": 4047.3645
+        }
+      }
+    },
+    "L21.moe_down": {
+      "layer": 21,
+      "kind": "moe_down",
+      "n_params": 167772160,
+      "active_frac": 0.1,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 1.2729462639526901e-08,
+          "weight_snr_db": 42.343,
+          "act_mse": 0.2136
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993169,
+          "weight_mse": 3.001406730618328e-06,
+          "weight_snr_db": 18.618,
+          "act_mse": 50.3552
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993816,
+          "weight_mse": 2.692128146009054e-06,
+          "weight_snr_db": 19.091,
+          "act_mse": 45.1664
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989516,
+          "weight_mse": 4.5545657485490665e-06,
+          "weight_snr_db": 16.807,
+          "act_mse": 76.4129
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.89997,
+          "weight_mse": 4.158219380769879e-05,
+          "weight_snr_db": 7.202,
+          "act_mse": 697.6334
+        },
+        "TQ1_75": {
+          "weight_cos": 0.894255,
+          "weight_mse": 4.476043104659766e-05,
+          "weight_snr_db": 6.883,
+          "act_mse": 750.9554
+        }
+      }
+    },
+    "L21.shared": {
+      "layer": 21,
+      "kind": "shared",
+      "n_params": 3145728,
+      "active_frac": 1.0,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999964,
+          "weight_mse": 8.09514825543071e-09,
+          "weight_snr_db": 41.465,
+          "act_mse": 0.051
+        },
+        "BFP4_round": {
+          "weight_cos": 0.991725,
+          "weight_mse": 1.8897675317930407e-06,
+          "weight_snr_db": 17.783,
+          "act_mse": 11.923
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.992387,
+          "weight_mse": 1.7214246857596056e-06,
+          "weight_snr_db": 18.188,
+          "act_mse": 11.2312
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.987412,
+          "weight_mse": 2.8375868623697897e-06,
+          "weight_snr_db": 16.018,
+          "act_mse": 19.0399
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.889275,
+          "weight_mse": 2.3729757837524328e-05,
+          "weight_snr_db": 6.794,
+          "act_mse": 238.6159
+        },
+        "TQ1_75": {
+          "weight_cos": 0.861823,
+          "weight_mse": 2.9196112639813993e-05,
+          "weight_snr_db": 5.894,
+          "act_mse": 345.7577
+        }
+      }
+    },
+    "L22.attn": {
+      "layer": 22,
+      "kind": "attn",
+      "n_params": 26214400,
+      "active_frac": 1.0,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 2.3867742271477255e-08,
+          "weight_snr_db": 42.324,
+          "act_mse": 0.4989
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993172,
+          "weight_mse": 5.602854580502026e-06,
+          "weight_snr_db": 18.618,
+          "act_mse": 116.0316
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993732,
+          "weight_mse": 5.095414053357672e-06,
+          "weight_snr_db": 19.03,
+          "act_mse": 106.4986
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989231,
+          "weight_mse": 8.730884364922532e-06,
+          "weight_snr_db": 16.691,
+          "act_mse": 187.2867
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.89837,
+          "weight_mse": 7.862855301937088e-05,
+          "weight_snr_db": 7.146,
+          "act_mse": 2070.9333
+        },
+        "TQ1_75": {
+          "weight_cos": 0.882347,
+          "weight_mse": 9.02601407142356e-05,
+          "weight_snr_db": 6.547,
+          "act_mse": 2360.6039
+        }
+      }
+    },
+    "L22.moe_gate_up": {
+      "layer": 22,
+      "kind": "moe_gate_up",
+      "n_params": 335544320,
+      "active_frac": 0.1,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 1.2510038516211352e-08,
+          "weight_snr_db": 42.332,
+          "act_mse": 1.1358
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993148,
+          "weight_mse": 2.9509088562917896e-06,
+          "weight_snr_db": 18.605,
+          "act_mse": 267.5874
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993807,
+          "weight_mse": 2.6428884666529485e-06,
+          "weight_snr_db": 19.084,
+          "act_mse": 241.4581
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.98947,
+          "weight_mse": 4.483695374801755e-06,
+          "weight_snr_db": 16.788,
+          "act_mse": 413.2732
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.899904,
+          "weight_mse": 4.079102945979685e-05,
+          "weight_snr_db": 7.199,
+          "act_mse": 4286.8906
+        },
+        "TQ1_75": {
+          "weight_cos": 0.893903,
+          "weight_mse": 4.384960338938981e-05,
+          "weight_snr_db": 6.885,
+          "act_mse": 4920.2824
+        }
+      }
+    },
+    "L22.moe_down": {
+      "layer": 22,
+      "kind": "moe_down",
+      "n_params": 167772160,
+      "active_frac": 0.1,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 1.2906734525586216e-08,
+          "weight_snr_db": 42.344,
+          "act_mse": 0.2165
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993173,
+          "weight_mse": 3.0422068448388016e-06,
+          "weight_snr_db": 18.62,
+          "act_mse": 51.0398
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993812,
+          "weight_mse": 2.7319447326590307e-06,
+          "weight_snr_db": 19.087,
+          "act_mse": 45.8344
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989519,
+          "weight_mse": 4.616769001586363e-06,
+          "weight_snr_db": 16.809,
+          "act_mse": 77.4565
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.899842,
+          "weight_mse": 4.221027193125337e-05,
+          "weight_snr_db": 7.198,
+          "act_mse": 708.1708
+        },
+        "TQ1_75": {
+          "weight_cos": 0.893785,
+          "weight_mse": 4.5608446816913785e-05,
+          "weight_snr_db": 6.861,
+          "act_mse": 765.1828
+        }
+      }
+    },
+    "L22.shared": {
+      "layer": 22,
+      "kind": "shared",
+      "n_params": 3145728,
+      "active_frac": 1.0,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999966,
+          "weight_mse": 7.517118631265399e-09,
+          "weight_snr_db": 41.674,
+          "act_mse": 0.0549
+        },
+        "BFP4_round": {
+          "weight_cos": 0.992046,
+          "weight_mse": 1.771190568433667e-06,
+          "weight_snr_db": 17.951,
+          "act_mse": 12.9297
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.992673,
+          "weight_mse": 1.614524080650881e-06,
+          "weight_snr_db": 18.354,
+          "act_mse": 12.0432
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.987862,
+          "weight_mse": 2.6666321749265385e-06,
+          "weight_snr_db": 16.174,
+          "act_mse": 20.0322
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.889479,
+          "weight_mse": 2.3082520783646032e-05,
+          "weight_snr_db": 6.801,
+          "act_mse": 250.5052
+        },
+        "TQ1_75": {
+          "weight_cos": 0.864271,
+          "weight_mse": 2.8012805463125307e-05,
+          "weight_snr_db": 5.961,
+          "act_mse": 317.9318
+        }
+      }
+    },
+    "L23.attn": {
+      "layer": 23,
+      "kind": "attn",
+      "n_params": 26214400,
+      "active_frac": 1.0,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 2.3889288200962255e-08,
+          "weight_snr_db": 42.409,
+          "act_mse": 0.4702
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993319,
+          "weight_mse": 5.596908758889185e-06,
+          "weight_snr_db": 18.711,
+          "act_mse": 110.6682
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993858,
+          "weight_mse": 5.0969352923857515e-06,
+          "weight_snr_db": 19.118,
+          "act_mse": 102.0907
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989399,
+          "weight_mse": 8.772573855821975e-06,
+          "weight_snr_db": 16.759,
+          "act_mse": 178.8136
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.899352,
+          "weight_mse": 7.952083105919883e-05,
+          "weight_snr_db": 7.186,
+          "act_mse": 1925.3195
+        },
+        "TQ1_75": {
+          "weight_cos": 0.884094,
+          "weight_mse": 9.084005083423108e-05,
+          "weight_snr_db": 6.608,
+          "act_mse": 2303.0383
+        }
+      }
+    },
+    "L23.moe_gate_up": {
+      "layer": 23,
+      "kind": "moe_gate_up",
+      "n_params": 335544320,
+      "active_frac": 0.1,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 1.2548898098430072e-08,
+          "weight_snr_db": 42.337,
+          "act_mse": 1.2976
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993158,
+          "weight_mse": 2.958907680294942e-06,
+          "weight_snr_db": 18.612,
+          "act_mse": 306.2177
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993815,
+          "weight_mse": 2.6503232220420616e-06,
+          "weight_snr_db": 19.09,
+          "act_mse": 276.2756
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989489,
+          "weight_mse": 4.494698805501684e-06,
+          "weight_snr_db": 16.796,
+          "act_mse": 472.3094
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.900071,
+          "weight_mse": 4.090160655323416e-05,
+          "weight_snr_db": 7.206,
+          "act_mse": 4903.6254
+        },
+        "TQ1_75": {
+          "weight_cos": 0.894426,
+          "weight_mse": 4.388323868624866e-05,
+          "weight_snr_db": 6.9,
+          "act_mse": 5612.7637
+        }
+      }
+    },
+    "L23.moe_down": {
+      "layer": 23,
+      "kind": "moe_down",
+      "n_params": 167772160,
+      "active_frac": 0.1,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 1.3240266127922951e-08,
+          "weight_snr_db": 42.338,
+          "act_mse": 0.2221
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993165,
+          "weight_mse": 3.12087795464322e-06,
+          "weight_snr_db": 18.614,
+          "act_mse": 52.3596
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993794,
+          "weight_mse": 2.806760494422633e-06,
+          "weight_snr_db": 19.075,
+          "act_mse": 47.0896
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.98952,
+          "weight_mse": 4.729508509626612e-06,
+          "weight_snr_db": 16.809,
+          "act_mse": 79.348
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.899604,
+          "weight_mse": 4.333656106609851e-05,
+          "weight_snr_db": 7.189,
+          "act_mse": 727.0668
+        },
+        "TQ1_75": {
+          "weight_cos": 0.893036,
+          "weight_mse": 4.708448541350663e-05,
+          "weight_snr_db": 6.828,
+          "act_mse": 789.9466
+        }
+      }
+    },
+    "L23.shared": {
+      "layer": 23,
+      "kind": "shared",
+      "n_params": 3145728,
+      "active_frac": 1.0,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999966,
+          "weight_mse": 7.520055541239875e-09,
+          "weight_snr_db": 41.727,
+          "act_mse": 0.0657
+        },
+        "BFP4_round": {
+          "weight_cos": 0.992113,
+          "weight_mse": 1.7787364186006016e-06,
+          "weight_snr_db": 17.988,
+          "act_mse": 15.3062
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.992731,
+          "weight_mse": 1.622391020343154e-06,
+          "weight_snr_db": 18.388,
+          "act_mse": 14.4438
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.988007,
+          "weight_mse": 2.668460714024453e-06,
+          "weight_snr_db": 16.227,
+          "act_mse": 24.729
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.889984,
+          "weight_mse": 2.3277059881365858e-05,
+          "weight_snr_db": 6.82,
+          "act_mse": 298.115
+        },
+        "TQ1_75": {
+          "weight_cos": 0.863807,
+          "weight_mse": 2.8457140918665875e-05,
+          "weight_snr_db": 5.947,
+          "act_mse": 394.0313
+        }
+      }
+    },
+    "L24.attn": {
+      "layer": 24,
+      "kind": "attn",
+      "n_params": 26214400,
+      "active_frac": 1.0,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 2.4708658301619833e-08,
+          "weight_snr_db": 42.369,
+          "act_mse": 0.5352
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993244,
+          "weight_mse": 5.801108018204104e-06,
+          "weight_snr_db": 18.663,
+          "act_mse": 125.0431
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993788,
+          "weight_mse": 5.2842743571090974e-06,
+          "weight_snr_db": 19.068,
+          "act_mse": 115.2833
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989294,
+          "weight_mse": 9.080203453777357e-06,
+          "weight_snr_db": 16.717,
+          "act_mse": 197.4523
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.898375,
+          "weight_mse": 8.225870464229956e-05,
+          "weight_snr_db": 7.146,
+          "act_mse": 2052.3738
+        },
+        "TQ1_75": {
+          "weight_cos": 0.882245,
+          "weight_mse": 9.455578576307744e-05,
+          "weight_snr_db": 6.541,
+          "act_mse": 2513.0796
+        }
+      }
+    },
+    "L24.moe_gate_up": {
+      "layer": 24,
+      "kind": "moe_gate_up",
+      "n_params": 335544320,
+      "active_frac": 0.1,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 1.2483681643971067e-08,
+          "weight_snr_db": 42.346,
+          "act_mse": 1.4447
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993173,
+          "weight_mse": 2.942997707577888e-06,
+          "weight_snr_db": 18.621,
+          "act_mse": 341.3243
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.99383,
+          "weight_mse": 2.6356265152571723e-06,
+          "weight_snr_db": 19.1,
+          "act_mse": 308.2107
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989504,
+          "weight_mse": 4.474014713196084e-06,
+          "weight_snr_db": 16.802,
+          "act_mse": 527.8435
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.900154,
+          "weight_mse": 4.0740019176155326e-05,
+          "weight_snr_db": 7.209,
+          "act_mse": 5594.6246
+        },
+        "TQ1_75": {
+          "weight_cos": 0.89477,
+          "weight_mse": 4.361393512226641e-05,
+          "weight_snr_db": 6.913,
+          "act_mse": 6448.5535
+        }
+      }
+    },
+    "L24.moe_down": {
+      "layer": 24,
+      "kind": "moe_down",
+      "n_params": 167772160,
+      "active_frac": 0.1,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 1.3575865409620746e-08,
+          "weight_snr_db": 42.336,
+          "act_mse": 0.2278
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993164,
+          "weight_mse": 3.199089042027481e-06,
+          "weight_snr_db": 18.613,
+          "act_mse": 53.6718
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993781,
+          "weight_mse": 2.882689477701206e-06,
+          "weight_snr_db": 19.066,
+          "act_mse": 48.3635
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989518,
+          "weight_mse": 4.848004027735442e-06,
+          "weight_snr_db": 16.808,
+          "act_mse": 81.336
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.899372,
+          "weight_mse": 4.450237029232085e-05,
+          "weight_snr_db": 7.18,
+          "act_mse": 746.6259
+        },
+        "TQ1_75": {
+          "weight_cos": 0.892234,
+          "weight_mse": 4.863449139520526e-05,
+          "weight_snr_db": 6.794,
+          "act_mse": 815.9514
+        }
+      }
+    },
+    "L24.shared": {
+      "layer": 24,
+      "kind": "shared",
+      "n_params": 3145728,
+      "active_frac": 1.0,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999965,
+          "weight_mse": 7.721629854036868e-09,
+          "weight_snr_db": 41.603,
+          "act_mse": 0.0832
+        },
+        "BFP4_round": {
+          "weight_cos": 0.991888,
+          "weight_mse": 1.8251814329535894e-06,
+          "weight_snr_db": 17.867,
+          "act_mse": 19.584
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.992547,
+          "weight_mse": 1.6595909452613948e-06,
+          "weight_snr_db": 18.28,
+          "act_mse": 18.6532
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.987825,
+          "weight_mse": 2.7031166306793844e-06,
+          "weight_snr_db": 16.162,
+          "act_mse": 31.232
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.888982,
+          "weight_mse": 2.3426512901399594e-05,
+          "weight_snr_db": 6.783,
+          "act_mse": 402.6425
+        },
+        "TQ1_75": {
+          "weight_cos": 0.860842,
+          "weight_mse": 2.897671523290531e-05,
+          "weight_snr_db": 5.86,
+          "act_mse": 584.3235
+        }
+      }
+    },
+    "L25.attn": {
+      "layer": 25,
+      "kind": "attn",
+      "n_params": 26214400,
+      "active_frac": 1.0,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 2.6953767431336927e-08,
+          "weight_snr_db": 42.339,
+          "act_mse": 0.6985
+        },
+        "BFP4_round": {
+          "weight_cos": 0.99319,
+          "weight_mse": 6.333678247756325e-06,
+          "weight_snr_db": 18.628,
+          "act_mse": 170.2008
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993747,
+          "weight_mse": 5.761302618338959e-06,
+          "weight_snr_db": 19.04,
+          "act_mse": 158.4174
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989227,
+          "weight_mse": 9.897585332510062e-06,
+          "weight_snr_db": 16.69,
+          "act_mse": 277.8775
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.898175,
+          "weight_mse": 8.92727481550537e-05,
+          "weight_snr_db": 7.138,
+          "act_mse": 3113.0494
+        },
+        "TQ1_75": {
+          "weight_cos": 0.880667,
+          "weight_mse": 0.00010377174243330955,
+          "weight_snr_db": 6.484,
+          "act_mse": 4189.5641
+        }
+      }
+    },
+    "L25.moe_gate_up": {
+      "layer": 25,
+      "kind": "moe_gate_up",
+      "n_params": 335544320,
+      "active_frac": 0.1,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 1.2587003084263415e-08,
+          "weight_snr_db": 42.335,
+          "act_mse": 1.86
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993156,
+          "weight_mse": 2.968046646856237e-06,
+          "weight_snr_db": 18.61,
+          "act_mse": 439.1363
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993806,
+          "weight_mse": 2.66158785962034e-06,
+          "weight_snr_db": 19.083,
+          "act_mse": 398.2938
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989479,
+          "weight_mse": 4.510991129791364e-06,
+          "weight_snr_db": 16.792,
+          "act_mse": 681.7501
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.899844,
+          "weight_mse": 4.108977736905217e-05,
+          "weight_snr_db": 7.197,
+          "act_mse": 7468.9586
+        },
+        "TQ1_75": {
+          "weight_cos": 0.893811,
+          "weight_mse": 4.419886972755194e-05,
+          "weight_snr_db": 6.88,
+          "act_mse": 8899.4547
+        }
+      }
+    },
+    "L25.moe_down": {
+      "layer": 25,
+      "kind": "moe_down",
+      "n_params": 167772160,
+      "active_frac": 0.1,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 1.38377075131757e-08,
+          "weight_snr_db": 42.352,
+          "act_mse": 0.2322
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993197,
+          "weight_mse": 3.257503340137191e-06,
+          "weight_snr_db": 18.634,
+          "act_mse": 54.6518
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993804,
+          "weight_mse": 2.938391116913408e-06,
+          "weight_snr_db": 19.082,
+          "act_mse": 49.298
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989551,
+          "weight_mse": 4.944433749187738e-06,
+          "weight_snr_db": 16.822,
+          "act_mse": 82.9538
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.899604,
+          "weight_mse": 4.54276567324996e-05,
+          "weight_snr_db": 7.19,
+          "act_mse": 762.1496
+        },
+        "TQ1_75": {
+          "weight_cos": 0.892012,
+          "weight_mse": 4.9855821998789907e-05,
+          "weight_snr_db": 6.786,
+          "act_mse": 836.4419
+        }
+      }
+    },
+    "L25.shared": {
+      "layer": 25,
+      "kind": "shared",
+      "n_params": 3145728,
+      "active_frac": 1.0,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999962,
+          "weight_mse": 9.425496531415925e-09,
+          "weight_snr_db": 41.245,
+          "act_mse": 0.1765
+        },
+        "BFP4_round": {
+          "weight_cos": 0.991223,
+          "weight_mse": 2.2203569945607646e-06,
+          "weight_snr_db": 17.524,
+          "act_mse": 44.7473
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.991934,
+          "weight_mse": 2.018376108026132e-06,
+          "weight_snr_db": 17.938,
+          "act_mse": 43.5516
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.986989,
+          "weight_mse": 3.2459499834658345e-06,
+          "weight_snr_db": 15.875,
+          "act_mse": 72.8292
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.888206,
+          "weight_mse": 2.6503619058833767e-05,
+          "weight_snr_db": 6.755,
+          "act_mse": 958.4367
+        },
+        "TQ1_75": {
+          "weight_cos": 0.854496,
+          "weight_mse": 3.3904792871908285e-05,
+          "weight_snr_db": 5.686,
+          "act_mse": 1361.6743
+        }
+      }
+    },
+    "L26.attn": {
+      "layer": 26,
+      "kind": "attn",
+      "n_params": 26214400,
+      "active_frac": 1.0,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.99997,
+          "weight_mse": 2.7467804812886242e-08,
+          "weight_snr_db": 42.239,
+          "act_mse": 11.1112
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993027,
+          "weight_mse": 6.4579155150568114e-06,
+          "weight_snr_db": 18.526,
+          "act_mse": 2514.8619
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993605,
+          "weight_mse": 5.866789069841616e-06,
+          "weight_snr_db": 18.943,
+          "act_mse": 2400.452
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989063,
+          "weight_mse": 1.0006451193476095e-05,
+          "weight_snr_db": 16.624,
+          "act_mse": 3713.1422
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.896966,
+          "weight_mse": 8.990174625068903e-05,
+          "weight_snr_db": 7.089,
+          "act_mse": 28232.8377
+        },
+        "TQ1_75": {
+          "weight_cos": 0.881087,
+          "weight_mse": 0.00010289750120136887,
+          "weight_snr_db": 6.503,
+          "act_mse": 32721.1158
+        }
+      }
+    },
+    "L26.moe_gate_up": {
+      "layer": 26,
+      "kind": "moe_gate_up",
+      "n_params": 335544320,
+      "active_frac": 0.1,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 1.3166059886771108e-08,
+          "weight_snr_db": 42.315,
+          "act_mse": 2.2606
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993127,
+          "weight_mse": 3.1037612643558533e-06,
+          "weight_snr_db": 18.591,
+          "act_mse": 531.4702
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993765,
+          "weight_mse": 2.7893862352357247e-06,
+          "weight_snr_db": 19.055,
+          "act_mse": 484.222
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989465,
+          "weight_mse": 4.702766818809323e-06,
+          "weight_snr_db": 16.786,
+          "act_mse": 827.6491
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.89948,
+          "weight_mse": 4.292158118914813e-05,
+          "weight_snr_db": 7.183,
+          "act_mse": 9118.5828
+        },
+        "TQ1_75": {
+          "weight_cos": 0.892827,
+          "weight_mse": 4.649438487831503e-05,
+          "weight_snr_db": 6.836,
+          "act_mse": 11379.0
+        }
+      }
+    },
+    "L26.moe_down": {
+      "layer": 26,
+      "kind": "moe_down",
+      "n_params": 167772160,
+      "active_frac": 0.1,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 1.4614623466968623e-08,
+          "weight_snr_db": 42.347,
+          "act_mse": 0.2452
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993189,
+          "weight_mse": 3.4409789805067702e-06,
+          "weight_snr_db": 18.628,
+          "act_mse": 57.73
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993778,
+          "weight_mse": 3.1128296541282906e-06,
+          "weight_snr_db": 19.063,
+          "act_mse": 52.2246
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989544,
+          "weight_mse": 5.219201193540357e-06,
+          "weight_snr_db": 16.819,
+          "act_mse": 87.5637
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.899164,
+          "weight_mse": 4.810284299310297e-05,
+          "weight_snr_db": 7.173,
+          "act_mse": 807.0318
+        },
+        "TQ1_75": {
+          "weight_cos": 0.889747,
+          "weight_mse": 5.3505325922742486e-05,
+          "weight_snr_db": 6.711,
+          "act_mse": 897.6704
+        }
+      }
+    },
+    "L26.shared": {
+      "layer": 26,
+      "kind": "shared",
+      "n_params": 3145728,
+      "active_frac": 1.0,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999966,
+          "weight_mse": 6.7373946421867e-09,
+          "weight_snr_db": 41.728,
+          "act_mse": 0.1443
+        },
+        "BFP4_round": {
+          "weight_cos": 0.992241,
+          "weight_mse": 1.5664834715304703e-06,
+          "weight_snr_db": 18.063,
+          "act_mse": 34.5807
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.992867,
+          "weight_mse": 1.4263544017012464e-06,
+          "weight_snr_db": 18.47,
+          "act_mse": 32.1244
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.987841,
+          "weight_mse": 2.424030147570496e-06,
+          "weight_snr_db": 16.167,
+          "act_mse": 51.4898
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.89308,
+          "weight_mse": 2.030252956804664e-05,
+          "weight_snr_db": 6.937,
+          "act_mse": 559.018
+        },
+        "TQ1_75": {
+          "weight_cos": 0.869736,
+          "weight_mse": 2.4468396077281795e-05,
+          "weight_snr_db": 6.126,
+          "act_mse": 677.2984
+        }
+      }
+    },
+    "L27.attn": {
+      "layer": 27,
+      "kind": "attn",
+      "n_params": 26214400,
+      "active_frac": 1.0,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999969,
+          "weight_mse": 2.002979016424433e-08,
+          "weight_snr_db": 42.094,
+          "act_mse": 62.3811
+        },
+        "BFP4_round": {
+          "weight_cos": 0.992773,
+          "weight_mse": 4.718163363577333e-06,
+          "weight_snr_db": 18.373,
+          "act_mse": 16081.5303
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993384,
+          "weight_mse": 4.28011167969089e-06,
+          "weight_snr_db": 18.796,
+          "act_mse": 15598.64
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.988755,
+          "weight_mse": 7.255181553773582e-06,
+          "weight_snr_db": 16.504,
+          "act_mse": 36071.7061
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.895801,
+          "weight_mse": 6.40843459405005e-05,
+          "weight_snr_db": 7.043,
+          "act_mse": 435227.2242
+        },
+        "TQ1_75": {
+          "weight_cos": 0.879008,
+          "weight_mse": 7.375375076662749e-05,
+          "weight_snr_db": 6.433,
+          "act_mse": 445560.7457
+        }
+      }
+    },
+    "L27.moe_gate_up": {
+      "layer": 27,
+      "kind": "moe_gate_up",
+      "n_params": 335544320,
+      "active_frac": 0.1,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 1.3992207925639377e-08,
+          "weight_snr_db": 42.292,
+          "act_mse": 2.6918
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993097,
+          "weight_mse": 3.2969146559480578e-06,
+          "weight_snr_db": 18.57,
+          "act_mse": 634.9305
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993704,
+          "weight_mse": 2.9780778277199717e-06,
+          "weight_snr_db": 19.012,
+          "act_mse": 582.4288
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989413,
+          "weight_mse": 4.9956499424297364e-06,
+          "weight_snr_db": 16.765,
+          "act_mse": 991.7522
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.898499,
+          "weight_mse": 4.575942584779113e-05,
+          "weight_snr_db": 7.146,
+          "act_mse": 11038.6203
+        },
+        "TQ1_75": {
+          "weight_cos": 0.889538,
+          "weight_mse": 5.034834612160921e-05,
+          "weight_snr_db": 6.731,
+          "act_mse": 14590.4953
+        }
+      }
+    },
+    "L27.moe_down": {
+      "layer": 27,
+      "kind": "moe_down",
+      "n_params": 167772160,
+      "active_frac": 0.1,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 1.5738930869702018e-08,
+          "weight_snr_db": 42.315,
+          "act_mse": 0.2641
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993164,
+          "weight_mse": 3.69362642231863e-06,
+          "weight_snr_db": 18.61,
+          "act_mse": 61.9688
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993709,
+          "weight_mse": 3.365332304383628e-06,
+          "weight_snr_db": 19.014,
+          "act_mse": 56.4609
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989424,
+          "weight_mse": 5.642751784762368e-06,
+          "weight_snr_db": 16.77,
+          "act_mse": 94.6697
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.89855,
+          "weight_mse": 5.16750558745116e-05,
+          "weight_snr_db": 7.152,
+          "act_mse": 866.9636
+        },
+        "TQ1_75": {
+          "weight_cos": 0.885374,
+          "weight_mse": 5.87593880482018e-05,
+          "weight_snr_db": 6.594,
+          "act_mse": 985.8189
+        }
+      }
+    },
+    "L27.shared": {
+      "layer": 27,
+      "kind": "shared",
+      "n_params": 3145728,
+      "active_frac": 1.0,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999965,
+          "weight_mse": 7.163378779040386e-09,
+          "weight_snr_db": 41.53,
+          "act_mse": 0.1393
+        },
+        "BFP4_round": {
+          "weight_cos": 0.991879,
+          "weight_mse": 1.6665178084925476e-06,
+          "weight_snr_db": 17.863,
+          "act_mse": 32.4247
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.99252,
+          "weight_mse": 1.5194724862036917e-06,
+          "weight_snr_db": 18.265,
+          "act_mse": 31.5454
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.98737,
+          "weight_mse": 2.557577848468403e-06,
+          "weight_snr_db": 16.003,
+          "act_mse": 52.0749
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.891255,
+          "weight_mse": 2.0957825957642246e-05,
+          "weight_snr_db": 6.868,
+          "act_mse": 673.4926
+        },
+        "TQ1_75": {
+          "weight_cos": 0.864225,
+          "weight_mse": 2.585015863587614e-05,
+          "weight_snr_db": 5.957,
+          "act_mse": 964.9545
+        }
+      }
+    },
+    "lm_head": {
+      "layer": -1,
+      "kind": "lm_head",
+      "n_params": 267386880,
+      "active_frac": 1.0,
+      "formats": {
+        "BFP8": {
+          "weight_cos": 0.999971,
+          "weight_mse": 4.6459370102692286e-09,
+          "weight_snr_db": 42.416,
+          "act_mse": 85.6141
+        },
+        "BFP4_round": {
+          "weight_cos": 0.993315,
+          "weight_mse": 1.0911223487745898e-06,
+          "weight_snr_db": 18.708,
+          "act_mse": 19667.0566
+        },
+        "BFP4_gsq": {
+          "weight_cos": 0.993836,
+          "weight_mse": 9.964672191178097e-07,
+          "weight_snr_db": 19.102,
+          "act_mse": 18147.0488
+        },
+        "BH-IQ3": {
+          "weight_cos": 0.989533,
+          "weight_mse": 1.6874007141108023e-06,
+          "weight_snr_db": 16.814,
+          "act_mse": 34646.8008
+        },
+        "BFP2_gsq": {
+          "weight_cos": 0.898873,
+          "weight_mse": 1.556002443619803e-05,
+          "weight_snr_db": 7.166,
+          "act_mse": 245153.625
+        },
+        "TQ1_75": {
+          "weight_cos": 0.879791,
+          "weight_mse": 1.833389933202781e-05,
+          "weight_snr_db": 6.454,
+          "act_mse": 259666.5
+        }
+      }
+    }
+  }
+}

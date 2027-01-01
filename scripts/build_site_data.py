@@ -25,6 +25,7 @@ def build_receipts_bundle(repo_root: pathlib.Path) -> dict[str, Any]:
     ds_dir = repo_root / "models" / "deepseek-v4.1-flash-1214" / "receipts"
     hy4_dir = repo_root / "models" / "hy4.1-flash-220b" / "receipts"
     qwen_dir = repo_root / "models" / "qwen4-35b-a3b" / "receipts"
+    mc5_dir = repo_root / "models" / "minicpm5-15b-a2.5b" / "receipts"
     mm_dir = repo_root / "models" / "minimax-h3" / "receipts"
 
     # 1. Muse-Glimmer-1.5-30B verified silicon receipts
@@ -97,6 +98,22 @@ def build_receipts_bundle(repo_root: pathlib.Path) -> dict[str, Any]:
     q_pc_hw4_t2 = q_pc_t2["runs"]["bh_hw_4.0"]
     q_pc_hw4_t3 = q_pc_t3["bh_hw_4.0"]
     q_pc_mb_moe = {r["format"]: r for r in q_pc_mb["results"] if r["shape"] == "moe_gate_up_256x2048"}
+
+    # 7. MiniCPM5-15B-A2.5B 100% QB2-Standalone GSQ-RCO validation receipts
+    mc5_p0 = load_json(mc5_dir / "pass0_teacher.json")
+    mc5_p2 = load_json(mc5_dir / "pass2_sensitivity.json")
+    mc5_si = load_json(mc5_dir / "minicpm5_silicon_validation.json")
+    mc5_align = load_json(mc5_dir / "minicpm5_tile_alignment.json")
+    mc5_cb = load_json(mc5_dir / "minicpm5_iq3_codebook.json")
+    mc5_by_id = {c["run_id"]: c for c in mc5_si["configs"]}
+    mc5_king = mc5_by_id["bh_hw_4.8"]
+    mc5_mem4 = mc5_by_id["bh_mem_4.0"]
+    mc5_hw4 = mc5_by_id["bh_hw_4.0"]
+    mc5_mem35 = mc5_by_id["bh_mem_3.5"]
+    mc5_uni35 = mc5_by_id["uniform_3.5"]
+    mc5_u4r = mc5_by_id["anchor_BFP4_round"]
+    mc5_u4g = mc5_by_id["anchor_BFP4_gsq"]
+    mc5_corr8 = mc5_si["correlations"]["all_8_configs"]
 
     receipt_count = len(list(repo_root.glob("models/*/receipts/*.json")))
 
@@ -313,6 +330,42 @@ def build_receipts_bundle(repo_root: pathlib.Path) -> dict[str, Any]:
             "peakTempC": round(max(hy4_gpqa["peak_chip_temps_c"]), 2),
             "visionTtftMs": round(hy4_g4["sections"]["vision_e2e"]["vision_response"]["ttft_ms"], 1),
             "warm128kMs": round(hy4_g4["sections"]["niah_longctx"]["cases"][-1]["warm_ttft_ms"], 1),
+        },
+        "minicpm5": {
+            "modelId": "openbmb/MiniCPM5-15B-A2.5B",
+            "groupsCount": mc5_p2["n_groups_total"],
+            "swapsCount": mc5_p2["n_groups_total"] * 6,
+            "alignedTensors": mc5_align["non_router_linear_tensors"],
+            "teacherEvalPpl": round(mc5_p0["eval"]["overall_ppl"], 4),
+            "iq3SqnrDb": round(mc5_cb["heldout_fitted_sqnr_db"], 3),
+            "pplR2": round(mc5_corr8["ppl"]["r2"], 5),
+            "klR2": round(mc5_corr8["kl_top64"]["r2"], 5),
+            "top1R2": round(mc5_corr8["top1_agree"]["r2"], 5),
+            "tpsR2": round(mc5_corr8["b1_tps_pred_vs_silicon"]["r2"], 5),
+            "kingGddr6Gib": round(mc5_king["silicon_gddr6_gib_4chips"], 2),
+            "kingPerChipGib": round(mc5_king["silicon_gddr6_gib_4chips"] / 4.0, 2),
+            "kingSiPpl": round(mc5_king["silicon_8x512"]["overall_ppl"], 4),
+            "kingSiKl": round(mc5_king["silicon_8x512"]["kl_top64_tail"], 5),
+            "kingSiTop1Pct": round(mc5_king["silicon_8x512"]["top1_agree"] * 100.0, 2),
+            "kingB1Tps": round(mc5_king["silicon_b1_tps"], 2),
+            "kingGenAvgTps": round(mc5_si["generation_sanity"]["bh_hw_4.8"]["avg_gen_b1_tps"], 2),
+            "kingVsUniformBfp4KlPct": round((mc5_king["silicon_8x512"]["kl_top64_tail"] - mc5_u4r["silicon_8x512"]["kl_top64_tail"]) / mc5_u4r["silicon_8x512"]["kl_top64_tail"] * 100.0, 1),
+            "gsqVsRoundFreeKlPct": round((mc5_u4g["silicon_8x512"]["kl_top64_tail"] - mc5_u4r["silicon_8x512"]["kl_top64_tail"]) / mc5_u4r["silicon_8x512"]["kl_top64_tail"] * 100.0, 2),
+            "mem4Gddr6Gib": round(mc5_mem4["silicon_gddr6_gib_4chips"], 2),
+            "mem4SiPpl": round(mc5_mem4["silicon_8x512"]["overall_ppl"], 4),
+            "mem4SiKl": round(mc5_mem4["silicon_8x512"]["kl_top64_tail"], 5),
+            "mem4B1Tps": round(mc5_mem4["silicon_b1_tps"], 2),
+            "hw4B1Tps": round(mc5_hw4["silicon_b1_tps"], 2),
+            "hwVsIq3SpeedupX": round(mc5_king["silicon_b1_tps"] / mc5_mem4["silicon_b1_tps"], 2),
+            "mem35Gddr6Gib": round(mc5_mem35["silicon_gddr6_gib_4chips"], 2),
+            "mem35SiPpl": round(mc5_mem35["silicon_8x512"]["overall_ppl"], 4),
+            "mem35SiKl": round(mc5_mem35["silicon_8x512"]["kl_top64_tail"], 5),
+            "mem35KoPpl": round(mc5_mem35["silicon_8x512"]["domain_ppl"]["korean"], 2),
+            "mem35B1Tps": round(mc5_mem35["silicon_b1_tps"], 2),
+            "uni35KoPpl": round(mc5_uni35["silicon_8x512"]["domain_ppl"]["korean"], 2),
+            "uni35SiKl": round(mc5_uni35["silicon_8x512"]["kl_top64_tail"], 5),
+            "koPplRescueX": round(mc5_uni35["silicon_8x512"]["domain_ppl"]["korean"] / mc5_mem35["silicon_8x512"]["domain_ppl"]["korean"], 1),
+            "peakTempC": round(mc5_si["overall_peak_temp_c"], 2),
         },
         "minimax": {
             "tag": mm_rep.get("tag", "arm_i_champion"),

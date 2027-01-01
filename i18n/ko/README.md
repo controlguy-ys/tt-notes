@@ -20,6 +20,8 @@
   - 1M 컨텍스트 어텐션과 $O(T^2)$ 인덱서 병목 돌파 (`tt-lab` Min-Heap/`strip_max` + `bh-gsq-tp4` M9→M12)
   - 계층적 Prefix KV 캐시, 선점형 `SmartScheduler`, 0-VRAM CPU Vision 사이드카, DiT 정밀도 최적화 및 실리콘 안전 불변량
 
+- **[Blackhole 네이티브 GSQ-RCO 수학·하드웨어 원리 및 100% QB2 단독 교차-아키텍처 실리콘 검증 (English)](../../models/minicpm5-15b-a2.5b/reports/minicpm5_standalone_qb2_gsq_rco_report.md)** — RL 없는 Rate-Distortion + MCKP 원리(NVIDIA GPU·ISTA 미사용), `Qwen4-35B-A3B` 대 `MiniCPM5-15B-A2.5B` Hyper-Connections 인과 검증 및 4× Blackhole P300c 실리콘 검증(`PPL R² = 0.99992`, `KL R² = 0.99984`).
+
 ---
 
 ## 모델 라우터
@@ -30,6 +32,7 @@
 | **Muse-Glimmer-1.5-30B** | [models/muse-glimmer-1.5-30b/](../../models/muse-glimmer-1.5-30b/README.md) | Text + Vision / Video | 32K / **1M** | 2 | **KMMLU CoT `77.78%`** (`orig_rco_hq`, **`809.5 tok/s`**) · 최고 **`1,078.4 tok/s`** (`orig_bfp4`) · TTNN B=32 **`1,115.8 tok/s`** |
 | **DeepSeek-V4.1-Flash-1214 (748.5B MoE)** | [models/deepseek-v4.1-flash-1214/](../../models/deepseek-v4.1-flash-1214/README.md) | Text + Vision | **1M** | 1 | **`116.2 avg / 150.9 peak tok/s`** · 100% GDDR6 (`123 GiB`, CPU Expert `0`) · 1M Warm **`129 ms`** · 1M Needle **4/4** |
 | **Qwen4-35B-A3B** | [models/qwen4-35b-a3b/](../../models/qwen4-35b-a3b/README.md) | Text + Vision | 32K–**1M** | 4 | **`448.2 avg / 668.8 peak tok/s`** (`tt-lab` `IQ3_XXS`) · 1M Cold **`58.35s`** / Warm **`1.83s`** · GSM8K **98–99%** · Phase C 실리콘 검증: **`bh_hw_4.8` 피크 `511.7 tok/s`** (`R²=0.9995`, ISTA 대비 실 KL `-27.36%`) |
+| **MiniCPM5-15B-A2.5B** | [models/minicpm5-15b-a2.5b/](../../models/minicpm5-15b-a2.5b/README.md) | Text (MoE 검증) | 100% QB2 단독 | — *(연구)* | **NVIDIA·ISTA 0% · 실 6포맷 검증**: `PPL R²=0.99992` · `KL R²=0.99984` · `bh_hw_4.8` **`-80.8%` KL** & 실 `BH-IQ3` 대비 **`4.19×`** · `bh_mem_3.5` **`-69.98%` KL & 한국어 PPL `36.6×` 개선** |
 | **MiniMax-H3** | [models/minimax-h3/](../../models/minimax-h3/README.md) | Video + Audio DiT | `1344×768` · ≤739f | 1 | Warm **`48.89s` (`1.58×`)** · Cold **`48.98s` (`2.15×`)** · 부팅 `101.3s` · 연쇄 I2V `370f` & `ref2va` |
 | *새 모델 추가* | [models/_template/](../../models/_template/README.md) | — | — | — | 향후 Tenstorrent QB2 모델 추가용 템플릿 |
 
@@ -67,6 +70,7 @@
 | **Qwen4-35B-A3B** | `tt-lab` `bh_hw_4.8` (Phase C 순수 BF16) | `6.20 GiB` (총 `24.78 GiB`) | **`280.1 B=1` · `511.7 tok/s` 피크 DFlash-2** | 피크 `12.55 ms/pass` (`38.8°C`) | 시뮬-실리콘 **`R²=0.9995`** · **`PPL 3.979`** · ISTA 대비 실 KL `-27.36%` (한자 붕괴 `0`) |
 | **Qwen4-35B-A3B** | `tt-lab` `SC117-GSQ-RCO` (`IQ3_XXS`) | ~4.5 GB experts | **`448.2 avg / 668.8 peak tok/s`** | **1M Cold `58.35s`** · **Warm `1.83s`** | **GSM8K 98–99%** · Vision 5/5 · 16 동시요청 HTTP 200 |
 | **Qwen4-35B-A3B** | `tt-lab` `SC117-BF16-F3` (`BF16`) | `2.6 GB/ch` | **`453.1 tok/s`** (Python DFlash-2 BF16) | 1M 컨텍스트 수용 | 무손실 BF16 + P3-LoRA + Multilingual-Fix v3.2 |
+| **MiniCPM5-15B-A2.5B** *(단독 검증)* | `bh-hy4` FW `bh_hw_4.8` (NVIDIA·ISTA 0%) | `2.08 GiB` (총 `8.33 GiB`) | **`73.8 avg / 80.0 peak tok/s`** (실 `BH-IQ3` 대비 `4.19×`) | 피크 `37.65°C` · 신규 FW `0` | **`PPL R²=0.99992` · `KL R²=0.99984`** · 균일 대비 **`-80.8%` KL** · `bh_mem_3.5` **한국어 PPL `36.6×` 개선** |
 | **MiniMax-H3 (Video DiT)** | `tt-dit` Arm I (`1344×768`, 4-step) | `75.7 GB` 캐시 | Warm **`48.89s`** (`1.58×`) | Cold **`48.98s`** (`2.15×`) · 부팅 `101.3s` | `fl2va` PSNR `34.23 dB` / PCC `0.9975` · 최대 `739f` Zero-OOM |
 
 ---
