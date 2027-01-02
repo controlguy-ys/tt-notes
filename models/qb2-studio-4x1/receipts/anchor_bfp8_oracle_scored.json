@@ -1,0 +1,51 @@
+{
+  "pass": true,
+  "cos_threshold": 0.99,
+  "prompts": [
+    {
+      "id": "en_math",
+      "logits_cos": 0.996652,
+      "kl_div": 0.000181,
+      "max_abs_err": 1.23609,
+      "ref_top1": 14295,
+      "cand_top1": 14295,
+      "top1_match": true,
+      "top16_overlap": "14/16",
+      "greedy_exact_prefix": "2/2"
+    },
+    {
+      "id": "ko_capital",
+      "logits_cos": 0.998487,
+      "kl_div": 0.000116,
+      "max_abs_err": 0.94378,
+      "ref_top1": 71857,
+      "cand_top1": 71857,
+      "top1_match": true,
+      "top16_overlap": "15/16",
+      "greedy_exact_prefix": "2/2"
+    },
+    {
+      "id": "code_py",
+      "logits_cos": 0.99453,
+      "kl_div": 0.006345,
+      "max_abs_err": 1.38152,
+      "ref_top1": 1746,
+      "cand_top1": 1746,
+      "top1_match": true,
+      "top16_overlap": "14/16",
+      "greedy_exact_prefix": "8/8"
+    },
+    {
+      "id": "en_sys",
+      "logits_cos": 0.998014,
+      "kl_div": 0.003052,
+      "max_abs_err": 0.90197,
+      "ref_top1": 608,
+      "cand_top1": 608,
+      "top1_match": true,
+      "top16_overlap": "15/16",
+      "greedy_exact_prefix": "8/8"
+    }
+  ],
+  "failures": []
+}

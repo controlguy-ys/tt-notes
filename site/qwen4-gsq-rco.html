@@ -343,6 +343,7 @@
         <div class="doc-header-links">
           <a class="pill-link" id="link-hub" href="./index.html">QuietBox 2 Observatory</a>
           <a class="pill-link" id="link-qwen1m" href="./qwen4-1m.html">Qwen4 1M Prefill X-Ray →</a>
+          <a class="pill-link" id="link-studio" href="./studio-4x1.html">1-Chip P150 Studio (97.3% LMHead / 281 t/s) →</a>
           <a class="pill-link" id="link-receipts" href="https://github.com/controlguy-ys/tt-notes/tree/main/models/qwen4-35b-a3b/receipts" target="_blank" rel="noopener noreferrer">Raw Study Receipts (GitHub) ↗</a>
         </div>
       </header>
@@ -350,6 +351,7 @@
       <section aria-label="Executive findings">
         <div class="metric-strip" id="kpi-strip"></div>
         <div id="overview-prose"></div>
+        <div class="callout" id="studio-callout" style="margin-top: 14px;"><p id="studio-callout-text"></p></div>
       </section>
 
       <section id="heatmap">
@@ -564,6 +566,7 @@
       <a href="./hy4.html">Hy4.1-flash 220B</a>
       <a href="./qwen4-1m.html">Qwen4 1M</a>
       <a href="./minicpm5-gsq-rco.html">GSQ-RCO &amp; MiniCPM5</a>
+      <a href="./studio-4x1.html">4x 1-Chip Studio</a>
       <a href="./muse-kmmlu.html">Muse KMMLU</a>
       <a href="https://tech.overtimeworks.kr/">Overtimeworks Tech</a>
     </div>
@@ -597,7 +600,12 @@
           links: {
             hub: "QuietBox 2 Observatory",
             qwen1m: "Qwen4 1M Prefill X-Ray →",
+            studio: "1-Chip P150 Studio (97.3% LMHead / 281 t/s) →",
             receipts: "Raw Study Receipts (GitHub) ↗"
+          },
+          studioCallout: {
+            prefix: "Single-Chip P150 Studio Follow-Up: Qwen4-35B-A3B SC117-RCO (19.29 GiB, 960K KV) also runs on a single Blackhole P150-equivalent chip with 498 GB/s LMHead (97.3% peak BW), 280.7 tok/s Code / 261.9 tok/s Math (DF2), and 0 Hanzi via zero-overhead --lm-head-lora v3.2 concurrently beside 3 other models. ",
+            linkLabel: "Read the 4x 1-Chip P150 Studio report →"
           },
           tocHeading: "On this page",
           toc: {
@@ -755,6 +763,7 @@
           sources: [
             { label: "GitHub Sanitized Study Receipts (Pass 0-3, Latency Model & Phase C Maps)", url: "https://github.com/controlguy-ys/tt-notes/tree/main/models/qwen4-35b-a3b/receipts" },
             { label: "Qwen4-35B-A3B 1M Context Prefill Optimization Report", url: "./qwen4-1m.html?lang=en" },
+            { label: "QB2 4x 1-Chip P150-Equivalent Multi-Model Studio (Qwen4 1-Chip 97.3% LMHead / 281 t/s)", url: "./studio-4x1.html?lang=en" },
             { label: "Hy4.1-flash 220B QuietBox 2 Deployment Report", url: "./hy4.html?lang=en" },
             { label: "QuietBox 2 Technical Observatory Hub", url: "./index.html?lang=en" }
           ],
@@ -774,7 +783,12 @@
           links: {
             hub: "QuietBox 2 대시보드",
             qwen1m: "Qwen4 1M 프리필 리포트 →",
+            studio: "1칩 P150 스튜디오 (LMHead 97.3% / 281 t/s) →",
             receipts: "원본 실측 리시트 (GitHub) ↗"
+          },
+          studioCallout: {
+            prefix: "1칩 P150 스튜디오 후속 실측: Qwen4-35B-A3B SC117-RCO(19.29 GiB, 960K KV)는 단일 P150 동급 칩 1개에서도 LMHead 498 GB/s(피크 97.3%), 코드 280.7 / 수학 261.9 tok/s(DF2), 오버헤드 0 --lm-head-lora v3.2 한자 0자를 유지하며 다른 3개 모델과 동시 서빙됩니다. ",
+            linkLabel: "4x 1칩 P150 스튜디오 리포트 보기 →"
           },
           tocHeading: "목차",
           toc: {
@@ -932,6 +946,7 @@
           sources: [
             { label: "GitHub 정제 연구 리시트 (Pass 0-3, 지연 모델 및 Phase C 배분 JSON)", url: "https://github.com/controlguy-ys/tt-notes/tree/main/models/qwen4-35b-a3b/receipts" },
             { label: "Qwen4-35B-A3B 1M 컨텍스트 프리필 최적화 리포트", url: "./qwen4-1m.html?lang=ko" },
+            { label: "QB2 4x 1칩 P150 동급 멀티모델 스튜디오 (단일 칩 Qwen4 LMHead 97.3% / 281 t/s)", url: "./studio-4x1.html?lang=ko" },
             { label: "Hy4.1-flash 220B QuietBox 2 배포 리포트", url: "./hy4.html?lang=ko" },
             { label: "QuietBox 2 통합 기술 대시보드", url: "./index.html?lang=ko" }
           ],
@@ -1413,6 +1428,8 @@
         document.getElementById("link-hub").href = "./index.html?lang=" + currentLang;
         document.getElementById("link-qwen1m").textContent = c.links.qwen1m;
         document.getElementById("link-qwen1m").href = "./qwen4-1m.html?lang=" + currentLang;
+        document.getElementById("link-studio").textContent = c.links.studio;
+        document.getElementById("link-studio").href = "./studio-4x1.html?lang=" + currentLang;
         document.getElementById("link-receipts").textContent = c.links.receipts;
 
         document.getElementById("toc-heading").textContent = c.tocHeading;
@@ -1439,6 +1456,14 @@
         var prose = document.getElementById("overview-prose");
         prose.innerHTML = "";
         c.overviewProse.forEach(function (p) { prose.appendChild(el("p", "prose-wide", p)); });
+
+        var sCallout = document.getElementById("studio-callout-text");
+        if (sCallout && c.studioCallout) {
+          sCallout.textContent = c.studioCallout.prefix;
+          var sLink = el("a", "", c.studioCallout.linkLabel);
+          sLink.href = "./studio-4x1.html?lang=" + currentLang;
+          sCallout.appendChild(sLink);
+        }
 
         document.getElementById("sec-heatmap").textContent = c.sec.heatmap;
         document.getElementById("heatmap-intro").textContent = c.hm.intro;

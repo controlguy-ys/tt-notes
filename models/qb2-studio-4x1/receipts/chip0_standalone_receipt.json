@@ -1,0 +1,210 @@
+{
+  "schema_version": "1.0",
+  "mode": "standalone",
+  "timestamp_utc": "2027-01-02T07:03:25.489204+00:00",
+  "hardware_ref": {
+    "gddr6_peak_gbs": 512.0,
+    "gddr6_sustained_gbs": 430.0,
+    "aiclk_ghz": 1.35,
+    "tensix_cores_per_chip": 120,
+    "l1_sram_mb_per_chip": 180.0,
+    "gddr6_usable_gib_per_chip": 31.875
+  },
+  "thermal": {
+    "source": "sysfs_hwmon",
+    "hwmon_map": {
+      "chip0": "hwmon2",
+      "chip1": "hwmon3",
+      "chip2": "hwmon4",
+      "chip3": "hwmon6"
+    },
+    "samples": 96,
+    "cap_c": 85.0,
+    "peak_overall_c": 45.09,
+    "peak_temp_by_chip_c": {
+      "chip0": 34.77,
+      "chip1": 32.52,
+      "chip2": 27.4,
+      "chip3": 45.09
+    },
+    "peak_power_by_chip_w": {
+      "chip0": 61.0,
+      "chip1": 13.0,
+      "chip2": 12.0,
+      "chip3": 238.0
+    },
+    "exceeded": false,
+    "pass": true
+  },
+  "standalone": [
+    {
+      "chip_id": 0,
+      "name": "muse-glimmer-30b",
+      "kind": "openai_llm",
+      "url": "http://127.0.0.1:8011",
+      "model": "qb2-muse-glimmer-1.5",
+      "cpu_cores": "0-1,8-9",
+      "health_ms": 10.13,
+      "health": {
+        "status": "ok",
+        "busy": false,
+        "mode": "batch",
+        "max_batch": 8,
+        "active": 0,
+        "queued": 0,
+        "max_queued": 16,
+        "connections": 1,
+        "context": 1048576,
+        "vision": true,
+        "video": true,
+        "prefix_cache": {
+          "enabled": true,
+          "contexts": 2,
+          "snapshots": 3,
+          "device_snapshots": 3,
+          "host_bytes": 44711120
+        }
+      },
+      "throughput_runs": [
+        {
+          "id": "tp_en_sys",
+          "prompt_tokens": 209,
+          "completion_tokens": 256,
+          "ttft_ms": 494.23,
+          "decode_tps": 36.12,
+          "client_decode_tps": 36.41,
+          "server_decode_tps": 36.12,
+          "ms_per_tok": 27.687,
+          "avg_tau": null,
+          "accept_rate": null
+        },
+        {
+          "id": "tp_code_alg",
+          "prompt_tokens": 190,
+          "completion_tokens": 256,
+          "ttft_ms": 478.18,
+          "decode_tps": 33.97,
+          "client_decode_tps": 34.23,
+          "server_decode_tps": 33.97,
+          "ms_per_tok": 29.439,
+          "avg_tau": null,
+          "accept_rate": null
+        },
+        {
+          "id": "tp_ko_essay",
+          "prompt_tokens": 193,
+          "completion_tokens": 256,
+          "ttft_ms": 477.51,
+          "decode_tps": 28.74,
+          "client_decode_tps": 28.93,
+          "server_decode_tps": 28.74,
+          "ms_per_tok": 34.797,
+          "avg_tau": null,
+          "accept_rate": null
+        }
+      ],
+      "roofline": {
+        "active_gb_per_tok": 17.796,
+        "gddr6_peak_gbs": 512.0,
+        "gddr6_sustained_gbs": 430.0,
+        "ceiling_tps_b1_peak": 28.77,
+        "ceiling_tps_b1_sustained": 24.16,
+        "ceiling_tps_with_tau_sustained": 24.16,
+        "avg_tau": 1.0,
+        "measured_decode_tps": 32.94,
+        "measured_ms_per_tok": 30.355,
+        "verify_steps_per_sec": 32.94,
+        "achieved_gbs_base": 586.26,
+        "achieved_gbs_effective": 586.26,
+        "bw_util_peak_pct": 114.5,
+        "bw_util_sustained_pct": 136.34,
+        "eff_bw_util_sustained_pct": 136.34,
+        "peak_decode_tps": 36.12,
+        "avg_ttft_ms": 483.31
+      },
+      "baseline_metric": 32.94,
+      "baseline_metric_unit": "tok/s",
+      "quality": {
+        "skipped": false,
+        "passed": 4,
+        "total": 4,
+        "korean_hanzi_chars": 0,
+        "cases": [
+          {
+            "id": "en_tech",
+            "domain": "english",
+            "decode_tps": 35.64,
+            "ttft_ms": 476.31,
+            "completion_tokens": 213,
+            "finish_reason": "stop",
+            "eval": {
+              "passed": true,
+              "hangul_count": 0,
+              "hanzi_count": 0,
+              "repetition_collapse": false,
+              "note": "en_words=77, hanzi=0, rep=False"
+            },
+            "preview": "- **No host-device transfers:** Keeping weights, KV cache, and activations in on-chip GDDR6/L1 SRAM avoids PCIe round-trips for every token, removing transfer latency from the crit",
+            "reasoning_chars": 413
+          },
+          {
+            "id": "ko_hist",
+            "domain": "korean",
+            "decode_tps": 34.93,
+            "ttft_ms": 474.64,
+            "completion_tokens": 332,
+            "finish_reason": "stop",
+            "eval": {
+              "passed": true,
+              "hangul_count": 138,
+              "hanzi_count": 0,
+              "repetition_collapse": false,
+              "note": "hangul=138, hanzi=0, rep=False"
+            },
+            "preview": "세종대왕은 백성들이 한자를 배우기 어렵고 불편하여 제대로 소통하지 못하는 것을 안타깝게 여겨 누구나 쉽게 배울 수 있는 새로운 문자를 만들었다. 훈민정음은 소리의 원리를 밝혀 만든 과학적인 문자이므로 누구나 쉽게 읽고 쓸 수 있게 되었다. 이로써 백성들이 글을 배우고 지식을 나누며 나라의 문화와 언어가 발전하는 큰 토대가",
+            "reasoning_chars": 687
+          },
+          {
+            "id": "code_py",
+            "domain": "code",
+            "decode_tps": 54.34,
+            "ttft_ms": 489.84,
+            "completion_tokens": 187,
+            "finish_reason": "stop",
+            "eval": {
+              "passed": true,
+              "hangul_count": 0,
+              "hanzi_count": 0,
+              "repetition_collapse": false,
+              "note": "exec_pass"
+            },
+            "preview": "def merge_intervals(intervals: list[list[int]]) -> list[list[int]]:\n    if not intervals:\n        return []\n    intervals.sort(key=lambda x: x[0])\n    merged = [intervals[0][:]]\n  ",
+            "reasoning_chars": 399
+          },
+          {
+            "id": "math_arith",
+            "domain": "math",
+            "decode_tps": 102.67,
+            "ttft_ms": 491.31,
+            "completion_tokens": 206,
+            "finish_reason": "stop",
+            "eval": {
+              "passed": true,
+              "hangul_count": 0,
+              "hanzi_count": 0,
+              "repetition_collapse": false,
+              "note": "target=130, tail_nums=['49', '81', '130', '130'], rep=False"
+            },
+            "preview": "1. Solve for $x$: $3x + 7 = 28 \\implies 3x = 21 \\implies x = 7$\n2. Solve for $y$: $2y - x = 11 \\implies 2y - 7 = 11 \\implies 2y = 18 \\implies y = 9$\n3. Compute $x^2 + y^2 = 7^2 + 9",
+            "reasoning_chars": 217
+          }
+        ]
+      },
+      "pass": true,
+      "failures": []
+    }
+  ],
+  "concurrent": null,
+  "pass": true,
+  "failures": []
+}

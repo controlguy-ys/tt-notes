@@ -1,0 +1,757 @@
+{
+  "schema_version": "1.0",
+  "mode": "full",
+  "timestamp_utc": "2027-01-02T08:07:22.016232+00:00",
+  "hardware_ref": {
+    "gddr6_peak_gbs": 512.0,
+    "gddr6_sustained_gbs": 430.0,
+    "aiclk_ghz": 1.35,
+    "tensix_cores_per_chip": 120,
+    "l1_sram_mb_per_chip": 180.0,
+    "gddr6_usable_gib_per_chip": 31.875
+  },
+  "thermal": {
+    "source": "sysfs_hwmon",
+    "hwmon_map": {
+      "chip0": "hwmon2",
+      "chip1": "hwmon3",
+      "chip2": "hwmon4",
+      "chip3": "hwmon6"
+    },
+    "samples": 197,
+    "cap_c": 85.0,
+    "peak_overall_c": 45.73,
+    "peak_temp_by_chip_c": {
+      "chip0": 37.84,
+      "chip1": 41.62,
+      "chip2": 36.88,
+      "chip3": 45.73
+    },
+    "peak_power_by_chip_w": {
+      "chip0": 70.0,
+      "chip1": 63.0,
+      "chip2": 59.0,
+      "chip3": 223.0
+    },
+    "exceeded": false,
+    "pass": true
+  },
+  "standalone": [
+    {
+      "chip_id": 0,
+      "name": "muse-glimmer-30b",
+      "kind": "openai_llm",
+      "url": "http://127.0.0.1:8011",
+      "model": "qb2-muse-glimmer-1.5",
+      "cpu_cores": "0-1,8-9",
+      "health_ms": 10.5,
+      "health": {
+        "status": "ok",
+        "busy": false,
+        "mode": "batch",
+        "max_batch": 8,
+        "active": 0,
+        "queued": 0,
+        "max_queued": 16,
+        "connections": 1,
+        "context": 1048576,
+        "vision": true,
+        "video": true,
+        "prefix_cache": {
+          "enabled": true,
+          "contexts": 2,
+          "snapshots": 3,
+          "device_snapshots": 3,
+          "host_bytes": 14178640
+        }
+      },
+      "throughput_runs": [
+        {
+          "id": "tp_en_sys",
+          "prompt_tokens": 209,
+          "completion_tokens": 256,
+          "ttft_ms": 495.55,
+          "decode_tps": 36.78,
+          "client_decode_tps": 37.08,
+          "server_decode_tps": 36.78,
+          "ms_per_tok": 27.191,
+          "avg_tau": null,
+          "accept_rate": null
+        },
+        {
+          "id": "tp_code_alg",
+          "prompt_tokens": 190,
+          "completion_tokens": 256,
+          "ttft_ms": 477.78,
+          "decode_tps": 28.78,
+          "client_decode_tps": 28.97,
+          "server_decode_tps": 28.78,
+          "ms_per_tok": 34.746,
+          "avg_tau": null,
+          "accept_rate": null
+        },
+        {
+          "id": "tp_ko_essay",
+          "prompt_tokens": 193,
+          "completion_tokens": 256,
+          "ttft_ms": 479.47,
+          "decode_tps": 28.98,
+          "client_decode_tps": 29.17,
+          "server_decode_tps": 28.98,
+          "ms_per_tok": 34.51,
+          "avg_tau": null,
+          "accept_rate": null
+        }
+      ],
+      "roofline": {
+        "active_gb_per_tok": 17.796,
+        "gddr6_peak_gbs": 512.0,
+        "gddr6_sustained_gbs": 430.0,
+        "ceiling_tps_b1_peak": 28.77,
+        "ceiling_tps_b1_sustained": 24.16,
+        "ceiling_tps_with_tau_sustained": 24.16,
+        "avg_tau": 1.0,
+        "measured_decode_tps": 31.51,
+        "measured_ms_per_tok": 31.733,
+        "verify_steps_per_sec": 31.51,
+        "achieved_gbs_base": 560.81,
+        "achieved_gbs_effective": 560.81,
+        "bw_util_peak_pct": 109.53,
+        "bw_util_sustained_pct": 130.42,
+        "eff_bw_util_sustained_pct": 130.42,
+        "peak_decode_tps": 36.78,
+        "avg_ttft_ms": 484.27
+      },
+      "baseline_metric": 31.51,
+      "baseline_metric_unit": "tok/s",
+      "quality": {
+        "skipped": false,
+        "passed": 4,
+        "total": 4,
+        "korean_hanzi_chars": 0,
+        "cases": [
+          {
+            "id": "en_tech",
+            "domain": "english",
+            "decode_tps": 36.39,
+            "ttft_ms": 479.52,
+            "completion_tokens": 213,
+            "finish_reason": "stop",
+            "eval": {
+              "passed": true,
+              "hangul_count": 0,
+              "hanzi_count": 0,
+              "repetition_collapse": false,
+              "note": "en_words=77, hanzi=0, rep=False"
+            },
+            "preview": "- **No host-device transfers:** Keeping weights, KV cache, and activations in on-chip GDDR6/L1 SRAM avoids PCIe round-trips for every token, removing transfer latency from the crit",
+            "reasoning_chars": 413
+          },
+          {
+            "id": "ko_hist",
+            "domain": "korean",
+            "decode_tps": 35.1,
+            "ttft_ms": 478.05,
+            "completion_tokens": 332,
+            "finish_reason": "stop",
+            "eval": {
+              "passed": true,
+              "hangul_count": 138,
+              "hanzi_count": 0,
+              "repetition_collapse": false,
+              "note": "hangul=138, hanzi=0, rep=False"
+            },
+            "preview": "세종대왕은 백성들이 한자를 배우기 어렵고 불편하여 제대로 소통하지 못하는 것을 안타깝게 여겨 누구나 쉽게 배울 수 있는 새로운 문자를 만들었다. 훈민정음은 소리의 원리를 밝혀 만든 과학적인 문자이므로 누구나 쉽게 읽고 쓸 수 있게 되었다. 이로써 백성들이 글을 배우고 지식을 나누며 나라의 문화와 언어가 발전하는 큰 토대가",
+            "reasoning_chars": 687
+          },
+          {
+            "id": "code_py",
+            "domain": "code",
+            "decode_tps": 54.27,
+            "ttft_ms": 492.14,
+            "completion_tokens": 187,
+            "finish_reason": "stop",
+            "eval": {
+              "passed": true,
+              "hangul_count": 0,
+              "hanzi_count": 0,
+              "repetition_collapse": false,
+              "note": "exec_pass"
+            },
+            "preview": "def merge_intervals(intervals: list[list[int]]) -> list[list[int]]:\n    if not intervals:\n        return []\n    intervals.sort(key=lambda x: x[0])\n    merged = [intervals[0][:]]\n  ",
+            "reasoning_chars": 399
+          },
+          {
+            "id": "math_arith",
+            "domain": "math",
+            "decode_tps": 102.47,
+            "ttft_ms": 493.42,
+            "completion_tokens": 206,
+            "finish_reason": "stop",
+            "eval": {
+              "passed": true,
+              "hangul_count": 0,
+              "hanzi_count": 0,
+              "repetition_collapse": false,
+              "note": "target=130, tail_nums=['49', '81', '130', '130'], rep=False"
+            },
+            "preview": "1. Solve for $x$: $3x + 7 = 28 \\implies 3x = 21 \\implies x = 7$\n2. Solve for $y$: $2y - x = 11 \\implies 2y - 7 = 11 \\implies 2y = 18 \\implies y = 9$\n3. Compute $x^2 + y^2 = 7^2 + 9",
+            "reasoning_chars": 217
+          }
+        ]
+      },
+      "pass": true,
+      "failures": []
+    },
+    {
+      "chip_id": 1,
+      "name": "qwen4-35b-a3b",
+      "kind": "openai_llm",
+      "url": "http://127.0.0.1:8012",
+      "model": "qb2-qwen4-35b-a3b",
+      "cpu_cores": "2-3,10-11",
+      "health_ms": 0.4,
+      "health": {
+        "status": "ok",
+        "model": "Qwen/Qwen4-35B-A3B",
+        "batch": 1,
+        "active": 0,
+        "queued": 0,
+        "max_queue": 64,
+        "served": 28,
+        "speculative": true,
+        "vision": false,
+        "prefix_cache_ram_entries": 0,
+        "prefix_cache_disk_entries": 0,
+        "reasoning_budget_tokens": 0,
+        "thinking_loop_detect": false,
+        "reserved_serve_slots": 0,
+        "serve_active": 0,
+        "vm_active": 0
+      },
+      "throughput_runs": [
+        {
+          "id": "tp_en_sys",
+          "prompt_tokens": 86,
+          "completion_tokens": 192,
+          "ttft_ms": 226.69,
+          "decode_tps": 97.14,
+          "client_decode_tps": 97.13,
+          "server_decode_tps": 97.14,
+          "ms_per_tok": 10.294,
+          "avg_tau": 1.209,
+          "accept_rate": null
+        },
+        {
+          "id": "tp_code_alg",
+          "prompt_tokens": 61,
+          "completion_tokens": 192,
+          "ttft_ms": 166.65,
+          "decode_tps": 105.88,
+          "client_decode_tps": 105.87,
+          "server_decode_tps": 105.88,
+          "ms_per_tok": 9.445,
+          "avg_tau": 1.436,
+          "accept_rate": null
+        },
+        {
+          "id": "tp_ko_essay",
+          "prompt_tokens": 62,
+          "completion_tokens": 192,
+          "ttft_ms": 161.03,
+          "decode_tps": 92.78,
+          "client_decode_tps": 92.77,
+          "server_decode_tps": 92.78,
+          "ms_per_tok": 10.778,
+          "avg_tau": 1.061,
+          "accept_rate": null
+        }
+      ],
+      "roofline": {
+        "active_gb_per_tok": 3.0313,
+        "gddr6_peak_gbs": 512.0,
+        "gddr6_sustained_gbs": 430.0,
+        "ceiling_tps_b1_peak": 168.9,
+        "ceiling_tps_b1_sustained": 141.85,
+        "ceiling_tps_with_tau_sustained": 175.24,
+        "avg_tau": 1.235,
+        "measured_decode_tps": 98.6,
+        "measured_ms_per_tok": 10.142,
+        "verify_steps_per_sec": 79.82,
+        "achieved_gbs_base": 241.95,
+        "achieved_gbs_effective": 298.89,
+        "bw_util_peak_pct": 47.26,
+        "bw_util_sustained_pct": 56.27,
+        "eff_bw_util_sustained_pct": 69.51,
+        "peak_decode_tps": 105.88,
+        "avg_ttft_ms": 184.79
+      },
+      "baseline_metric": 98.6,
+      "baseline_metric_unit": "tok/s",
+      "quality": {
+        "skipped": false,
+        "passed": 4,
+        "total": 4,
+        "korean_hanzi_chars": 0,
+        "cases": [
+          {
+            "id": "en_tech",
+            "domain": "english",
+            "decode_tps": 95.31,
+            "ttft_ms": 167.47,
+            "completion_tokens": 225,
+            "finish_reason": "stop",
+            "eval": {
+              "passed": true,
+              "hangul_count": 0,
+              "hanzi_count": 0,
+              "repetition_collapse": false,
+              "note": "en_words=139, hanzi=0, rep=False"
+            },
+            "preview": "- **Eliminates host-device round-trips:** Autoregressive decoding generates tokens sequentially, requiring the full KV-cache and attention state at every step. When these states re",
+            "reasoning_chars": 0
+          },
+          {
+            "id": "ko_hist",
+            "domain": "korean",
+            "decode_tps": 93.47,
+            "ttft_ms": 139.08,
+            "completion_tokens": 149,
+            "finish_reason": "stop",
+            "eval": {
+              "passed": true,
+              "hangul_count": 216,
+              "hanzi_count": 0,
+              "repetition_collapse": false,
+              "note": "hangul=216, hanzi=0, rep=False"
+            },
+            "preview": "백성들이 한자글을 쓰지 못하여 옳은 일을도 밝히지 못하고 억울한 일을 호소하지 못하는 일이 MANY하여, 착한 마음가짐으로 백성을 사랑하시던 임금님이 백성을 쉽게 읽고 쓸 수 있는 새글자를 만들게 되었습니다.\n\n이렇게 만든 한글은 오직 백성을 위하는 마음에서 나온 것이므로, 세계 어느 나라에서도 보기 어려운 착하고 알맞은",
+            "reasoning_chars": 0
+          },
+          {
+            "id": "code_py",
+            "domain": "code",
+            "decode_tps": 280.07,
+            "ttft_ms": 179.71,
+            "completion_tokens": 114,
+            "finish_reason": "stop",
+            "eval": {
+              "passed": true,
+              "hangul_count": 0,
+              "hanzi_count": 0,
+              "repetition_collapse": false,
+              "note": "exec_pass"
+            },
+            "preview": "```python\ndef merge_intervals(intervals: list[list[int]]) -> list[list[int]]:\n    if not intervals:\n        return []\n    intervals.sort(key=lambda x: x[0])\n    merged = [intervals",
+            "reasoning_chars": 0
+          },
+          {
+            "id": "math_arith",
+            "domain": "math",
+            "decode_tps": 261.62,
+            "ttft_ms": 199.9,
+            "completion_tokens": 112,
+            "finish_reason": "stop",
+            "eval": {
+              "passed": true,
+              "hangul_count": 0,
+              "hanzi_count": 0,
+              "repetition_collapse": false,
+              "note": "target=130, tail_nums=['49', '81', '130', '130'], rep=False"
+            },
+            "preview": "**Step 1: Solve for x**\n\n3x + 7 = 28\n3x = 21\nx = 7\n\n**Step 2: Solve for y**\n\n2y - x = 11\n2y - 7 = 11\n2y = 18\ny = 9\n\n**Step 3: Compute x² + y²**\n\n7² + 9² = 49 + 81 = 130\n\n**130**",
+            "reasoning_chars": 0
+          }
+        ]
+      },
+      "pass": true,
+      "failures": []
+    },
+    {
+      "chip_id": 2,
+      "name": "minicpm5-15b-a2.5b",
+      "kind": "openai_llm",
+      "url": "http://127.0.0.1:8013",
+      "model": "qb2-minicpm5-15b",
+      "cpu_cores": "4-5,12-13",
+      "health_ms": 0.46,
+      "health": {
+        "status": "ok",
+        "chip_id": 2,
+        "model": "qb2-minicpm5-15b",
+        "alloc": "bh_hw_4.8bpw",
+        "weights_gib": 8.23694,
+        "kv_cap": 262144,
+        "slots": 2,
+        "temp_c": 35.088,
+        "requests_total": 26,
+        "tokens_generated": 4035,
+        "fake": false
+      },
+      "throughput_runs": [
+        {
+          "id": "tp_en_sys",
+          "prompt_tokens": 71,
+          "completion_tokens": 192,
+          "ttft_ms": 110.19,
+          "decode_tps": 145.12,
+          "client_decode_tps": 145.11,
+          "server_decode_tps": 145.12,
+          "ms_per_tok": 6.891,
+          "avg_tau": null,
+          "accept_rate": null
+        },
+        {
+          "id": "tp_code_alg",
+          "prompt_tokens": 51,
+          "completion_tokens": 192,
+          "ttft_ms": 73.71,
+          "decode_tps": 145.39,
+          "client_decode_tps": 145.39,
+          "server_decode_tps": 145.39,
+          "ms_per_tok": 6.878,
+          "avg_tau": null,
+          "accept_rate": null
+        },
+        {
+          "id": "tp_ko_essay",
+          "prompt_tokens": 58,
+          "completion_tokens": 192,
+          "ttft_ms": 85.55,
+          "decode_tps": 145.38,
+          "client_decode_tps": 145.38,
+          "server_decode_tps": 145.38,
+          "ms_per_tok": 6.879,
+          "avg_tau": null,
+          "accept_rate": null
+        }
+      ],
+      "roofline": {
+        "active_gb_per_tok": 1.9646,
+        "gddr6_peak_gbs": 512.0,
+        "gddr6_sustained_gbs": 430.0,
+        "ceiling_tps_b1_peak": 260.61,
+        "ceiling_tps_b1_sustained": 218.87,
+        "ceiling_tps_with_tau_sustained": 218.87,
+        "avg_tau": 1.0,
+        "measured_decode_tps": 145.3,
+        "measured_ms_per_tok": 6.882,
+        "verify_steps_per_sec": 145.3,
+        "achieved_gbs_base": 285.45,
+        "achieved_gbs_effective": 285.45,
+        "bw_util_peak_pct": 55.75,
+        "bw_util_sustained_pct": 66.38,
+        "eff_bw_util_sustained_pct": 66.38,
+        "peak_decode_tps": 145.39,
+        "avg_ttft_ms": 89.82
+      },
+      "baseline_metric": 145.3,
+      "baseline_metric_unit": "tok/s",
+      "quality": {
+        "skipped": false,
+        "passed": 4,
+        "total": 4,
+        "korean_hanzi_chars": 0,
+        "cases": [
+          {
+            "id": "en_tech",
+            "domain": "english",
+            "decode_tps": 144.73,
+            "ttft_ms": 72.03,
+            "completion_tokens": 193,
+            "finish_reason": "stop",
+            "eval": {
+              "passed": true,
+              "hangul_count": 0,
+              "hanzi_count": 0,
+              "repetition_collapse": false,
+              "note": "en_words=117, hanzi=0, rep=False"
+            },
+            "preview": "- **On-chip state retention avoids off-chip round-trips:** Keeping decode states (KV cache, attention state, hidden states) in GDDR6/L1 SRAM means autoregressive steps don’t repeat",
+            "reasoning_chars": 0
+          },
+          {
+            "id": "ko_hist",
+            "domain": "korean",
+            "decode_tps": 144.67,
+            "ttft_ms": 70.32,
+            "completion_tokens": 121,
+            "finish_reason": "stop",
+            "eval": {
+              "passed": true,
+              "hangul_count": 148,
+              "hanzi_count": 0,
+              "repetition_collapse": false,
+              "note": "hangul=148, hanzi=0, rep=False"
+            },
+            "preview": "세종대왕은 당시 한글이 없어 한자에 의존해야 하는 상황이 많았고, 민중의 문해력을 높이기 위해 훈민정음을 창제하고자 했습니다. 이 책은 한글을 체계적으로 규정하고 활용법을 제시하여 문자 표준화를 위한 기초 자료가 되었습니다. 역사적으로 훈민정음은 한국 최초의 표음 문자 체계를 완성한 사례로, 후대 한글 발전과 조선의 문명",
+            "reasoning_chars": 0
+          },
+          {
+            "id": "code_py",
+            "domain": "code",
+            "decode_tps": 144.46,
+            "ttft_ms": 93.42,
+            "completion_tokens": 118,
+            "finish_reason": "stop",
+            "eval": {
+              "passed": true,
+              "hangul_count": 0,
+              "hanzi_count": 0,
+              "repetition_collapse": false,
+              "note": "exec_pass"
+            },
+            "preview": "```python\ndef merge_intervals(intervals: list[list[int]]) -> list[list[int]]:\n    if not intervals:\n        return []\n    intervals = sorted(intervals, key=lambda x: x[0])\n    merg",
+            "reasoning_chars": 0
+          },
+          {
+            "id": "math_arith",
+            "domain": "math",
+            "decode_tps": 144.59,
+            "ttft_ms": 91.6,
+            "completion_tokens": 142,
+            "finish_reason": "stop",
+            "eval": {
+              "passed": true,
+              "hangul_count": 0,
+              "hanzi_count": 0,
+              "repetition_collapse": false,
+              "note": "target=130, tail_nums=['49', '81', '130', '130'], rep=False"
+            },
+            "preview": "We solve step by step.\n\n1. From \\(3x + 7 = 28\\):\n\\[\n3x = 21 \\implies x = 7\n\\]\n\n2. Substitute \\(x = 7\\) into \\(2y - x = 11\\):\n\\[\n2y - 7 = 11\n\\]\n\\[\n2y = 18 \\implies y = 9\n\\]\n\n3. Comp",
+            "reasoning_chars": 0
+          }
+        ]
+      },
+      "pass": true,
+      "failures": []
+    },
+    {
+      "chip_id": 3,
+      "name": "minimax-h3-video",
+      "kind": "minimax_video",
+      "url": "http://127.0.0.1:8014",
+      "cpu_cores": "6-7,14-15",
+      "health_ms": 0.96,
+      "health": {
+        "status": "ok",
+        "ready": true,
+        "model": "MiniMaxAI/MiniMax-H3",
+        "profile": "p150",
+        "mesh": "1x1",
+        "queue_depth": 0,
+        "uptime_s": 2486.9,
+        "requests_served": 8,
+        "boot_s": {
+          "mesh_open_s": 0.8,
+          "build_s": 103.6,
+          "warmup_s": 62.6,
+          "total_s": 167.2
+        },
+        "build": {
+          "coresident": true,
+          "trace_denoise": false,
+          "task": "t2va",
+          "dit_quant_profile": "bf8_weights_bf8_out_lofi",
+          "dit_quant_cache_tag": "qbf8-obf8-fbf8",
+          "precomputed_adaln": true,
+          "text_encoder_device": "host",
+          "video_shift": 6.0,
+          "audio_shift": 3.0,
+          "adapter": "minimax_h3_fl2v_turbo_4step_v1.2_768p_bf16.safetensors",
+          "lora_effective_scale": null,
+          "lora_host_fused_tensors": 0,
+          "motion_context": true
+        },
+        "error": null
+      },
+      "video_run": {
+        "t_start": 136724.443978403,
+        "t_end": 136727.603069853,
+        "job_id": "vid_b5e0addb97984d119144",
+        "steps": 4,
+        "num_frames": 17,
+        "resolution": "512x320",
+        "submit_ms": 0.59,
+        "wall_s": 3.159,
+        "sec_per_step": 0.79,
+        "wall_sec_per_step": 0.79,
+        "steps_per_sec": 1.2662,
+        "status": "completed",
+        "server_timings": {
+          "encode_s": 0.001,
+          "denoise_s": 1.688,
+          "vae_s": 0.833,
+          "audio_s": 0.381,
+          "mux_s": 0.079,
+          "total_s": 3.026
+        },
+        "result_bytes": 51912
+      },
+      "roofline": {
+        "active_gb_per_step": 20.5,
+        "sec_per_step": 0.79,
+        "achieved_gbs_weights": 25.95,
+        "bw_util_peak_pct": 5.07,
+        "bw_util_sustained_pct": 6.03
+      },
+      "baseline_metric": 1.2662,
+      "baseline_metric_unit": "steps/s",
+      "pass": true,
+      "failures": []
+    }
+  ],
+  "concurrent": {
+    "pass": true,
+    "n_chips": 4,
+    "rounds": 3,
+    "wall_seconds": 25.906,
+    "overlap_ratio": 1.0,
+    "max_degradation_pct_gate": 5.0,
+    "aggregate_llm_decode_tps": 274.99,
+    "chips": [
+      {
+        "chip_id": 0,
+        "name": "muse-glimmer-30b",
+        "kind": "openai_llm",
+        "wall_s": 25.903,
+        "rounds": 3,
+        "total_tokens": 768,
+        "concurrent_metric": 31.47,
+        "metric_unit": "tok/s",
+        "avg_ttft_ms": 484.96,
+        "avg_tau": null,
+        "roofline": {
+          "active_gb_per_tok": 17.796,
+          "gddr6_peak_gbs": 512.0,
+          "gddr6_sustained_gbs": 430.0,
+          "ceiling_tps_b1_peak": 28.77,
+          "ceiling_tps_b1_sustained": 24.16,
+          "ceiling_tps_with_tau_sustained": 24.16,
+          "avg_tau": 1.0,
+          "measured_decode_tps": 31.47,
+          "measured_ms_per_tok": 31.773,
+          "verify_steps_per_sec": 31.47,
+          "achieved_gbs_base": 560.1,
+          "achieved_gbs_effective": 560.1,
+          "bw_util_peak_pct": 109.39,
+          "bw_util_sustained_pct": 130.26,
+          "eff_bw_util_sustained_pct": 130.26
+        },
+        "ko_hanzi_chars": 0,
+        "repetition_collapse": 0,
+        "errors": 0,
+        "baseline_metric": 31.51,
+        "degradation_pct": 0.13,
+        "within_degradation_gate": true
+      },
+      {
+        "chip_id": 1,
+        "name": "qwen4-35b-a3b",
+        "kind": "openai_llm",
+        "wall_s": 6.388,
+        "rounds": 3,
+        "total_tokens": 576,
+        "concurrent_metric": 98.52,
+        "metric_unit": "tok/s",
+        "avg_ttft_ms": 184.9,
+        "avg_tau": 1.232,
+        "roofline": {
+          "active_gb_per_tok": 3.0313,
+          "gddr6_peak_gbs": 512.0,
+          "gddr6_sustained_gbs": 430.0,
+          "ceiling_tps_b1_peak": 168.9,
+          "ceiling_tps_b1_sustained": 141.85,
+          "ceiling_tps_with_tau_sustained": 174.72,
+          "avg_tau": 1.232,
+          "measured_decode_tps": 98.52,
+          "measured_ms_per_tok": 10.151,
+          "verify_steps_per_sec": 79.99,
+          "achieved_gbs_base": 242.46,
+          "achieved_gbs_effective": 298.63,
+          "bw_util_peak_pct": 47.36,
+          "bw_util_sustained_pct": 56.39,
+          "eff_bw_util_sustained_pct": 69.45
+        },
+        "ko_hanzi_chars": 0,
+        "repetition_collapse": 0,
+        "errors": 0,
+        "baseline_metric": 98.6,
+        "degradation_pct": 0.08,
+        "within_degradation_gate": true
+      },
+      {
+        "chip_id": 2,
+        "name": "minicpm5-15b-a2.5b",
+        "kind": "openai_llm",
+        "wall_s": 4.223,
+        "rounds": 3,
+        "total_tokens": 576,
+        "concurrent_metric": 145.0,
+        "metric_unit": "tok/s",
+        "avg_ttft_ms": 90.09,
+        "avg_tau": null,
+        "roofline": {
+          "active_gb_per_tok": 1.9646,
+          "gddr6_peak_gbs": 512.0,
+          "gddr6_sustained_gbs": 430.0,
+          "ceiling_tps_b1_peak": 260.61,
+          "ceiling_tps_b1_sustained": 218.87,
+          "ceiling_tps_with_tau_sustained": 218.87,
+          "avg_tau": 1.0,
+          "measured_decode_tps": 145.0,
+          "measured_ms_per_tok": 6.896,
+          "verify_steps_per_sec": 145.0,
+          "achieved_gbs_base": 284.87,
+          "achieved_gbs_effective": 284.87,
+          "bw_util_peak_pct": 55.64,
+          "bw_util_sustained_pct": 66.25,
+          "eff_bw_util_sustained_pct": 66.25
+        },
+        "ko_hanzi_chars": 0,
+        "repetition_collapse": 0,
+        "errors": 0,
+        "baseline_metric": 145.3,
+        "degradation_pct": 0.21,
+        "within_degradation_gate": true
+      },
+      {
+        "chip_id": 3,
+        "name": "minimax-h3-video",
+        "kind": "minimax_video",
+        "wall_s": 3.166,
+        "concurrent_metric": 1.2633,
+        "metric_unit": "steps/s",
+        "detail": {
+          "t_start": 136727.605244709,
+          "t_end": 136730.771507788,
+          "job_id": "vid_99c246a447cc466997ce",
+          "steps": 4,
+          "num_frames": 17,
+          "resolution": "512x320",
+          "submit_ms": 1.51,
+          "wall_s": 3.166,
+          "sec_per_step": 0.792,
+          "wall_sec_per_step": 0.792,
+          "steps_per_sec": 1.2633,
+          "status": "completed",
+          "server_timings": {
+            "encode_s": 0.002,
+            "denoise_s": 1.687,
+            "vae_s": 0.829,
+            "audio_s": 0.391,
+            "mux_s": 0.072,
+            "total_s": 3.025
+          },
+          "result_bytes": 51912
+        },
+        "errors": 0,
+        "baseline_metric": 1.2662,
+        "degradation_pct": 0.23,
+        "within_degradation_gate": true
+      }
+    ]
+  },
+  "pass": true,
+  "failures": []
+}

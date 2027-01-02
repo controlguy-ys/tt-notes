@@ -87,6 +87,7 @@
           <a class="pill-link" href="./qwen4-1m.html" data-i18n="obs.linkQwen">Qwen4 1M X-Ray →</a>
           <a class="pill-link" href="./qwen4-gsq-rco.html" data-i18n="obs.linkQwenGsq">Qwen4 GSQ-RCO Study →</a>
           <a class="pill-link" href="./minicpm5-gsq-rco.html" data-i18n="obs.linkMinicpm5">GSQ-RCO &amp; MiniCPM5 →</a>
+          <a class="pill-link" href="./studio-4x1.html" data-i18n="obs.linkStudio">4x 1-Chip Studio →</a>
           <a class="pill-link" href="./muse-kmmlu.html" data-i18n="obs.linkMuse">Muse 45-Subj KMMLU →</a>
         </div>
       </div>
@@ -171,7 +172,7 @@
       <section id="deep-dives" aria-labelledby="dd-heading">
         <div class="section-head">
           <h2 id="dd-heading" data-i18n="dd.heading">Interactive Deep-Dive Reports &amp; Silicon SVG Diagrams</h2>
-          <span class="badge badge-neutral">6 Technical Reports · 12 Bilingual SVGs</span>
+          <span class="badge badge-neutral">7 Technical Reports · 14 Bilingual SVGs</span>
         </div>
 
         <div class="dd-cards-grid">
@@ -194,9 +195,9 @@
               <span class="dd-badge">EN / KO</span>
             </div>
             <div class="dd-card-body">
-              <h3 data-i18n="dd.hy4Title">Hy4.1-flash 220B V3 Dual-Slot 2x256K &amp; B=2x4</h3>
-              <div class="dd-metric">V3 2x256K · B=2x4 91.3/81.1 t/s · V2 AIME25 100%</div>
-              <p data-i18n="dd.hy4Desc">V3 sweet_v3 (93.04 GiB, Dual-Slot 2x256K, 4:1 on-chip Indexer, 350 ms / 1.01 s warm TTFT, 610 ms Vision) + V2 sweet_v2 Matched-32K (100% AIME25 / 96% GPQA) &amp; 42-layer map.</p>
+              <h3 data-i18n="dd.hy4Title">Hy4.1-flash 220B V4 Extreme Roofline</h3>
+              <div class="dd-metric">V4 119.6 / 181.6 Py · B=2 209.7 · V2 AIME 100%</div>
+              <p data-i18n="dd.hy4Desc">V4 bh-hy4-v4 on sweet_v3 (93.04 GiB, 62.6 plain AR, 119.6 mean / 181.6 Py, 84% sust BW, B=2 209.7, 128K 207 ms, Vision EXACT) plus V3 baseline &amp; V2 Matched-32K.</p>
               <span class="dd-cta" data-i18n="dd.openCta">Open Interactive Report →</span>
             </div>
           </a>
@@ -254,6 +255,25 @@
               <h3 data-i18n="dd.minicpm5Title">GSQ-RCO Principles &amp; MiniCPM5 Standalone</h3>
               <div class="dd-metric">R²=0.99992 · -80.8% Real KL · 4.19× HW vs IQ3</div>
               <p data-i18n="dd.minicpm5Desc">Interactive Block-Internal GSQ &amp; 111-group MCKP visualizers, 100% QB2-standalone 4x P300c validation (all 6 real HW formats), and Qwen4 vs MiniCPM5 causal proof.</p>
+              <span class="dd-cta" data-i18n="dd.openCta">Open Interactive Report →</span>
+            </div>
+          </a>
+
+          <a class="dd-card" href="./studio-4x1.html">
+            <div class="dd-card-media dd-card-media--bars">
+              <div class="dd-mini-diagram" aria-hidden="true">
+                <div class="dd-mini-row"><span>C0 Muse</span><div class="dd-mini-bar"><i style="width:92%;background:#2D3F54"></i></div><b>92.0%</b></div>
+                <div class="dd-mini-row"><span>C1 Qwen4</span><div class="dd-mini-bar"><i style="width:97%;background:#0052CC"></i></div><b>97.3%</b></div>
+                <div class="dd-mini-row"><span>C2 CPM5</span><div class="dd-mini-bar"><i style="width:90%;background:#0E7C5B"></i></div><b>900 t/s</b></div>
+                <div class="dd-mini-row"><span>C3 H3 73f</span><div class="dd-mini-bar"><i style="width:74%;background:#B26A00"></i></div><b>63.1 s</b></div>
+                <div class="dd-mini-row"><span>4-Chip</span><div class="dd-mini-bar"><i style="width:100%;background:#0E7C5B"></i></div><b>275 t/s</b></div>
+              </div>
+              <span class="dd-badge">4x 1-Chip P150</span>
+            </div>
+            <div class="dd-card-body">
+              <h3 data-i18n="dd.studioTitle">QB2 4x 1-Chip P150-Equivalent Studio</h3>
+              <div class="dd-metric">274.9 agg t/s + 73f MP4 · &lt;=0.24% Delta · 50.98°C</div>
+              <p data-i18n="dd.studioDesc">Four independent P150-class models simultaneously on 1 QB2: Muse 30B, Qwen4 35B (281 t/s), MiniCPM5 15B (147 B1 / 900 B16), and MiniMax-H3 73f video+audio (63.1 s).</p>
               <span class="dd-cta" data-i18n="dd.openCta">Open Interactive Report →</span>
             </div>
           </a>
@@ -352,6 +372,18 @@
             </div>
             <figcaption data-i18n="dd.svg12">Hy4.1-flash V3 (sweet_v3 93.04 GiB): Dual-Slot 2x256K GDDR6 Budget, Sub-Second Warm TTFT &amp; B=2x4 DFly2.1</figcaption>
           </figure>
+          <figure class="svg-card">
+            <div class="svg-canvas-box">
+              <img class="bilingual-svg" src="./assets/charts/chart_hy4_v4_roofline.svg" data-svg-en="./assets/charts/chart_hy4_v4_roofline.svg" data-svg-ko="./assets/charts/ko/chart_hy4_v4_roofline.svg" alt="Hy4.1-flash V4 Extreme Roofline 5-domain E2E throughput, B=2 concurrency, and Wave 2 kernel bandwidth" loading="lazy" width="960" height="580" />
+            </div>
+            <figcaption data-i18n="dd.svg13">Hy4.1-flash V4 Extreme Roofline (HF fa5745b): 62.6 Plain AR, 119.6 Mean / 181.6 Py (84% Sust BW), B=2 209.7 t/s</figcaption>
+          </figure>
+          <figure class="svg-card">
+            <div class="svg-canvas-box">
+              <img class="bilingual-svg" src="./assets/charts/chart_studio_4x1_roofline.svg" data-svg-en="./assets/charts/chart_studio_4x1_roofline.svg" data-svg-ko="./assets/charts/ko/chart_studio_4x1_roofline.svg" alt="QB2 4x 1-Chip P150-Equivalent Studio per-chip rooflines and 64 second simultaneous 4-chip burst isolation" loading="lazy" width="960" height="580" />
+            </div>
+            <figcaption data-i18n="dd.svg14">QB2 4x 1-Chip P150 Studio: Per-Chip Roofline Utilization (Up to 97.3% Peak) &amp; 64s 4-Chip Simultaneous Isolation (&lt;=0.24%)</figcaption>
+          </figure>
         </div>
       </section>
 
@@ -445,6 +477,7 @@
             <button type="button" class="filter-pill" data-model="qwen4" aria-selected="false">Qwen4-35B</button>
             <button type="button" class="filter-pill" data-model="minicpm5" aria-selected="false">MiniCPM5-15B</button>
             <button type="button" class="filter-pill" data-model="minimax" aria-selected="false">MiniMax-H3</button>
+            <button type="button" class="filter-pill" data-model="studio" aria-selected="false">4x 1-Chip Studio</button>
           </div>
         </div>
 
@@ -491,6 +524,7 @@
       <a href="./qwen4-1m.html">Qwen4 1M</a>
       <a href="./qwen4-gsq-rco.html">Qwen4 GSQ-RCO</a>
       <a href="./minicpm5-gsq-rco.html">GSQ-RCO &amp; MiniCPM5</a>
+      <a href="./studio-4x1.html">4x 1-Chip Studio</a>
       <a href="./muse-kmmlu.html">Muse KMMLU</a>
       <a href="https://github.com/controlguy-ys/tt-notes" target="_blank" rel="noopener noreferrer">tt-notes (GitHub)</a>
       <a href="https://huggingface.co/yunsooJ" target="_blank" rel="noopener noreferrer">yunsooJ (HF)</a>

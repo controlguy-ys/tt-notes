@@ -49,7 +49,7 @@
     "isHub": false,
     "date": "2027-01-02",
     "category": "AI",
-    "tags": ["Hy4.1-flash 220B", "V3 2x256K", "B=2x4 DFly2.1", "Zero-BFP2", "Matched-32K"],
+    "tags": ["Hy4.1-flash 220B", "V4 Roofline", "84% BW", "B=2 209.7 t/s", "Matched-32K"],
     "shortTitle": {
       "en": "Hy4.1-flash 220B",
       "ko": "Hy4.1-flash 220B",
@@ -57,12 +57,12 @@
       "zh": "Hy4.1-flash 220B"
     },
     "title": {
-      "en": "Hy4.1-flash 220B: V3 Dual-Slot 2x256K, B=2x4 DFly2.1 & Matched-32K Reasoning",
-      "ko": "Hy4.1-flash 220B: V3 듀얼 2x256K · B=2x4 DFly2.1 · Matched-32K 추론"
+      "en": "Hy4.1-flash 220B: V4 Extreme Roofline (119.6 / 181.6 Py / 209.7 B=2) & Matched-32K",
+      "ko": "Hy4.1-flash 220B: V4 극한 루프라인 (119.6 / 181.6 Py / B=2 209.7) 및 Matched-32K"
     },
     "summary": {
-      "en": "V3 default orig_rco_hq_sweet_v3 (93.04 GiB, 0 BFP2, Dual-Slot 2x256K, 4:1 on-chip Indexer, 350 ms / 1.01 s 256K warm TTFT, B=2x4 91.3/81.1 tok/s, 610 ms Vision) plus optional sweet_v2 Matched-32K preset (100% AIME25, 96% GPQA, 73.33% KMMLU-HARD CoT).",
-      "ko": "V3 기본 orig_rco_hq_sweet_v3(93.04 GiB, BFP2 0개, 듀얼 2x256K, 온칩 4:1 인덱서, 256K 웜 350 ms/1.01초, B=2x4 91.3/81.1 tok/s, 비전 610 ms) 및 선택형 sweet_v2 Matched-32K(AIME25 100%, GPQA 96%, KMMLU-HARD CoT 73.33%)."
+      "en": "V4 bh-hy4-v4 on sweet_v3 (HF fa5745b, 93.04 GiB, 0 BFP2): 62.62 plain AR, 119.57 mean / 181.58 Python E2E (5/5 EXACT, 84.0% sust BW), B=2 162.0/209.72 tok/s, 128K warm 206.88 ms, Vision EXACT, plus V3 Dual 2x256K & V2 Matched-32K (100% AIME25 / 96% GPQA).",
+      "ko": "V4 bh-hy4-v4(HF fa5745b, sweet_v3 93.04 GiB, BFP2 0개): 순수 AR 62.62, 5도메인 평균 119.57 / Python 181.58 tok/s(5/5 EXACT, 실효 BW 84.0%), B=2 162.0/209.72 tok/s, 128K 웜 206.88 ms, 비전 EXACT 및 V3 듀얼 2x256K·V2 Matched-32K."
     }
   },
   {
@@ -129,6 +129,28 @@
     "summary": {
       "en": "Interactive Block-Internal GSQ and 111-group MCKP visualizers + 100% QB2-standalone 4x P300c validation on MiniCPM5-15B-A2.5B (all 6 real HW formats, PPL R^2=0.99992, -80.8% real KL, 4.19x HW vs BH-IQ3, 36.6x Korean PPL rescue, HC causal proof).",
       "ko": "블록 내부 GSQ 및 111그룹 실시간 MCKP 시각화와 100% QB2 단독 MiniCPM5-15B 4x P300c 6종 전 포맷 실측(PPL R^2=0.99992, 실리콘 KL -80.8%, BH-IQ3 대비 4.19배 속도, 한국어 PPL 36.6배 구제, HC 인과 증명)."
+    }
+  },
+  {
+    "id": "qb2-studio-4x1",
+    "file": "studio-4x1.html",
+    "isHub": false,
+    "date": "2027-01-02",
+    "category": "AI",
+    "tags": ["4x 1-Chip Studio", "P150-Equivalent", "Multi-Model", "97.3% BW", "MiniCPM5 900 t/s"],
+    "shortTitle": {
+      "en": "4x 1-Chip Studio",
+      "ko": "4x 1칩 스튜디오",
+      "ja": "4x 1チップスタジオ",
+      "zh": "4x 单芯片工作室"
+    },
+    "title": {
+      "en": "QB2 4x 1-Chip P150-Equivalent Multi-Model Studio: 4 Models Simultaneously on 1 QuietBox 2",
+      "ko": "QB2 4x 1칩 P150 동급 멀티모델 스튜디오: 1대 QB2에서 4개 모델 동시 서빙"
+    },
+    "summary": {
+      "en": "Four independent P150-equivalent chips running concurrently on 1 QuietBox 2: Muse 30B (92% BW), Qwen4 35B (97.3% LMHead / 281 t/s), MiniCPM5 15B (147 B1 / 900 B16), and MiniMax-H3 73f video+audio (63.1 s) at 274.88 agg LLM t/s, <=0.24% delta, 50.98 C / 442 W.",
+      "ko": "1대 QB2의 4개 P150 동급 칩 동시 운용: Muse 30B(92% BW), Qwen4 35B(LMHead 97.3%/281 t/s), MiniCPM5 15B(147 B1/900 B16), MiniMax-H3 73f(63.1초) 합산 274.88 t/s, <=0.24% 간섭, 50.98도 / 442 W."
     }
   },
   {

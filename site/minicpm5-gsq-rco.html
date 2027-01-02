@@ -455,6 +455,7 @@
         <div class="doc-header-links">
           <a class="pill-link" id="link-hub" href="./index.html">QuietBox 2 Observatory</a>
           <a class="pill-link" id="link-qwen-gsq" href="./qwen4-gsq-rco.html">Qwen4 GSQ-RCO Study →</a>
+          <a class="pill-link" id="link-studio" href="./studio-4x1.html">1-Chip P150 Studio (147 B1 / 900 B16) →</a>
           <a class="pill-link" id="link-receipts" href="https://github.com/controlguy-ys/tt-notes/tree/main/models/minicpm5-15b-a2.5b/receipts" target="_blank" rel="noopener noreferrer">Raw Study Receipts (GitHub) ↗</a>
         </div>
       </header>
@@ -462,6 +463,7 @@
       <section aria-label="Executive findings">
         <div class="metric-strip" id="kpi-strip"></div>
         <div id="overview-prose"></div>
+        <div class="callout" id="studio-callout" style="margin-top: 14px;"><p id="studio-callout-text"></p></div>
       </section>
 
       <!-- Section 1: Visual Principles & Interactive GSQ-RCO Workbench -->
@@ -681,6 +683,7 @@
       <a href="./hy4.html">Hy4.1-flash 220B</a>
       <a href="./qwen4-1m.html">Qwen4 1M</a>
       <a href="./qwen4-gsq-rco.html">Qwen4 GSQ-RCO</a>
+      <a href="./studio-4x1.html">4x 1-Chip Studio</a>
       <a href="./muse-kmmlu.html">Muse KMMLU</a>
       <a href="https://tech.overtimeworks.kr/">Overtimeworks Tech</a>
     </div>
@@ -732,7 +735,12 @@
           links: {
             hub: "QuietBox 2 Observatory",
             qwenGsq: "Qwen4 GSQ-RCO Study →",
+            studio: "1-Chip P150 Studio (147 B1 / 900 B16) →",
             receipts: "Raw Study Receipts (GitHub) ↗"
+          },
+          studioCallout: {
+            prefix: "Single-Chip P150 Studio Follow-Up: MiniCPM5-15B bh_hw_4.8 (8.24 GiB) also runs on a single Blackhole P150-equivalent chip with custom 51.7 KB Zero-PCIe firmware, reaching 147.4 tok/s at B=1 (4.77x vs PCIe-loop 30.9 t/s), 900.2 agg tok/s at B=16, and 4/4 BF16 oracle parity (cos 0.9945-0.9985) concurrently beside 3 other models. ",
+            linkLabel: "Read the 4x 1-Chip P150 Studio report →"
           },
           tocHeading: "On this page",
           toc: {
@@ -948,6 +956,7 @@
             { label: "MiniCPM5-15B-A2.5B Complete Standalone QB2 Report (Markdown)", url: "https://github.com/controlguy-ys/tt-notes/blob/main/models/minicpm5-15b-a2.5b/reports/minicpm5_standalone_qb2_gsq_rco_report.md" },
             { label: "MiniCPM5-15B-A2.5B Sanitized JSON Receipts (9 Files: Pass 0-3, Latency, Codebook, Silicon Validation)", url: "https://github.com/controlguy-ys/tt-notes/tree/main/models/minicpm5-15b-a2.5b/receipts" },
             { label: "Qwen4-35B-A3B Blackhole-Native GSQ-RCO & Phase C Silicon Study", url: "./qwen4-gsq-rco.html?lang=en" },
+            { label: "QB2 4x 1-Chip P150-Equivalent Multi-Model Studio (MiniCPM5 147 B1 / 900 B16 on 1 Chip)", url: "./studio-4x1.html?lang=en" },
             { label: "Hy4.1-flash 220B Zero-BFP2 & DFly2.1 Deployment Report", url: "./hy4.html?lang=en" },
             { label: "QuietBox 2 Technical Observatory Hub", url: "./index.html?lang=en" }
           ],
@@ -967,7 +976,12 @@
           links: {
             hub: "QuietBox 2 대시보드",
             qwenGsq: "Qwen4 GSQ-RCO 연구 →",
+            studio: "1칩 P150 스튜디오 (147 B1 / 900 B16) →",
             receipts: "원본 실측 리시트 (GitHub) ↗"
+          },
+          studioCallout: {
+            prefix: "1칩 P150 스튜디오 후속 실측: MiniCPM5-15B bh_hw_4.8(8.24 GiB)은 51.7 KB 커스텀 Zero-PCIe 펌웨어로 단일 P150 동급 칩 1개에서도 B=1 147.4 tok/s(PCIe 루프 30.9 대비 4.77배), B=16 합산 900.2 tok/s, BF16 오라클 4/4 일치(cos 0.9945-0.9985)를 달성하며 다른 3개 모델과 동시 서빙됩니다. ",
+            linkLabel: "4x 1칩 P150 스튜디오 리포트 보기 →"
           },
           tocHeading: "목차",
           toc: {
@@ -1183,6 +1197,7 @@
             { label: "MiniCPM5-15B-A2.5B 100% QB2 단독 실리콘 검증 전문 리포트 (Markdown)", url: "https://github.com/controlguy-ys/tt-notes/blob/main/models/minicpm5-15b-a2.5b/reports/minicpm5_standalone_qb2_gsq_rco_report.md" },
             { label: "MiniCPM5-15B-A2.5B 정제 JSON 실측 리시트 9종 (Pass 0-3, 지연 모델, 코드북, 실리콘 검증)", url: "https://github.com/controlguy-ys/tt-notes/tree/main/models/minicpm5-15b-a2.5b/receipts" },
             { label: "Qwen4-35B-A3B Blackhole 네이티브 GSQ-RCO 및 Phase C 실리콘 연구", url: "./qwen4-gsq-rco.html?lang=ko" },
+            { label: "QB2 4x 1칩 P150 동급 멀티모델 스튜디오 (단일 칩 MiniCPM5 147 B1 / 900 B16)", url: "./studio-4x1.html?lang=ko" },
             { label: "Hy4.1-flash 220B Zero-BFP2 및 DFly2.1 배포 리포트", url: "./hy4.html?lang=ko" },
             { label: "QuietBox 2 통합 기술 대시보드", url: "./index.html?lang=ko" }
           ],
@@ -1968,6 +1983,8 @@
         document.getElementById("link-hub").href = "./index.html?lang=" + state.lang;
         document.getElementById("link-qwen-gsq").textContent = c.links.qwenGsq;
         document.getElementById("link-qwen-gsq").href = "./qwen4-gsq-rco.html?lang=" + state.lang;
+        document.getElementById("link-studio").textContent = c.links.studio;
+        document.getElementById("link-studio").href = "./studio-4x1.html?lang=" + state.lang;
         document.getElementById("link-receipts").textContent = c.links.receipts;
 
         document.getElementById("toc-heading").textContent = c.tocHeading;
@@ -1993,6 +2010,14 @@
         var prose = document.getElementById("overview-prose");
         prose.innerHTML = "";
         c.overviewProse.forEach(function (p) { prose.appendChild(el("p", "prose-wide", p)); });
+
+        var sCallout = document.getElementById("studio-callout-text");
+        if (sCallout && c.studioCallout) {
+          sCallout.textContent = c.studioCallout.prefix;
+          var sLink = el("a", "", c.studioCallout.linkLabel);
+          sLink.href = "./studio-4x1.html?lang=" + state.lang;
+          sCallout.appendChild(sLink);
+        }
 
         document.getElementById("sec-principles").textContent = c.sec.principles;
         document.getElementById("principles-intro").textContent = c.principlesIntro;

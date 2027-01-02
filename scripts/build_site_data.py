@@ -27,6 +27,7 @@ def build_receipts_bundle(repo_root: pathlib.Path) -> dict[str, Any]:
     qwen_dir = repo_root / "models" / "qwen4-35b-a3b" / "receipts"
     mc5_dir = repo_root / "models" / "minicpm5-15b-a2.5b" / "receipts"
     mm_dir = repo_root / "models" / "minimax-h3" / "receipts"
+    studio_dir = repo_root / "models" / "qb2-studio-4x1" / "receipts"
 
     # 1. Muse-Glimmer-1.5-30B verified silicon receipts
     k_rco = load_json(muse_dir / "kmmlu_cot_rco_hq_result.json")
@@ -83,6 +84,16 @@ def build_receipts_bundle(repo_root: pathlib.Path) -> dict[str, Any]:
     hy4_v3_c2a = load_json(hy4_dir / "v3_gate4_c2a_niah_256k_receipt.json")
     hy4_v3_c2b = load_json(hy4_dir / "v3_gate4_c2b_2x256k_receipt.json")
     hy4_v3_qual = load_json(hy4_dir / "v3_quality_math_code.json")
+    hy4_v4_full = load_json(hy4_dir / "hy4_v4_full_receipt.json")
+    hy4_v4_vis = load_json(hy4_dir / "hy4_v4_vision_receipt.json")
+    hy4_v4_dom = {d["id"]: d for d in hy4_v4_full["core_regimes"]["domains"]}
+
+    # 5b. QB2 4x 1-Chip P150-Equivalent Studio (studio-4x1) receipts
+    st_burst = load_json(studio_dir / "studio_4x1_sustained_73f_burst_receipt.json")
+    st_full = load_json(studio_dir / "studio_4x1_full_receipt.json")
+    st_c3_73f = load_json(studio_dir / "verifier_chip3_73f_standalone.json")
+    st_oracle = load_json(studio_dir / "anchor_bfp8_oracle_scored.json")
+    st_burst_chips = {c["chip_id"]: c for c in st_burst["concurrent"]["chips"]}
 
     # 6. Qwen4-35B-A3B Blackhole-Native GSQ-RCO sensitivity & Pareto study receipts
     q_p0 = load_json(qwen_dir / "pass0_teacher.json")
@@ -367,6 +378,67 @@ def build_receipts_bundle(repo_root: pathlib.Path) -> dict[str, Any]:
                 "codingPass1Pct": round(hy4_v3_qual["coding"]["pass_at_1_pct"], 1),
                 "peakTempC": round(hy4_v3_sum["overall_peak_temp_c"], 2),
             },
+            "v4": {
+                "engine": "bh-hy4-v4",
+                "preset": hy4_v4_full["health"]["preset"],
+                "hfCommit": "fa5745b",
+                "hfCommitFull": "fa5745b3583eb2b3e0694cf05a4fa8bf579c8b73",
+                "plainArTps": round(hy4_v4_full["core_regimes"]["summary_dfly_off"]["measured_e2e_tps"], 2),
+                "plainArMs": round(hy4_v4_full["core_regimes"]["summary_dfly_off"]["measured_ms_per_tok"], 2),
+                "plainArBwPct": round(hy4_v4_full["core_regimes"]["summary_dfly_off"]["eff_bw_pct_sust_1720"], 1),
+                "meanE2eTps": round(hy4_v4_full["core_regimes"]["summary_dfly_on"]["measured_e2e_tps"], 2),
+                "meanE2eMs": round(hy4_v4_full["core_regimes"]["summary_dfly_on"]["measured_ms_per_tok"], 2),
+                "meanAvgTau": round(hy4_v4_full["core_regimes"]["summary_dfly_on"]["avg_tau"], 3),
+                "meanSpeedupX": round(hy4_v4_full["core_regimes"]["mean_speedup_x"], 2),
+                "effBwGbs": round(hy4_v4_full["core_regimes"]["summary_dfly_on"]["effective_gbs_4x"], 1),
+                "effBwPct": round(hy4_v4_full["core_regimes"]["summary_dfly_on"]["eff_bw_pct_sust_1720"], 1),
+                "pythonTps": round(hy4_v4_dom["python_code"]["dfly_on"]["e2e_tps"], 2),
+                "jsonTps": round(hy4_v4_dom["json_structured"]["dfly_on"]["e2e_tps"], 2),
+                "mathTps": round(hy4_v4_dom["math_reasoning"]["dfly_on"]["e2e_tps"], 2),
+                "enTps": round(hy4_v4_dom["en_prose"]["dfly_on"]["e2e_tps"], 2),
+                "koTps": round(hy4_v4_dom["ko_prose"]["dfly_on"]["e2e_tps"], 2),
+                "parityExact": f"{hy4_v4_full['core_regimes']['parity']['exact_count']}/{hy4_v4_full['core_regimes']['parity']['total']}",
+                "b2MeanTps": round(hy4_v4_full["b2_concurrent"]["mean_agg_e2e_tps"], 2),
+                "b2PeakTps": round(hy4_v4_full["b2_concurrent"]["peak_agg_e2e_tps"], 2),
+                "warm32kMs": round(hy4_v4_full["long_ctx_niah"]["cases"][0]["warm"]["ttft_ms"], 2),
+                "warm32kDecodeTps": round(hy4_v4_full["long_ctx_niah"]["cases"][0]["warm"]["e2e_tps"], 2),
+                "warm128kMs": round(hy4_v4_full["long_ctx_niah"]["cases"][1]["warm"]["ttft_ms"], 2),
+                "warm128kDecodeTps": round(hy4_v4_full["long_ctx_niah"]["cases"][1]["warm"]["e2e_tps"], 2),
+                "mathAccPct": round(hy4_v4_full["quality_regression"]["math"]["acc_pct"], 1),
+                "codingPass1Pct": round(hy4_v4_full["quality_regression"]["code"]["pass_at_1_pct"], 1),
+                "visionDflyOnMs": round(hy4_v4_vis["red_dfly_on"]["ms"], 1),
+                "visionDflyOffMs": round(hy4_v4_vis["red_dfly_off"]["ms"], 1),
+                "visionSseMs": round(hy4_v4_vis["blue_sse"]["ms"], 1),
+                "peakTempC": round(hy4_v4_full["thermal"]["peak_overall_c"], 2),
+                "peakPowerW": int(round(sum(hy4_v4_full["thermal"]["peak_power_by_chip_w"].values()))),
+            },
+        },
+        "studio4x1": {
+            "nChips": st_burst["concurrent"]["n_chips"],
+            "wallS": round(st_burst["concurrent"]["wall_seconds"], 2),
+            "overlapRatio": round(st_burst["concurrent"]["overlap_ratio"], 3),
+            "aggLlmTps": round(st_burst["concurrent"]["aggregate_llm_decode_tps"], 2),
+            "maxLlmDegradPct": round(max(c["degradation_pct"] for c in st_burst["concurrent"]["chips"] if c["kind"] == "openai_llm"), 2),
+            "chip0Tps": round(st_burst_chips[0]["concurrent_metric"], 2),
+            "chip0BaseTps": round(st_burst_chips[0]["baseline_metric"], 2),
+            "chip0DegradPct": round(st_burst_chips[0]["degradation_pct"], 2),
+            "chip1Tps": round(st_burst_chips[1]["concurrent_metric"], 2),
+            "chip1BaseTps": round(st_burst_chips[1]["baseline_metric"], 2),
+            "chip1DegradPct": round(st_burst_chips[1]["degradation_pct"], 2),
+            "chip2Tps": round(st_burst_chips[2]["concurrent_metric"], 2),
+            "chip2BaseTps": round(st_burst_chips[2]["baseline_metric"], 2),
+            "chip2DegradPct": round(st_burst_chips[2]["degradation_pct"], 2),
+            "chip3Solo73fWallS": round(st_c3_73f["standalone"][0]["video_run"]["wall_s"], 2),
+            "chip3Conc73fWallS": round(st_burst_chips[3]["wall_s"], 2),
+            "chip3Conc73fServerS": round(st_burst_chips[3]["detail"]["server_timings"]["total_s"], 2),
+            "chip3ConcDenoiseS": round(st_burst_chips[3]["detail"]["server_timings"]["denoise_s"], 2),
+            "chip2OraclePass": bool(st_oracle["pass"]),
+            "chip2OracleMinCos": round(min(p["logits_cos"] for p in st_oracle["prompts"]), 4),
+            "chip2OracleMaxCos": round(max(p["logits_cos"] for p in st_oracle["prompts"]), 4),
+            "qualityPassed": sum(c["quality"]["passed"] for c in st_full["standalone"] if "quality" in c),
+            "qualityTotal": sum(c["quality"]["total"] for c in st_full["standalone"] if "quality" in c),
+            "peakTempC": round(st_burst["thermal"]["peak_overall_c"], 2),
+            "peakPowerW": int(round(sum(st_burst["thermal"]["peak_power_by_chip_w"].values()))),
         },
         "minicpm5": {
             "modelId": "openbmb/MiniCPM5-15B-A2.5B",
@@ -447,9 +519,9 @@ def build_receipts_bundle(repo_root: pathlib.Path) -> dict[str, Any]:
             {
                 "id": "yunsooJ/hy4.1-flash-220b-gsq-rco-qb2",
                 "model": "Hy4.1-flash (220B)",
-                "engine": "bh-hy4-v3 Zero-PCIe TP=4 + B=2x4 DFly2.1",
-                "precision": "V3 Default sweet_v3 (93.04 GiB, Dual 2x256K, 0 BFP2) + optional sweet_v2 (107.67 GiB)",
-                "highlight": "V3: B=2x4 91.3/81.1 t/s · 256K Warm 350ms/1.01s · Vision 610ms · V2: AIME25 100% / GPQA 96%",
+                "engine": "bh-hy4-v4 Zero-PCIe TP=4 (HF fa5745b)",
+                "precision": "V4 Default sweet_v3 (93.04 GiB, 0 BFP2, 2x256K) + optional sweet_v2 (107.67 GiB)",
+                "highlight": "V4: 119.6 mean / 181.6 Py / 209.7 B=2 · 84% BW · 128K 207ms · Vision EXACT · V2: AIME 100%",
                 "route": "https://github.com/controlguy-ys/tt-notes/blob/main/models/hy4.1-flash-220b/README.md",
             },
             {

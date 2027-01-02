@@ -1,0 +1,64 @@
+{
+  "pass": true,
+  "red_dfly_off": {
+    "ms": 543.6,
+    "content": "Red"
+  },
+  "red_dfly_on": {
+    "ms": 421.3,
+    "content": "Red"
+  },
+  "vision_dfly_parity_exact": true,
+  "blue_sse": {
+    "ms": 970.7,
+    "content": "The image is a solid, vivid bright blue."
+  },
+  "vision_health": {
+    "status": "ok",
+    "loaded": true,
+    "device": "cpu",
+    "vram_mib": 0.0,
+    "hidden_size": 3072,
+    "min_pixels": 4096,
+    "max_pixels": 1048576,
+    "cache_entries": 5
+  },
+  "server_health": {
+    "status": "ok",
+    "model": "qb2-hy4.1-flash",
+    "preset": "orig_rco_hq_sweet_v3",
+    "max_context": 1048576,
+    "dfly_enabled": true,
+    "dfly_available": true,
+    "dfly_avg_tau": 1,
+    "engram_enabled": true,
+    "eth_ring_active": true,
+    "eth_health_ok": false,
+    "eth_retrains": 0,
+    "eth_uncorr_cw": 0,
+    "zpcie_ready": true,
+    "dfly_onchip_ready": true,
+    "zpcie_slots": 2,
+    "zpcie_slot_kv_cap": 262144,
+    "zpcie_kv_cap": 262144,
+    "active_batch": 0,
+    "warm_restore_ms": 0,
+    "prefill_tps": 256.558,
+    "vision_port": 8019,
+    "vision_ok": true,
+    "chip_temps_c": [
+      34.576,
+      31.243,
+      31.051,
+      35.345
+    ],
+    "max_temp_c": 35.345,
+    "max_temp_limit_c": 85,
+    "thermal_failstop": false,
+    "dram_used_chip_gib": 31.7461,
+    "slot_pool_parked": 1,
+    "slot_pool_mib": 127.191,
+    "requests_served": 12,
+    "total_tokens_generated": 326
+  }
+}

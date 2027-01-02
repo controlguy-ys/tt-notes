@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>(function(){try{var s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark"){document.querySelector('meta[name="color-scheme"]').setAttribute("content",s);}}catch(e){}})();</script>
+  <script>(function(){var p=location.hostname==="tech.overtimeworks.kr"||location.hostname==="www.overtimeworks.kr"||location.hostname==="overtimeworks.kr";if(!p)return;var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-4B7387358P";document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag("js",new Date());gtag("config","G-4B7387358P",{anonymize_ip:true});})();</script>
+  <title>QB2 4x 1-Chip P150 Studio: Simultaneous 3x LLM + Video/Audio at 92-97% Roofline</title>
+  <meta name="description" content="Partitioning Tenstorrent QuietBox 2 into four independent P150-equivalent 1-chip accelerators (Muse-1.5-30B, Qwen4-35B-A3B, MiniCPM5-15B-A2.5B, MiniMax-H3): 92-97% peak hardware BW, 274.88 tok/s agg LLM + 1344x768x73f video simultaneously with under 0.25% contention at 50.98 C.">
+  <meta property="og:title" content="QB2 4x 1-Chip P150-Equivalent Studio (studio-4x1)">
+  <meta property="og:description" content="Four independent 1-chip P150 models simultaneously on QuietBox 2: 274.88 tok/s agg LLM + 73f HD video+audio, 0.13-0.24% contention, 50.98 C / 442 W.">
+  <meta property="og:type" content="article">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/qb2-unified.css">
+  <style>
+    .svg-figure {
+      margin: 18px 0 22px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--surface);
+      box-shadow: var(--shadow);
+    }
+    .svg-figure-canvas {
+      background: #ffffff;
+      padding: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .svg-figure-canvas img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .svg-figure figcaption {
+      padding: 10px 16px;
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+    }
+
+    .st-chip-bar {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 4px;
+      padding: 4px;
+      background: var(--surface-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 14px;
+    }
+    .st-chip-bar input[type="radio"] {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .st-chip-bar label {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 8px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      color: var(--ink-muted);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      line-height: 1.25;
+      transition: background-color 180ms ease, color 180ms ease;
+    }
+    .st-chip-bar label:hover {
+      color: var(--ink);
+    }
+    .st-chip-bar label small {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 500;
+      opacity: 0.82;
+    }
+    .st-chip-bar input[type="radio"]:checked + label {
+      background: var(--cta-bg);
+      color: var(--cta-ink);
+    }
+    .st-chip-bar input[type="radio"]:focus-visible + label {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    .st-spec-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 18px;
+      padding: 14px 0;
+      margin: 12px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .st-spec-cell span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink-muted);
+      margin-bottom: 2px;
+    }
+    .st-spec-cell strong {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+
+    .ds-ref-list {
+      list-style: none;
+      padding: 0;
+      margin: 12px 0 0;
+      display: grid;
+      gap: 8px;
+      max-width: none;
+    }
+    .ds-ref-list li {
+      margin: 0;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: var(--text-sm);
+    }
+    .ds-ref-list li:last-child { border-bottom: none; }
+
+    @media (max-width: 1080px) {
+      .st-chip-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 760px) {
+      .st-chip-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .st-spec-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#overview">Skip to report</a>
+
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a class="brand-parent" href="https://tech.overtimeworks.kr/en/">Overtimeworks Tech</a>
+        <span class="brand-sep" aria-hidden="true">/</span>
+        <a class="brand" href="./index.html">QuietBox 2</a>
+      </div>
+      <nav class="top-nav" aria-label="Site navigation">
+        <a href="https://tech.overtimeworks.kr/en/#articles" data-site-nav="articles">Articles</a>
+        <a href="./index.html" data-site-nav="qb2" aria-current="page">QuietBox 2</a>
+        <a href="https://tech.overtimeworks.kr/en/projects/" data-site-nav="projects">Projects</a>
+        <a href="https://tech.overtimeworks.kr/en/#principles" data-site-nav="principles">Principles</a>
+      </nav>
+      <div class="top-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">KO</button>
+        </div>
+        <a class="top-gh" href="https://github.com/controlguy-ys/tt-notes" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="toc" aria-label="Table of contents">
+      <p class="toc-title" id="toc-heading">On this page</p>
+      <ul id="toc-links">
+        <li><a href="#overview" data-toc="overview">Overview &amp; KPIs</a></li>
+        <li><a href="#explorer" data-toc="explorer">4-Chip Studio Explorer</a></li>
+        <li><a href="#equivalence" data-toc="equivalence">P300c Half = P150 Silicon</a></li>
+        <li><a href="#roofline" data-toc="roofline">64s Full-Load &amp; Roofline</a></li>
+        <li><a href="#chips" data-toc="chips">Per-Chip Kernel Wins</a></li>
+        <li><a href="#scaling" data-toc="scaling">MiniCPM5 Batch &amp; Context</a></li>
+        <li><a href="#deploy" data-toc="deploy">Dual-Mode &amp; Sources</a></li>
+      </ul>
+      <div class="toc-meta" id="toc-meta"></div>
+    </aside>
+
+    <main class="doc">
+      <header class="doc-header" id="overview">
+        <h1 id="page-h1">QB2 4x 1-Chip P150-Equivalent Studio</h1>
+        <p class="prose-wide" id="page-subtitle"></p>
+        <div class="doc-meta-line" id="page-meta"></div>
+        <div class="doc-header-links">
+          <a class="pill-link" id="link-hub" href="./index.html">QuietBox 2 Observatory</a>
+          <a class="pill-link" id="link-hy4" href="./hy4.html">Hy4.1-flash 220B V4 →</a>
+          <a class="pill-link" id="link-receipts" href="https://github.com/controlguy-ys/tt-notes/tree/main/models/qb2-studio-4x1/receipts" target="_blank" rel="noopener noreferrer">Verified Receipts (GitHub) ↗</a>
+        </div>
+      </header>
+
+      <section aria-label="Overview and key indicators">
+        <div class="metric-strip" id="kpi-strip"></div>
+        <div id="overview-prose"></div>
+      </section>
+
+      <section id="explorer">
+        <div class="section-head">
+          <h2 id="sec-explorer">Interactive 4-Chip P150 Studio Explorer</h2>
+        </div>
+
+        <div class="stage">
+          <div class="stage-head">
+            <div>
+              <h3 class="stage-title" id="exp-title">All 4 Chips Simultaneous</h3>
+              <p class="stage-note" id="exp-note"></p>
+            </div>
+          </div>
+
+          <div class="st-chip-bar" id="chip-radio-bar" role="radiogroup" aria-label="Studio chip selector"></div>
+          <div class="metric-strip metric-strip--5" id="chip-telemetry"></div>
+          <div class="st-spec-grid" id="chip-specs"></div>
+          <div class="callout">
+            <p id="chip-desc"></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="equivalence">
+        <h2 id="sec-equivalence">Exact Hardware Equivalence: 1/2 P300c vs Standalone P150</h2>
+        <p class="prose-wide" id="equiv-intro"></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr id="equiv-thead"></tr></thead>
+            <tbody id="equiv-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="roofline">
+        <h2 id="sec-roofline">64-Second 4-Chip Simultaneous Full-Load &amp; Roofline</h2>
+        <p class="prose-wide" id="roofline-intro"></p>
+
+        <figure class="svg-figure">
+          <div class="svg-figure-canvas">
+            <img
+              id="svg-roofline"
+              src="./assets/charts/chart_studio_4x1_roofline.svg"
+              data-svg-en="./assets/charts/chart_studio_4x1_roofline.svg"
+              data-svg-ko="./assets/charts/ko/chart_studio_4x1_roofline.svg"
+              alt="QB2 4x 1-Chip P150 Studio 64s full-load throughput, roofline saturation, and MiniCPM5 scaling"
+              loading="lazy"
+            >
+          </div>
+          <figcaption id="svg-roofline-cap"></figcaption>
+        </figure>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr id="burst-thead"></tr></thead>
+            <tbody id="burst-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="chips">
+        <h2 id="sec-chips">Per-Chip Bare-Metal &amp; Kernel Breakthroughs</h2>
+        <div class="flat-grid-2" id="chip-cards"></div>
+      </section>
+
+      <section id="scaling">
+        <h2 id="sec-scaling">Chip 2 MiniCPM5-15B Custom 1-Chip Firmware Scaling</h2>
+        <p class="prose-wide" id="scaling-intro"></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr id="scaling-thead"></tr></thead>
+            <tbody id="scaling-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="deploy">
+        <h2 id="sec-deploy">Dual-Mode Switching &amp; Primary Sources</h2>
+        <p class="prose-wide" id="deploy-intro"></p>
+
+        <div class="code-block">
+          <div class="code-head">
+            <span id="deploy-code-title">Toggle Between Flagship 220B V4 and 4x 1-Chip P150 Studio</span>
+            <button type="button" class="copy-btn" id="copy-mode-btn">Copy Commands</button>
+          </div>
+          <pre><code id="deploy-code">qb2-mode switch studio-4x1</code></pre>
+        </div>
+
+        <h3 id="sources-title">Related Reports &amp; Verified Receipts</h3>
+        <ul class="ds-ref-list" id="ref-list"></ul>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <span id="footer-lead">Tenstorrent QuietBox 2 · 4x 1-Chip P150-Equivalent Studio (studio-4x1)</span>
+    <div class="footer-links">
+      <a href="./index.html">Observatory</a>
+      <a href="./hy4.html">Hy4.1-flash 220B</a>
+      <a href="./deepseek.html">DeepSeek 748.5B</a>
+      <a href="./qwen4-1m.html">Qwen4 1M</a>
+      <a href="./qwen4-gsq-rco.html">Qwen4 GSQ-RCO</a>
+      <a href="./minicpm5-gsq-rco.html">GSQ-RCO &amp; MiniCPM5</a>
+      <a href="./muse-kmmlu.html">Muse KMMLU</a>
+      <a href="https://tech.overtimeworks.kr/">Overtimeworks Tech</a>
+    </div>
+  </footer>
+
+  <script src="./assets/studio-4x1-data.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      var DATA = window.STUDIO_4X1_DATA;
+      if (!DATA) return;
+
+      var topbar = document.getElementById("topbar");
+      window.addEventListener("scroll", function () {
+        if (topbar) topbar.classList.toggle("scrolled", window.scrollY > 12);
+      }, { passive: true });
+
+      var langBtns = document.querySelectorAll(".lang-btn[data-lang]");
+      function resolveLang() {
+        var qs = new URLSearchParams(window.location.search).get("lang");
+        if (qs === "ko" || qs === "en") return qs;
+        try {
+          var saved = localStorage.getItem("qb2_lang");
+          if (saved === "ko" || saved === "en") return saved;
+        } catch (e) {}
+        return "en";
+      }
+
+      var currentLang = resolveLang();
+      var currentChipIdx = 4;
+
+      function el(tag, cls, text) {
+        var n = document.createElement(tag);
+        if (cls) n.className = cls;
+        if (text !== undefined && text !== null) n.textContent = text;
+        return n;
+      }
+
+      function fillTable(theadId, tbodyId, headers, rows, isObjRows) {
+        var th = document.getElementById(theadId);
+        var tb = document.getElementById(tbodyId);
+        if (!th || !tb) return;
+        th.innerHTML = "";
+        headers.forEach(function (h) { th.appendChild(el("th", "", h)); });
+        tb.innerHTML = "";
+        rows.forEach(function (r) {
+          var tr = document.createElement("tr");
+          var cells = isObjRows ? r.cells : r;
+          if (isObjRows && r.highlight) tr.className = "highlight-row";
+          cells.forEach(function (c, i) {
+            var td = el("td", "", c);
+            if (i === 0) {
+              td.textContent = "";
+              td.appendChild(el("strong", "", c));
+            }
+            tr.appendChild(td);
+          });
+          tb.appendChild(tr);
+        });
+      }
+
+      function renderExplorer(d) {
+        var chip = d.chips[currentChipIdx] || d.chips[0];
+        document.getElementById("exp-title").textContent = chip.title;
+        document.getElementById("exp-note").textContent = d.explorerUi.selectLabel;
+
+        var bar = document.getElementById("chip-radio-bar");
+        bar.innerHTML = "";
+        d.chips.forEach(function (ch, idx) {
+          var inp = document.createElement("input");
+          inp.type = "radio";
+          inp.name = "st-chip";
+          inp.id = "st-ch-" + idx;
+          inp.value = String(idx);
+          inp.checked = idx === currentChipIdx;
+          inp.addEventListener("change", function () {
+            currentChipIdx = idx;
+            renderExplorer(DATA[currentLang]);
+          });
+          var lbl = document.createElement("label");
+          lbl.setAttribute("for", inp.id);
+          lbl.appendChild(document.createTextNode(ch.short));
+          lbl.appendChild(el("small", "", ch.badge));
+          bar.appendChild(inp);
+          bar.appendChild(lbl);
+        });
+
+        var tel = document.getElementById("chip-telemetry");
+        tel.innerHTML = "";
+        var vals = [chip.m1, chip.m2, chip.m3, chip.m4, chip.m5];
+        d.explorerUi.telemetryLabels.forEach(function (lbl, i) {
+          var item = el("div", "metric-item");
+          item.appendChild(el("div", "metric-label", lbl));
+          var v = el("div", "metric-value" + (i === 3 ? " good" : (i === 0 ? " accent" : "")), vals[i]);
+          if (i >= 3) v.style.fontSize = "0.95rem";
+          item.appendChild(v);
+          tel.appendChild(item);
+        });
+
+        var specs = document.getElementById("chip-specs");
+        specs.innerHTML = "";
+        var sh = d.explorerUi.specHeaders;
+        [
+          [sh[0], chip.device],
+          [sh[1], chip.cores],
+          [sh[2], chip.runtime],
+          [sh[3], chip.highlights]
+        ].forEach(function (pair) {
+          var cell = el("div", "st-spec-cell");
+          cell.appendChild(el("span", "", pair[0]));
+          cell.appendChild(el("strong", "", pair[1]));
+          specs.appendChild(cell);
+        });
+
+        document.getElementById("chip-desc").textContent = chip.desc;
+      }
+
+      function renderLanguage(lang, persist) {
+        currentLang = (lang === "ko") ? "ko" : "en";
+        var d = DATA[currentLang];
+        document.documentElement.lang = currentLang;
+        document.title = d.pageTitle;
+        if (persist) {
+          try { localStorage.setItem("qb2_lang", currentLang); } catch (e) {}
+        }
+
+        langBtns.forEach(function (b) {
+          b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === currentLang));
+        });
+
+        document.getElementById("page-h1").textContent = d.h1;
+        document.getElementById("page-subtitle").textContent = d.subtitle;
+        document.getElementById("toc-heading").textContent = currentLang === "ko" ? "목차" : "On this page";
+
+        var metaEl = document.getElementById("page-meta");
+        metaEl.innerHTML = "";
+        d.meta.forEach(function (m) { metaEl.appendChild(el("span", "", m)); });
+
+        document.getElementById("link-hub").textContent = d.headerLinks.hub;
+        document.getElementById("link-hub").href = "./index.html?lang=" + currentLang;
+        document.getElementById("link-hy4").textContent = d.headerLinks.hy4;
+        document.getElementById("link-hy4").href = "./hy4.html?lang=" + currentLang;
+        document.getElementById("link-receipts").textContent = d.headerLinks.receipts;
+
+        document.querySelectorAll("#toc-links a[data-toc]").forEach(function (a) {
+          var k = a.getAttribute("data-toc");
+          if (d.toc[k]) a.textContent = d.toc[k];
+        });
+
+        var tm = document.getElementById("toc-meta");
+        tm.innerHTML = "";
+        tm.appendChild(el("strong", "", d.tocMeta.title));
+        d.tocMeta.items.forEach(function (it) { tm.appendChild(el("div", "", it)); });
+
+        var kpiStrip = document.getElementById("kpi-strip");
+        kpiStrip.innerHTML = "";
+        d.kpis.forEach(function (k) {
+          var item = el("div", "metric-item");
+          item.appendChild(el("div", "metric-label", k.label));
+          item.appendChild(el("div", "metric-value " + k.tone, k.value));
+          item.appendChild(el("div", "metric-sub", k.sub));
+          kpiStrip.appendChild(item);
+        });
+
+        var prose = document.getElementById("overview-prose");
+        prose.innerHTML = "";
+        d.overviewBody.forEach(function (txt) { prose.appendChild(el("p", "prose-wide", txt)); });
+
+        document.getElementById("sec-explorer").textContent = d.sections.explorer;
+        renderExplorer(d);
+
+        document.getElementById("sec-equivalence").textContent = d.sections.equivalence;
+        document.getElementById("equiv-intro").textContent = d.equivIntro;
+        fillTable("equiv-thead", "equiv-tbody", d.equivHeaders, d.equivRows, true);
+
+        document.getElementById("sec-roofline").textContent = d.sections.roofline;
+        document.getElementById("roofline-intro").textContent = d.rooflineIntro;
+        document.getElementById("svg-roofline-cap").textContent = d.rooflineSvgCap;
+        fillTable("burst-thead", "burst-tbody", d.burstHeaders, d.burstRows, true);
+
+        document.getElementById("sec-chips").textContent = d.sections.chips;
+        var cards = document.getElementById("chip-cards");
+        cards.innerHTML = "";
+        d.chipCards.forEach(function (cc) {
+          var item = el("div", "flat-item");
+          item.appendChild(el("h3", "", cc.title));
+          item.appendChild(el("p", "flat-item-spec", cc.spec));
+          item.appendChild(el("p", "", cc.body));
+          cards.appendChild(item);
+        });
+
+        document.getElementById("sec-scaling").textContent = d.sections.scaling;
+        document.getElementById("scaling-intro").textContent = d.scalingIntro;
+        fillTable("scaling-thead", "scaling-tbody", d.scalingHeaders, d.scalingRows, false);
+
+        document.getElementById("sec-deploy").textContent = d.sections.deploy;
+        document.getElementById("deploy-intro").textContent = d.deployIntro;
+        document.getElementById("deploy-code-title").textContent = d.deployCodeTitle;
+        document.getElementById("deploy-code").textContent = d.deployCode;
+        document.getElementById("copy-mode-btn").textContent = d.copyLabel;
+        document.getElementById("sources-title").textContent = d.sourcesTitle;
+
+        var rList = document.getElementById("ref-list");
+        rList.innerHTML = "";
+        d.sources.forEach(function (s) {
+          var li = document.createElement("li");
+          var a = el("a", "", s.label);
+          a.href = s.url;
+          if (/^https?:/.test(s.url)) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+          li.appendChild(a);
+          rList.appendChild(li);
+        });
+
+        document.getElementById("footer-lead").textContent = d.footerLead;
+
+        document.querySelectorAll("img[data-svg-en][data-svg-ko]").forEach(function (img) {
+          img.src = currentLang === "ko" ? img.getAttribute("data-svg-ko") : img.getAttribute("data-svg-en");
+        });
+      }
+
+      var copyBtn = document.getElementById("copy-mode-btn");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", function () {
+          var code = document.getElementById("deploy-code").textContent;
+          var d = DATA[currentLang];
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(code).then(function () {
+              copyBtn.textContent = d.copiedLabel;
+              setTimeout(function () { copyBtn.textContent = DATA[currentLang].copyLabel; }, 1400);
+            });
+          }
+        });
+      }
+
+      langBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var next = btn.getAttribute("data-lang");
+          if (next && next !== currentLang) renderLanguage(next, true);
+        });
+      });
+
+      if ("IntersectionObserver" in window) {
+        var tocLinks = Array.from(document.querySelectorAll("#toc-links a"));
+        var secs = tocLinks.map(function (a) { return document.querySelector(a.getAttribute("href")); }).filter(Boolean);
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (en) {
+            if (!en.isIntersecting) return;
+            var id = "#" + en.target.id;
+            tocLinks.forEach(function (a) { a.classList.toggle("active", a.getAttribute("href") === id); });
+          });
+        }, { rootMargin: "-20% 0px -65% 0px", threshold: 0 });
+        secs.forEach(function (s) { obs.observe(s); });
+      }
+
+      renderLanguage(currentLang, false);
+    })();
+  </script>
+  <script src="./data/qb2-suite.js"></script>
+  <script src="./assets/qb2-mobile.js"></script>
+</body>
+</html>

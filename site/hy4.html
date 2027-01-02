@@ -6,10 +6,10 @@
   <meta name="color-scheme" content="light dark">
   <script>(function(){try{var s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark"){document.querySelector('meta[name="color-scheme"]').setAttribute("content",s);}}catch(e){}})();</script>
   <script>(function(){var p=location.hostname==="tech.overtimeworks.kr"||location.hostname==="www.overtimeworks.kr"||location.hostname==="overtimeworks.kr";if(!p)return;var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-4B7387358P";document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag("js",new Date());gtag("config","G-4B7387358P",{anonymize_ip:true});})();</script>
-  <title>Hy4.1-flash 220B on QuietBox 2: V3 Dual-Slot 2x256K, B=2x4 DFly2.1 &amp; Matched-32K Reasoning</title>
-  <meta name="description" content="Running tencent/Hy4.1-flash 220B on 4x Tenstorrent Blackhole P300c (QuietBox 2): V3 orig_rco_hq_sweet_v3 (93.04 GiB, Dual-Slot 2x256K, on-chip 4:1 Indexer, B=2x4 concurrent DFly2.1, 350 ms / 1.01 s 256K warm TTFT, 610 ms 0-VRAM Vision) plus optional sweet_v2 Matched-32K precision preset (100% AIME25, 96% GPQA-Diamond).">
-  <meta property="og:title" content="Hy4.1-flash 220B on QuietBox 2: V3 Dual-Slot 2x256K &amp; B=2x4 DFly2.1">
-  <meta property="og:description" content="V3 sweet_v3 frees 14.63 GiB GDDR6 for Dual-Slot 2x256K Zero-PCIe, 350 ms / 1.01 s 256K warm TTFT, and 91.3 / 81.1 tok/s B=2x4 DFly2.1, alongside sweet_v2 Matched-32K (100% AIME25, 96% GPQA).">
+  <title>Hy4.1-flash 220B on QuietBox 2: V4 Extreme Roofline (181.6 Python, 209.7 B=2) &amp; Matched-32K</title>
+  <meta name="description" content="Running tencent/Hy4.1-flash 220B on 4x Tenstorrent Blackhole P300c (QuietBox 2): V4 Extreme Roofline (119.57 t/s mean, 181.58 Python, 209.72 B=2 peak, 84.0% sustained BW, 5/5 EXACT lossless parity, 196-207 ms 32K/128K warm TTFT, EXACT 0-VRAM Vision) plus optional sweet_v2 Matched-32K precision preset.">
+  <meta property="og:title" content="Hy4.1-flash 220B on QuietBox 2: V4 Extreme Roofline &amp; Dual-Slot 2x256K">
+  <meta property="og:description" content="V4 hits 119.6 t/s mean (181.6 Python, 209.7 B=2 peak) at 84.0% sustained BW with 5/5 EXACT lossless parity on the exact 93.04 GiB sweet_v3 cache.">
   <meta property="og:type" content="article">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -66,7 +66,7 @@
     /* Interactive Evolution & 42-Layer Architecture Explorer */
     .hy4-stage-bar {
       display: grid;
-      grid-template-columns: repeat(7, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 4px;
       padding: 4px;
       background: var(--surface-panel);
@@ -334,10 +334,11 @@
       <ul id="toc-links">
         <li><a href="#overview" data-toc="overview">Overview &amp; KPIs</a></li>
         <li><a href="#explorer" data-toc="explorer">Architecture &amp; Evolution</a></li>
+        <li><a href="#v4roofline" data-toc="v4roofline">V4 Extreme Roofline</a></li>
         <li><a href="#v3upgrade" data-toc="v3upgrade">V3 Dual-Slot 2x256K</a></li>
         <li><a href="#memory" data-toc="memory">GDDR6 + DDR5 Memory Map</a></li>
         <li><a href="#breakthroughs" data-toc="breakthroughs">Engineering Breakthroughs</a></li>
-        <li><a href="#benchmarks" data-toc="benchmarks">V3 Gates &amp; V2 Matched-32K</a></li>
+        <li><a href="#benchmarks" data-toc="benchmarks">V4/V3 Gates &amp; V2 Matched-32K</a></li>
         <li><a href="#longctx" data-toc="longctx">4K-256K NIAH, Vision &amp; Thermal</a></li>
         <li><a href="#deploy" data-toc="deploy">4-Profile Serve &amp; Sources</a></li>
       </ul>
@@ -416,6 +417,36 @@
             <div class="hy4-layer-grid" id="layer-grid" role="listbox" aria-label="42 transformer layers"></div>
             <div class="hy4-layer-insp" id="layer-inspector"></div>
           </div>
+        </div>
+      </section>
+
+      <section id="v4roofline">
+        <h2 id="sec-v4roofline">V4 Extreme Roofline: 181.6 Python, 209.7 B=2 &amp; Wave 2 Kernels</h2>
+        <p class="prose-wide" id="v4-intro"></p>
+
+        <figure class="svg-figure">
+          <div class="svg-figure-canvas">
+            <img
+              id="svg-v4"
+              src="./assets/charts/chart_hy4_v4_roofline.svg"
+              data-svg-en="./assets/charts/chart_hy4_v4_roofline.svg"
+              data-svg-ko="./assets/charts/ko/chart_hy4_v4_roofline.svg"
+              alt="Hy4.1-flash V4 5-domain E2E throughput, V3 to V4 leap, and Wave 2 per-chip kernel bandwidth"
+              loading="lazy"
+            >
+          </div>
+          <figcaption id="svg-v4-cap"></figcaption>
+        </figure>
+
+        <h3 id="v4-pillars-title">Six Wave 2 V4 Kernel &amp; Protocol Breakthroughs</h3>
+        <div class="hy4-pillars-grid" id="v4-pillars-grid"></div>
+
+        <h3 id="v4-domains-title">V4 Live 5-Domain E2E, B=2 Concurrent &amp; Long-Context Verification</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr id="v4-domains-thead"></tr></thead>
+            <tbody id="v4-domains-tbody"></tbody>
+          </table>
         </div>
       </section>
 
@@ -562,6 +593,7 @@
     <span id="footer-lead">Tenstorrent QuietBox 2 · Hy4.1-flash 220B V3 Technical Report (sweet_v3 Default + sweet_v2 Preset)</span>
     <div class="footer-links">
       <a href="./index.html">Observatory</a>
+      <a href="./studio-4x1.html">4x 1-Chip Studio</a>
       <a href="./deepseek.html">DeepSeek 748.5B</a>
       <a href="./qwen4-1m.html">Qwen4 1M</a>
       <a href="./qwen4-gsq-rco.html">Qwen4 GSQ-RCO</a>
@@ -597,7 +629,7 @@
 
       var currentLang = resolveLang();
       var currentView = "evo";
-      var currentStageIdx = 6;
+      var currentStageIdx = 7;
       var currentLayerIdx = 21;
       var currentLayerPreset = "v3";
 
@@ -875,6 +907,23 @@
         document.getElementById("lbl-view-evo").textContent = d.explorerUi.modeEvolution;
         document.getElementById("lbl-view-layers").textContent = d.explorerUi.modeLayers;
         syncViewPanels();
+
+        /* V4 Extreme Roofline Section */
+        document.getElementById("sec-v4roofline").textContent = d.sections.v4roofline;
+        document.getElementById("v4-intro").textContent = d.v4Roofline.intro;
+        document.getElementById("svg-v4-cap").textContent = d.v4Roofline.svgCap;
+        document.getElementById("v4-pillars-title").textContent = d.v4Roofline.pillarsTitle;
+        var v4Grid = document.getElementById("v4-pillars-grid");
+        v4Grid.innerHTML = "";
+        d.v4Roofline.pillars.forEach(function (p) {
+          var item = el("div", "flat-item");
+          item.appendChild(el("h4", "", p.title));
+          item.appendChild(el("p", "flat-item-spec", p.spec));
+          item.appendChild(el("p", "", p.body));
+          v4Grid.appendChild(item);
+        });
+        document.getElementById("v4-domains-title").textContent = d.v4Roofline.domainsTitle;
+        fillTable("v4-domains-thead", "v4-domains-tbody", d.v4Roofline.domainsHeaders, d.v4Roofline.domainsRows, true);
 
         /* V3 Upgrade Section */
         document.getElementById("sec-v3upgrade").textContent = d.sections.v3upgrade;
