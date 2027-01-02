@@ -2,8 +2,8 @@
 // Do not edit manually.
 window.QB2_RECEIPTS = {
   "schemaVersion": "1.0.0",
-  "generatedUtc": "2027-01-01T15:05:44Z",
-  "receiptFileCount": 87,
+  "generatedUtc": "2027-01-02T06:07:26Z",
+  "receiptFileCount": 96,
   "hardware": {
     "system": "Tenstorrent TT-QuietBox 2 (TW-04003)",
     "cards": "2x Blackhole P300c (4 Blackhole ASICs, TSMC 6nm)",
@@ -221,7 +221,39 @@ window.QB2_RECEIPTS = {
     "kmmluHardCotPct": 73.33,
     "peakTempC": 42.01,
     "visionTtftMs": 1354.5,
-    "warm128kMs": 1774.7
+    "warm128kMs": 1774.7,
+    "v3": {
+      "preset": "orig_rco_hq_sweet_v3",
+      "hfCommit": "5a9169d",
+      "weightsTotalGib": 93.04,
+      "perChipWeightsGib": 23.26,
+      "liveChipDramGib": 31.04,
+      "channelUsedMib": 3966.49,
+      "channelLimitMib": 4080.0,
+      "headroomGib": 3.55,
+      "bfp8Groups": 674,
+      "bfp4Groups": 74,
+      "bfp2Count": 0,
+      "zpcieSlots": 2,
+      "zpcieSlotKvCap": 262144,
+      "b2x4ShortSumTps": 91.31,
+      "b2x4ShortWallTps": 65.83,
+      "b2x4Dual256kSumTps": 81.11,
+      "b2x4Dual256kWallTps": 69.51,
+      "dual256kCombinedTokens": 502067,
+      "warm4kPathAMs": 226.2,
+      "warm32kPathAMs": 332.7,
+      "warm128kPathAMs": 337.5,
+      "warm256kPathAMs": 349.8,
+      "warm256kPathBMs": 1006.1,
+      "decode32kTps": 56.01,
+      "decode128kTps": 53.93,
+      "decode256kTps": 49.42,
+      "visionTtftMs": 610.0,
+      "mathAccPct": 100.0,
+      "codingPass1Pct": 100.0,
+      "peakTempC": 39.57
+    }
   },
   "minicpm5": {
     "modelId": "openbmb/MiniCPM5-15B-A2.5B",
@@ -302,9 +334,9 @@ window.QB2_RECEIPTS = {
     {
       "id": "yunsooJ/hy4.1-flash-220b-gsq-rco-qb2",
       "model": "Hy4.1-flash (220B)",
-      "engine": "bh-hy4 Zero-PCIe TP=4 + DFly2.1",
-      "precision": "orig_rco_hq_sweet_v2 (696 BFP8 + 52 BFP4, 0 BFP2 \u00b7 114.42/115 GiB)",
-      "highlight": "AIME25 100% \u00b7 GPQA 96% \u00b7 KMMLU-HARD CoT 73.3% \u00b7 85.5 / 123.8 tok/s \u00b7 0-VRAM Vision",
+      "engine": "bh-hy4-v3 Zero-PCIe TP=4 + B=2x4 DFly2.1",
+      "precision": "V3 Default sweet_v3 (93.04 GiB, Dual 2x256K, 0 BFP2) + optional sweet_v2 (107.67 GiB)",
+      "highlight": "V3: B=2x4 91.3/81.1 t/s \u00b7 256K Warm 350ms/1.01s \u00b7 Vision 610ms \u00b7 V2: AIME25 100% / GPQA 96%",
       "route": "https://github.com/controlguy-ys/tt-notes/blob/main/models/hy4.1-flash-220b/README.md"
     },
     {

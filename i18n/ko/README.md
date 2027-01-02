@@ -29,7 +29,7 @@
 
 | 모델 패밀리 | 로컬 경로 (English) | 모달리티 | 컨텍스트 | 공개 HF 패키지 | QB2 실리콘 최고 검증 기록 |
 |---|---|---|---:|---:|---|
-| **Hy4.1-flash (220B MoE)** | [models/hy4.1-flash-220b/](../../models/hy4.1-flash-220b/README.md) | Text + Vision | 128K / **1M** | 1 | **AIME25 `100.0%` (`30/30`) · GPQA-Diamond `96.0%` (`48/50`) · ARC-C `97.99%`** · KMMLU Direct **`70.89%`** / HARD CoT **`73.33%`** · **`85.5 avg / 123.8 peak tok/s`** (`orig_rco_hq_sweet_v2`, `0 BFP2`) |
+| **Hy4.1-flash (220B MoE)** | [models/hy4.1-flash-220b/](../../models/hy4.1-flash-220b/README.md) | Text + Vision | **2×256K** / 1M | 1 | **V3 (`sweet_v3` 기본, `93.04 GiB`, `0 BFP2`)**: 듀얼 슬롯 `2×256K`, `B=2×4` **`91.3 / 81.1 tok/s`**, `256K` 웜 **`350 ms / 1.0초`**, 수학 `10/10`·파이썬 `6/6`·비전 `610 ms` · **V2 (`sweet_v2` 프리셋)**: **AIME25 `100.0%` · GPQA `96.0%` · ARC-C `97.99%`** · KMMLU Direct `70.89%` / HARD CoT `73.33%` · `85.5 / 123.8 tok/s` |
 | **Muse-Glimmer-1.5-30B** | [models/muse-glimmer-1.5-30b/](../../models/muse-glimmer-1.5-30b/README.md) | Text + Vision / Video | 32K / **1M** | 2 | **KMMLU CoT `77.78%`** (`orig_rco_hq`, **`809.5 tok/s`**) · 최고 **`1,078.4 tok/s`** (`orig_bfp4`) · TTNN B=32 **`1,115.8 tok/s`** |
 | **DeepSeek-V4.1-Flash-1214 (748.5B MoE)** | [models/deepseek-v4.1-flash-1214/](../../models/deepseek-v4.1-flash-1214/README.md) | Text + Vision | **1M** | 1 | **`116.2 avg / 150.9 peak tok/s`** · 100% GDDR6 (`123 GiB`, CPU Expert `0`) · 1M Warm **`129 ms`** · 1M Needle **4/4** |
 | **Qwen4-35B-A3B** | [models/qwen4-35b-a3b/](../../models/qwen4-35b-a3b/README.md) | Text + Vision | 32K–**1M** | 4 | **`448.2 avg / 668.8 peak tok/s`** (`tt-lab` `IQ3_XXS`) · 1M Cold **`58.35s`** / Warm **`1.83s`** · GSM8K **98–99%** · Phase C 실리콘 검증: **`bh_hw_4.8` 피크 `511.7 tok/s`** (`R²=0.9995`, ISTA 대비 실 KL `-27.36%`) |
@@ -45,7 +45,7 @@
 
 | # | Hugging Face 저장소 | 모델 라우트 | 런타임 / 유형 | 정밀도 / 주요 기능 | 업데이트 |
 |---:|---|---|---|---|---|
-| 1 | [yunsooJ/hy4.1-flash-220b-gsq-rco-qb2](https://huggingface.co/yunsooJ/hy4.1-flash-220b-gsq-rco-qb2) | [hy4.1-flash-220b](../../models/hy4.1-flash-220b/README.md) | `bh-hy4` Zero-PCIe C++20 (`http-server`, schema 5.1, 카탈로그 등재) | 원본 BF16 → `orig_rco_hq_sweet_v2` (`107.67 GiB`, `0 BFP2`), 5L DFly2.1, 0-VRAM Engram & SigLIP2 Vision, 1M | 2027-01-01 |
+| 1 | [yunsooJ/hy4.1-flash-220b-gsq-rco-qb2](https://huggingface.co/yunsooJ/hy4.1-flash-220b-gsq-rco-qb2) | [hy4.1-flash-220b](../../models/hy4.1-flash-220b/README.md) | `bh-hy4-v3` Zero-PCIe C++20 (`http-server`, schema 5.1, 카탈로그 등재) | V3 기본 `orig_rco_hq_sweet_v3` (`93.04 GiB`, `0 BFP2`, 듀얼 `2×256K`, `4:1` 인덱서, `B=2×4` DFly2.1, `610 ms` 비전) + 선택형 `sweet_v2` 프리셋 (4 프로파일) | 2027-01-02 |
 | 2 | [yunsooJ/muse-glimmer-1.5-30b-qb2](https://huggingface.co/yunsooJ/muse-glimmer-1.5-30b-qb2) | [muse-glimmer-1.5-30b](../../models/muse-glimmer-1.5-30b/README.md) | `bh-muse-1k` Zero-PCIe C++20 (`http-server`, schema 5.1) | 원본 BF16 → `orig_rco_hq` (`5.51 GB/die`), `orig_bfp4` (`4.20 GB/die`), DFlash-2, 0-VRAM Vision | 2026-12-28 |
 | 3 | [yunsooJ/muse-glimmer-1.5-30b-tenstorrent-uncensored-qb2](https://huggingface.co/yunsooJ/muse-glimmer-1.5-30b-tenstorrent-uncensored-qb2) | [muse-glimmer-1.5-30b](../../models/muse-glimmer-1.5-30b/README.md) | `vllm-plugin` / TTNN 4-Chip (schema 5.1) | `multi-agent-256k` (`2.36M` KV) & `long-context-1m`, Banked DFlash-2, 이미지 & 비디오 Vision | 2026-12-28 |
 | 4 | [yunsooJ/DeepSeek-V4.1-Flash-1214-GSQ-RCO-QB2](https://huggingface.co/yunsooJ/DeepSeek-V4.1-Flash-1214-GSQ-RCO-QB2) | [deepseek-v4.1-flash-1214](../../models/deepseek-v4.1-flash-1214/README.md) | `bh-gsq-tp4` v6.2 (`http-server`, schema 5.1) | 748.5B MoE `IQ1_M` (`123 GiB`) + Engram `IQ4_NL` + DSpark-3 `MXFP4` + `mmproj-Q8_0`, 1M + Smart Queue | 2026-12-26 |
@@ -63,7 +63,8 @@
 
 | 모델 | 프리셋 / 엔진 | 다이당 메모리 | 디코드 / 피크 | 프리필 / TTFT | 정확도 및 품질 게이트 |
 |---|---|---:|---|---|---|
-| **Hy4.1-flash (220B MoE)** *(라이브)* | `bh-hy4` `orig_rco_hq_sweet_v2` | **26.92 GiB** (128K KV 포함 `114.42 GiB`) | **`85.5 avg / 123.8 peak tok/s`** (`5L DFly2.1`) | 4K/32K/128K Warm **`0.38 / 0.62 / 1.77 s`** | **AIME25 `100%` · GPQA `96%` · ARC-C `97.99%`** · KMMLU Direct `70.89%` / HARD CoT `73.33%` |
+| **Hy4.1-flash (220B MoE)** *(V3 라이브)* | `bh-hy4-v3` `orig_rco_hq_sweet_v3` | **23.26 GiB** (`2×256K` KV 포함 `31.04 GiB/칩`) | **단문 `91.3` / `2×256K` `81.1` (`B=2×4` 합산)** · 장문 `56.0 / 53.9 / 51.4` | `4K–256K` Path A **`226–350 ms`** · Path B **`0.29–1.01 s`** | **`KL=0.0` · `4/4` NIAH `4K–256K` · 수학 `10/10` · 파이썬 `6/6` · 한국어 `3/3`** · 비전 `610 ms` · `39.57°C` |
+| **Hy4.1-flash (220B MoE)** *(V2 프리셋)* | `bh-hy4` `orig_rco_hq_sweet_v2` | **26.92 GiB** (`1×128K` KV 포함 `114.42 GiB`) | **`85.5 avg / 123.8 peak tok/s`** (`B=1` `5L DFly2.1`) | 4K/32K/128K Warm **`0.38 / 0.62 / 1.77 s`** | **AIME25 `100%` · GPQA `96%` · ARC-C `97.99%`** · KMMLU Direct `70.89%` / HARD CoT `73.33%` |
 | **Muse-Glimmer-1.5-30B** | `bh-muse-1k` `orig_rco_hq` | **5.51 GB** | `81–156` B=1 · **`809.5 tok/s`** B=2 PLD | `52.2 ms` TTFT | **KMMLU CoT `77.78%`** (`350/450`) · KO_20 `75.0%` · 0-VRAM Vision |
 | **Muse-Glimmer-1.5-30B** | `bh-muse-1k` `orig_bfp4` | **4.20 GB** | `87–175` B=1 · **`1,078.4 tok/s`** B=2 피크 | `~50 ms` TTFT | KMMLU CoT `73.11%` · 100% 무손실 검증 |
 | **Muse-Glimmer-1.5-30B** | `vllm-plugin` `multi-agent-256k` / `1m` | 14.86 GB KV | `102.9–205.2` B=1 · **`1,115.8 tok/s`** B=32 | `163.7 ms` (13K warm) | 64K Needle 100% · OpenCode `95/100` · Video 3-Scene `2.38s` |

@@ -171,7 +171,7 @@
       <section id="deep-dives" aria-labelledby="dd-heading">
         <div class="section-head">
           <h2 id="dd-heading" data-i18n="dd.heading">Interactive Deep-Dive Reports &amp; Silicon SVG Diagrams</h2>
-          <span class="badge badge-neutral">6 Technical Reports · 11 Bilingual SVGs</span>
+          <span class="badge badge-neutral">6 Technical Reports · 12 Bilingual SVGs</span>
         </div>
 
         <div class="dd-cards-grid">
@@ -194,9 +194,9 @@
               <span class="dd-badge">EN / KO</span>
             </div>
             <div class="dd-card-body">
-              <h3 data-i18n="dd.hy4Title">Hy4.1-flash 220B Zero-BFP2 &amp; DFly2.1</h3>
-              <div class="dd-metric">AIME25 100% · GPQA 96% · 85.5 / 123.8 tok/s</div>
-              <p data-i18n="dd.hy4Desc">Interactive 42-layer precision explorer, 114.42/115 GiB zero-BFP2 memory map, bit-exact DFly2.1 speculation, Matched-32K &amp; KMMLU tables, and 0-VRAM Vision.</p>
+              <h3 data-i18n="dd.hy4Title">Hy4.1-flash 220B V3 Dual-Slot 2x256K &amp; B=2x4</h3>
+              <div class="dd-metric">V3 2x256K · B=2x4 91.3/81.1 t/s · V2 AIME25 100%</div>
+              <p data-i18n="dd.hy4Desc">V3 sweet_v3 (93.04 GiB, Dual-Slot 2x256K, 4:1 on-chip Indexer, 350 ms / 1.01 s warm TTFT, 610 ms Vision) + V2 sweet_v2 Matched-32K (100% AIME25 / 96% GPQA) &amp; 42-layer map.</p>
               <span class="dd-cta" data-i18n="dd.openCta">Open Interactive Report →</span>
             </div>
           </a>
@@ -345,6 +345,12 @@
               <img class="bilingual-svg" src="./assets/charts/chart_minicpm5_cross_arch.svg" data-svg-en="./assets/charts/chart_minicpm5_cross_arch.svg" data-svg-ko="./assets/charts/ko/chart_minicpm5_cross_arch.svg" alt="MiniCPM5-15B-A2.5B 100% QB2-Standalone Real 4x P300c Validation and Cross-Architecture Causal Matrix" loading="lazy" width="960" height="560" />
             </div>
             <figcaption data-i18n="dd.svg11">100% QB2-Standalone MiniCPM5-15B Real Silicon (R²=0.99992) &amp; Qwen4 vs MiniCPM5 Causal Matrix</figcaption>
+          </figure>
+          <figure class="svg-card">
+            <div class="svg-canvas-box">
+              <img class="bilingual-svg" src="./assets/charts/chart_hy4_v3_upgrade.svg" data-svg-en="./assets/charts/chart_hy4_v3_upgrade.svg" data-svg-ko="./assets/charts/ko/chart_hy4_v3_upgrade.svg" alt="Hy4.1-flash V3 per-channel GDDR6 budget, 4K to 256K warm TTFT, and B=2x4 DFly2.1 throughput" loading="lazy" width="960" height="580" />
+            </div>
+            <figcaption data-i18n="dd.svg12">Hy4.1-flash V3 (sweet_v3 93.04 GiB): Dual-Slot 2x256K GDDR6 Budget, Sub-Second Warm TTFT &amp; B=2x4 DFly2.1</figcaption>
           </figure>
         </div>
       </section>

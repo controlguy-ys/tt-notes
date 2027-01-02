@@ -1,0 +1,143 @@
+{
+  "benchmark": "Hy4.1-flash_Quality_Suite",
+  "timestamp": "2027-01-01T19:12:52.532371+00:00",
+  "model": "qb2-hy4.1-flash",
+  "reasoning_effort": "high",
+  "wall_s": 649.8,
+  "math": {
+    "total": 10,
+    "correct": 10,
+    "acc_pct": 100.0,
+    "details": [
+      {
+        "id": "M1",
+        "gold": "600",
+        "got": "600",
+        "pass": true,
+        "tokens": 139
+      },
+      {
+        "id": "M2",
+        "gold": "72",
+        "got": "72",
+        "pass": true,
+        "tokens": 344
+      },
+      {
+        "id": "M3",
+        "gold": "47",
+        "got": "47",
+        "pass": true,
+        "tokens": 310
+      },
+      {
+        "id": "M4",
+        "gold": "9",
+        "got": "9",
+        "pass": true,
+        "tokens": 320
+      },
+      {
+        "id": "M5",
+        "gold": "625",
+        "got": "625",
+        "pass": true,
+        "tokens": 189
+      },
+      {
+        "id": "M6",
+        "gold": "19",
+        "got": "19",
+        "pass": true,
+        "tokens": 255
+      },
+      {
+        "id": "M7",
+        "gold": "4",
+        "got": "4",
+        "pass": true,
+        "tokens": 297
+      },
+      {
+        "id": "M8",
+        "gold": "176",
+        "got": "176",
+        "pass": true,
+        "tokens": 287
+      },
+      {
+        "id": "M9",
+        "gold": "56",
+        "got": "56",
+        "pass": true,
+        "tokens": 207
+      },
+      {
+        "id": "M10",
+        "gold": "6",
+        "got": "6",
+        "pass": true,
+        "tokens": 352
+      }
+    ]
+  },
+  "coding": {
+    "total": 6,
+    "correct": 6,
+    "pass_at_1_pct": 100.0,
+    "details": [
+      {
+        "id": "C1_fib",
+        "pass": true,
+        "tokens": 66,
+        "error": ""
+      },
+      {
+        "id": "C2_bsearch",
+        "pass": true,
+        "tokens": 104,
+        "error": ""
+      },
+      {
+        "id": "C3_merge_intervals",
+        "pass": true,
+        "tokens": 115,
+        "error": ""
+      },
+      {
+        "id": "C4_lis",
+        "pass": true,
+        "tokens": 116,
+        "error": ""
+      },
+      {
+        "id": "C5_valid_parens",
+        "pass": true,
+        "tokens": 104,
+        "error": ""
+      },
+      {
+        "id": "C6_top_k_freq",
+        "pass": true,
+        "tokens": 123,
+        "error": ""
+      }
+    ]
+  },
+  "kmmlu_subset": {
+    "subjects": 45,
+    "total_questions": 45,
+    "correct": 22,
+    "micro_acc_pct": 48.89,
+    "parse_rate_pct": 100.0,
+    "avg_tokens": 802.3,
+    "eff_agg_tps": 59.8,
+    "wall_s": 603.3
+  },
+  "chip_temps_c": [
+    38.421,
+    35.088,
+    34.64,
+    38.805
+  ]
+}

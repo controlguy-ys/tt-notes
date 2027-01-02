@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" width="960" height="580" role="img">
+  <title>Hy4.1-flash V3 frees 14.63 GiB GDDR6 for 2x256K Zero-PCIe, sub-second warm TTFT, and B=2x4 concurrency</title>
+  <style>
+    .t-head  { font: 700 18px/1.25 'Pretendard', -apple-system, BlinkMacSystemFont, 'Liberation Sans', sans-serif; fill: #111111; letter-spacing: -0.02em; }
+    .t-sec   { font: 700 13px/1.25 'Pretendard', -apple-system, BlinkMacSystemFont, 'Liberation Sans', sans-serif; fill: #111111; }
+    .t-sec-b { font: 700 13px/1.25 'Pretendard', -apple-system, BlinkMacSystemFont, 'Liberation Sans', sans-serif; fill: #0052CC; }
+    .t-sec-g { font: 700 13px/1.25 'Pretendard', -apple-system, BlinkMacSystemFont, 'Liberation Sans', sans-serif; fill: #0E7C5B; }
+    .t-lbl   { font: 600 11.5px/1.25 'Pretendard', -apple-system, BlinkMacSystemFont, 'Liberation Sans', sans-serif; fill: #111111; font-variant-numeric: tabular-nums; }
+    .t-note  { font: 400 10.5px/1.3 'Pretendard', -apple-system, BlinkMacSystemFont, 'Liberation Sans', sans-serif; fill: #575B5F; font-variant-numeric: tabular-nums; }
+    .t-val   { font: 700 11.5px/1.25 'Pretendard', -apple-system, BlinkMacSystemFont, 'Liberation Sans', sans-serif; fill: #111111; font-variant-numeric: tabular-nums; }
+    .t-val-b { font: 700 11.5px/1.25 'Pretendard', -apple-system, BlinkMacSystemFont, 'Liberation Sans', sans-serif; fill: #0052CC; font-variant-numeric: tabular-nums; }
+    .t-val-g { font: 700 11.5px/1.25 'Pretendard', -apple-system, BlinkMacSystemFont, 'Liberation Sans', sans-serif; fill: #0E7C5B; font-variant-numeric: tabular-nums; }
+    .t-bar-w { font: 600 10.5px/1.2 'Pretendard', -apple-system, BlinkMacSystemFont, 'Liberation Sans', sans-serif; fill: #FFFFFF; font-variant-numeric: tabular-nums; }
+    .halo    { paint-order: stroke; stroke: #FFFFFF; stroke-width: 3.5px; stroke-linejoin: round; }
+    .rule    { stroke: #D8DCE0; stroke-width: 1; }
+    .grid    { stroke: #E5E9EE; stroke-width: 1; }
+    .axis    { stroke: #94A3B8; stroke-width: 1; }
+  </style>
+  <rect width="960" height="580" fill="#FFFFFF"/>
+
+  <text x="24" y="34" class="t-head">Hy4.1-flash V3 frees 14.63 GiB GDDR6 for 2x256K Zero-PCIe, sub-second warm TTFT, and B=2x4 DFly2.1</text>
+
+  <!-- Band 1: Per-Channel GDDR6 Budget (4,080 MiB/ch ceiling; x=200..840 -> 640px = 4080 MiB -> 0.1568627 px/MiB) -->
+  <text x="24" y="64" class="t-sec-b">Per-Channel GDDR6 Residency Budget (4x Blackhole P300c, 8 ch/chip, 4,080 MiB/ch usable cap)</text>
+
+  <!-- Gridlines & axis ticks for Band 1 -->
+  <line x1="200" y1="74" x2="200" y2="178" class="axis"/>
+  <line x1="356.9" y1="74" x2="356.9" y2="178" class="grid"/>
+  <line x1="513.7" y1="74" x2="513.7" y2="178" class="grid"/>
+  <line x1="670.6" y1="74" x2="670.6" y2="178" class="grid"/>
+  <line x1="840" y1="72" x2="840" y2="180" stroke="#C83E2B" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <text x="840" y="66" text-anchor="middle" class="t-note" fill="#C83E2B">4,080 MiB/ch cap</text>
+
+  <!-- Row 1: sweet_v2 (weights 3446.5 MiB/ch = 540.6px; 128K single-slot KV 216.0 MiB/ch = 33.9px; static+scratch 100 MiB/ch = 15.7px -> 3762.5 MiB/ch) -->
+  <text x="190" y="96" text-anchor="end" class="t-lbl">sweet_v2 (V2 Preset)</text>
+  <text x="190" y="110" text-anchor="end" class="t-note">107.67 GiB · 1x128K KV</text>
+  <rect x="200" y="80" width="540.6" height="30" rx="2" fill="#475569"/>
+  <text x="470" y="99" text-anchor="middle" class="t-bar-w">Weights 3,446.5 MiB/ch (696 BFP8 + 52 BFP4, 0 BFP2)</text>
+  <rect x="741.6" y="80" width="33.9" height="30" rx="2" fill="#94A3B8"/>
+  <rect x="776.5" y="80" width="15.7" height="30" rx="2" fill="#CBD5E1"/>
+  <text x="850" y="95" class="t-lbl">1x128K slot</text>
+  <text x="850" y="109" class="t-note">Single user</text>
+
+  <!-- Row 2: sweet_v3 (weights 2978.49 MiB/ch = 467.2px; 2x256K KV+Idx 926.0 MiB/ch = 145.3px; RT+scratch 62.0 MiB/ch = 9.7px -> 3966.49 MiB/ch; +113.51 MiB/ch free = 17.8px) -->
+  <text x="190" y="144" text-anchor="end" class="t-val-b">sweet_v3 (V3 Default)</text>
+  <text x="190" y="158" text-anchor="end" class="t-note">93.04 GiB · 2x256K KV</text>
+  <rect x="200" y="128" width="467.2" height="30" rx="2" fill="#0052CC"/>
+  <text x="433" y="147" text-anchor="middle" class="t-bar-w">Weights 2,978.5 MiB/ch (674 BFP8 + 74 BFP4, 0 BFP2)</text>
+  <rect x="668.2" y="128" width="144.3" height="30" rx="2" fill="#0E7C5B"/>
+  <text x="740" y="147" text-anchor="middle" class="t-bar-w">2x256K KV+Idx 926</text>
+  <rect x="813.5" y="128" width="9.7" height="30" rx="2" fill="#64748B"/>
+  <rect x="824.2" y="128" width="15.8" height="30" rx="2" fill="#F1F5F9" stroke="#0E7C5B" stroke-width="0.9" stroke-dasharray="2 2"/>
+  <text x="850" y="142" class="t-val-g">3,966.5 MiB/ch</text>
+  <text x="850" y="156" class="t-note">+113.5/ch (3.55G)</text>
+
+  <!-- Band 1 ticks + legend -->
+  <text x="200" y="191" text-anchor="middle" class="t-note">0</text>
+  <text x="356.9" y="191" text-anchor="middle" class="t-note">1,000</text>
+  <text x="513.7" y="191" text-anchor="middle" class="t-note">2,000</text>
+  <text x="670.6" y="191" text-anchor="middle" class="t-note">3,000</text>
+  <text x="840" y="191" text-anchor="middle" class="t-note">4,080 MiB/ch</text>
+
+  <rect x="200" y="201" width="10" height="10" rx="1.5" fill="#0052CC"/>
+  <text x="215" y="210" class="t-note">V3 Weights (93.04 GiB, -14.63 GiB vs V2)</text>
+  <rect x="442" y="201" width="10" height="10" rx="1.5" fill="#0E7C5B"/>
+  <text x="457" y="210" class="t-note">Dual-Slot 2x256K KV + 4:1 Indexer (926 MiB/ch)</text>
+  <rect x="706" y="201" width="10" height="10" rx="1.5" fill="#64748B"/>
+  <text x="721" y="210" class="t-note">Static RT + Scratch (62 MiB/ch)</text>
+
+  <line x1="24" y1="226" x2="936" y2="226" class="rule"/>
+
+  <!-- Band 2 Left: Warm TTFT across 4K to 256K (x=106..450 -> 344px = 2000 ms -> 0.172 px/ms) -->
+  <text x="24" y="250" class="t-sec-g">Warm TTFT Across 4K to 256K Contexts (ms)</text>
+  <text x="24" y="266" class="t-note">Path A on-chip hit vs Path B Host-RAM DMA (21.7 GB/s agg)</text>
+
+  <line x1="106" y1="280" x2="106" y2="516" class="axis"/>
+  <line x1="192" y1="280" x2="192" y2="516" class="grid"/>
+  <line x1="278" y1="280" x2="278" y2="516" class="grid"/>
+  <line x1="364" y1="280" x2="364" y2="516" class="grid"/>
+  <line x1="450" y1="280" x2="450" y2="516" stroke="#C83E2B" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="450" y="274" text-anchor="end" class="t-note" fill="#C83E2B">2.0 s hard gate</text>
+
+  <!-- 4K: Path A 226.2 ms (38.9px) -->
+  <text x="98" y="306" text-anchor="end" class="t-lbl">4K (4,146t)</text>
+  <rect x="106" y="292" width="38.9" height="18" rx="2" fill="#0E7C5B"/>
+  <text x="151" y="305" class="t-val-g halo">226 ms (135x vs 30.6 s cold)</text>
+
+  <!-- 32K: Path A 332.7 ms (57.2px), Path B 285.3 ms (49.1px) -->
+  <text x="98" y="352" text-anchor="end" class="t-lbl">32K (32,363t)</text>
+  <rect x="106" y="332" width="57.2" height="16" rx="2" fill="#0E7C5B"/>
+  <text x="169" y="344" class="t-val-g halo">333 ms (816x vs cold)</text>
+  <rect x="106" y="351" width="49.1" height="16" rx="2" fill="#0052CC"/>
+  <text x="161" y="363" class="t-val-b halo">285 ms (95 ms DMA)</text>
+
+  <!-- 128K: Path A 337.5 ms (58.0px), Path B 524.6 ms (90.2px) -->
+  <text x="98" y="410" text-anchor="end" class="t-lbl">128K (130K t)</text>
+  <rect x="106" y="390" width="58.0" height="16" rx="2" fill="#0E7C5B"/>
+  <text x="170" y="402" class="t-val-g halo">337 ms (2,155x vs cold)</text>
+  <rect x="106" y="409" width="90.2" height="16" rx="2" fill="#0052CC"/>
+  <text x="202" y="421" class="t-val-b halo">525 ms (357 ms DMA)</text>
+
+  <!-- 256K: Path A 349.8 ms (60.2px), Path B 1006.1 ms (173.0px) -->
+  <text x="98" y="468" text-anchor="end" class="t-val">256K (257K t)</text>
+  <rect x="106" y="448" width="60.2" height="16" rx="2" fill="#0E7C5B"/>
+  <text x="172" y="460" class="t-val-g halo">350 ms (6,450x vs cold)</text>
+  <rect x="106" y="467" width="173.0" height="16" rx="2" fill="#0052CC"/>
+  <text x="285" y="479" class="t-val-b halo">1,006 ms (732 ms DMA)</text>
+
+  <!-- Left X-axis labels -->
+  <text x="106" y="530" text-anchor="middle" class="t-note">0</text>
+  <text x="192" y="530" text-anchor="middle" class="t-note">500</text>
+  <text x="278" y="530" text-anchor="middle" class="t-note">1,000</text>
+  <text x="364" y="530" text-anchor="middle" class="t-note">1,500</text>
+  <text x="450" y="530" text-anchor="middle" class="t-note">2,000 ms</text>
+
+  <rect x="24" y="544" width="10" height="10" rx="1.5" fill="#0E7C5B"/>
+  <text x="39" y="553" class="t-note">Path A: On-Chip Slot Hit</text>
+  <rect x="190" y="544" width="10" height="10" rx="1.5" fill="#0052CC"/>
+  <text x="205" y="553" class="t-note">Path B: Host DDR5 DMA Restore (4/4 NIAH PASS)</text>
+
+  <!-- Vertical divider -->
+  <line x1="478" y1="240" x2="478" y2="562" class="rule"/>
+
+  <!-- Band 2 Right: Long-Ctx Zero-PCIe & Dual-User B=2x4 DFly2.1 Throughput (x=634..924 -> 290px = 100 tok/s -> 2.9 px/(tok/s)) -->
+  <text x="498" y="252" class="t-sec-b">Long-Context Zero-PCIe &amp; B=2x4 DFly2.1 Decode (tok/s)</text>
+  <text x="498" y="268" class="t-note">4x Blackhole P300c live HTTP SSE · peak die temp 39.57 C · 0 ETH retrains</text>
+
+  <line x1="634" y1="280" x2="634" y2="516" class="axis"/>
+  <line x1="706.5" y1="280" x2="706.5" y2="516" class="grid"/>
+  <line x1="779.0" y1="280" x2="779.0" y2="516" class="grid"/>
+  <line x1="851.5" y1="280" x2="851.5" y2="516" class="grid"/>
+  <line x1="924.0" y1="280" x2="924.0" y2="516" class="grid"/>
+
+  <!-- Bar 1: B=2x4 Short Concurrent 91.31 sum (264.8px) / 65.83 wall -->
+  <text x="626" y="302" text-anchor="end" class="t-val-b">Short B=2x4 (2 users)</text>
+  <text x="626" y="315" text-anchor="end" class="t-note">100% exact greedy</text>
+  <rect x="634" y="290" width="264.8" height="24" rx="2" fill="#0052CC"/>
+  <text x="893" y="306" text-anchor="end" class="t-bar-w">91.3 tok/s sum (65.8 wall)</text>
+
+  <!-- Bar 2: Single-user Math DFly2.1 90.13 (261.4px) -->
+  <text x="626" y="346" text-anchor="end" class="t-lbl">Math B=1 DFly2.1</text>
+  <text x="626" y="359" text-anchor="end" class="t-note">3/3 lossless parity</text>
+  <rect x="634" y="334" width="261.4" height="24" rx="2" fill="#2B7DE9"/>
+  <text x="889" y="350" text-anchor="end" class="t-bar-w">90.1 tok/s (tau 4.75)</text>
+
+  <!-- Bar 3: 2x256K Dual-User B=2x4 81.11 sum (235.2px) -->
+  <text x="626" y="390" text-anchor="end" class="t-val-g">2x256K B=2x4 (502K t)</text>
+  <text x="626" y="403" text-anchor="end" class="t-note">Zero cross-slot leak</text>
+  <rect x="634" y="378" width="235.2" height="24" rx="2" fill="#0E7C5B"/>
+  <text x="863" y="394" text-anchor="end" class="t-bar-w">81.1 tok/s sum (69.5 wall)</text>
+
+  <!-- Bar 4: 32K / 128K Zero-PCIe B=1 56.01 / 53.93 (162.4px) -->
+  <text x="626" y="434" text-anchor="end" class="t-lbl">32K / 128K Zero-PCIe</text>
+  <text x="626" y="447" text-anchor="end" class="t-note">4:1 on-chip Indexer</text>
+  <rect x="634" y="422" width="162.4" height="24" rx="2" fill="#475569"/>
+  <text x="803" y="438" class="t-val">56.0 / 53.9 tok/s</text>
+
+  <!-- Bar 5: 256K Zero-PCIe B=1 51.37 (149.0px) vs AR 47.44 -->
+  <text x="626" y="478" text-anchor="end" class="t-lbl">256K B=1 / AR Base</text>
+  <text x="626" y="491" text-anchor="end" class="t-note">Zero-PCIe vs DFly OFF</text>
+  <rect x="634" y="466" width="149.0" height="24" rx="2" fill="#94A3B8"/>
+  <text x="790" y="482" class="t-val">51.4 / 47.4 tok/s</text>
+
+  <!-- Right X-axis labels -->
+  <text x="634" y="530" text-anchor="middle" class="t-note">0</text>
+  <text x="706.5" y="530" text-anchor="middle" class="t-note">25</text>
+  <text x="779.0" y="530" text-anchor="middle" class="t-note">50</text>
+  <text x="851.5" y="530" text-anchor="middle" class="t-note">75</text>
+  <text x="924.0" y="530" text-anchor="middle" class="t-note">100 tok/s</text>
+
+  <text x="498" y="553" class="t-val-g">V3 Quality: Math 10/10 · Python 6/6 · KO 3/3 (0 Hanzi) · Vision 610 ms</text>
+</svg>

@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" width="960" height="580" role="img">
+  <title>Hy4.1-flash V3는 14.63 GiB GDDR6를 확보해 2x256K Zero-PCIe, 1초 미만 웜 TTFT, B=2x4 동시 실행을 구현</title>
+  <style>
+    .t-head  { font: 700 17.5px/1.25 'Pretendard', -apple-system, BlinkMacSystemFont, 'Liberation Sans', sans-serif; fill: #111111; letter-spacing: -0.02em; }
+    .t-sec   { font: 700 13px/1.25 'Pretendard', -apple-system, BlinkMacSystemFont, 'Liberation Sans', sans-serif; fill: #111111; }
+    .t-sec-b { font: 700 13px/1.25 'Pretendard', -apple-system, BlinkMacSystemFont, 'Liberation Sans', sans-serif; fill: #0052CC; }
+    .t-sec-g { font: 700 13px/1.25 'Pretendard', -apple-system, BlinkMacSystemFont, 'Liberation Sans', sans-serif; fill: #0E7C5B; }
+    .t-lbl   { font: 600 11.5px/1.25 'Pretendard', -apple-system, BlinkMacSystemFont, 'Liberation Sans', sans-serif; fill: #111111; font-variant-numeric: tabular-nums; }
+    .t-note  { font: 400 10.5px/1.3 'Pretendard', -apple-system, BlinkMacSystemFont, 'Liberation Sans', sans-serif; fill: #575B5F; font-variant-numeric: tabular-nums; }
+    .t-val   { font: 700 11.5px/1.25 'Pretendard', -apple-system, BlinkMacSystemFont, 'Liberation Sans', sans-serif; fill: #111111; font-variant-numeric: tabular-nums; }
+    .t-val-b { font: 700 11.5px/1.25 'Pretendard', -apple-system, BlinkMacSystemFont, 'Liberation Sans', sans-serif; fill: #0052CC; font-variant-numeric: tabular-nums; }
+    .t-val-g { font: 700 11.5px/1.25 'Pretendard', -apple-system, BlinkMacSystemFont, 'Liberation Sans', sans-serif; fill: #0E7C5B; font-variant-numeric: tabular-nums; }
+    .t-bar-w { font: 600 10.5px/1.2 'Pretendard', -apple-system, BlinkMacSystemFont, 'Liberation Sans', sans-serif; fill: #FFFFFF; font-variant-numeric: tabular-nums; }
+    .halo    { paint-order: stroke; stroke: #FFFFFF; stroke-width: 3.5px; stroke-linejoin: round; }
+    .rule    { stroke: #D8DCE0; stroke-width: 1; }
+    .grid    { stroke: #E5E9EE; stroke-width: 1; }
+    .axis    { stroke: #94A3B8; stroke-width: 1; }
+  </style>
+  <rect width="960" height="580" fill="#FFFFFF"/>
+
+  <text x="24" y="34" class="t-head">Hy4.1-flash V3: GDDR6 14.63 GiB 절감으로 2x256K Zero-PCIe, 1초 미만 웜 TTFT, B=2x4 동시 서빙 구현</text>
+
+  <!-- Band 1: Per-Channel GDDR6 Budget -->
+  <text x="24" y="64" class="t-sec-b">채널당 GDDR6 상주 예산 (4x Blackhole P300c, 칩당 8채널, 채널당 4,080 MiB 상한)</text>
+
+  <line x1="200" y1="74" x2="200" y2="178" class="axis"/>
+  <line x1="356.9" y1="74" x2="356.9" y2="178" class="grid"/>
+  <line x1="513.7" y1="74" x2="513.7" y2="178" class="grid"/>
+  <line x1="670.6" y1="74" x2="670.6" y2="178" class="grid"/>
+  <line x1="840" y1="72" x2="840" y2="180" stroke="#C83E2B" stroke-width="1.3" stroke-dasharray="4 3"/>
+  <text x="840" y="66" text-anchor="middle" class="t-note" fill="#C83E2B">4,080 MiB/ch 상한</text>
+
+  <!-- Row 1: sweet_v2 -->
+  <text x="190" y="96" text-anchor="end" class="t-lbl">sweet_v2 (V2 프리셋)</text>
+  <text x="190" y="110" text-anchor="end" class="t-note">107.67 GiB · 단일 128K</text>
+  <rect x="200" y="80" width="540.6" height="30" rx="2" fill="#475569"/>
+  <text x="470" y="99" text-anchor="middle" class="t-bar-w">가중치 3,446.5 MiB/ch (696 BFP8 + 52 BFP4, BFP2 0개)</text>
+  <rect x="741.6" y="80" width="33.9" height="30" rx="2" fill="#94A3B8"/>
+  <rect x="776.5" y="80" width="15.7" height="30" rx="2" fill="#CBD5E1"/>
+  <text x="850" y="95" class="t-lbl">단일 128K 슬롯</text>
+  <text x="850" y="109" class="t-note">단일 사용자</text>
+
+  <!-- Row 2: sweet_v3 -->
+  <text x="190" y="144" text-anchor="end" class="t-val-b">sweet_v3 (V3 기본)</text>
+  <text x="190" y="158" text-anchor="end" class="t-note">93.04 GiB · 듀얼 2x256K</text>
+  <rect x="200" y="128" width="467.2" height="30" rx="2" fill="#0052CC"/>
+  <text x="433" y="147" text-anchor="middle" class="t-bar-w">가중치 2,978.5 MiB/ch (674 BFP8 + 74 BFP4, BFP2 0개)</text>
+  <rect x="668.2" y="128" width="144.3" height="30" rx="2" fill="#0E7C5B"/>
+  <text x="740" y="147" text-anchor="middle" class="t-bar-w">2x256K KV+Idx 926</text>
+  <rect x="813.5" y="128" width="9.7" height="30" rx="2" fill="#64748B"/>
+  <rect x="824.2" y="128" width="15.8" height="30" rx="2" fill="#F1F5F9" stroke="#0E7C5B" stroke-width="0.9" stroke-dasharray="2 2"/>
+  <text x="850" y="142" class="t-val-g">3,966.5 MiB/ch</text>
+  <text x="850" y="156" class="t-note">+113.5/ch (3.55G 여유)</text>
+
+  <text x="200" y="191" text-anchor="middle" class="t-note">0</text>
+  <text x="356.9" y="191" text-anchor="middle" class="t-note">1,000</text>
+  <text x="513.7" y="191" text-anchor="middle" class="t-note">2,000</text>
+  <text x="670.6" y="191" text-anchor="middle" class="t-note">3,000</text>
+  <text x="840" y="191" text-anchor="middle" class="t-note">4,080 MiB/ch</text>
+
+  <rect x="200" y="201" width="10" height="10" rx="1.5" fill="#0052CC"/>
+  <text x="215" y="210" class="t-note">V3 가중치 (93.04 GiB, V2 대비 -14.63 GiB)</text>
+  <rect x="442" y="201" width="10" height="10" rx="1.5" fill="#0E7C5B"/>
+  <text x="457" y="210" class="t-note">듀얼 슬롯 2x256K KV + 4:1 인덱서 (926 MiB/ch)</text>
+  <rect x="706" y="201" width="10" height="10" rx="1.5" fill="#64748B"/>
+  <text x="721" y="210" class="t-note">정적 RT + 스크래치 (62 MiB/ch)</text>
+
+  <line x1="24" y1="226" x2="936" y2="226" class="rule"/>
+
+  <!-- Band 2 Left: Warm TTFT (x=106..450 -> 344px = 2000 ms -> 0.172 px/ms) -->
+  <text x="24" y="250" class="t-sec-g">4K-256K 컨텍스트 웜 TTFT 실측 (ms)</text>
+  <text x="24" y="266" class="t-note">Path A 온칩 히트 vs Path B 호스트 DDR5 DMA (합산 21.7 GB/s)</text>
+
+  <line x1="106" y1="280" x2="106" y2="516" class="axis"/>
+  <line x1="192" y1="280" x2="192" y2="516" class="grid"/>
+  <line x1="278" y1="280" x2="278" y2="516" class="grid"/>
+  <line x1="364" y1="280" x2="364" y2="516" class="grid"/>
+  <line x1="450" y1="280" x2="450" y2="516" stroke="#C83E2B" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="450" y="274" text-anchor="end" class="t-note" fill="#C83E2B">2.0초 목표선</text>
+
+  <text x="98" y="306" text-anchor="end" class="t-lbl">4K (4,146t)</text>
+  <rect x="106" y="292" width="38.9" height="18" rx="2" fill="#0E7C5B"/>
+  <text x="151" y="305" class="t-val-g halo">226 ms (콜드 30.6초 대비 135배)</text>
+
+  <text x="98" y="352" text-anchor="end" class="t-lbl">32K (32,363t)</text>
+  <rect x="106" y="332" width="57.2" height="16" rx="2" fill="#0E7C5B"/>
+  <text x="169" y="344" class="t-val-g halo">333 ms (콜드 대비 816배)</text>
+  <rect x="106" y="351" width="49.1" height="16" rx="2" fill="#0052CC"/>
+  <text x="161" y="363" class="t-val-b halo">285 ms (DMA 95 ms)</text>
+
+  <text x="98" y="410" text-anchor="end" class="t-lbl">128K (130K t)</text>
+  <rect x="106" y="390" width="58.0" height="16" rx="2" fill="#0E7C5B"/>
+  <text x="170" y="402" class="t-val-g halo">337 ms (콜드 대비 2,155배)</text>
+  <rect x="106" y="409" width="90.2" height="16" rx="2" fill="#0052CC"/>
+  <text x="202" y="421" class="t-val-b halo">525 ms (DMA 357 ms)</text>
+
+  <text x="98" y="468" text-anchor="end" class="t-val">256K (257K t)</text>
+  <rect x="106" y="448" width="60.2" height="16" rx="2" fill="#0E7C5B"/>
+  <text x="172" y="460" class="t-val-g halo">350 ms (콜드 대비 6,450배)</text>
+  <rect x="106" y="467" width="173.0" height="16" rx="2" fill="#0052CC"/>
+  <text x="285" y="479" class="t-val-b halo">1,006 ms (DMA 732 ms)</text>
+
+  <text x="106" y="530" text-anchor="middle" class="t-note">0</text>
+  <text x="192" y="530" text-anchor="middle" class="t-note">500</text>
+  <text x="278" y="530" text-anchor="middle" class="t-note">1,000</text>
+  <text x="364" y="530" text-anchor="middle" class="t-note">1,500</text>
+  <text x="450" y="530" text-anchor="middle" class="t-note">2,000 ms</text>
+
+  <rect x="24" y="544" width="10" height="10" rx="1.5" fill="#0E7C5B"/>
+  <text x="39" y="553" class="t-note">Path A: 온칩 슬롯 히트</text>
+  <rect x="176" y="544" width="10" height="10" rx="1.5" fill="#0052CC"/>
+  <text x="191" y="553" class="t-note">Path B: 호스트 DDR5 DMA 복원 (NIAH 4/4 통과)</text>
+
+  <line x1="478" y1="240" x2="478" y2="562" class="rule"/>
+
+  <!-- Band 2 Right: Long-Ctx Zero-PCIe & B=2x4 DFly2.1 -->
+  <text x="498" y="252" class="t-sec-b">장문 Zero-PCIe 및 B=2x4 동시 DFly2.1 디코드 (tok/s)</text>
+  <text x="498" y="268" class="t-note">4x Blackhole P300c 라이브 HTTP SSE · 최고 39.57 C · ETH 재연결 0회</text>
+
+  <line x1="634" y1="280" x2="634" y2="516" class="axis"/>
+  <line x1="706.5" y1="280" x2="706.5" y2="516" class="grid"/>
+  <line x1="779.0" y1="280" x2="779.0" y2="516" class="grid"/>
+  <line x1="851.5" y1="280" x2="851.5" y2="516" class="grid"/>
+  <line x1="924.0" y1="280" x2="924.0" y2="516" class="grid"/>
+
+  <text x="626" y="302" text-anchor="end" class="t-val-b">단문 B=2x4 (2인 동시)</text>
+  <text x="626" y="315" text-anchor="end" class="t-note">100% 비트 일치</text>
+  <rect x="634" y="290" width="264.8" height="24" rx="2" fill="#0052CC"/>
+  <text x="893" y="306" text-anchor="end" class="t-bar-w">합산 91.3 tok/s (월 65.8)</text>
+
+  <text x="626" y="346" text-anchor="end" class="t-lbl">수학 B=1 DFly2.1</text>
+  <text x="626" y="359" text-anchor="end" class="t-note">3/3 무손실 일치</text>
+  <rect x="634" y="334" width="261.4" height="24" rx="2" fill="#2B7DE9"/>
+  <text x="889" y="350" text-anchor="end" class="t-bar-w">90.1 tok/s (tau 4.75)</text>
+
+  <text x="626" y="390" text-anchor="end" class="t-val-g">2x256K B=2x4 (502K)</text>
+  <text x="626" y="403" text-anchor="end" class="t-note">슬롯 간 누출 0건</text>
+  <rect x="634" y="378" width="235.2" height="24" rx="2" fill="#0E7C5B"/>
+  <text x="863" y="394" text-anchor="end" class="t-bar-w">합산 81.1 tok/s (월 69.5)</text>
+
+  <text x="626" y="434" text-anchor="end" class="t-lbl">32K / 128K Zero-PCIe</text>
+  <text x="626" y="447" text-anchor="end" class="t-note">온칩 4:1 인덱서</text>
+  <rect x="634" y="422" width="162.4" height="24" rx="2" fill="#475569"/>
+  <text x="803" y="438" class="t-val">56.0 / 53.9 tok/s</text>
+
+  <text x="626" y="478" text-anchor="end" class="t-lbl">256K B=1 / AR 기준</text>
+  <text x="626" y="491" text-anchor="end" class="t-note">Zero-PCIe vs DFly OFF</text>
+  <rect x="634" y="466" width="149.0" height="24" rx="2" fill="#94A3B8"/>
+  <text x="790" y="482" class="t-val">51.4 / 47.4 tok/s</text>
+
+  <text x="634" y="530" text-anchor="middle" class="t-note">0</text>
+  <text x="706.5" y="530" text-anchor="middle" class="t-note">25</text>
+  <text x="779.0" y="530" text-anchor="middle" class="t-note">50</text>
+  <text x="851.5" y="530" text-anchor="middle" class="t-note">75</text>
+  <text x="924.0" y="530" text-anchor="middle" class="t-note">100 tok/s</text>
+
+  <text x="498" y="553" class="t-val-g">V3 품질: 수학 10/10 · 파이썬 6/6 · 한국어 3/3 (한자 0) · 비전 610 ms</text>
+</svg>

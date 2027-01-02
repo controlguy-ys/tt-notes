@@ -6,10 +6,10 @@
   <meta name="color-scheme" content="light dark">
   <script>(function(){try{var s=localStorage.getItem("color-scheme");if(s==="light"||s==="dark"){document.querySelector('meta[name="color-scheme"]').setAttribute("content",s);}}catch(e){}})();</script>
   <script>(function(){var p=location.hostname==="tech.overtimeworks.kr"||location.hostname==="www.overtimeworks.kr"||location.hostname==="overtimeworks.kr";if(!p)return;var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id=G-4B7387358P";document.head.appendChild(s);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};gtag("js",new Date());gtag("config","G-4B7387358P",{anonymize_ip:true});})();</script>
-  <title>Hy4.1-flash 220B on QuietBox 2: Lossless Reasoning &amp; Zero-PCIe Deployment</title>
-  <meta name="description" content="Running tencent/Hy4.1-flash 220B on 4x Tenstorrent Blackhole P300c (QuietBox 2): zero-BFP2 orig_rco_hq_sweet_v2, Zero-PCIe TP=4 + 8-link ETH, bit-exact DFly2.1 (85.5 avg / 123.8 peak tok/s), 100% AIME25, 96% GPQA-Diamond, and 0-VRAM CPU Vision.">
-  <meta property="og:title" content="Hy4.1-flash 220B on QuietBox 2: Lossless Reasoning &amp; Zero-PCIe Deployment">
-  <meta property="og:description" content="100% AIME25, 96% GPQA-Diamond, 85.5 avg / 123.8 peak tok/s bit-exact DFly2.1, and 114.42 / 115 GiB zero-BFP2 footprint on 4x Blackhole P300c.">
+  <title>Hy4.1-flash 220B on QuietBox 2: V3 Dual-Slot 2x256K, B=2x4 DFly2.1 &amp; Matched-32K Reasoning</title>
+  <meta name="description" content="Running tencent/Hy4.1-flash 220B on 4x Tenstorrent Blackhole P300c (QuietBox 2): V3 orig_rco_hq_sweet_v3 (93.04 GiB, Dual-Slot 2x256K, on-chip 4:1 Indexer, B=2x4 concurrent DFly2.1, 350 ms / 1.01 s 256K warm TTFT, 610 ms 0-VRAM Vision) plus optional sweet_v2 Matched-32K precision preset (100% AIME25, 96% GPQA-Diamond).">
+  <meta property="og:title" content="Hy4.1-flash 220B on QuietBox 2: V3 Dual-Slot 2x256K &amp; B=2x4 DFly2.1">
+  <meta property="og:description" content="V3 sweet_v3 frees 14.63 GiB GDDR6 for Dual-Slot 2x256K Zero-PCIe, 350 ms / 1.01 s 256K warm TTFT, and 91.3 / 81.1 tok/s B=2x4 DFly2.1, alongside sweet_v2 Matched-32K (100% AIME25, 96% GPQA).">
   <meta property="og:type" content="article">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -66,7 +66,7 @@
     /* Interactive Evolution & 42-Layer Architecture Explorer */
     .hy4-stage-bar {
       display: grid;
-      grid-template-columns: repeat(6, minmax(0, 1fr));
+      grid-template-columns: repeat(7, minmax(0, 1fr));
       gap: 4px;
       padding: 4px;
       background: var(--surface-panel);
@@ -83,11 +83,11 @@
       display: flex;
       flex-direction: column;
       gap: 2px;
-      padding: 8px 10px;
+      padding: 8px 8px;
       border-radius: 7px;
       cursor: pointer;
       color: var(--ink-muted);
-      font-size: 0.8125rem;
+      font-size: 0.78rem;
       font-weight: 600;
       line-height: 1.25;
       transition: background-color 180ms ease, color 180ms ease;
@@ -97,7 +97,7 @@
     }
     .hy4-stage-bar label small {
       font-family: var(--font-mono);
-      font-size: 0.72rem;
+      font-size: 0.69rem;
       font-weight: 500;
       opacity: 0.82;
     }
@@ -144,11 +144,20 @@
       line-height: 1.35;
     }
 
+    .hy4-layer-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      margin: 8px 0 12px;
+    }
+
     .hy4-layer-legend {
       display: flex;
       flex-wrap: wrap;
       gap: 10px 18px;
-      margin: 10px 0 14px;
+      margin: 6px 0 14px;
       font-size: 0.8125rem;
       color: var(--ink-muted);
     }
@@ -251,6 +260,18 @@
       line-height: 1.4;
     }
 
+    .hy4-pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px 24px;
+      margin: 14px 0 26px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .hy4-pillars-grid .flat-item:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+
     .ds-ref-list {
       list-style: none;
       padding: 0;
@@ -267,8 +288,8 @@
     }
     .ds-ref-list li:last-child { border-bottom: none; }
 
-    @media (max-width: 1080px) {
-      .hy4-stage-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 1180px) {
+      .hy4-stage-bar { grid-template-columns: repeat(4, minmax(0, 1fr)); }
       .hy4-layer-grid { grid-template-columns: repeat(7, minmax(0, 1fr)); }
       .hy4-pipeline-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
@@ -277,6 +298,7 @@
       .hy4-layer-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
       .hy4-pipeline-grid { grid-template-columns: minmax(0, 1fr); }
       .hy4-layer-insp { grid-template-columns: minmax(0, 1fr); }
+      .hy4-pillars-grid { grid-template-columns: minmax(0, 1fr); }
     }
   </style>
 </head>
@@ -312,11 +334,12 @@
       <ul id="toc-links">
         <li><a href="#overview" data-toc="overview">Overview &amp; KPIs</a></li>
         <li><a href="#explorer" data-toc="explorer">Architecture &amp; Evolution</a></li>
+        <li><a href="#v3upgrade" data-toc="v3upgrade">V3 Dual-Slot 2x256K</a></li>
         <li><a href="#memory" data-toc="memory">GDDR6 + DDR5 Memory Map</a></li>
         <li><a href="#breakthroughs" data-toc="breakthroughs">Engineering Breakthroughs</a></li>
-        <li><a href="#benchmarks" data-toc="benchmarks">Matched-32K &amp; KMMLU</a></li>
-        <li><a href="#longctx" data-toc="longctx">128K NIAH, Vision &amp; Thermal</a></li>
-        <li><a href="#deploy" data-toc="deploy">One-Line Serve &amp; Sources</a></li>
+        <li><a href="#benchmarks" data-toc="benchmarks">V3 Gates &amp; V2 Matched-32K</a></li>
+        <li><a href="#longctx" data-toc="longctx">4K-256K NIAH, Vision &amp; Thermal</a></li>
+        <li><a href="#deploy" data-toc="deploy">4-Profile Serve &amp; Sources</a></li>
       </ul>
       <div class="toc-meta" id="toc-meta"></div>
     </aside>
@@ -328,12 +351,12 @@
         <div class="doc-meta-line" id="page-meta"></div>
         <div class="doc-header-links" id="header-links">
           <a class="pill-link" id="link-hub" href="./index.html">QuietBox 2 Observatory</a>
-          <a class="pill-link" id="link-hf" href="https://huggingface.co/yunsooJ/hy4.1-flash-220b-gsq-rco-qb2" target="_blank" rel="noopener noreferrer">Hugging Face Package ↗</a>
+          <a class="pill-link" id="link-hf" href="https://huggingface.co/yunsooJ/hy4.1-flash-220b-gsq-rco-qb2" target="_blank" rel="noopener noreferrer">Hugging Face V3 Package ↗</a>
           <a class="pill-link" id="link-receipts" href="https://github.com/controlguy-ys/tt-notes/tree/main/models/hy4.1-flash-220b/receipts" target="_blank" rel="noopener noreferrer">Verified Receipts (GitHub) ↗</a>
         </div>
       </header>
 
-      <section aria-labelledby="overview-kpis">
+      <section aria-label="Overview and key indicators">
         <div class="metric-strip" id="kpi-strip"></div>
 
         <figure class="ds-banner-frame">
@@ -360,12 +383,12 @@
         <div class="stage">
           <div class="stage-head">
             <div>
-              <h3 class="stage-title" id="explorer-active-title">Phase 1 to Production Evolution</h3>
+              <h3 class="stage-title" id="explorer-active-title">Phase 1 to V3 Production Evolution</h3>
               <p class="stage-note" id="explorer-active-note"></p>
             </div>
             <div class="segmented" role="radiogroup" aria-label="Explorer view">
               <input type="radio" name="hy4-view" id="view-evo" value="evo" checked>
-              <label for="view-evo" id="lbl-view-evo">6-Stage Optimization Timeline</label>
+              <label for="view-evo" id="lbl-view-evo">7-Stage Optimization Timeline</label>
               <input type="radio" name="hy4-view" id="view-layers" value="layers">
               <label for="view-layers" id="lbl-view-layers">42-Layer Precision &amp; Module Map</label>
             </div>
@@ -381,11 +404,48 @@
           </div>
 
           <div id="panel-layers" hidden>
-            <p class="stage-note" id="layer-hint"></p>
+            <div class="hy4-layer-toolbar">
+              <div class="segmented" role="radiogroup" aria-label="Packing preset">
+                <input type="radio" name="hy4-preset" id="preset-v3" value="v3" checked>
+                <label for="preset-v3" id="lbl-preset-v3">V3 Default (sweet_v3, 93.04 GiB)</label>
+                <input type="radio" name="hy4-preset" id="preset-v2" value="v2">
+                <label for="preset-v2" id="lbl-preset-v2">V2 Preset (sweet_v2, 107.67 GiB)</label>
+              </div>
+            </div>
             <div class="hy4-layer-legend" id="layer-legend"></div>
             <div class="hy4-layer-grid" id="layer-grid" role="listbox" aria-label="42 transformer layers"></div>
             <div class="hy4-layer-insp" id="layer-inspector"></div>
           </div>
+        </div>
+      </section>
+
+      <section id="v3upgrade">
+        <h2 id="sec-v3upgrade">V3 Upgrade: Dual-Slot 2x256K, On-Chip 4:1 Indexer &amp; B=2x4 DFly2.1</h2>
+        <p class="prose-wide" id="v3-intro"></p>
+
+        <figure class="svg-figure">
+          <div class="svg-figure-canvas">
+            <img
+              id="svg-v3"
+              src="./assets/charts/chart_hy4_v3_upgrade.svg"
+              data-svg-en="./assets/charts/chart_hy4_v3_upgrade.svg"
+              data-svg-ko="./assets/charts/ko/chart_hy4_v3_upgrade.svg"
+              alt="Hy4.1-flash V3 per-channel GDDR6 budget, 4K to 256K warm TTFT, and B=2x4 DFly2.1 throughput"
+              loading="lazy"
+            >
+          </div>
+          <figcaption id="svg-v3-cap"></figcaption>
+        </figure>
+
+        <h3 id="v3-pillars-title">Five V3 Architectural Pillars</h3>
+        <div class="hy4-pillars-grid" id="v3-pillars-grid"></div>
+
+        <h3 id="v3-compare-title">V3 Default (orig_rco_hq_sweet_v3) vs V2 Precision Preset (orig_rco_hq_sweet_v2)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr id="v3-compare-thead"></tr></thead>
+            <tbody id="v3-compare-tbody"></tbody>
+          </table>
         </div>
       </section>
 
@@ -422,8 +482,16 @@
       </section>
 
       <section id="benchmarks">
-        <h2 id="sec-benchmarks">Matched-32K Reasoning &amp; Korean KMMLU Verification</h2>
+        <h2 id="sec-benchmarks">V3 Production Gates &amp; V2 Matched-32K / KMMLU Verification</h2>
         <p class="prose-wide" id="bench-intro"></p>
+
+        <h3 id="v3-bench-title">V3 Default (orig_rco_hq_sweet_v3) Gate 1-4 Silicon &amp; Quality Receipts</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr id="v3-bench-thead"></tr></thead>
+            <tbody id="v3-bench-tbody"></tbody>
+          </table>
+        </div>
 
         <figure class="svg-figure">
           <div class="svg-figure-canvas">
@@ -439,7 +507,7 @@
           <figcaption id="svg-bench-cap"></figcaption>
         </figure>
 
-        <h3 id="reasoning-title">Matched-32K Reasoning &amp; Quantization-Loss Verification</h3>
+        <h3 id="reasoning-title">V2 Precision Preset (orig_rco_hq_sweet_v2): Matched-32K Reasoning Verification</h3>
         <div class="table-wrap">
           <table>
             <thead><tr id="reasoning-thead"></tr></thead>
@@ -447,7 +515,7 @@
           </table>
         </div>
 
-        <h3 id="kmmlu-title">Korean 45-Subject KMMLU &amp; KMMLU-HARD vs Muse-Glimmer-1.5-30B</h3>
+        <h3 id="kmmlu-title">V2 Precision Preset (orig_rco_hq_sweet_v2): Korean 45-Subject KMMLU vs Muse-Glimmer-1.5-30B</h3>
         <div class="table-wrap">
           <table>
             <thead><tr id="kmmlu-thead"></tr></thead>
@@ -458,7 +526,7 @@
       </section>
 
       <section id="longctx">
-        <h2 id="sec-longctx">Long-Context NIAH (4K to 128K), 0-VRAM Vision &amp; Endurance</h2>
+        <h2 id="sec-longctx">Long-Context NIAH (4K to 256K), Dual 2x256K, Vision &amp; Endurance</h2>
         <p class="prose-wide" id="longctx-intro"></p>
 
         <div class="table-wrap">
@@ -467,18 +535,19 @@
             <tbody id="niah-tbody"></tbody>
           </table>
         </div>
+        <p class="table-note" id="niah-note"></p>
 
         <div class="flat-grid-2" id="vision-cards"></div>
       </section>
 
       <section id="deploy">
-        <h2 id="sec-deploy">One-Line Deployment &amp; Primary Sources</h2>
+        <h2 id="sec-deploy">4-Profile Serving &amp; Primary Sources</h2>
         <p class="prose-wide" id="deploy-intro"></p>
 
         <div class="code-block">
           <div class="code-head">
-            <span id="deploy-code-title">One-line QuietBox 2 deployment (tt-model-manager v5.1)</span>
-            <button type="button" class="copy-btn" id="copy-serve-btn">Copy</button>
+            <span id="deploy-code-title">Four Ready-to-Serve Profiles on QuietBox 2 (tt-model-manager v5.1)</span>
+            <button type="button" class="copy-btn" id="copy-serve-btn">Copy Default Command</button>
           </div>
           <pre><code id="deploy-code">tt-model serve yunsooJ/hy4.1-flash-220b-gsq-rco-qb2</code></pre>
         </div>
@@ -490,7 +559,7 @@
   </div>
 
   <footer class="site-footer">
-    <span id="footer-lead">Tenstorrent QuietBox 2 · Hy4.1-flash 220B Technical Report (orig_rco_hq_sweet_v2)</span>
+    <span id="footer-lead">Tenstorrent QuietBox 2 · Hy4.1-flash 220B V3 Technical Report (sweet_v3 Default + sweet_v2 Preset)</span>
     <div class="footer-links">
       <a href="./index.html">Observatory</a>
       <a href="./deepseek.html">DeepSeek 748.5B</a>
@@ -528,8 +597,9 @@
 
       var currentLang = resolveLang();
       var currentView = "evo";
-      var currentStageIdx = 5;
+      var currentStageIdx = 6;
       var currentLayerIdx = 21;
+      var currentLayerPreset = "v3";
 
       function el(tag, cls, text) {
         var n = document.createElement(tag);
@@ -550,7 +620,7 @@
           var cells = isObjRows ? r.cells : r;
           if (isObjRows && r.highlight) tr.className = "highlight-row";
           cells.forEach(function (c, i) {
-            var td = el("td", i === 0 ? "" : "", c);
+            var td = el("td", "", c);
             if (i === 0) {
               td.textContent = "";
               td.appendChild(el("strong", "", c));
@@ -561,10 +631,11 @@
         });
       }
 
-      function buildLayerInfo(idx, d) {
+      function buildLayerInfo(idx) {
         var isKo = currentLang === "ko";
         var isSparse = DATA.arch.sparseLayers.indexOf(idx) !== -1;
         var isEngram = DATA.arch.engramLayers.indexOf(idx) !== -1;
+        var isV3 = currentLayerPreset === "v3";
         var engramShardMap = {
           1: "model-00102-of-00132 (164.99M rows)",
           11: "model-00072-of-00132 (165.00M rows)",
@@ -575,36 +646,37 @@
         if (idx === 0) {
           return {
             tier: "bfp8",
-            attn: isKo ? "Sparse MLA (IndexPool 4:1 압축)" : "Sparse MLA (4:1 Compressed IndexPool)",
+            attn: isKo ? "Sparse MLA (온칩 4:1 압축 IndexPool)" : "Sparse MLA (On-Chip 4:1 Compressed IndexPool)",
             ffn: isKo ? "Dense FFN (L00 초기 특징 추출)" : "Dense FFN (L00 dense projection)",
-            prec: "100% BFP8",
+            prec: "100% BFP8 (" + (isV3 ? "sweet_v3" : "sweet_v2") + ")",
             cos: "0.999964 (L0.dense_up)",
             engram: isKo ? "없음 (L01 직전 프리페치 준비)" : "None (queues L01 prefetch)",
             role: isKo ? "4-스트림 iHC 확장 및 초기 문맥 압축" : "4-stream iHC expansion & initial context compression"
           };
         }
 
-        var m = DATA.arch.moeLayers[idx - 1];
+        var arr = isV3 ? DATA.arch.moeLayersV3 : DATA.arch.moeLayersV2;
+        var m = arr[idx - 1];
         var fmtGu = m[1], fmtDn = m[2], cosGu = m[3], cosDn = m[4];
         var tier = (fmtGu === "BFP8" && fmtDn === "BFP8") ? "bfp8" : (fmtDn === "BFP8" ? "hybrid" : "bfp4");
         return {
           tier: tier,
           attn: isSparse
-            ? (isKo ? "Sparse MLA (전체 컨텍스트 12층)" : "Sparse MLA (12 full-context layers)")
+            ? (isKo ? "Sparse MLA (전체 컨텍스트 12층 · 4:1 온칩 인덱서)" : "Sparse MLA (12 full-ctx layers · 4:1 on-chip Indexer)")
             : (isKo ? "SWA-1024 온칩 원형 링 (30층)" : "SWA-1024 on-chip circular ring (30 layers)"),
           ffn: isKo
             ? "LatentMoE (512 전문가 중 Top-16 활성 + 공유 전문가)"
             : "LatentMoE (Top-16 of 512 routed + shared expert)",
-          prec: "Attn/Router/Shared: BFP8 · MoE gu: " + fmtGu + " · dn: " + fmtDn,
+          prec: (isV3 ? "sweet_v3" : "sweet_v2") + " · Attn/Router: BFP8 · MoE gu: " + fmtGu + " · dn: " + fmtDn,
           cos: "gu " + cosGu.toFixed(5) + " · dn " + cosDn.toFixed(5),
           engram: isEngram
             ? (isKo ? "호스트 DDR5 mmap: " + engramShardMap[idx] : "Host DDR5 mmap: " + engramShardMap[idx])
             : (isKo ? "없음" : "None"),
           role: tier === "bfp8"
-            ? (isKo ? "고민감 상위·Engram 보호층 (MoE 전량 BFP8)" : "High-sensitivity / Engram protected layer (all BFP8)")
+            ? (isKo ? "최고 민감도 보호층 (MoE gu+dn 전량 BFP8)" : "Top sensitivity protected layer (MoE gu+dn BFP8)")
             : (tier === "hybrid"
               ? (isKo ? "후반 출력 투영 보호 (dn BFP8, gu BFP4)" : "Deep output-projection protection (dn BFP8, gu BFP4)")
-              : (isKo ? "초·중반 균형 압축 (BFP4 하한선 준수, BFP2 0개)" : "Early/mid balanced packing (strict BFP4 floor, 0 BFP2)"))
+              : (isKo ? "균형 압축 구간 (엄격한 BFP4 하한, BFP2 0개)" : "Balanced packing tier (strict BFP4 floor, 0 BFP2)"))
         };
       }
 
@@ -661,18 +733,22 @@
 
       function renderLayers(d) {
         var ui = d.explorerUi;
-        document.getElementById("explorer-active-title").textContent =
-          (currentLang === "ko" ? "orig_rco_hq_sweet_v2 42층 정밀도 맵 (696 BFP8 + 52 BFP4)" : "orig_rco_hq_sweet_v2 42-Layer Map (696 BFP8 + 52 BFP4)");
+        var isV3 = currentLayerPreset === "v3";
+        document.getElementById("explorer-active-title").textContent = isV3
+          ? (currentLang === "ko" ? "orig_rco_hq_sweet_v3 42층 정밀도 맵 (674 BFP8 + 74 BFP4 · 93.04 GiB)" : "orig_rco_hq_sweet_v3 42-Layer Map (674 BFP8 + 74 BFP4 · 93.04 GiB)")
+          : (currentLang === "ko" ? "orig_rco_hq_sweet_v2 42층 정밀도 맵 (696 BFP8 + 52 BFP4 · 107.67 GiB)" : "orig_rco_hq_sweet_v2 42-Layer Map (696 BFP8 + 52 BFP4 · 107.67 GiB)");
         document.getElementById("explorer-active-note").textContent = ui.layerHint;
-        document.getElementById("layer-hint").textContent = "";
+        document.getElementById("lbl-preset-v3").textContent = ui.presetV3;
+        document.getElementById("lbl-preset-v2").textContent = ui.presetV2;
 
+        var lg = isV3 ? ui.legendV3 : ui.legendV2;
         var leg = document.getElementById("layer-legend");
         leg.innerHTML = "";
         [
-          ["hy4-dot--bfp8", ui.legendBfp8],
-          ["hy4-dot--hybrid", ui.legendHybrid],
-          ["hy4-dot--bfp4", ui.legendBfp4],
-          ["hy4-dot--engram", ui.legendEngram]
+          ["hy4-dot--bfp8", lg.bfp8],
+          ["hy4-dot--hybrid", lg.hybrid],
+          ["hy4-dot--bfp4", lg.bfp4],
+          ["hy4-dot--engram", lg.engram]
         ].forEach(function (pair) {
           var sp = el("span", "hy4-legend-chip");
           sp.appendChild(el("span", "hy4-dot " + pair[0]));
@@ -684,7 +760,7 @@
         grid.innerHTML = "";
         for (var i = 0; i < 42; i++) {
           (function (idx) {
-            var info = buildLayerInfo(idx, d);
+            var info = buildLayerInfo(idx);
             var isSparse = DATA.arch.sparseLayers.indexOf(idx) !== -1;
             var isEngram = DATA.arch.engramLayers.indexOf(idx) !== -1;
             var cell = el("div", "hy4-layer-cell tier-" + info.tier + (idx === currentLayerIdx ? " is-selected" : ""));
@@ -709,7 +785,7 @@
           })(i);
         }
 
-        var selInfo = buildLayerInfo(currentLayerIdx, d);
+        var selInfo = buildLayerInfo(currentLayerIdx);
         var insp = document.getElementById("layer-inspector");
         insp.innerHTML = "";
         var fields = ui.inspFields;
@@ -800,6 +876,23 @@
         document.getElementById("lbl-view-layers").textContent = d.explorerUi.modeLayers;
         syncViewPanels();
 
+        /* V3 Upgrade Section */
+        document.getElementById("sec-v3upgrade").textContent = d.sections.v3upgrade;
+        document.getElementById("v3-intro").textContent = d.v3Upgrade.intro;
+        document.getElementById("svg-v3-cap").textContent = d.v3Upgrade.svgCap;
+        document.getElementById("v3-pillars-title").textContent = d.v3Upgrade.pillarsTitle;
+        var pGrid = document.getElementById("v3-pillars-grid");
+        pGrid.innerHTML = "";
+        d.v3Upgrade.pillars.forEach(function (p) {
+          var item = el("div", "flat-item");
+          item.appendChild(el("h4", "", p.title));
+          item.appendChild(el("p", "flat-item-spec", p.spec));
+          item.appendChild(el("p", "", p.body));
+          pGrid.appendChild(item);
+        });
+        document.getElementById("v3-compare-title").textContent = d.v3Upgrade.compareTitle;
+        fillTable("v3-compare-thead", "v3-compare-tbody", d.v3Upgrade.compareHeaders, d.v3Upgrade.compareRows, true);
+
         document.getElementById("sec-memory").textContent = d.sections.memory;
         document.getElementById("memory-intro").textContent = d.memoryIntro;
         document.getElementById("svg-memory-cap").textContent = d.memorySvgCap;
@@ -828,6 +921,8 @@
 
         document.getElementById("sec-benchmarks").textContent = d.sections.benchmarks;
         document.getElementById("bench-intro").textContent = d.benchIntro;
+        document.getElementById("v3-bench-title").textContent = d.v3BenchTitle;
+        fillTable("v3-bench-thead", "v3-bench-tbody", d.v3BenchHeaders, d.v3BenchRows, true);
         document.getElementById("svg-bench-cap").textContent = d.benchSvgCap;
         document.getElementById("reasoning-title").textContent = d.reasoningTitle;
         fillTable("reasoning-thead", "reasoning-tbody", d.reasoningHeaders, d.reasoningRows, true);
@@ -838,6 +933,7 @@
         document.getElementById("sec-longctx").textContent = d.sections.longctx;
         document.getElementById("longctx-intro").textContent = d.longctxIntro;
         fillTable("niah-thead", "niah-tbody", d.niahHeaders, d.niahRows, false);
+        document.getElementById("niah-note").textContent = d.niahNote;
 
         var vCards = document.getElementById("vision-cards");
         vCards.innerHTML = "";
@@ -881,13 +977,20 @@
         });
       });
 
+      document.querySelectorAll('input[name="hy4-preset"]').forEach(function (inp) {
+        inp.addEventListener("change", function () {
+          currentLayerPreset = inp.value;
+          if (currentView === "layers") renderLayers(DATA[currentLang]);
+        });
+      });
+
       var copyBtn = document.getElementById("copy-serve-btn");
       if (copyBtn) {
         copyBtn.addEventListener("click", function () {
-          var code = document.getElementById("deploy-code").textContent;
+          var cmd = "tt-model serve yunsooJ/hy4.1-flash-220b-gsq-rco-qb2";
           var d = DATA[currentLang];
           if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(code).then(function () {
+            navigator.clipboard.writeText(cmd).then(function () {
               copyBtn.textContent = d.copiedLabel;
               setTimeout(function () { copyBtn.textContent = DATA[currentLang].copyLabel; }, 1400);
             });

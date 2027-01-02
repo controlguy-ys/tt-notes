@@ -1,6 +1,7 @@
 /* Bilingual (EN / KO) verified silicon dataset for tencent/Hy4.1-flash (220B)
- * on Tenstorrent QuietBox Blackhole (QB2, 4x Blackhole P300c, TP=4 Zero-PCIe + DFly2.1).
+ * on Tenstorrent QuietBox Blackhole (QB2, 4x Blackhole P300c, TP=4 Zero-PCIe V3 + DFly2.1).
  * Every metric is grounded in sanitized JSON receipts under models/hy4.1-flash-220b/receipts/.
+ * Explicitly separates V3 Default (orig_rco_hq_sweet_v3) from V2 Precision Preset (orig_rco_hq_sweet_v2).
  */
 (function () {
   "use strict";
@@ -8,10 +9,58 @@
   var SPARSE_LAYERS = [0, 1, 5, 9, 13, 17, 21, 25, 29, 33, 37, 41];
   var ENGRAM_LAYERS = [1, 11, 21, 31];
 
-  /* Exact 41-layer MoE precision & cosine table from orig_rco_hq_sweet_v2 pack_manifest.json
+  /* Exact 41-layer MoE precision & cosine table from orig_rco_hq_sweet_v3 pack_manifest.json
    * Tuple: [layerIdx, fmt_gu, fmt_dn, gu_min_cos, dn_min_cos]
+   * 2L BFP8/BFP8 (L21, L24) + 4L BFP4/BFP8 (L25, L35, L40, L41) + 35L BFP4/BFP4 (0 BFP2, 0 IQ3)
    */
-  var MOE_LAYERS = [
+  var MOE_LAYERS_V3 = [
+    [1, "BFP4", "BFP4", 0.99402, 0.99414],
+    [2, "BFP4", "BFP4", 0.99420, 0.99420],
+    [3, "BFP4", "BFP4", 0.99399, 0.99415],
+    [4, "BFP4", "BFP4", 0.99402, 0.99421],
+    [5, "BFP4", "BFP4", 0.99415, 0.99419],
+    [6, "BFP4", "BFP4", 0.99421, 0.99420],
+    [7, "BFP4", "BFP4", 0.99422, 0.99424],
+    [8, "BFP4", "BFP4", 0.99424, 0.99425],
+    [9, "BFP4", "BFP4", 0.99425, 0.99425],
+    [10, "BFP4", "BFP4", 0.99421, 0.99420],
+    [11, "BFP4", "BFP4", 0.99420, 0.99418],
+    [12, "BFP4", "BFP4", 0.99420, 0.99421],
+    [13, "BFP4", "BFP4", 0.99415, 0.99413],
+    [14, "BFP4", "BFP4", 0.99418, 0.99418],
+    [15, "BFP4", "BFP4", 0.99419, 0.99418],
+    [16, "BFP4", "BFP4", 0.99414, 0.99415],
+    [17, "BFP4", "BFP4", 0.99416, 0.99417],
+    [18, "BFP4", "BFP4", 0.99421, 0.99423],
+    [19, "BFP4", "BFP4", 0.99413, 0.99416],
+    [20, "BFP4", "BFP4", 0.99412, 0.99416],
+    [21, "BFP8", "BFP8", 0.99997, 0.99997],
+    [22, "BFP4", "BFP4", 0.99404, 0.99413],
+    [23, "BFP4", "BFP4", 0.99396, 0.99384],
+    [24, "BFP8", "BFP8", 0.99997, 0.99997],
+    [25, "BFP4", "BFP8", 0.99393, 0.99997],
+    [26, "BFP4", "BFP4", 0.99406, 0.99416],
+    [27, "BFP4", "BFP4", 0.99399, 0.99418],
+    [28, "BFP4", "BFP4", 0.99415, 0.99418],
+    [29, "BFP4", "BFP4", 0.99412, 0.99410],
+    [30, "BFP4", "BFP4", 0.99400, 0.99410],
+    [31, "BFP4", "BFP4", 0.99387, 0.99404],
+    [32, "BFP4", "BFP4", 0.99418, 0.99423],
+    [33, "BFP4", "BFP4", 0.99422, 0.99424],
+    [34, "BFP4", "BFP4", 0.99415, 0.99419],
+    [35, "BFP4", "BFP8", 0.99423, 0.99997],
+    [36, "BFP4", "BFP4", 0.99421, 0.99400],
+    [37, "BFP4", "BFP4", 0.99396, 0.99410],
+    [38, "BFP4", "BFP4", 0.99420, 0.99419],
+    [39, "BFP4", "BFP4", 0.99399, 0.99422],
+    [40, "BFP4", "BFP8", 0.99398, 0.99997],
+    [41, "BFP4", "BFP8", 0.99386, 0.99997]
+  ];
+
+  /* Exact 41-layer MoE precision & cosine table from orig_rco_hq_sweet_v2 pack_manifest.json
+   * 6L BFP8/BFP8 + 18L BFP4/BFP8 + 17L BFP4/BFP4 (0 BFP2, 0 IQ3)
+   */
+  var MOE_LAYERS_V2 = [
     [1, "BFP4", "BFP4", 0.99402, 0.99414],
     [2, "BFP4", "BFP4", 0.99420, 0.99420],
     [3, "BFP4", "BFP4", 0.99399, 0.99415],
@@ -59,109 +108,119 @@
     layers: 42,
     sparseLayers: SPARSE_LAYERS,
     engramLayers: ENGRAM_LAYERS,
-    moeLayers: MOE_LAYERS,
+    moeLayers: MOE_LAYERS_V3,
+    moeLayersV3: MOE_LAYERS_V3,
+    moeLayersV2: MOE_LAYERS_V2,
     routedExperts: 512,
     topK: 16,
     dflyLayers: 5,
-    bfp8Tensors: 696,
-    bfp4Tensors: 52,
-    bfp2Tensors: 0,
-    iq3Tensors: 0
+    v3: { bfp8Tensors: 674, bfp4Tensors: 74, bfp2Tensors: 0, iq3Tensors: 0, weightsGib: 93.04 },
+    v2: { bfp8Tensors: 696, bfp4Tensors: 52, bfp2Tensors: 0, iq3Tensors: 0, weightsGib: 107.67 }
   };
 
   window.HY4_QB2_DATA = {
     arch: ARCH_META,
 
     en: {
-      pageTitle: "Hy4.1-flash 220B on QuietBox 2: Lossless Reasoning & Zero-PCIe Deployment",
+      pageTitle: "Hy4.1-flash 220B on QuietBox 2: V3 Dual-Slot 2x256K, B=2x4 DFly2.1 & Matched-32K Reasoning",
       h1: "Hy4.1-flash 220B on QuietBox 2",
-      subtitle: "Zero-BFP2 GSQ-RCO packing, Zero-PCIe TP=4 firmware, and bit-exact DFly2.1 speculative decoding across 4 Blackhole P300c chips.",
+      subtitle: "Zero-BFP2 V3 production serving (Dual-Slot 2x256K, on-chip 4:1 Indexer, B=2x4 concurrent DFly2.1, sub-second 256K warm TTFT) alongside the optional sweet_v2 Matched-32K precision preset across 4 Blackhole P300c chips.",
       meta: [
-        "Preset: orig_rco_hq_sweet_v2 (696 BFP8 + 52 BFP4, 0 BFP2)",
-        "Footprint: 107.67 GiB weights + 6.75 GiB KV (114.42 / 115 GiB)",
-        "Throughput: 85.53 avg / 123.83 peak tok/s (DFly2.1 lossless)",
-        "Endurance: 42.01°C peak · 0 ETH retrains · 3,650+ requests"
+        "V3 Default: orig_rco_hq_sweet_v3 (93.04 GiB, 674 BFP8 + 74 BFP4, 0 BFP2, Dual-Slot 2x256K)",
+        "V3 Concurrency: B=2x4 91.31 tok/s short / 81.11 tok/s at 2x256K · 256K Warm 350 ms / 1.01 s",
+        "V2 Preset: orig_rco_hq_sweet_v2 (107.67 GiB · 100% AIME25 · 96% GPQA · 85.5/123.8 tok/s)",
+        "Endurance: V3 peak 39.57°C (V2 42.01°C) · 0/480 canary · 0 ETH retrains"
       ],
       headerLinks: {
         hub: "QuietBox 2 Observatory",
-        hf: "Hugging Face Package ↗",
+        hf: "Hugging Face V3 Package ↗",
         receipts: "Verified Receipts (GitHub) ↗"
       },
       toc: {
         overview: "Overview & KPIs",
         explorer: "Architecture & Evolution",
+        v3upgrade: "V3 Dual-Slot 2x256K",
         memory: "GDDR6 + DDR5 Memory Map",
         breakthroughs: "Engineering Breakthroughs",
-        benchmarks: "Matched-32K & KMMLU",
-        longctx: "128K NIAH, Vision & Thermal",
-        deploy: "One-Line Serve & Sources"
+        benchmarks: "V3 Gates & V2 Matched-32K",
+        longctx: "4K-256K NIAH, Vision & Thermal",
+        deploy: "4-Profile Serve & Sources"
       },
       tocMeta: {
         title: "Silicon Verification",
         items: [
           "Model: tencent/Hy4.1-flash (220B total, 13B active)",
           "Hardware: 4× Blackhole P300c (480 Tensix, 8-link 400G ETH)",
-          "Host RAM: 63.5B Engram mmap (0 MiB GDDR6) + 0-VRAM ViT",
-          "Gates: Gate 1-4 PASS · 100% AIME25 · 96% GPQA-Diamond"
+          "V3 Default: sweet_v3 (93.04 GiB · 2x256K · B=2x4 · 39.57°C)",
+          "V2 Preset: sweet_v2 (107.67 GiB · 100% AIME25 · 96% GPQA)"
         ]
       },
       kpis: [
         {
-          label: "Matched-32K Reasoning",
+          label: "V3 Dual-Slot 2x256K Warm",
+          value: "350 ms / 1.01 s",
+          tone: "good",
+          sub: "sweet_v3 256K Path A (6,450x) / Path B DMA · 4/4 NIAH PASS"
+        },
+        {
+          label: "V3 B=2x4 & Long-Ctx",
+          value: "91.3 / 81.1 tok/s",
+          tone: "accent",
+          sub: "sweet_v3 2-user short / 2x256K sum · 56.0/53.9/51.4 B=1"
+        },
+        {
+          label: "V3 Zero-BFP2 Budget",
+          value: "3,966 / 4,080 MiB",
+          tone: "good",
+          sub: "93.04 GiB (-14.63 GiB vs V2) · +3.55 GiB free · 0 BFP2"
+        },
+        {
+          label: "V2 Matched-32K Preset",
           value: "100.0% / 96.0%",
           tone: "good",
-          sub: "AIME25 30/30 (+0.42 pp vs BF16) · GPQA 48/50 (+3.24 pp)"
-        },
-        {
-          label: "Zero-PCIe + DFly2.1",
-          value: "85.5 / 123.8 tok/s",
-          tone: "accent",
-          sub: "Avg / peak decode · 100% bit-identical token IDs (0/5 diff)"
-        },
-        {
-          label: "Zero-BFP2 Budget",
-          value: "114.42 / 115 GiB",
-          tone: "good",
-          sub: "696 BFP8 + 52 BFP4 · 0 BFP2 · 63.5B Engram in DDR5"
-        },
-        {
-          label: "Korean KMMLU Suite",
-          value: "70.9% / 73.3%",
-          tone: "good",
-          sub: "Direct (+5.29 pp vs Muse) · HARD CoT (+6.66 pp vs Muse)"
+          sub: "sweet_v2 AIME25 30/30 · GPQA 48/50 · KMMLU-HARD CoT 73.3%"
         }
       ],
       bannerAlt: "Editorial hardware illustration of four Tenstorrent Blackhole P300c dies executing Hy4.1-flash 220B in tensor-parallel mode over an 8-link Ethernet ring with host DDR5 Engram memory.",
-      bannerCap: "Four Blackhole P300c dies running 220B parameters as one virtual accelerator: 107.67 GiB of BFP8/BFP4 weights stay resident in GDDR6 while 63.5B Engram tables stream asynchronously from host DDR5.",
+      bannerCap: "Four Blackhole P300c dies running 220B parameters as one virtual accelerator: V3 orig_rco_hq_sweet_v3 packs all weights into 93.04 GiB GDDR6 (leaving 926 MiB/ch for Dual-Slot 2x256K KV + 4:1 Indexer) while 63.5B Engram tables stream from host DDR5.",
       overviewBody: [
-        "Deploying a 220-billion-parameter multimodal Mixture-of-Experts model inside a single desktop workstation normally forces either destructive 2-bit quantization or heavy CPU weight offloading. Hy4.1-flash splits cleanly along hardware boundaries: 63.5 billion sparse Engram lookup parameters occupy zero bytes of accelerator memory via asynchronous host DDR5 mmap prefetch, leaving all 115 GiB of usable GDDR6 across four Blackhole P300c dies dedicated to the 42-layer transformer backbone, 512-expert LatentMoE, 5-layer DFly2.1 speculator, and 128K on-chip KV cache.",
-        "By packing directly from official BF16 safetensors with zero double-quantization and enforcing a strict BFP4 precision floor (696 BFP8 tensors, 52 BFP4 tensors, zero BFP2 and zero IQ3), the orig_rco_hq_sweet_v2 build achieves zero measurable quantization loss on full-budget reasoning benchmarks: 30/30 (100.0%) on AIME25 and 48/50 (96.0%) on GPQA-Diamond under matched 32K thinking budgets, while sustaining 85.53 avg / 123.83 peak tok/s with bit-exact DFly2.1 speculative decoding."
+        "Deploying a 220-billion-parameter multimodal Mixture-of-Experts model inside a single desktop workstation normally forces either destructive 2-bit quantization or heavy CPU weight offloading. Hy4.1-flash splits cleanly along hardware boundaries: 63.5 billion sparse Engram lookup parameters occupy zero bytes of accelerator memory via asynchronous host DDR5 mmap prefetch, leaving all four Blackhole P300c dies dedicated to the 42-layer transformer backbone, 512-expert LatentMoE, 5-layer DFly2.1 speculator, and on-chip KV residency.",
+        "The V3 default production release (orig_rco_hq_sweet_v3, 93.04 GiB weights, 674 BFP8 + 74 BFP4, zero BFP2 and zero IQ3) trims 14.63 GiB versus sweet_v2 to fit Dual-Slot 2x256K on-chip KV plus an on-chip 4:1 compressed Auto-Indexer inside 3,966.49 / 4,080.00 MiB/ch (+3.55 GiB headroom), unlocking 226-350 ms Path A warm TTFT, 0.96-1.01 s Path B 256K Host-RAM DMA restore, 49.4-56.0 tok/s long-context Zero-PCIe decode, and true dual-user B=2x4 concurrent DFly2.1 (91.31 tok/s short, 81.11 tok/s across 502K active tokens). Alongside V3, the optional sweet_v2 Matched-32K precision preset (107.67 GiB, --profile zero-pcie-sweet-v2) remains published for single-stream max-precision workloads (100.0% AIME25, 96.0% GPQA-Diamond, 97.99% ARC-Challenge, 73.33% KMMLU-HARD CoT)."
       ],
       sections: {
         explorer: "Interactive Architecture & Optimization Evolution",
+        v3upgrade: "V3 Upgrade: Dual-Slot 2x256K, On-Chip 4:1 Indexer & B=2x4 DFly2.1",
         memory: "Zero-Double-Quant Memory Map (GDDR6 + DDR5)",
         breakthroughs: "Engineering Incident-to-Breakthrough Record",
-        benchmarks: "Matched-32K Reasoning & Korean KMMLU Verification",
-        longctx: "Long-Context NIAH (4K to 128K), 0-VRAM Vision & Endurance",
-        deploy: "One-Line Deployment & Primary Sources"
+        benchmarks: "V3 Production Gates & V2 Matched-32K / KMMLU Verification",
+        longctx: "Long-Context NIAH (4K to 256K), Dual 2x256K, Vision & Endurance",
+        deploy: "4-Profile Serving & Primary Sources"
       },
       explorerUi: {
-        modeEvolution: "6-Stage Optimization Timeline",
+        modeEvolution: "7-Stage Optimization Timeline",
         modeLayers: "42-Layer Precision & Module Map",
         stageLabel: "Select Optimization Milestone",
-        telemetry: ["Decode Speed", "Long-Ctx Slope", "Parity / Gate", "GDDR6 Weights", "Bottleneck Broken"],
+        telemetry: ["Decode Speed", "Long-Ctx / Warm", "Parity / Gate", "GDDR6 Footprint", "Bottleneck Broken"],
         pipelineTitle: "Active Hardware Dataflow",
-        layerHint: "Click any of the 42 transformer layers (L00 to L41) to inspect its attention mechanism, 512-expert LatentMoE precision, Engram DDR5 shard hook, and verified packing cosine.",
-        legendSparse: "Sparse MLA (12L)",
-        legendSwa: "SWA-1024 Ring (30L)",
-        legendBfp8: "MoE BFP8/BFP8 (6L + L0 Dense)",
-        legendHybrid: "MoE BFP4 gu / BFP8 dn (18L)",
-        legendBfp4: "MoE BFP4/BFP4 (17L)",
-        legendEngram: "Engram DDR5 Hook (4L)",
+        presetV3: "V3 Default (sweet_v3, 93.04 GiB)",
+        presetV2: "V2 Preset (sweet_v2, 107.67 GiB)",
+        layerHint: "Toggle between V3 Default (sweet_v3) and V2 Precision Preset (sweet_v2), then click any of the 42 transformer layers (L00 to L41) to inspect its attention engine, 512-expert LatentMoE format, Engram DDR5 shard hook, and exact packing cosine.",
+        legendV3: {
+          bfp8: "MoE BFP8/BFP8 (2L: L21, L24 + L0 Dense)",
+          hybrid: "MoE BFP4 gu / BFP8 dn (4L: L25, L35, L40, L41)",
+          bfp4: "MoE BFP4/BFP4 (35L, 0 BFP2)",
+          engram: "Engram DDR5 Hook (4L)"
+        },
+        legendV2: {
+          bfp8: "MoE BFP8/BFP8 (6L + L0 Dense)",
+          hybrid: "MoE BFP4 gu / BFP8 dn (18L)",
+          bfp4: "MoE BFP4/BFP4 (17L, 0 BFP2)",
+          engram: "Engram DDR5 Hook (4L)"
+        },
         inspFields: {
           attn: "Attention Engine",
           ffn: "FFN / LatentMoE",
-          prec: "sweet_v2 Formats",
+          prec: "Packed Formats",
           cos: "Min Pack Cosine",
           engram: "Host Engram Shard",
           role: "Silicon Role"
@@ -237,46 +296,112 @@
           id: "s6",
           short: "Sweet-v2 32K",
           badge: "100% AIME25",
-          title: "Zero-BFP2 orig_rco_hq_sweet_v2 & Matched-32K Production",
+          title: "Zero-BFP2 orig_rco_hq_sweet_v2 & Matched-32K Preset",
           tps: "85.5 / 123.8 tok/s",
           slope: "128K Warm 1.77s",
-          gate: "Gate 1-4 PASS",
+          gate: "100% AIME / 96% GPQA",
           mem: "114.42 / 115 GiB",
           fix: "Zero BFP2 floor + 0-VRAM SigLIP2 CPU Vision",
           activeNodes: ["bh", "eth", "dfly", "kv", "engram", "vision"],
-          desc: "Replaced every remaining BFP2 MoE tensor with BFP4/BFP8 (696 BFP8 + 52 BFP4, 0 BFP2), recovering parity and delivering 100.0% AIME25, 96.0% GPQA-Diamond, 97.99% ARC-Challenge, 73.33% KMMLU-HARD CoT, and 0.0 MiB VRAM CPU Vision."
+          desc: "Replaced every remaining BFP2 MoE tensor with BFP4/BFP8 (696 BFP8 + 52 BFP4, 0 BFP2), delivering 100.0% AIME25, 96.0% GPQA-Diamond, 97.99% ARC-Challenge, 73.33% KMMLU-HARD CoT, and 0.0 MiB VRAM CPU Vision."
+        },
+        {
+          id: "s7",
+          short: "V3: 2x256K + B=2x4",
+          badge: "350ms / 91.3 t/s",
+          title: "V3 Production: Dual-Slot 2x256K, 4:1 On-Chip Indexer & B=2x4 DFly2.1",
+          tps: "91.3 / 81.1 tok/s",
+          slope: "256K Warm 350ms",
+          gate: "KL=0.0 · 4/4 NIAH",
+          mem: "93.04 GiB (+3.55G)",
+          fix: "On-chip 4:1 Indexer + Dual 2x256K + Path B DMA",
+          activeNodes: ["host", "engram", "vision", "pcie", "bh", "eth", "kv", "dfly"],
+          desc: "Re-budgeted orig_rco_hq_sweet_v3 to 93.04 GiB (-14.63 GiB vs V2, still 0 BFP2) to fit Dual-Slot 2x256K KV + on-chip 4:1 Auto-Indexer (3,966.5/4,080 MiB/ch). Delivers 56.0/53.9/51.4 tok/s long-ctx Zero-PCIe decode, 350 ms Path A / 1.01 s Path B 256K warm TTFT, B=2x4 dual-user DFly2.1 (91.31 short / 81.11 at 2x256K), and 610 ms 0-VRAM Vision at 39.57°C peak."
         }
       ],
       pipelineNodes: [
-        { id: "host", label: "Ryzen 7 9700X", sub: "Tokenize · iHC · Slot Pool" },
+        { id: "host", label: "Ryzen 7 9700X", sub: "LRU OpenMP BPE · Lock-Free RoPE" },
         { id: "engram", label: "DDR5 Engram mmap", sub: "63.5B BF16 · 0 MiB GDDR6" },
-        { id: "vision", label: "0-VRAM ViT CPU", sub: "SigLIP2 · 1.35s TTFT" },
-        { id: "pcie", label: "4x PCIe Gen4 x4", sub: "Doorbell & Prefill DMA" },
-        { id: "bh", label: "4x Blackhole P300c", sub: "480 Tensix · 107.67 GiB" },
-        { id: "eth", label: "8-Link 400G ETH", sub: "0.62 us Ring All-Reduce" },
-        { id: "kv", label: "128K On-Chip KV", sub: "6.75 GiB · SWA-1024 + MLA" },
-        { id: "dfly", label: "5L DFly2.1 Draft", sub: "block=8 · Bit-Exact" }
+        { id: "vision", label: "0-VRAM ViT CPU", sub: "SigLIP2 · 610 ms V3 TTFT" },
+        { id: "pcie", label: "4x PCIe Gen4 x4", sub: "KV Dump 7.0 GB/s · Path B 21.7 GB/s" },
+        { id: "bh", label: "4x Blackhole P300c", sub: "480 Tensix · 93.04 GiB V3" },
+        { id: "eth", label: "8-Link 400G ETH", sub: "0.62 us Ring · 0 Retrains" },
+        { id: "kv", label: "2x256K Dual-Slot KV", sub: "926 MiB/ch · On-Chip 4:1 Indexer" },
+        { id: "dfly", label: "5L DFly2.1 B=2x4", sub: "Dual-User Concurrent · Bit-Exact" }
       ],
-      memoryIntro: "Hy4.1-flash separates massive lookup knowledge from dense reasoning weights. Every single accelerator weight is packed directly from official BF16 safetensors with 64-byte strip alignment and zero double-quantization, leaving 0.58 GiB of clean headroom below the 115.0 GiB GDDR6 ceiling even with a full 128K on-chip KV reservation.",
-      memorySvgCap: "GDDR6 (114.42 / 115.0 GiB across 4 Blackhole P300c dies) and Host DDR5 (63.5B Engram + 0-VRAM Vision + Conversation Slot Pool) residency budget.",
-      memoryHeaders: ["Subsystem / Tensor Class", "Device & Tier", "Precision", "Footprint", "Verification Gate"],
+      v3Upgrade: {
+        intro: "V3 (orig_rco_hq_sweet_v3, now the default profile in yunsooJ/hy4.1-flash-220b-gsq-rco-qb2 commit 5a9169d) moves 22 mid-to-late MoE tensors from BFP8 to BFP4 while preserving a strict zero-BFP2 floor (674 BFP8 + 74 BFP4, KL = 0.0, 16/16 greedy oracle exact). The 14.63 GiB saved in GDDR6 funds five silicon and runtime upgrades that turn Hy4.1-flash into a dual-user 2x256K long-context server.",
+        svgCap: "Per-channel GDDR6 residency budget (sweet_v2 vs sweet_v3), 4K to 256K Path A and Path B warm TTFT against the 2.0 s gate, and live long-context Zero-PCIe plus B=2x4 concurrent DFly2.1 throughput.",
+        pillarsTitle: "Five V3 Architectural Pillars",
+        pillars: [
+          {
+            title: "On-Chip 4:1 Compressed Auto-Indexer (IDX_K_POOL)",
+            spec: "1.246 ms at L0 · cnt=2048 sorted=1 · c0_vs_c1_diff=0",
+            body: "Executes top-2048 sparse token selection directly across all 5 Baby RISC-V cores inside each Tensix tile (grp514_nz=128/128), keeping 32K, 128K, and 256K decode on the Zero-PCIe fast path at 56.01, 53.93, and 49.42-51.37 tok/s."
+          },
+          {
+            title: "Dual-Slot 2x256K Zero-PCIe KV & Path B BAR4 WC DMA",
+            spec: "926 MiB/ch KV+Idx · +3.55 GiB free · 21.7 GB/s restore",
+            body: "Two full 256K slots stay resident in GDDR6 (3,966.49 / 4,080.00 MiB/ch). BH_HY4_OP_KV_DUMP parks cold slots to host DDR5 at 7.06 / 6.76 GB/s, and parallel BAR4 write-combining Path B DMA restores 256K in 731.6 ms (0.964-1.006 s total warm TTFT)."
+          },
+          {
+            title: "True Dual-User B=2x4 Concurrent DFly2.1 Scheduling",
+            spec: "91.31 tok/s short · 81.11 tok/s at 2x256K (502K active)",
+            body: "Runs two simultaneous active streams on-chip with zero cross-slot leakage (v3_dual_slot_b2x4_bitexact: top1=8/8, min_hfinal_cos=1.000000). Short-context concurrent decoding matches single-stream greedy outputs 100% bit-for-bit."
+          },
+          {
+            title: "Thread-Safe LRU OpenMP BPE Prefix Tokenizer Cache",
+            spec: "Eliminates ~1.4 s CPU re-tokenization at 256K",
+            body: "Caches verified BPE prefix tokenizations across concurrent HTTP threads with OpenMP acceleration, directly enabling 226 ms (4K) to 350 ms (256K) Path A on-chip warm TTFT."
+          },
+          {
+            title: "Lock-Free Atomic-Page Hy4RopeCache (>1M Context)",
+            spec: "Prewarmed 262,143 · race-free >300K · max_err 2.98e-8",
+            body: "Replaces mutable RoPE buffers with lock-free atomic page pointers prewarmed through 256K and safely extendable past 300K-1M under simultaneous dual-user scheduling."
+          }
+        ],
+        compareTitle: "V3 Default (orig_rco_hq_sweet_v3) vs V2 Precision Preset (orig_rco_hq_sweet_v2)",
+        compareHeaders: ["Dimension", "V3 Default (orig_rco_hq_sweet_v3)", "V2 Precision Preset (orig_rco_hq_sweet_v2)"],
+        compareRows: [
+          { highlight: true, cells: ["Serve Profile", "zero-pcie-dfly (default), novision, nodfly", "zero-pcie-sweet-v2 (optional)"] },
+          { highlight: false, cells: ["GDDR6 Weights (0 BFP2, 0 IQ3)", "93.04 GiB (23.26 GiB/chip · 2,978.5 MiB/ch · -14.63 GiB)", "107.67 GiB (26.92 GiB/chip · 3,446.5 MiB/ch)"] },
+          { highlight: false, cells: ["Format Breakdown", "674 BFP8 + 74 BFP4 (MoE: 2L 8/8, 4L 4/8, 35L 4/4)", "696 BFP8 + 52 BFP4 (MoE: 6L 8/8, 18L 4/8, 17L 4/4)"] },
+          { highlight: true, cells: ["On-Chip KV & Concurrency", "Dual-Slot 2x256K + 4:1 Indexer (926 MiB/ch · B=2x4 2 users)", "Single-Slot 1x128K (6.75 GiB · B=1x8 1 user)"] },
+          { highlight: true, cells: ["Warm TTFT (32K / 128K / 256K)", "Path A: 333 / 337 / 350 ms · Path B: 285 / 525 / 1,006 ms", "625 ms (32K) · 1,775 ms (128K) · host-paged 256K"] },
+          { highlight: false, cells: ["Long-Ctx Decode (32K / 128K / 256K)", "56.01 / 53.93 / 49.42-51.37 tok/s (Zero-PCIe + 4:1 Idx)", "13.33 tok/s at 32K (host-assisted fallback)"] },
+          { highlight: false, cells: ["Short & Dual-User Decode", "90.13 math / 86.85 KO (B=1) · 91.31 short / 81.11 2x256K (B=2x4)", "85.53 avg / 123.83 peak tok/s (B=1 5L DFly2.1)"] },
+          { highlight: false, cells: ["0-VRAM CPU Vision (SigLIP2)", "610.0 ms TTFT (0.0 MiB GDDR6, OCR 7429)", "1,354.6 ms TTFT (0.0 MiB GDDR6, OCR 7429)"] },
+          { highlight: true, cells: ["Verified Quality Receipts", "KL=0.0, 16/16 greedy, Math 10/10, Py 6/6, KO 3/3, 4/4 NIAH", "Matched-32K AIME25 100%, GPQA 96%, ARC-C 97.99%, KMMLU 70.9%/73.3%"] },
+          { highlight: false, cells: ["Peak Die Temp & Fabric", "39.57°C peak (<=85°C) · 0/480 canary · 0 ETH retrains", "42.01°C peak (<=85°C) · 0/480 canary · 0 ETH retrains"] }
+        ]
+      },
+      memoryIntro: "Hy4.1-flash separates massive lookup knowledge from dense reasoning weights. Every accelerator weight is packed directly from official BF16 safetensors with 64-byte strip alignment and zero double-quantization. In V3 (orig_rco_hq_sweet_v3), trimming weights to 93.04 GiB frees 468 MiB/ch so Dual-Slot 2x256K KV and the 4:1 compressed Indexer fit at 3,966.49 / 4,080.00 MiB/ch with 3.55 GiB headroom.",
+      memorySvgCap: "Original sweet_v2 114.42 / 115.0 GiB GDDR6 + Host DDR5 residency architecture (compare with the V3 93.04 GiB Dual-Slot 2x256K channel budget in the chart above).",
+      memoryHeaders: ["Subsystem / Tensor Class", "Device & Tier", "Precision (V3 / V2)", "Footprint", "Verification Gate"],
       memoryRows: [
-        ["Attention, IndexPool, Routers, Shared Experts, Embeddings, lm_head, 5L DFly2.1", "4x Blackhole GDDR6", "BFP8 (696 tensors)", "Included in 107.67 GiB", "Min cos 0.999958 · 0 align errors"],
-        ["Deep & Critical LatentMoE (L18-L41 dn, L21/24/25/31/34/41 gu+dn)", "4x Blackhole GDDR6", "BFP8 (Zero BFP2)", "24 dn + 6 gu layers", "Avg cos 0.999972 · 0 downgrades"],
-        ["Early/Mid LatentMoE (L1-L17 gu+dn, remaining L18-L40 gu)", "4x Blackhole GDDR6", "BFP4 (52 tensors)", "26.92 GiB/chip total", "Min cos 0.993958 · 0 IQ3 / 0 BFP2"],
-        ["128K On-Chip Sparse MLA + SWA-1024 KV Cache", "4x Blackhole GDDR6", "Compressed Latent KV", "6.75 GiB (1.69 GiB/chip)", "114.42 / 115.0 GiB (0.58 GiB free)"],
-        ["4 Engram Lookup Shards (L1, L11, L21, L31 · 660M rows)", "Host DDR5 (mmap)", "Original BF16", "63.5B params · 0 MiB VRAM", "Hash 100% bit-exact · cos > 0.9999"],
-        ["SigLIP2 Vision Tower + Multi-Turn Conversation Slot Pool", "Host Zen 5 + DDR5", "BF16 / Fast RAM Pool", "0.0 MiB GDDR6", "Vision OCR PASS · 128K Warm 1.77s"]
+        ["Attention, IndexPool, Routers, Shared Experts, Embeddings, lm_head, 5L DFly2.1", "4x Blackhole GDDR6", "BFP8 (674 V3 / 696 V2 groups)", "21.53 GiB BFP8 in V3", "Min cos 0.999958 · 0 align errors"],
+        ["Critical Protected LatentMoE (V3: L21/24 gu+dn, L25/35/40/41 dn)", "4x Blackhole GDDR6", "BFP8 (Zero BFP2 / Zero IQ3)", "V3: 2L 8/8 + 4L 4/8 (V2: 6L + 18L)", "Avg cos 0.999971 · KL = 0.0 oracle"],
+        ["Remaining LatentMoE (V3: 35L gu+dn + 4L gu · V2: 17L gu+dn + 18L gu)", "4x Blackhole GDDR6", "BFP4 (74 V3 / 52 V2 groups)", "V3: 71.51 GiB BFP4 (93.04 GiB total)", "Min cos 0.993840 (L23.dn) · 0 BFP2"],
+        ["V3 Dual-Slot 2x256K KV + 4:1 Auto-Indexer + RT Scratch", "4x Blackhole GDDR6", "Compressed Latent KV + IDX_K_POOL", "926 + 62 MiB/ch (3,966.5/4,080)", "+113.5 MiB/ch (3.55 GiB free) · 31.04G/die"],
+        ["4 Engram Lookup Shards (L1, L11, L21, L31 · 660M rows)", "Host DDR5 (mmap)", "Original BF16", "63.5B params · 0 MiB VRAM", "Hash 8/8 bit-exact · cos > 0.9999"],
+        ["SigLIP2 Vision Tower + Multi-Turn Host-RAM KV Slot Pool", "Host Zen 5 + DDR5", "BF16 / BAR4 WC DMA Pool", "0.0 MiB GDDR6", "V3 Vision 610 ms · 256K Path B 1.01 s"]
       ],
-      breakthroughIntro: "Six real bare-metal incidents encountered during bring-up and how each was resolved with measurable, receipt-backed fixes.",
+      breakthroughIntro: "Seven real bare-metal incidents encountered from initial bring-up through the V3 dual-slot upgrade and how each was resolved with receipt-backed fixes.",
       breakthroughLabels: { sym: "Symptom", cause: "Root Cause", fix: "Verified Resolution" },
       breakthroughs: [
         {
-          title: "Eliminating BFP2 Restored Reasoning Fidelity Without Exceeding 115 GiB",
+          title: "V3 Re-Budgeting Unlocked Dual-Slot 2x256K, On-Chip 4:1 Indexer & <= 1.0 s 256K Warm TTFT",
+          delta: "-14.63 GiB · 256K Warm 350 ms / 1.01 s",
+          sym: "Under sweet_v2 (107.67 GiB), 32K+ prompts dropped off Zero-PCIe to 10-18 tok/s host-assisted decode, only one 128K slot fit on-chip, and CPU BPE re-tokenization added ~1.4 s on 256K warm turns.",
+          cause: "3,446.5 MiB/ch of weights left insufficient GDDR6 for dual 256K KV + compressed IDX_K_POOL tables, while host-side sparse indexing and uncached BPE tokenization serialized long-context turns.",
+          fix: "Packed orig_rco_hq_sweet_v3 at 93.04 GiB (0 BFP2, KL = 0.0), moved 4:1 top-2048 indexing onto 5-core Tensix firmware (1.246 ms), added BH_HY4_OP_KV_DUMP + 21.7 GB/s BAR4 WC Path B DMA, and cached BPE prefixes with lock-free RoPE. Result: 56.0/53.9/51.4 tok/s long-ctx Zero-PCIe, 350 ms Path A / 1.01 s Path B 256K warm TTFT, and 91.3 / 81.1 tok/s B=2x4 concurrency."
+        },
+        {
+          title: "Eliminating BFP2 Restored Reasoning Fidelity Without Exceeding GDDR6 Caps",
           delta: "0 BFP2 · L41 cos 0.967 -> 0.985",
           sym: "The initial orig_rco_hq_sweet baseline placed BFP2 on select MoE layers, pulling final-layer hidden cosine down to 0.9669 on en_math and 0.9802 on ko_capital.",
           cause: "2-bit quantization variance accumulates across 41 routed LatentMoE layers and perturbs the 4-stream iHC residual mixing and Engram gating at Layer 21.",
-          fix: "Re-budgeted orig_rco_hq_sweet_v2 to a strict BFP4 floor (696 BFP8 + 52 BFP4, 0 BFP2, 0 IQ3) at 107.67 GiB weights + 6.75 GiB KV = 114.42 / 115.0 GiB. ko_capital cleared 0.99 parity, Engram L1/11/21/31 exceeded 0.9999, and full-budget AIME25 reached 100.0%."
+          fix: "Enforced a strict BFP4 precision floor across both sweet_v2 (696 BFP8 + 52 BFP4, 100.0% AIME25 / 96.0% GPQA) and sweet_v3 (674 BFP8 + 74 BFP4, KL = 0.0, 16/16 greedy oracle exact)."
         },
         {
           title: "Turbo Pass & Shared-KV MLA Cut Long-Context Decode Slope 35x",
@@ -290,34 +415,43 @@
           delta: "0 RV32F · 0/480 stack errors",
           sym: "Concurrent silicon probes or residual firmware state risked BAR0 TLB aliasing and silent RV32IM scalar floating-point traps.",
           cause: "Blackhole Baby RISC-V cores implement RV32IM (zero scalar FP hardware) and require clean 4-die resets plus strict stack ceilings (BRISC < 7,168 B, TRISC < 384 B).",
-          fix: "Enforced automated Gate 2 ELF static audits on every firmware build (0 forbidden FP instructions, zeroed [0x10, 0x20) ARC scratch, deepest BRISC stack 1,376/7,168 B, TRISC 304/384 B) and strict single-owner silicon lock discipline."
+          fix: "Enforced automated Gate 2 ELF static audits on every V2 and V3 firmware build (V3 brisc_bh_hy4.bin 162,756 B: 0 forbidden FP, zeroed [0x10, 0x20) ARC scratch, BRISC stack 1,872/7,168 B, TRISC 304/384 B) and single-owner silicon lock discipline."
         },
         {
           title: "Per-Token P_b MLA Split Unlocked 100% Bit-Exact DFly2.1 Speculation",
-          delta: "5/5 exact IDs · 123.83 peak tok/s",
+          delta: "Bit-Exact V2 & V3 · 123.83 peak tok/s",
           sym: "Multi-token DFly2.1 speculative verification initially diverged from DFly-OFF greedy outputs on complex prompts.",
           cause: "Batch-verifying up to 8 drafted tokens overwrote shared MLA P_b intermediate buffers across token positions and used flat instead of tree-aware Engram n-gram context.",
-          fix: "Split per-token P_b MLA slots in firmware and integrated exact tree-aware Engram hashing. All 5 verification prompts achieved 100% bit-identical token IDs vs DFly-OFF with 1.726x average and 2.377x peak speedup (avg tau=3.87)."
+          fix: "Split per-token P_b MLA slots in firmware and integrated exact tree-aware Engram hashing. Verified 100% bit-identical token IDs on both V2 (5/5) and V3 (3/3 + B=2x4 short dual-user exact greedy)."
         },
         {
           title: "SWA-1024 On-Chip Ring Accelerated Long Chain-of-Thought 3.19x",
           delta: "80.25 tok/s @ max_tokens=2048",
           sym: "Long reasoning requests with max_tokens=2048 fell back off the Zero-PCIe fast path even when prompts were only ~200 tokens long.",
           cause: "The runtime gated Zero-PCIe on prompt_len + max_tokens < 2048 and sized the on-chip sliding window at 512 tokens without ring wrap.",
-          fix: "Expanded the on-chip sliding window to a circular SWA-1024 ring and gated Zero-PCIe solely on prompt_len < 2048. Verified 100% bit-exact parity across both pos > 512 and pos > 1024 ring wraps at 80.25 tok/s (3.19x faster)."
+          fix: "Expanded the on-chip sliding window to a circular SWA-1024 ring and gated Zero-PCIe cleanly by context tier. Verified 100% bit-exact parity across pos > 512 and pos > 1024 ring wraps at 80.25 tok/s (3.19x faster)."
         },
         {
-          title: "Matched-32K Re-Run Eliminated Evaluation Truncation Bias",
+          title: "Matched-32K Re-Run Eliminated Evaluation Truncation Bias (sweet_v2)",
           delta: "AIME25 90% -> 100% · GPQA 82% -> 96%",
           sym: "Initial AIME25 (16K cap: 90.0%) and GPQA-Diamond (8K cap: 82.0%) runs trailed official BF16 scores even though non-truncated accuracy was 100.0% on both suites.",
           cause: "High-effort reasoning traces routinely need 10K to 25K tokens; capping output at 8K/16K truncated 14/50 GPQA and 5/30 AIME25 items before final answer emission.",
-          fix: "Re-ran every single truncated item (both previously correct and incorrect, zero cherry-picking) under the official max_tokens=32768 budget: AIME25 rose to 30/30 (100.0%) and GPQA-Diamond rose to 48/50 (96.0%), confirming zero quantization degradation."
+          fix: "Re-ran every truncated item (zero cherry-picking) under official max_tokens=32768 on orig_rco_hq_sweet_v2: AIME25 rose to 30/30 (100.0%) and GPQA-Diamond rose to 48/50 (96.0%), confirming zero quantization degradation."
         }
       ],
-      benchIntro: "All reasoning benchmarks were executed live against the production QuietBox 2 endpoint using official sampling parameters (reasoning_effort=high, temp=0.9, top_p=1.0, max_tokens=32768) and compared directly against Tencent's official BF16 baseline and ISTA-DASLab quantized references.",
-      benchSvgCap: "Matched-32K reasoning accuracy vs Official BF16 & ISTA-DASLab (left) and 45-subject Korean KMMLU / KMMLU-HARD comparison vs Muse-Glimmer-1.5-30B (right).",
-      reasoningTitle: "Matched-32K Reasoning & Quantization-Loss Verification",
-      reasoningHeaders: ["Benchmark", "QB2 sweet_v2 (Ours)", "Official BF16", "ISTA Q3_K_S", "ISTA IQ2_S", "Delta vs BF16", "Breakdown / Thermal"],
+      benchIntro: "All verification receipts are separated cleanly by preset: V3 Default (orig_rco_hq_sweet_v3, 93.04 GiB) is verified across Gates 1-4, Golden BF16 Oracle parity, Math/Python/Korean quality, 4K-256K NIAH, and B=2x4 dual-user concurrency; optional V2 Precision Preset (orig_rco_hq_sweet_v2, 107.67 GiB) carries the full Matched-32K AIME25, GPQA-Diamond, ARC-Challenge, and 45-subject KMMLU receipts.",
+      v3BenchTitle: "V3 Default (orig_rco_hq_sweet_v3) Gate 1-4 Silicon & Quality Receipts",
+      v3BenchHeaders: ["V3 Verification Suite", "Verified Result (sweet_v3)", "Reference / Gate", "Hardware & Thermal"],
+      v3BenchRows: [
+        { highlight: true, cells: ["Gate 1 Packer (sweet_v3)", "93.04 GiB (674 BFP8 + 74 BFP4, 0 BFP2)", "3,966.5 / 4,080 MiB/ch (+3.55 GiB free)", "0 align errors · min BFP4 cos 0.99384"] },
+        { highlight: false, cells: ["Gate 2 V3 Firmware Silicon Suite", "10/10 PASS (DMA 7.06/6.76 GB/s)", "B=2x4 cos=1.0 · 4:1 Idx 1.246 ms (0 diff)", "0 RV32F · 0/480 canary · 28.68°C"] },
+        { highlight: true, cells: ["Gate 3 BF16 Golden Oracle", "KL = 0.0 · 16/16 greedy · 18/20 top-20", "8/8 Engram exact · 4/4 coh · 2/2 DFly", "ko logits 0.9893 · en logits 0.9796"] },
+        { highlight: true, cells: ["Gate 4 Math + Python + Korean", "Math 10/10 (100%) · Python 6/6 (100%) · KO 3/3", "0 Hanzi · ko_math 86.85 tok/s", "3/3 DFly lossless (90.1 / 77.6 / 39.6 t/s)"] },
+        { highlight: true, cells: ["Gate 4 B=2x4 Dual-User Concurrent", "Short 91.31 t/s sum · 2x256K 81.11 t/s sum", "overlap=1.0 · 100% greedy (short) · 0 leak", "502,067 active tok · 39.57°C peak"] }
+      ],
+      benchSvgCap: "V2 Precision Preset (orig_rco_hq_sweet_v2): Matched-32K reasoning accuracy vs Official BF16 & ISTA-DASLab (left) and 45-subject Korean KMMLU / KMMLU-HARD comparison vs Muse-Glimmer-1.5-30B (right).",
+      reasoningTitle: "V2 Precision Preset (orig_rco_hq_sweet_v2): Matched-32K Reasoning Verification",
+      reasoningHeaders: ["Benchmark", "QB2 sweet_v2 (Preset)", "Official BF16", "ISTA Q3_K_S", "ISTA IQ2_S", "Delta vs BF16", "Breakdown / Thermal"],
       reasoningRows: [
         {
           highlight: true,
@@ -336,8 +470,8 @@
           cells: ["Math & Python Pass@1 Sanity", "100.0% (16/16)", "100.0%", "n/a", "n/a", "0.00 pp", "Math 10/10 · Coding 6/6 · 110.5s wall"]
         }
       ],
-      kmmluTitle: "Korean 45-Subject KMMLU & KMMLU-HARD vs Muse-Glimmer-1.5-30B",
-      kmmluHeaders: ["Evaluation Suite", "Hy4.1-flash 220B (QB2)", "Muse 30B RCO (QB2)", "Muse 30B BF16", "Gain vs Muse RCO", "Domain Highlights"],
+      kmmluTitle: "V2 Precision Preset (orig_rco_hq_sweet_v2): Korean 45-Subject KMMLU vs Muse-Glimmer-1.5-30B",
+      kmmluHeaders: ["Evaluation Suite", "Hy4.1-flash 220B (sweet_v2)", "Muse 30B RCO (QB2)", "Muse 30B BF16", "Gain vs Muse RCO", "Domain Highlights"],
       kmmluRows: [
         {
           highlight: true,
@@ -356,132 +490,145 @@
           cells: ["KMMLU-HARD CoT@4096 (90q)", "73.33% (66/90)", "66.67%", "68.44%", "+6.66 pp", "Non-trunc 49/57 (85.96%) · AppSci 77.27% · STEM 76.32%"]
         }
       ],
-      kmmluNote: "*Muse-Glimmer-1.5 CoT used a shorter non-reasoning response format tailored to 2K outputs, whereas Hy4.1-flash high-effort reasoning shines at 4K+ budgets (KMMLU-HARD CoT 73.33%, non-truncated 85.96%).",
-      longctxIntro: "Long-context Needle-in-a-Haystack retrieval, host-RAM conversation slot restoration, 0-VRAM CPU Vision, and multi-hour thermal endurance were validated continuously without restarting the production daemon.",
-      niahHeaders: ["Context Tier", "Prompt Tokens", "Cold Prefill TTFT", "Warm Slot TTFT", "Warm Speedup", "Needle Recall"],
+      kmmluNote: "*Muse-Glimmer-1.5 CoT used a shorter non-reasoning response format tailored to 2K outputs, whereas Hy4.1-flash high-effort reasoning excels at 4K+ budgets (KMMLU-HARD CoT 73.33%, non-truncated 85.96%). All Matched-32K and KMMLU scores above were evaluated on orig_rco_hq_sweet_v2.",
+      longctxIntro: "V3 (orig_rco_hq_sweet_v3) brings 4K to 256K Needle-in-a-Haystack retrieval, sub-second Path A and Path B warm slot restoration, dual-user 2x256K concurrency, 610 ms 0-VRAM CPU Vision, and 39.57°C peak thermal endurance into one continuous daemon.",
+      niahHeaders: ["Context / Workload (V3 sweet_v3)", "Active Tokens", "Cold Prefill", "Path A Warm", "Path B RAM DMA", "Zero-PCIe Decode", "Recall / Isolation"],
       niahRows: [
-        ["4K Bucket", "4,156 tok", "42.34 s (98.2 tok/s)", "381.9 ms", "111x faster", "PASS (4100 Hz)"],
-        ["32K Bucket", "33,026 tok", "387.04 s (85.3 tok/s)", "624.6 ms", "620x faster", "PASS (4833 Hz)"],
-        ["128K Bucket", "129,669 tok", "1,645.28 s (78.8 tok/s)", "1,774.7 ms", "927x faster", "PASS (4100 Hz)"],
-        ["1M Slot Architecture", "1,048,576 max_ctx", "128K on-chip + Host RAM", "Paged KV Pool", "Zero-OOM", "max_context=1M verified"]
+        ["4K NIAH Bucket", "4,146 tok", "30.59 s (135.5 t/s)", "226.2 ms (135x)", "On-chip resident", "28.8 tok/s (short)", "PASS (4729 Hz)"],
+        ["32K NIAH Bucket", "32,363 tok", "271.6 s (119.2 t/s)", "332.7 ms (816x)", "285.3 ms (95 ms DMA)", "56.01 tok/s (tau 3.97)", "PASS (5813 Hz)"],
+        ["128K NIAH Bucket", "130,368 tok", "727.4 s (179.2 t/s)", "337.5 ms (2,155x)", "524.6 ms (357 ms DMA)", "53.93 tok/s (tau 3.85)", "PASS (7492 Hz)"],
+        ["256K NIAH Bucket", "257,108 tok", "1,408-2,256 s (114-174 t/s)", "349.8 ms (6,450x)", "0.964-1.006 s (732 ms)", "49.42-51.37 tok/s", "PASS (9643 Hz)"],
+        ["Dual-User 2x256K (B=2x4)", "502,067 tok (2 slots)", "Dual-slot resident", "669.2 / 344.4 ms", "overlap = 1.0", "81.11 sum (69.51 wall)", "Zero cross-slot leak*"],
+        ["Short-Ctx Dual-User (B=2x4)", "82 + 54 tok (2 slots)", "0.32-0.40 s TTFT", "Slot 0 + Slot 1", "overlap = 1.0", "91.31 sum (65.83 wall)", "100% exact greedy A & B"]
       ],
+      niahNote: "*In Dual-User 2x256K (502,067 combined tokens), Slot 0 recalled 9643 Hz cleanly and Slot 1 stayed 100% isolated inside its own oceanography document with zero cross-slot contamination (Slot 1's no_think reply blended two adjacent oceanography numbers 3540 and 2954 into 3549 Hz).",
       visionCards: [
         {
-          title: "0-VRAM CPU SigLIP2 Vision Worker",
-          spec: "0.0 MiB GDDR6 · 1,354.6 ms TTFT · 21.1 tok/s",
-          body: "Runs the full Hy4.1-flash SigLIP2 vision tower on host Zen 5 AVX-512 cores (3072-dim projected embeddings, up to 1,048,576 pixels), consuming zero accelerator memory. End-to-end multimodal verification correctly read synthetic OCR digits (7429) and red/blue color bars."
+          title: "0-VRAM CPU SigLIP2 Vision Worker (V3: 610 ms TTFT)",
+          spec: "0.0 MiB GDDR6 · 610.0 ms TTFT (2.2x faster than V2 1,355 ms) · 28.0 tok/s",
+          body: "Runs the full Hy4.1-flash SigLIP2-So400m vision tower on host Zen 5 AVX-512 cores (3072-dim projected embeddings, up to 1,048,576 pixels), consuming zero accelerator memory so GDDR6 stays dedicated to 220B weights and Dual-Slot 2x256K KV. Live V3 multimodal verification read OCR digits (7429) cleanly."
         },
         {
-          title: "Thermal, Link & API Endurance",
-          spec: "42.01°C peak (<= 85°C) · 0 ETH retrains · 3,650+ requests",
-          body: "Across over 1.37 million generated tokens spanning AIME25, GPQA-Diamond, ARC-Challenge, 3,240 KMMLU questions, and 128K NIAH, chip temperatures peaked at 42.01°C with zero Ethernet link retrains, zero uncorrectable codewords, and 100% OpenAI SSE reasoning & tool-calling compliance."
+          title: "Thermal, Link & API Endurance (V3: 39.57°C Peak)",
+          spec: "V3 peak 39.57°C (V2 42.01°C, cap 85°C) · 0/480 canary · 0 ETH retrains",
+          body: "Across full V3 Gate 2-4 silicon stress (10/10 firmware suite, 4K-256K NIAH, Dual-User 2x256K, Math 10/10, Python 6/6, Korean 3/3) and V2's 3,652+ Matched-32K/KMMLU requests, die temperatures stayed more than 42°C below the 85°C hardware watchdog with zero ETH retrains and zero uncorrectable codewords."
         }
       ],
-      deployIntro: "The complete orig_rco_hq_sweet_v2 cache, runtime scripts, and verification metadata are published publicly on Hugging Face and registered with tt-model-manager v5.1.",
-      deployCodeTitle: "One-line QuietBox 2 deployment (tt-model-manager v5.1)",
-      deployCode: "tt-model serve yunsooJ/hy4.1-flash-220b-gsq-rco-qb2",
-      copyLabel: "Copy",
+      deployIntro: "The V3 default production runtime (orig_rco_hq_sweet_v3) and the optional Matched-32K precision preset (orig_rco_hq_sweet_v2) ship together in one public Hugging Face package (commit 5a9169d, tt-model-manager schema 5.1, community catalog listed).",
+      deployCodeTitle: "Four Ready-to-Serve Profiles on QuietBox 2 (tt-model-manager v5.1)",
+      deployCode: "# Default V3: Dual-Slot 2x256K + 4:1 Indexer + B=2x4 DFly2.1 + 0-VRAM Vision (orig_rco_hq_sweet_v3)\ntt-model serve yunsooJ/hy4.1-flash-220b-gsq-rco-qb2\n\n# Text-only V3 (disables CPU SigLIP2 Vision for lower host DDR5 usage)\ntt-model serve yunsooJ/hy4.1-flash-220b-gsq-rco-qb2 --profile zero-pcie-novision\n\n# Deterministic Autoregressive V3 (DFly2.1 OFF, ~47.4 tok/s AR baseline)\ntt-model serve yunsooJ/hy4.1-flash-220b-gsq-rco-qb2 --profile zero-pcie-nodfly\n\n# Optional Matched-32K Max-Precision Preset (orig_rco_hq_sweet_v2, 107.67 GiB)\ntt-model serve yunsooJ/hy4.1-flash-220b-gsq-rco-qb2 --profile zero-pcie-sweet-v2",
+      copyLabel: "Copy Default Command",
       copiedLabel: "Copied",
       sourcesTitle: "Primary Sources & Verification Artifacts",
       sources: [
-        { label: "Hugging Face Published Package: yunsooJ/hy4.1-flash-220b-gsq-rco-qb2", url: "https://huggingface.co/yunsooJ/hy4.1-flash-220b-gsq-rco-qb2" },
-        { label: "GitHub Sanitized Receipts & Logs: models/hy4.1-flash-220b/receipts/", url: "https://github.com/controlguy-ys/tt-notes/tree/main/models/hy4.1-flash-220b/receipts" },
+        { label: "Hugging Face Published V3 Package (commit 5a9169d): yunsooJ/hy4.1-flash-220b-gsq-rco-qb2", url: "https://huggingface.co/yunsooJ/hy4.1-flash-220b-gsq-rco-qb2" },
+        { label: "GitHub Sanitized Receipts & Logs (37 files: V3 + V2): models/hy4.1-flash-220b/receipts/", url: "https://github.com/controlguy-ys/tt-notes/tree/main/models/hy4.1-flash-220b/receipts" },
         { label: "Upstream Model Weights: tencent/Hy4.1-flash", url: "https://huggingface.co/tencent/Hy4.1-flash" },
         { label: "QuietBox 2 Technical Observatory Hub", url: "./index.html?lang=en" }
       ],
-      footerLead: "Tenstorrent QuietBox 2 · Hy4.1-flash 220B Technical Report (orig_rco_hq_sweet_v2)"
+      footerLead: "Tenstorrent QuietBox 2 · Hy4.1-flash 220B V3 Technical Report (sweet_v3 Default + sweet_v2 Preset)"
     },
 
     ko: {
-      pageTitle: "QuietBox 2의 Hy4.1-flash 220B: 무손실 추론 및 Zero-PCIe 배포 리포트",
+      pageTitle: "QuietBox 2의 Hy4.1-flash 220B: V3 듀얼 슬롯 2x256K, B=2x4 DFly2.1 및 Matched-32K 추론 리포트",
       h1: "QuietBox 2의 Hy4.1-flash 220B",
-      subtitle: "4개의 Blackhole P300c 칩에서 BFP2를 완전히 배제한 GSQ-RCO 패킹, Zero-PCIe TP=4 펌웨어, 비트 일치 DFly2.1 투기 디코딩을 구현했습니다.",
+      subtitle: "4개의 Blackhole P300c 칩에서 V3 기본 프로덕션(듀얼 슬롯 2x256K, 온칩 4:1 인덱서, B=2x4 동시 DFly2.1, 1초 미만 256K 웜 TTFT)과 선택형 sweet_v2 Matched-32K 고정밀 프리셋을 함께 제공합니다.",
       meta: [
-        "프리셋: orig_rco_hq_sweet_v2 (696 BFP8 + 52 BFP4, 0 BFP2)",
-        "메모리: 가중치 107.67 GiB + KV 6.75 GiB (114.42 / 115 GiB)",
-        "속도: 평균 85.53 / 최고 123.83 tok/s (DFly2.1 무손실)",
-        "내구성: 최고 42.01°C · ETH 재연결 0회 · 3,650+ 요청 검증"
+        "V3 기본: orig_rco_hq_sweet_v3 (93.04 GiB, 674 BFP8 + 74 BFP4, BFP2 0개, 듀얼 2x256K)",
+        "V3 동시성: B=2x4 단문 91.31 / 2x256K 81.11 tok/s · 256K 웜 350 ms / 1.01초",
+        "V2 프리셋: orig_rco_hq_sweet_v2 (107.67 GiB · AIME25 100% · GPQA 96% · 85.5/123.8 tok/s)",
+        "내구성: V3 최고 39.57°C (V2 42.01°C) · 스택 오류 0/480 · ETH 재연결 0회"
       ],
       headerLinks: {
         hub: "QuietBox 2 대시보드",
-        hf: "Hugging Face 패키지 ↗",
+        hf: "Hugging Face V3 패키지 ↗",
         receipts: "실측 로그 (GitHub) ↗"
       },
       toc: {
         overview: "개요 및 핵심 지표",
         explorer: "아키텍처 · 최적화 탐색기",
+        v3upgrade: "V3 듀얼 슬롯 2x256K",
         memory: "GDDR6 + DDR5 메모리 배치",
         breakthroughs: "핵심 병목 해결 기록",
-        benchmarks: "Matched-32K · KMMLU",
-        longctx: "128K NIAH · 비전 · 열 내구",
-        deploy: "원라인 실행 및 출처"
+        benchmarks: "V3 검증 · V2 Matched-32K",
+        longctx: "4K-256K NIAH · 비전 · 열 내구",
+        deploy: "4종 프로파일 실행 및 출처"
       },
       tocMeta: {
         title: "실리콘 검증 요약",
         items: [
           "모델: tencent/Hy4.1-flash (총 220B · 활성 13B)",
           "하드웨어: 4× Blackhole P300c (480 Tensix · 8링크 400G ETH)",
-          "호스트 RAM: 63.5B Engram mmap (GDDR6 0 MiB) + 0-VRAM ViT",
-          "게이트: Gate 1-4 통과 · AIME25 100% · GPQA 96%"
+          "V3 기본: sweet_v3 (93.04 GiB · 2x256K · B=2x4 · 39.57°C)",
+          "V2 프리셋: sweet_v2 (107.67 GiB · AIME25 100% · GPQA 96%)"
         ]
       },
       kpis: [
         {
-          label: "Matched-32K 고난도 추론",
+          label: "V3 듀얼 2x256K 웜 TTFT",
+          value: "350 ms / 1.01 s",
+          tone: "good",
+          sub: "sweet_v3 256K Path A (6,450배) / Path B DMA · NIAH 4/4 통과"
+        },
+        {
+          label: "V3 B=2x4 · 장문 Zero-PCIe",
+          value: "91.3 / 81.1 tok/s",
+          tone: "accent",
+          sub: "sweet_v3 2인 단문 / 2x256K 합산 · 장문 B=1 56.0/53.9/51.4"
+        },
+        {
+          label: "V3 Zero-BFP2 메모리 예산",
+          value: "3,966 / 4,080 MiB",
+          tone: "good",
+          sub: "93.04 GiB (V2 대비 -14.63 GiB) · 여유 +3.55 GiB · BFP2 0개"
+        },
+        {
+          label: "V2 Matched-32K 프리셋",
           value: "100.0% / 96.0%",
           tone: "good",
-          sub: "AIME25 30/30 (BF16 대비 +0.42 pp) · GPQA 48/50 (+3.24 pp)"
-        },
-        {
-          label: "Zero-PCIe + DFly2.1",
-          value: "85.5 / 123.8 tok/s",
-          tone: "accent",
-          sub: "평균 / 최고 속도 · 토큰 ID 100% 비트 일치 (5/5)"
-        },
-        {
-          label: "Zero-BFP2 메모리 예산",
-          value: "114.42 / 115 GiB",
-          tone: "good",
-          sub: "696 BFP8 + 52 BFP4 · BFP2 0개 · 63.5B Engram DDR5 상주"
-        },
-        {
-          label: "한국어 KMMLU 종합",
-          value: "70.9% / 73.3%",
-          tone: "good",
-          sub: "Direct (Muse 대비 +5.29 pp) · HARD CoT (+6.66 pp)"
+          sub: "sweet_v2 AIME25 30/30 · GPQA 48/50 · KMMLU-HARD CoT 73.3%"
         }
       ],
       bannerAlt: "4개의 Tenstorrent Blackhole P300c 다이가 8링크 이더넷 링과 호스트 DDR5 Engram 메모리를 결합해 Hy4.1-flash 220B를 실행하는 하드웨어 일러스트",
-      bannerCap: "4개의 Blackhole P300c 칩을 하나의 가상 가속기로 묶어 220B 모델을 구동합니다. 107.67 GiB의 BFP8/BFP4 가중치는 GDDR6에 전량 상주하고, 63.5B Engram 테이블은 호스트 DDR5에서 비동기 프리페치됩니다.",
+      bannerCap: "4개의 Blackhole P300c 칩을 하나의 가상 가속기로 묶어 220B 모델을 구동합니다. V3 orig_rco_hq_sweet_v3는 가중치를 93.04 GiB GDDR6에 담아 듀얼 2x256K KV + 4:1 인덱서(926 MiB/ch)를 온칩 상주시키고, 63.5B Engram 테이블은 호스트 DDR5에서 비동기 스트리밍합니다.",
       overviewBody: [
-        "2,200억 파라미터급 멀티모달 MoE 모델을 데스크톱 워크스테이션 한 대에 올리면 통상 파괴적인 2비트 양자화나 느린 CPU 오프로딩을 감수해야 합니다. Hy4.1-flash는 하드웨어 경계에 맞춰 깔끔하게 분할됩니다. 635억 개의 희소 Engram 조회 파라미터는 호스트 DDR5 mmap 비동기 프리페치로 가속기 메모리를 0바이트만 사용하므로, 4개 Blackhole P300c 칩의 가용 GDDR6 115 GiB 전체를 42층 트랜스포머 백본, 512-전문가 LatentMoE, 5층 DFly2.1 드래프터, 128K 온칩 KV 캐시에 온전히 배정할 수 있습니다.",
-        "공식 BF16 safetensors에서 이중 양자화 없이 직접 패킹하고 엄격한 BFP4 정밀도 하한선(696 BFP8 텐서, 52 BFP4 텐서, BFP2 0개, IQ3 0개)을 적용한 orig_rco_hq_sweet_v2 빌드는 공식 32K 사고 예산 기준 양자화 손실 0%를 입증했습니다. AIME25 30/30(100.0%), GPQA-Diamond 48/50(96.0%)을 기록하면서 비트 일치 DFly2.1 투기 디코딩으로 평균 85.53 tok/s, 최고 123.83 tok/s를 유지합니다."
+        "2,200억 파라미터급 멀티모달 MoE 모델을 데스크톱 워크스테이션 한 대에 올리면 통상 파괴적인 2비트 양자화나 느린 CPU 오프로딩을 감수해야 합니다. Hy4.1-flash는 하드웨어 경계에 맞춰 깔끔하게 분할됩니다. 635억 개의 희소 Engram 조회 파라미터는 호스트 DDR5 mmap 비동기 프리페치로 가속기 메모리를 0바이트만 사용하므로, 4개 Blackhole P300c 칩의 GDDR6 전체를 42층 트랜스포머 백본, 512-전문가 LatentMoE, 5층 DFly2.1 드래프터, 온칩 KV 캐시에 온전히 배정할 수 있습니다.",
+        "V3 기본 프로덕션 릴리즈(orig_rco_hq_sweet_v3, 가중치 93.04 GiB, 674 BFP8 + 74 BFP4, BFP2 0개, IQ3 0개)는 sweet_v2 대비 가중치를 14.63 GiB 줄여 듀얼 슬롯 2x256K 온칩 KV와 온칩 4:1 자동 인덱서를 채널당 3,966.49 / 4,080.00 MiB(+3.55 GiB 여유) 안에 수용했습니다. 이를 통해 226-350 ms Path A 웜 TTFT, 0.96-1.01초 Path B 256K 호스트 RAM DMA 복원, 49.4-56.0 tok/s 장문 Zero-PCIe 디코드, 2인 동시 B=2x4 DFly2.1(단문 91.31 tok/s, 2x256K 502K 토큰 81.11 tok/s)을 구현했습니다. 최대 정밀도가 필요한 단일 스트림용 sweet_v2 Matched-32K 프리셋(107.67 GiB, --profile zero-pcie-sweet-v2; AIME25 100.0%, GPQA-Diamond 96.0%, ARC-Challenge 97.99%, KMMLU-HARD CoT 73.33%)도 동일 패키지에 함께 유지됩니다."
       ],
       sections: {
         explorer: "인터랙티브 아키텍처 및 최적화 단계 탐색기",
+        v3upgrade: "V3 업그레이드: 듀얼 슬롯 2x256K, 온칩 4:1 인덱서 및 B=2x4 DFly2.1",
         memory: "이중 양자화 없는 메모리 배치 (GDDR6 + DDR5)",
         breakthroughs: "핵심 병목 해결 기록 및 돌파구",
-        benchmarks: "Matched-32K 고난도 추론 및 한국어 KMMLU 검증",
-        longctx: "장문 컨텍스트 NIAH (4K-128K), 0-VRAM 비전 및 내구성",
-        deploy: "원라인 배포 명령 및 1차 실측 출처"
+        benchmarks: "V3 프로덕션 게이트 및 V2 Matched-32K · KMMLU 검증",
+        longctx: "장문 컨텍스트 NIAH (4K-256K), 듀얼 2x256K, 비전 및 내구성",
+        deploy: "4종 프로파일 실행 및 1차 실측 출처"
       },
       explorerUi: {
-        modeEvolution: "6단계 최적화 타임라인",
+        modeEvolution: "7단계 최적화 타임라인",
         modeLayers: "42개 레이어 정밀도·모듈 맵",
         stageLabel: "최적화 마일스톤 선택",
-        telemetry: ["디코드 속도", "장문 기울기", "정합성 / 게이트", "GDDR6 가중치", "해결한 핵심 병목"],
+        telemetry: ["디코드 속도", "장문 / 웜 TTFT", "정합성 / 게이트", "GDDR6 사용량", "해결한 핵심 병목"],
         pipelineTitle: "활성 하드웨어 데이터플로우",
-        layerHint: "42개 트랜스포머 레이어(L00-L41) 중 원하는 칸을 클릭하면 어텐션 방식, 512-전문가 LatentMoE 정밀도, Engram DDR5 샤드 연결, 실측 패킹 코사인 유사도를 확인할 수 있습니다.",
-        legendSparse: "Sparse MLA (12층)",
-        legendSwa: "SWA-1024 링 (30층)",
-        legendBfp8: "MoE BFP8/BFP8 (6층 + L0 밀집)",
-        legendHybrid: "MoE BFP4 gu / BFP8 dn (18층)",
-        legendBfp4: "MoE BFP4/BFP4 (17층)",
-        legendEngram: "Engram DDR5 훅 (4층)",
+        presetV3: "V3 기본 (sweet_v3, 93.04 GiB)",
+        presetV2: "V2 프리셋 (sweet_v2, 107.67 GiB)",
+        layerHint: "V3 기본(sweet_v3)과 V2 고정밀 프리셋(sweet_v2)을 전환하고 42개 트랜스포머 레이어(L00-L41) 중 원하는 칸을 클릭하면 어텐션 엔진, 512-전문가 LatentMoE 정밀도, Engram DDR5 샤드 연결, 실측 패킹 코사인 유사도를 확인할 수 있습니다.",
+        legendV3: {
+          bfp8: "MoE BFP8/BFP8 (2층: L21, L24 + L0 밀집)",
+          hybrid: "MoE BFP4 gu / BFP8 dn (4층: L25, L35, L40, L41)",
+          bfp4: "MoE BFP4/BFP4 (35층, BFP2 0개)",
+          engram: "Engram DDR5 훅 (4층)"
+        },
+        legendV2: {
+          bfp8: "MoE BFP8/BFP8 (6층 + L0 밀집)",
+          hybrid: "MoE BFP4 gu / BFP8 dn (18층)",
+          bfp4: "MoE BFP4/BFP4 (17층, BFP2 0개)",
+          engram: "Engram DDR5 훅 (4층)"
+        },
         inspFields: {
           attn: "어텐션 엔진",
           ffn: "FFN / LatentMoE",
-          prec: "sweet_v2 포맷",
+          prec: "패킹 포맷",
           cos: "최소 패킹 코사인",
           engram: "호스트 Engram 샤드",
           role: "실리콘 역할"
@@ -557,46 +704,112 @@
           id: "s6",
           short: "Sweet-v2 32K",
           badge: "AIME25 100%",
-          title: "Zero-BFP2 orig_rco_hq_sweet_v2 및 Matched-32K 프로덕션",
+          title: "Zero-BFP2 orig_rco_hq_sweet_v2 및 Matched-32K 프리셋",
           tps: "85.5 / 123.8 tok/s",
           slope: "128K 웜 1.77초",
-          gate: "Gate 1-4 통과",
+          gate: "AIME 100% / GPQA 96%",
           mem: "114.42 / 115 GiB",
           fix: "BFP2 전량 제거 + 0-VRAM SigLIP2 CPU 비전",
           activeNodes: ["bh", "eth", "dfly", "kv", "engram", "vision"],
-          desc: "남아 있던 BFP2 MoE 텐서를 모두 BFP4/BFP8로 교체(696 BFP8 + 52 BFP4, 0 BFP2)해 정합성을 회복하고, AIME25 100.0%, GPQA-Diamond 96.0%, ARC-Challenge 97.99%, KMMLU-HARD CoT 73.33% 및 0.0 MiB VRAM CPU 비전을 완성했습니다."
+          desc: "남아 있던 BFP2 MoE 텐서를 모두 BFP4/BFP8로 교체(696 BFP8 + 52 BFP4, BFP2 0개)해 정합성을 회복하고, AIME25 100.0%, GPQA-Diamond 96.0%, ARC-Challenge 97.99%, KMMLU-HARD CoT 73.33% 및 0.0 MiB VRAM CPU 비전을 완성했습니다."
+        },
+        {
+          id: "s7",
+          short: "V3: 2x256K + B=2x4",
+          badge: "350ms / 91.3 t/s",
+          title: "V3 프로덕션: 듀얼 슬롯 2x256K, 온칩 4:1 인덱서 및 B=2x4 DFly2.1",
+          tps: "91.3 / 81.1 tok/s",
+          slope: "256K 웜 350ms",
+          gate: "KL=0.0 · NIAH 4/4",
+          mem: "93.04 GiB (+3.55G)",
+          fix: "온칩 4:1 인덱서 + 듀얼 2x256K + Path B DMA",
+          activeNodes: ["host", "engram", "vision", "pcie", "bh", "eth", "kv", "dfly"],
+          desc: "orig_rco_hq_sweet_v3로 가중치를 93.04 GiB(V2 대비 -14.63 GiB, BFP2 0개 유지)로 최적화해 듀얼 슬롯 2x256K KV와 온칩 4:1 인덱서를 3,966.5/4,080 MiB/ch에 통합했습니다. 장문 56.0/53.9/51.4 tok/s Zero-PCIe 디코드, 256K 웜 350 ms(Path A)/1.01초(Path B), 2인 동시 B=2x4 DFly2.1(단문 91.31 / 2x256K 81.11 tok/s), 610 ms 0-VRAM 비전을 최고 39.57°C에서 달성했습니다."
         }
       ],
       pipelineNodes: [
-        { id: "host", label: "Ryzen 7 9700X", sub: "토크나이저 · iHC · 슬롯 풀" },
+        { id: "host", label: "Ryzen 7 9700X", sub: "LRU OpenMP BPE · 락프리 RoPE" },
         { id: "engram", label: "DDR5 Engram mmap", sub: "63.5B BF16 · GDDR6 0 MiB" },
-        { id: "vision", label: "0-VRAM ViT CPU", sub: "SigLIP2 · 1.35초 TTFT" },
-        { id: "pcie", label: "4x PCIe Gen4 x4", sub: "도어벨 및 프리필 DMA" },
-        { id: "bh", label: "4x Blackhole P300c", sub: "480 Tensix · 107.67 GiB" },
-        { id: "eth", label: "8링크 400G ETH", sub: "0.62 us 링 All-Reduce" },
-        { id: "kv", label: "128K 온칩 KV", sub: "6.75 GiB · SWA-1024 + MLA" },
-        { id: "dfly", label: "5층 DFly2.1 드래프트", sub: "block=8 · 비트 일치" }
+        { id: "vision", label: "0-VRAM ViT CPU", sub: "SigLIP2 · V3 610 ms TTFT" },
+        { id: "pcie", label: "4x PCIe Gen4 x4", sub: "KV 덤프 7.0 GB/s · Path B 21.7 GB/s" },
+        { id: "bh", label: "4x Blackhole P300c", sub: "480 Tensix · V3 93.04 GiB" },
+        { id: "eth", label: "8링크 400G ETH", sub: "0.62 us 링 · 재연결 0회" },
+        { id: "kv", label: "2x256K 듀얼 슬롯 KV", sub: "926 MiB/ch · 온칩 4:1 인덱서" },
+        { id: "dfly", label: "5층 DFly2.1 B=2x4", sub: "2인 동시 서빙 · 비트 일치" }
       ],
-      memoryIntro: "Hy4.1-flash는 대용량 지식 조회 테이블과 추론 가중치를 명확히 분리합니다. 가속기 가중치는 모두 공식 BF16 safetensors에서 64바이트 정렬로 직접 패킹하며 이중 양자화가 전혀 없습니다. 128K 온칩 KV 예약을 포함해도 115.0 GiB 상한선 아래 0.58 GiB의 여유를 남깁니다.",
-      memorySvgCap: "4개 Blackhole P300c의 GDDR6(114.42 / 115.0 GiB)과 호스트 DDR5(63.5B Engram + 0-VRAM 비전 + 대화 슬롯 풀) 메모리 상주 구조.",
-      memoryHeaders: ["서브시스템 / 텐서 분류", "장비 및 계층", "정밀도", "메모리 사용량", "검증 게이트"],
+      v3Upgrade: {
+        intro: "V3(orig_rco_hq_sweet_v3, yunsooJ/hy4.1-flash-220b-gsq-rco-qb2 커밋 5a9169d 기본 프로파일)는 중후반 MoE 텐서 22개를 BFP8에서 BFP4로 재할당하면서도 BFP2 0개 원칙을 유지했습니다(674 BFP8 + 74 BFP4, KL = 0.0, 오라클 16/16 그리디 일치). 확보한 GDDR6 14.63 GiB를 바탕으로 5대 실리콘·런타임 업그레이드를 결합해 듀얼 사용자 2x256K 장문 서버를 구현했습니다.",
+        svgCap: "채널당 GDDR6 상주 예산(sweet_v2 대 sweet_v3), 4K-256K Path A 및 Path B 웜 TTFT(2.0초 목표선 대비), 실측 장문 Zero-PCIe 및 B=2x4 동시 DFly2.1 처리량.",
+        pillarsTitle: "V3 5대 핵심 아키텍처 업그레이드",
+        pillars: [
+          {
+            title: "온칩 4:1 압축 자동 인덱서 (IDX_K_POOL)",
+            spec: "L0 1.246 ms · cnt=2048 sorted=1 · c0_vs_c1_diff=0",
+            body: "각 Tensix 타일의 5개 Baby RISC-V 코어에서 직접 상위 2048 희소 토큰을 선별(grp514_nz=128/128)해 32K, 128K, 256K 장문 디코드를 호스트 이탈 없이 56.01, 53.93, 49.42-51.37 tok/s Zero-PCIe 고속 경로로 유지합니다."
+          },
+          {
+            title: "듀얼 슬롯 2x256K Zero-PCIe KV 및 Path B BAR4 WC DMA",
+            spec: "926 MiB/ch KV+인덱서 · 여유 +3.55 GiB · 복원 21.7 GB/s",
+            body: "256K 슬롯 2개를 GDDR6에 동시 상주(3,966.49 / 4,080.00 MiB/ch)시키고, 유휴 슬롯은 BH_HY4_OP_KV_DUMP(7.06 / 6.76 GB/s)로 DDR5에 보관한 뒤 병렬 BAR4 WC Path B DMA로 256K를 731.6 ms(총 웜 TTFT 0.964-1.006초)에 복원합니다."
+          },
+          {
+            title: "실제 2인 동시 B=2x4 DFly2.1 스케줄링",
+            spec: "단문 91.31 tok/s · 2x256K 81.11 tok/s (활성 502K 토큰)",
+            body: "슬롯 간 누출 0건(v3_dual_slot_b2x4_bitexact: top1=8/8, min_hfinal_cos=1.000000)으로 두 스트림을 온칩에서 동시에 추론합니다. 단문 동시 실행 시 양쪽 모두 단독 그리디 출력과 100% 비트 일치합니다."
+          },
+          {
+            title: "스레드 안전 LRU OpenMP BPE 프리픽스 토크나이저 캐시",
+            spec: "256K 멀티턴 반복 CPU 재토크나이징 ~1.4초 제거",
+            body: "동시 HTTP 스레드 간 검증된 BPE 프리픽스 토큰화 결과를 OpenMP 병렬 캐싱해 4K(226 ms)부터 256K(350 ms)까지 Path A 온칩 웜 TTFT를 즉시 확보합니다."
+          },
+          {
+            title: "락프리 원자적 페이지 Hy4RopeCache (1M+ 컨텍스트)",
+            spec: "262,143 사전 워밍 · 300K+ 무경합 확장 · max_err 2.98e-8",
+            body: "가변 RoPE 버퍼를 락프리 원자적 페이지 포인터로 교체해 256K까지 즉시 응답하고 2인 동시 스케줄링 중에도 300K-1M 구간으로 경합 없이 확장됩니다."
+          }
+        ],
+        compareTitle: "V3 기본 (orig_rco_hq_sweet_v3) 대 V2 고정밀 프리셋 (orig_rco_hq_sweet_v2)",
+        compareHeaders: ["비교 항목", "V3 기본 (orig_rco_hq_sweet_v3)", "V2 고정밀 프리셋 (orig_rco_hq_sweet_v2)"],
+        compareRows: [
+          { highlight: true, cells: ["실행 프로파일", "zero-pcie-dfly (기본), novision, nodfly", "zero-pcie-sweet-v2 (선택)"] },
+          { highlight: false, cells: ["GDDR6 가중치 (BFP2 0개)", "93.04 GiB (칩당 23.26 GiB · 2,978.5 MiB/ch · -14.63 GiB)", "107.67 GiB (칩당 26.92 GiB · 3,446.5 MiB/ch)"] },
+          { highlight: false, cells: ["포맷 구성", "674 BFP8 + 74 BFP4 (MoE: 8/8 2층, 4/8 4층, 4/4 35층)", "696 BFP8 + 52 BFP4 (MoE: 8/8 6층, 4/8 18층, 4/4 17층)"] },
+          { highlight: true, cells: ["온칩 KV 및 동시성", "듀얼 2x256K + 4:1 인덱서 (926 MiB/ch · B=2x4 2인 동시)", "단일 1x128K (6.75 GiB · B=1x8 단일 사용자)"] },
+          { highlight: true, cells: ["웜 TTFT (32K / 128K / 256K)", "Path A: 333 / 337 / 350 ms · Path B: 285 / 525 / 1,006 ms", "625 ms (32K) · 1,775 ms (128K) · 256K 호스트 페이징"] },
+          { highlight: false, cells: ["장문 디코드 (32K / 128K / 256K)", "56.01 / 53.93 / 49.42-51.37 tok/s (Zero-PCIe + 4:1 인덱서)", "32K 13.33 tok/s (호스트 보조 경로)"] },
+          { highlight: false, cells: ["단문 및 2인 동시 디코드", "수학 90.13 / 한국어 86.85 (B=1) · 단문 91.31 / 2x256K 81.11 (B=2x4)", "평균 85.53 / 최고 123.83 tok/s (B=1 5층 DFly2.1)"] },
+          { highlight: false, cells: ["0-VRAM CPU 비전 (SigLIP2)", "610.0 ms TTFT (GDDR6 0.0 MiB, OCR 7429)", "1,354.6 ms TTFT (GDDR6 0.0 MiB, OCR 7429)"] },
+          { highlight: true, cells: ["검증된 품질 리시트", "KL=0.0, 16/16 그리디, 수학 10/10, 파이썬 6/6, 한국어 3/3, NIAH 4/4", "Matched-32K AIME25 100%, GPQA 96%, ARC-C 97.99%, KMMLU 70.9%/73.3%"] },
+          { highlight: false, cells: ["최고 온도 및 패브릭", "최고 39.57°C (<=85°C) · 카나리 0/480 · ETH 재연결 0회", "최고 42.01°C (<=85°C) · 카나리 0/480 · ETH 재연결 0회"] }
+        ]
+      },
+      memoryIntro: "Hy4.1-flash는 대용량 지식 조회 테이블과 추론 가중치를 명확히 분리합니다. 가속기 가중치는 모두 공식 BF16 safetensors에서 64바이트 정렬로 직접 패킹하며 이중 양자화가 전혀 없습니다. V3(orig_rco_hq_sweet_v3)에서는 가중치를 93.04 GiB로 최적화해 채널당 468 MiB를 확보하고, 듀얼 2x256K KV + 4:1 인덱서를 3,966.49 / 4,080.00 MiB/ch(여유 3.55 GiB) 안에 배치했습니다.",
+      memorySvgCap: "초기 sweet_v2 114.42 / 115.0 GiB GDDR6 + 호스트 DDR5 상주 구조(상단 차트의 V3 93.04 GiB 듀얼 2x256K 채널 예산과 비교).",
+      memoryHeaders: ["서브시스템 / 텐서 분류", "장비 및 계층", "정밀도 (V3 / V2)", "메모리 사용량", "검증 게이트"],
       memoryRows: [
-        ["어텐션, IndexPool, 라우터, 공유 전문가, 임베딩, lm_head, 5층 DFly2.1", "4x Blackhole GDDR6", "BFP8 (696 텐서)", "107.67 GiB에 포함", "최소 코사인 0.999958 · 정렬 오류 0"],
-        ["후반·핵심 LatentMoE (L18-L41 dn, L21/24/25/31/34/41 gu+dn)", "4x Blackhole GDDR6", "BFP8 (BFP2 0개)", "dn 24층 + gu 6층", "평균 코사인 0.999972 · 하향 0건"],
-        ["초·중반 LatentMoE (L1-L17 gu+dn, 나머지 L18-L40 gu)", "4x Blackhole GDDR6", "BFP4 (52 텐서)", "칩당 총 26.92 GiB", "최소 코사인 0.993958 · IQ3/BFP2 0개"],
-        ["128K 온칩 Sparse MLA + SWA-1024 KV 캐시", "4x Blackhole GDDR6", "압축 Latent KV", "6.75 GiB (칩당 1.69 GiB)", "114.42 / 115.0 GiB (여유 0.58 GiB)"],
-        ["Engram 조회 샤드 4개 (L1, L11, L21, L31 · 6.6억 행)", "호스트 DDR5 (mmap)", "원본 BF16", "63.5B 파라미터 · VRAM 0 MiB", "해시 100% 일치 · 코사인 > 0.9999"],
-        ["SigLIP2 비전 타워 + 멀티턴 대화 슬롯 풀", "호스트 Zen 5 + DDR5", "BF16 / 고속 RAM 풀", "GDDR6 0.0 MiB", "비전 OCR 통과 · 128K 웜 1.77초"]
+        ["어텐션, IndexPool, 라우터, 공유 전문가, 임베딩, lm_head, 5층 DFly2.1", "4x Blackhole GDDR6", "BFP8 (V3 674 / V2 696 그룹)", "V3 BFP8 21.53 GiB", "최소 코사인 0.999958 · 정렬 오류 0"],
+        ["핵심 보호 LatentMoE (V3: L21/24 gu+dn, L25/35/40/41 dn)", "4x Blackhole GDDR6", "BFP8 (BFP2·IQ3 0개)", "V3: 8/8 2층 + 4/8 4층 (V2: 6+18층)", "평균 코사인 0.999971 · 오라클 KL = 0.0"],
+        ["나머지 LatentMoE (V3: 35층 gu+dn + 4층 gu · V2: 17층 + 18층)", "4x Blackhole GDDR6", "BFP4 (V3 74 / V2 52 그룹)", "V3 BFP4 71.51 GiB (총 93.04 GiB)", "최소 코사인 0.993840 (L23.dn) · BFP2 0개"],
+        ["V3 듀얼 슬롯 2x256K KV + 4:1 자동 인덱서 + 정적 스크래치", "4x Blackhole GDDR6", "압축 Latent KV + IDX_K_POOL", "926 + 62 MiB/ch (3,966.5/4,080)", "여유 +113.5 MiB/ch (3.55 GiB) · 칩당 31.04G"],
+        ["Engram 조회 샤드 4개 (L1, L11, L21, L31 · 6.6억 행)", "호스트 DDR5 (mmap)", "원본 BF16", "63.5B 파라미터 · VRAM 0 MiB", "해시 8/8 일치 · 코사인 > 0.9999"],
+        ["SigLIP2 비전 타워 + 멀티턴 호스트 RAM KV 슬롯 풀", "호스트 Zen 5 + DDR5", "BF16 / BAR4 WC DMA 풀", "GDDR6 0.0 MiB", "V3 비전 610 ms · 256K Path B 1.01초"]
       ],
-      breakthroughIntro: "실리콘 브링업 과정에서 실제로 마주친 6가지 핵심 장애와 실측 로그로 검증한 해결 과정입니다.",
+      breakthroughIntro: "초기 브링업부터 V3 듀얼 슬롯 업그레이드까지 실제로 마주친 7가지 핵심 장애와 실측 로그로 검증한 해결 과정입니다.",
       breakthroughLabels: { sym: "관측 현상", cause: "근본 원인", fix: "검증된 해결책" },
       breakthroughs: [
         {
-          title: "BFP2 전량 제거로 115 GiB 예산 안에서 추론 정확도 완전 회복",
+          title: "V3 예산 재설계로 듀얼 2x256K, 온칩 4:1 인덱서 및 1초 미만 256K 웜 복원 달성",
+          delta: "-14.63 GiB · 256K 웜 350 ms / 1.01초",
+          sym: "sweet_v2(107.67 GiB)에서는 32K 이상 장문에서 Zero-PCIe가 해제되어 10-18 tok/s로 느려졌고, 온칩 슬롯이 단일 128K에 머물렀으며, 256K 웜 턴마다 CPU BPE 재토크나이징에 ~1.4초가 소요되었습니다.",
+          cause: "채널당 3,446.5 MiB 가중치가 듀얼 256K KV와 압축 IDX_K_POOL 공간을 가로막았고, 호스트 측 희소 인덱싱과 비캐싱 BPE 토큰화가 장문 응답을 직렬화했습니다.",
+          fix: "orig_rco_hq_sweet_v3를 93.04 GiB(BFP2 0개, KL=0.0)로 패킹하고 4:1 상위 2048 인덱서를 5코어 Tensix 펌웨어(1.246 ms)로 이관했으며, BH_HY4_OP_KV_DUMP + 21.7 GB/s BAR4 WC Path B DMA, LRU OpenMP BPE 캐시 및 락프리 RoPE를 도입했습니다. 장문 56.0/53.9/51.4 tok/s, 256K 웜 350 ms / 1.01초, B=2x4 91.3 / 81.1 tok/s를 달성했습니다."
+        },
+        {
+          title: "BFP2 전량 제거로 GDDR6 예산 안에서 추론 정확도 완전 회복",
           delta: "0 BFP2 · L41 코사인 0.967 -> 0.985",
           sym: "초기 orig_rco_hq_sweet 기준선은 일부 MoE 층에 BFP2를 배치해 최종층 은닉 코사인이 en_math 0.9669, ko_capital 0.9802까지 내려갔습니다.",
           cause: "2비트 양자화 오차가 41개 라우팅 LatentMoE 층을 거치며 누적되어 4-스트림 iHC 잔차 혼합과 21층 Engram 게이팅을 흔들었습니다.",
-          fix: "orig_rco_hq_sweet_v2에서 모든 텐서의 최저 정밀도를 BFP4로 고정(696 BFP8 + 52 BFP4, 0 BFP2, 0 IQ3)해 가중치 107.67 GiB + KV 6.75 GiB = 114.42 / 115.0 GiB로 맞췄습니다. ko_capital이 0.99를 돌파했고 AIME25 100.0%를 달성했습니다."
+          fix: "sweet_v2(696 BFP8 + 52 BFP4, AIME25 100.0% / GPQA 96.0%)와 sweet_v3(674 BFP8 + 74 BFP4, KL = 0.0, 오라클 16/16 그리디 일치) 모두에서 최저 정밀도를 BFP4로 고정했습니다."
         },
         {
           title: "Turbo 패스 및 Shared-KV MLA로 장문 디코드 기울기 35배 절감",
@@ -610,34 +823,43 @@
           delta: "RV32F 0건 · 스택 오류 0/480",
           sym: "동시 실리콘 접근이나 잔여 펌웨어 상태가 BAR0 TLB 충돌 및 RV32IM 스칼라 부동소수점 트랩 위험을 유발했습니다.",
           cause: "Blackhole Baby RISC-V 코어는 RV32IM(스칼라 FP 하드웨어 없음)이며 4칩 리셋과 엄격한 스택 상한(BRISC 7,168 B 미만, TRISC 384 B 미만)을 지켜야 합니다.",
-          fix: "모든 펌웨어 빌드에 자동 Gate 2 ELF 정적 감사(금지 FP 명령 0건, [0x10, 0x20) ARC 영역 0 유지, 최대 BRISC 스택 1,376/7,168 B, TRISC 304/384 B)와 단일 소유권 실리콘 잠금 절차를 적용했습니다."
+          fix: "모든 V2·V3 펌웨어 빌드에 자동 Gate 2 ELF 정적 감사(V3 brisc_bh_hy4.bin 162,756 B: 금지 FP 0건, ARC [0x10, 0x20) 0 유지, BRISC 스택 1,872/7,168 B, TRISC 304/384 B)와 단일 소유권 잠금을 적용했습니다."
         },
         {
           title: "토큰별 P_b MLA 분리로 100% 비트 일치 DFly2.1 투기 디코딩 달성",
-          delta: "5/5 토큰 ID 일치 · 최고 123.83 tok/s",
+          delta: "V2·V3 비트 일치 · 최고 123.83 tok/s",
           sym: "초기 DFly2.1 다중 토큰 투기 검증 출력이 복잡한 프롬프트에서 DFly-OFF 그리디 출력과 미세하게 갈라졌습니다.",
           cause: "최대 8개 드래프트 토큰을 동시 검증할 때 공유 MLA P_b 중간 버퍼가 덮어쓰였고, 트리 구조 대신 평면 Engram n-gram 문맥이 쓰였습니다.",
-          fix: "펌웨어에서 토큰별 MLA P_b 슬롯을 분리하고 정확한 트리 인식 Engram 해싱을 연동했습니다. 5개 검증 프롬프트 모두 DFly-OFF와 토큰 ID 100% 일치, 평균 1.726배 / 최고 2.377배 가속(평균 tau=3.87)을 확인했습니다."
+          fix: "펌웨어에서 토큰별 MLA P_b 슬롯을 분리하고 정확한 트리 인식 Engram 해싱을 연동했습니다. V2(5/5)와 V3(3/3 및 B=2x4 단문 동시 100% 그리디 일치) 모두에서 비트 일치를 확인했습니다."
         },
         {
           title: "온칩 SWA-1024 원형 링 도입으로 장문 CoT 속도 3.19배 향상",
           delta: "max_tokens=2048에서 80.25 tok/s",
           sym: "프롬프트가 약 200토큰으로 짧아도 max_tokens=2048을 요청하면 Zero-PCIe 고속 경로에서 이탈해 속도가 떨어졌습니다.",
           cause: "런타임이 prompt_len + max_tokens < 2048 기준으로 고속 경로를 제한했고 온칩 슬라이딩 윈도우 크기가 512토큰으로 고정되어 있었습니다.",
-          fix: "온칩 슬라이딩 윈도우를 SWA-1024 원형 링으로 확장하고 진입 조건을 prompt_len < 2048만으로 분리했습니다. pos > 512와 pos > 1024 순환 구간 모두 100% 비트 일치로 80.25 tok/s(3.19배 가속)를 달성했습니다."
+          fix: "온칩 슬라이딩 윈도우를 SWA-1024 원형 링으로 확장하고 컨텍스트 구간별 고속 경로를 분리해 pos > 512와 pos > 1024 순환 구간 모두 100% 비트 일치로 80.25 tok/s(3.19배 가속)를 달성했습니다."
         },
         {
-          title: "Matched-32K 재실행으로 평가 잘림 편향 완전 제거",
+          title: "Matched-32K 재실행으로 평가 잘림 편향 완전 제거 (sweet_v2)",
           delta: "AIME25 90% -> 100% · GPQA 82% -> 96%",
           sym: "초기 AIME25(16K 상한: 90.0%)와 GPQA-Diamond(8K 상한: 82.0%) 점수가 비잘림 구간 100.0% 정확도에도 불구하고 공식 BF16보다 낮게 보였습니다.",
           cause: "고난도 사고(high effort)는 통상 10K-25K 토큰이 필요해 8K/16K 상한에서 GPQA 14/50문항과 AIME25 5/30문항이 최종 답안 전에 잘렸습니다.",
-          fix: "이전에 맞힌 문항과 틀린 문항을 구분하지 않고 잘린 전 문항을 공식 max_tokens=32768 예산으로 재평가한 결과 AIME25 30/30(100.0%), GPQA-Diamond 48/50(96.0%)을 기록해 양자화 손실이 없음을 입증했습니다."
+          fix: "orig_rco_hq_sweet_v2에서 잘린 전 문항을 공식 max_tokens=32768 예산으로 재평가한 결과 AIME25 30/30(100.0%), GPQA-Diamond 48/50(96.0%)을 기록해 양자화 손실이 없음을 입증했습니다."
         }
       ],
-      benchIntro: "모든 추론 벤치마크는 실제 QuietBox 2 운영 엔드포인트에서 공식 샘플링 파라미터(reasoning_effort=high, temp=0.9, top_p=1.0, max_tokens=32768)로 실행했으며, Tencent 공식 BF16 및 ISTA-DASLab 양자화 기준선과 직접 비교했습니다.",
-      benchSvgCap: "공식 BF16 및 ISTA-DASLab 대비 Matched-32K 추론 정확도(좌)와 Muse-Glimmer-1.5-30B 대비 45과목 한국어 KMMLU · KMMLU-HARD 비교(우).",
-      reasoningTitle: "Matched-32K 고난도 추론 및 양자화 무손실 검증",
-      reasoningHeaders: ["벤치마크", "QB2 sweet_v2 (실측)", "공식 BF16", "ISTA Q3_K_S", "ISTA IQ2_S", "BF16 대비", "세부 내역 · 온도"],
+      benchIntro: "모든 실측 검증 결과는 프리셋별로 명확히 구분하여 제공합니다. V3 기본(orig_rco_hq_sweet_v3, 93.04 GiB)은 Gate 1-4, BF16 오라클 정합성, 수학·파이썬·한국어 품질, 4K-256K NIAH 및 B=2x4 동시성으로 검증되었으며, 선택형 V2 프리셋(orig_rco_hq_sweet_v2, 107.67 GiB)은 Matched-32K AIME25·GPQA-Diamond·ARC-Challenge 및 45과목 KMMLU 공식 성적표를 보유합니다.",
+      v3BenchTitle: "V3 기본 (orig_rco_hq_sweet_v3) Gate 1-4 실리콘 및 품질 리시트",
+      v3BenchHeaders: ["V3 검증 스위트", "실측 결과 (sweet_v3)", "기준선 / 게이트", "하드웨어 · 온도"],
+      v3BenchRows: [
+        { highlight: true, cells: ["Gate 1 패커 (sweet_v3)", "93.04 GiB (674 BFP8 + 74 BFP4, BFP2 0개)", "3,966.5 / 4,080 MiB/ch (+3.55 GiB 여유)", "정렬 오류 0 · BFP4 최소 코사인 0.99384"] },
+        { highlight: false, cells: ["Gate 2 V3 펌웨어 실리콘 스위트", "10/10 통과 (DMA 7.06/6.76 GB/s)", "B=2x4 cos=1.0 · 4:1 인덱서 1.246 ms (오차 0)", "RV32F 0건 · 카나리 0/480 · 28.68°C"] },
+        { highlight: true, cells: ["Gate 3 BF16 Golden Oracle", "KL = 0.0 · 16/16 그리디 · 18/20 Top-20", "Engram 8/8 일치 · 일관성 4/4 · DFly 2/2", "ko 로짓 0.9893 · en 로짓 0.9796"] },
+        { highlight: true, cells: ["Gate 4 수학 · 파이썬 · 한국어", "수학 10/10 (100%) · 파이썬 6/6 (100%) · 한국어 3/3", "한자 누출 0 · ko_math 86.85 tok/s", "DFly 무손실 3/3 (90.1 / 77.6 / 39.6 t/s)"] },
+        { highlight: true, cells: ["Gate 4 B=2x4 2인 동시 실행", "단문 합산 91.31 t/s · 2x256K 합산 81.11 t/s", "overlap=1.0 · 단문 100% 그리디 · 누출 0건", "활성 502,067 토큰 · 최고 39.57°C"] }
+      ],
+      benchSvgCap: "V2 고정밀 프리셋(orig_rco_hq_sweet_v2): 공식 BF16 및 ISTA-DASLab 대비 Matched-32K 추론 정확도(좌)와 Muse-Glimmer-1.5-30B 대비 45과목 한국어 KMMLU · KMMLU-HARD 비교(우).",
+      reasoningTitle: "V2 고정밀 프리셋 (orig_rco_hq_sweet_v2): Matched-32K 고난도 추론 검증",
+      reasoningHeaders: ["벤치마크", "QB2 sweet_v2 (프리셋)", "공식 BF16", "ISTA Q3_K_S", "ISTA IQ2_S", "BF16 대비", "세부 내역 · 온도"],
       reasoningRows: [
         {
           highlight: true,
@@ -656,8 +878,8 @@
           cells: ["수학·파이썬 Pass@1 기본 검증", "100.0% (16/16)", "100.0%", "n/a", "n/a", "0.00 pp", "수학 10/10 · 코딩 6/6 · 총 110.5초"]
         }
       ],
-      kmmluTitle: "한국어 45과목 KMMLU · KMMLU-HARD 비교 (vs Muse-Glimmer-1.5-30B)",
-      kmmluHeaders: ["평가 스위트", "Hy4.1-flash 220B (QB2)", "Muse 30B RCO (QB2)", "Muse 30B BF16", "Muse RCO 대비", "도메인 하이라이트"],
+      kmmluTitle: "V2 고정밀 프리셋 (orig_rco_hq_sweet_v2): 한국어 45과목 KMMLU 비교 (vs Muse-Glimmer-1.5-30B)",
+      kmmluHeaders: ["평가 스위트", "Hy4.1-flash 220B (sweet_v2)", "Muse 30B RCO (QB2)", "Muse 30B BF16", "Muse RCO 대비", "도메인 하이라이트"],
       kmmluRows: [
         {
           highlight: true,
@@ -676,40 +898,43 @@
           cells: ["KMMLU-HARD CoT@4096 (90문항)", "73.33% (66/90)", "66.67%", "68.44%", "+6.66 pp", "비잘림 49/57 (85.96%) · 응용과학 77.27% · STEM 76.32%"]
         }
       ],
-      kmmluNote: "*Muse-Glimmer-1.5 CoT는 2K 출력에 맞춘 간결한 해설 형식을 사용한 반면, Hy4.1-flash의 고난도 사고 모드는 4K 이상 예산에서 진가를 발휘합니다(KMMLU-HARD CoT 73.33%, 비잘림 기준 85.96%).",
-      longctxIntro: "장문 컨텍스트 바늘 찾기(NIAH), 호스트 RAM 대화 슬롯 복원, 0-VRAM CPU 비전, 장시간 열 내구성을 운영 데몬 재시작 없이 연속으로 검증했습니다.",
-      niahHeaders: ["컨텍스트 구간", "프롬프트 토큰", "콜드 프리필 TTFT", "웜 슬롯 TTFT", "웜 복원 가속", "정답 회수"],
+      kmmluNote: "*Muse-Glimmer-1.5 CoT는 2K 출력에 맞춘 간결한 해설 형식을 사용한 반면, Hy4.1-flash의 고난도 사고 모드는 4K 이상 예산에서 진가를 발휘합니다(KMMLU-HARD CoT 73.33%, 비잘림 기준 85.96%). 위 Matched-32K 및 KMMLU 성적은 모두 orig_rco_hq_sweet_v2 기준입니다.",
+      longctxIntro: "V3(orig_rco_hq_sweet_v3)는 4K-256K 바늘 찾기(NIAH), 1초 미만 Path A 및 Path B 웜 슬롯 복원, 2인 동시 2x256K 서빙, 610 ms 0-VRAM CPU 비전, 최고 39.57°C 열 내구성을 단일 데몬에서 연속 검증했습니다.",
+      niahHeaders: ["컨텍스트 / 워크로드 (V3 sweet_v3)", "활성 토큰", "콜드 프리필", "Path A 웜", "Path B RAM DMA", "Zero-PCIe 디코드", "회수 / 격리"],
       niahRows: [
-        ["4K 구간", "4,156 tok", "42.34초 (98.2 tok/s)", "381.9 ms", "111배 가속", "통과 (4100 Hz)"],
-        ["32K 구간", "33,026 tok", "387.04초 (85.3 tok/s)", "624.6 ms", "620배 가속", "통과 (4833 Hz)"],
-        ["128K 구간", "129,669 tok", "1,645.28초 (78.8 tok/s)", "1,774.7 ms", "927배 가속", "통과 (4100 Hz)"],
-        ["1M 슬롯 구조", "최대 1,048,576", "128K 온칩 + 호스트 RAM", "페이징 KV 풀", "OOM 없음", "max_context=1M 준비"]
+        ["4K NIAH 구간", "4,146 tok", "30.59초 (135.5 t/s)", "226.2 ms (135배)", "온칩 상주", "28.8 tok/s (단문)", "통과 (4729 Hz)"],
+        ["32K NIAH 구간", "32,363 tok", "271.6초 (119.2 t/s)", "332.7 ms (816배)", "285.3 ms (DMA 95 ms)", "56.01 tok/s (tau 3.97)", "통과 (5813 Hz)"],
+        ["128K NIAH 구간", "130,368 tok", "727.4초 (179.2 t/s)", "337.5 ms (2,155배)", "524.6 ms (DMA 357 ms)", "53.93 tok/s (tau 3.85)", "통과 (7492 Hz)"],
+        ["256K NIAH 구간", "257,108 tok", "1,408-2,256초 (114-174 t/s)", "349.8 ms (6,450배)", "0.964-1.006초 (DMA 732 ms)", "49.42-51.37 tok/s", "통과 (9643 Hz)"],
+        ["2인 동시 2x256K (B=2x4)", "502,067 tok (2슬롯)", "듀얼 슬롯 상주", "669.2 / 344.4 ms", "overlap = 1.0", "합산 81.11 (월 69.51)", "슬롯 간 누출 0건*"],
+        ["단문 2인 동시 (B=2x4)", "82 + 54 tok (2슬롯)", "0.32-0.40초 TTFT", "슬롯 0 + 슬롯 1", "overlap = 1.0", "합산 91.31 (월 65.83)", "A·B 100% 그리디 일치"]
       ],
+      niahNote: "*2인 동시 2x256K(총 502,067 활성 토큰) 검증에서 슬롯 0은 9643 Hz를 정확히 회수했고, 슬롯 1은 슬롯 간 오염 없이 자체 해양학 문서 문맥을 100% 유지했습니다(슬롯 1의 no_think 응답에서 자체 로그 내 인접 수치 3540과 2954가 3549 Hz로 혼합됨).",
       visionCards: [
         {
-          title: "0-VRAM CPU SigLIP2 비전 워커",
-          spec: "GDDR6 0.0 MiB · TTFT 1,354.6 ms · 21.1 tok/s",
-          body: "Hy4.1-flash의 SigLIP2 비전 인코더 전체(3072차원 투영, 최대 1,048,576픽셀)를 호스트 Zen 5 AVX-512 코어에서 실행해 가속기 메모리를 전혀 쓰지 않습니다. 종단간 멀티모달 테스트에서 합성 이미지의 숫자(7429)와 빨강/파랑 색상 막대를 정확히 판독했습니다."
+          title: "0-VRAM CPU SigLIP2 비전 워커 (V3: 610 ms TTFT)",
+          spec: "GDDR6 0.0 MiB · TTFT 610.0 ms (V2 1,355 ms 대비 2.2배) · 28.0 tok/s",
+          body: "Hy4.1-flash의 SigLIP2-So400m 비전 인코더 전체(3072차원 투영, 최대 1,048,576픽셀)를 호스트 Zen 5 AVX-512 코어에서 실행해 가속기 메모리를 0 MiB만 사용합니다. GDDR6를 220B 가중치와 듀얼 2x256K KV에 온전히 비워두며 라이브 OCR 숫자(7429)를 정확히 판독했습니다."
         },
         {
-          title: "열·이더넷 링크 및 API 장시간 내구성",
-          spec: "최고 42.01°C (<= 85°C) · ETH 재연결 0회 · 3,650+ 요청",
-          body: "AIME25, GPQA-Diamond, ARC-Challenge, KMMLU 3,240문항, 128K NIAH에 걸쳐 137만 개 이상의 토큰을 생성하는 동안 최고 칩 온도는 42.01°C에 머물렀고, 이더넷 링크 재훈련 0회, 미복구 코드워드 0건, OpenAI SSE 추론·도구 호출 100% 통과를 유지했습니다."
+          title: "열·이더넷 링크 및 API 장시간 내구성 (V3: 최고 39.57°C)",
+          spec: "V3 최고 39.57°C (V2 42.01°C, 상한 85°C) · 카나리 0/480 · ETH 재연결 0회",
+          body: "V3 Gate 2-4 전체 스트레스(펌웨어 10/10, 4K-256K NIAH, 2인 동시 2x256K, 수학 10/10, 파이썬 6/6, 한국어 3/3)와 V2의 3,652+ Matched-32K/KMMLU 요청에 걸쳐 칩 온도가 85°C 감시 상한 대비 42°C 이상 여유를 유지했고 ETH 재연결·미복구 코드워드가 0건이었습니다."
         }
       ],
-      deployIntro: "orig_rco_hq_sweet_v2 캐시, 실행 스크립트, 검증 메타데이터 전체가 Hugging Face에 공개되었으며 tt-model-manager v5.1 카탈로그에 정식 등록되어 있습니다.",
-      deployCodeTitle: "QuietBox 2 원라인 실행 명령 (tt-model-manager v5.1)",
-      deployCode: "tt-model serve yunsooJ/hy4.1-flash-220b-gsq-rco-qb2",
-      copyLabel: "복사",
+      deployIntro: "V3 기본 프로덕션 런타임(orig_rco_hq_sweet_v3)과 선택형 Matched-32K 고정밀 프리셋(orig_rco_hq_sweet_v2)이 하나의 공개 Hugging Face 패키지(커밋 5a9169d, tt-model-manager schema 5.1, 커뮤니티 카탈로그 등재)로 제공됩니다.",
+      deployCodeTitle: "QuietBox 2 4종 프로파일 실행 명령 (tt-model-manager v5.1)",
+      deployCode: "# V3 기본: 듀얼 2x256K + 4:1 인덱서 + B=2x4 DFly2.1 + 0-VRAM 비전 (orig_rco_hq_sweet_v3)\ntt-model serve yunsooJ/hy4.1-flash-220b-gsq-rco-qb2\n\n# V3 텍스트 전용 (호스트 DDR5 절감을 위해 CPU SigLIP2 비전 비활성화)\ntt-model serve yunsooJ/hy4.1-flash-220b-gsq-rco-qb2 --profile zero-pcie-novision\n\n# V3 결정적 자동회귀 모드 (DFly2.1 OFF, ~47.4 tok/s AR 기준선)\ntt-model serve yunsooJ/hy4.1-flash-220b-gsq-rco-qb2 --profile zero-pcie-nodfly\n\n# 선택형 Matched-32K 최고 정밀도 프리셋 (orig_rco_hq_sweet_v2, 107.67 GiB)\ntt-model serve yunsooJ/hy4.1-flash-220b-gsq-rco-qb2 --profile zero-pcie-sweet-v2",
+      copyLabel: "기본 명령 복사",
       copiedLabel: "복사됨",
       sourcesTitle: "1차 실측 출처 및 검증 산출물",
       sources: [
-        { label: "Hugging Face 공개 패키지: yunsooJ/hy4.1-flash-220b-gsq-rco-qb2", url: "https://huggingface.co/yunsooJ/hy4.1-flash-220b-gsq-rco-qb2" },
-        { label: "GitHub 검증 로그 및 리시트: models/hy4.1-flash-220b/receipts/", url: "https://github.com/controlguy-ys/tt-notes/tree/main/models/hy4.1-flash-220b/receipts" },
+        { label: "Hugging Face 공개 V3 패키지 (커밋 5a9169d): yunsooJ/hy4.1-flash-220b-gsq-rco-qb2", url: "https://huggingface.co/yunsooJ/hy4.1-flash-220b-gsq-rco-qb2" },
+        { label: "GitHub 검증 로그 및 리시트 (37종: V3 + V2): models/hy4.1-flash-220b/receipts/", url: "https://github.com/controlguy-ys/tt-notes/tree/main/models/hy4.1-flash-220b/receipts" },
         { label: "업스트림 원본 가중치: tencent/Hy4.1-flash", url: "https://huggingface.co/tencent/Hy4.1-flash" },
         { label: "QuietBox 2 통합 기술 대시보드", url: "./index.html?lang=ko" }
       ],
-      footerLead: "Tenstorrent QuietBox 2 · Hy4.1-flash 220B 기술 리포트 (orig_rco_hq_sweet_v2)"
+      footerLead: "Tenstorrent QuietBox 2 · Hy4.1-flash 220B V3 기술 리포트 (sweet_v3 기본 + sweet_v2 프리셋)"
     }
   };
 })();

@@ -29,7 +29,7 @@
 
 | 模型系列 | 本地路由 (English) | 模态 | 上下文 | 已发布 HF 包 | QB2 实测最佳成绩 |
 |---|---|---|---:|---:|---|
-| **Hy4.1-flash (220B MoE)** | [models/hy4.1-flash-220b/](../../models/hy4.1-flash-220b/README.md) | 文本 + 视觉 | 128K / **1M** | 1 | **AIME25 `100.0%`（`30/30`）· GPQA-Diamond `96.0%`（`48/50`）· ARC-C `97.99%`** · KMMLU Direct **`70.89%`** / HARD CoT **`73.33%`** · **`85.5 avg / 123.8 peak tok/s`**（`orig_rco_hq_sweet_v2`，`0 BFP2`） |
+| **Hy4.1-flash (220B MoE)** | [models/hy4.1-flash-220b/](../../models/hy4.1-flash-220b/README.md) | 文本 + 视觉 | **2×256K** / 1M | 1 | **V3（`sweet_v3` 默认，`93.04 GiB`，`0 BFP2`）**：双槽 `2×256K`、`B=2×4` **`91.3 / 81.1 tok/s`**、`256K` 热启动 **`350 ms / 1.0 s`**、数学 `10/10`、Python `6/6`、视觉 `610 ms` · **V2（`sweet_v2` 预设）**：**AIME25 `100.0%` · GPQA `96.0%` · ARC-C `97.99%`** · KMMLU Direct `70.89%` / HARD CoT `73.33%` · `85.5 / 123.8 tok/s` |
 | **Muse-Glimmer-1.5-30B** | [models/muse-glimmer-1.5-30b/](../../models/muse-glimmer-1.5-30b/README.md) | 文本 + 视觉 / 视频 | 32K / **1M** | 2 | **KMMLU CoT `77.78%`**（`orig_rco_hq`，**`809.5 tok/s`**）· 峰值 **`1,078.4 tok/s`**（`orig_bfp4`）· TTNN B=32 **`1,115.8 tok/s`** |
 | **DeepSeek-V4.1-Flash-1214 (748.5B MoE)** | [models/deepseek-v4.1-flash-1214/](../../models/deepseek-v4.1-flash-1214/README.md) | 文本 + 视觉 | **1M** | 1 | **`116.2 avg / 150.9 peak tok/s`** · 100% GDDR6（`123 GiB`，`0` CPU 专家）· 1M Warm **`129 ms`** · 1M Needle **4/4** |
 | **Qwen4-35B-A3B** | [models/qwen4-35b-a3b/](../../models/qwen4-35b-a3b/README.md) | 文本 + 视觉 | 32K–**1M** | 4 | **`448.2 avg / 668.8 peak tok/s`**（`tt-lab` `IQ3_XXS`）· 1M Cold **`58.35s`** / Warm **`1.83s`** · GSM8K **98–99%** · Phase C 实芯片验证：**`bh_hw_4.8` 峰值 `511.7 tok/s`**（`R²=0.9995`，较 ISTA 实测 KL `-27.36%`） |
@@ -45,7 +45,7 @@
 
 | # | Hugging Face 仓库 | 模型路由 | 运行时 / 类型 | 精度与核心特性 | 更新日期 |
 |---:|---|---|---|---|---|
-| 1 | [yunsooJ/hy4.1-flash-220b-gsq-rco-qb2](https://huggingface.co/yunsooJ/hy4.1-flash-220b-gsq-rco-qb2) | [hy4.1-flash-220b](../../models/hy4.1-flash-220b/README.md) | `bh-hy4` Zero-PCIe C++20（`http-server`, schema 5.1, 目录收录） | 原始 BF16 → `orig_rco_hq_sweet_v2`（`107.67 GiB`，`0 BFP2`），5L DFly2.1，0-VRAM Engram 与 SigLIP2 视觉，1M | 2027-01-01 |
+| 1 | [yunsooJ/hy4.1-flash-220b-gsq-rco-qb2](https://huggingface.co/yunsooJ/hy4.1-flash-220b-gsq-rco-qb2) | [hy4.1-flash-220b](../../models/hy4.1-flash-220b/README.md) | `bh-hy4-v3` Zero-PCIe C++20（`http-server`, schema 5.1, 目录收录） | V3 默认 `orig_rco_hq_sweet_v3`（`93.04 GiB`，`0 BFP2`，双槽 `2×256K`，`4:1` 片上索引，`B=2×4` DFly2.1，`610 ms` 视觉）+ 可选 `sweet_v2` 预设（4 配置） | 2027-01-02 |
 | 2 | [yunsooJ/muse-glimmer-1.5-30b-qb2](https://huggingface.co/yunsooJ/muse-glimmer-1.5-30b-qb2) | [muse-glimmer-1.5-30b](../../models/muse-glimmer-1.5-30b/README.md) | `bh-muse-1k` Zero-PCIe C++20（`http-server`, schema 5.1） | 原始 BF16 → `orig_rco_hq`（`5.51 GB/die`）、`orig_bfp4`（`4.20 GB/die`）、DFlash-2、0-VRAM 视觉 | 2026-12-28 |
 | 3 | [yunsooJ/muse-glimmer-1.5-30b-tenstorrent-uncensored-qb2](https://huggingface.co/yunsooJ/muse-glimmer-1.5-30b-tenstorrent-uncensored-qb2) | [muse-glimmer-1.5-30b](../../models/muse-glimmer-1.5-30b/README.md) | `vllm-plugin` / TTNN 4-Chip（schema 5.1） | `multi-agent-256k`（`2.36M` KV）与 `long-context-1m`、Banked DFlash-2、图像与视频理解 | 2026-12-28 |
 | 4 | [yunsooJ/DeepSeek-V4.1-Flash-1214-GSQ-RCO-QB2](https://huggingface.co/yunsooJ/DeepSeek-V4.1-Flash-1214-GSQ-RCO-QB2) | [deepseek-v4.1-flash-1214](../../models/deepseek-v4.1-flash-1214/README.md) | `bh-gsq-tp4` v6.2（`http-server`, schema 5.1） | 748.5B MoE `IQ1_M`（`123 GiB`）+ Engram `IQ4_NL` + DSpark-3 `MXFP4` + `mmproj-Q8_0`，1M + Smart Queue | 2026-12-26 |
@@ -63,7 +63,8 @@
 
 | 模型 | 预设 / 引擎 | 单芯片显存 | 解码 / 峰值吞吐 | 预填充 / TTFT | 精度与质量门控 |
 |---|---|---:|---|---|---|
-| **Hy4.1-flash (220B MoE)** *(在线)* | `bh-hy4` `orig_rco_hq_sweet_v2` | **26.92 GiB**（含 128K KV 共 `114.42 GiB`） | **`85.5 avg / 123.8 peak tok/s`**（`5L DFly2.1`） | 4K/32K/128K Warm **`0.38 / 0.62 / 1.77 s`** | **AIME25 `100%` · GPQA `96%` · ARC-C `97.99%`** · KMMLU Direct `70.89%` / HARD CoT `73.33%` |
+| **Hy4.1-flash (220B MoE)** *(V3 在线)* | `bh-hy4-v3` `orig_rco_hq_sweet_v3` | **23.26 GiB**（含 `2×256K` KV `31.04 GiB/芯`） | **短文 `91.3` / `2×256K` `81.1`（`B=2×4` 总计）** · 长文 `56.0 / 53.9 / 51.4` | `4K–256K` Path A **`226–350 ms`** · Path B **`0.29–1.01 s`** | **`KL=0.0` · `4/4` NIAH `4K–256K` · 数学 `10/10` · Python `6/6` · 韩语 `3/3`** · 视觉 `610 ms` · `39.57°C` |
+| **Hy4.1-flash (220B MoE)** *(V2 预设)* | `bh-hy4` `orig_rco_hq_sweet_v2` | **26.92 GiB**（含 `1×128K` KV 共 `114.42 GiB`） | **`85.5 avg / 123.8 peak tok/s`**（`B=1` `5L DFly2.1`） | 4K/32K/128K Warm **`0.38 / 0.62 / 1.77 s`** | **AIME25 `100%` · GPQA `96%` · ARC-C `97.99%`** · KMMLU Direct `70.89%` / HARD CoT `73.33%` |
 | **Muse-Glimmer-1.5-30B** | `bh-muse-1k` `orig_rco_hq` | **5.51 GB** | `81–156` B=1 · **`809.5 tok/s`** B=2 PLD | `52.2 ms` TTFT | **KMMLU CoT `77.78%`**（`350/450`）· KO_20 `75.0%` · 0-VRAM 视觉 |
 | **Muse-Glimmer-1.5-30B** | `bh-muse-1k` `orig_bfp4` | **4.20 GB** | `87–175` B=1 · **`1,078.4 tok/s`** B=2 峰值 | `~50 ms` TTFT | KMMLU CoT `73.11%` · 100% 无损校验 |
 | **Muse-Glimmer-1.5-30B** | `vllm-plugin` `multi-agent-256k` / `1m` | 14.86 GB KV | `102.9–205.2` B=1 · **`1,115.8 tok/s`** B=32 | `163.7 ms`（13K warm） | 64K Needle 100% · OpenCode `95/100` · 视频 3 场景 `2.38s` |

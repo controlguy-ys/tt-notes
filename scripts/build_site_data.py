@@ -68,7 +68,7 @@ def build_receipts_bundle(repo_root: pathlib.Path) -> dict[str, Any]:
     # 4. MiniMax-H3 verified Arm I/H DiT receipt
     mm_rep = load_json(mm_dir / "arm_h_benchmark_report.json")
 
-    # 5. Hy4.1-flash 220B verified Gate 1-4, Matched-32K & KMMLU receipts
+    # 5. Hy4.1-flash 220B verified V2 + V3 Gate 1-4, Matched-32K & KMMLU receipts
     hy4_g1 = load_json(hy4_dir / "gate1_packer_sweet_v2_receipt.json")
     hy4_g4 = load_json(hy4_dir / "gate4_prod_receipt.json")
     hy4_aime = load_json(hy4_dir / "hy4_aime25_32k_result.json")
@@ -78,6 +78,11 @@ def build_receipts_bundle(repo_root: pathlib.Path) -> dict[str, Any]:
     hy4_kc = load_json(hy4_dir / "hy4_kmmlu_cot_result.json")
     hy4_khd = load_json(hy4_dir / "hy4_kmmlu_hard_direct_result.json")
     hy4_khc = load_json(hy4_dir / "hy4_kmmlu_hard_cot_result.json")
+    hy4_v3_sum = load_json(hy4_dir / "V3_GOAL_SUMMARY_RECEIPT.json")
+    hy4_v3_c1 = load_json(hy4_dir / "v3_gate4_c1_v2_receipt.json")
+    hy4_v3_c2a = load_json(hy4_dir / "v3_gate4_c2a_niah_256k_receipt.json")
+    hy4_v3_c2b = load_json(hy4_dir / "v3_gate4_c2b_2x256k_receipt.json")
+    hy4_v3_qual = load_json(hy4_dir / "v3_quality_math_code.json")
 
     # 6. Qwen4-35B-A3B Blackhole-Native GSQ-RCO sensitivity & Pareto study receipts
     q_p0 = load_json(qwen_dir / "pass0_teacher.json")
@@ -330,6 +335,38 @@ def build_receipts_bundle(repo_root: pathlib.Path) -> dict[str, Any]:
             "peakTempC": round(max(hy4_gpqa["peak_chip_temps_c"]), 2),
             "visionTtftMs": round(hy4_g4["sections"]["vision_e2e"]["vision_response"]["ttft_ms"], 1),
             "warm128kMs": round(hy4_g4["sections"]["niah_longctx"]["cases"][-1]["warm_ttft_ms"], 1),
+            "v3": {
+                "preset": hy4_v3_sum["gate1_packer"]["preset"],
+                "hfCommit": "5a9169d",
+                "weightsTotalGib": round(hy4_v3_sum["gate1_packer"]["weights_total_gib"], 2),
+                "perChipWeightsGib": round(hy4_v3_sum["gate1_packer"]["weights_total_gib"] / 4.0, 2),
+                "liveChipDramGib": round(hy4_v3_sum["live_server_cutover"]["dram_used_chip_gib"], 2),
+                "channelUsedMib": round(hy4_v3_sum["gate1_packer"]["two_x_256k_budget"]["projected_total_mib_ch"], 2),
+                "channelLimitMib": round(hy4_v3_sum["gate1_packer"]["two_x_256k_budget"]["channel_limit_mib"], 1),
+                "headroomGib": round(hy4_v3_sum["gate1_packer"]["two_x_256k_budget"]["headroom_4chip_gib"], 2),
+                "bfp8Groups": 674,
+                "bfp4Groups": 74,
+                "bfp2Count": hy4_v3_sum["gate1_packer"]["bfp2_count"],
+                "zpcieSlots": hy4_v3_sum["live_server_cutover"]["zpcie_slots"],
+                "zpcieSlotKvCap": hy4_v3_sum["live_server_cutover"]["zpcie_slot_kv_cap"],
+                "b2x4ShortSumTps": round(hy4_v3_c1["results"]["b2x4_concurrent"]["short_b2x4"]["agg_tps_sum"], 2),
+                "b2x4ShortWallTps": round(hy4_v3_c1["results"]["b2x4_concurrent"]["short_b2x4"]["agg_tps_wall"], 2),
+                "b2x4Dual256kSumTps": round(hy4_v3_c2b["dual_2x256k_concurrent"]["agg_tps_sum"], 2),
+                "b2x4Dual256kWallTps": round(hy4_v3_c2b["dual_2x256k_concurrent"]["agg_tps_wall"], 2),
+                "dual256kCombinedTokens": hy4_v3_c2b["dual_2x256k_concurrent"]["combined_active_tokens"],
+                "warm4kPathAMs": round(hy4_v3_c2a["results"]["niah_ttft"]["cases"][0]["warm_onchip_ttft_ms"], 1),
+                "warm32kPathAMs": round(hy4_v3_c2a["results"]["niah_ttft"]["cases"][1]["warm_onchip_ttft_ms"], 1),
+                "warm128kPathAMs": round(hy4_v3_c2a["results"]["niah_ttft"]["cases"][2]["warm_onchip_ttft_ms"], 1),
+                "warm256kPathAMs": round(hy4_v3_c2b["user_a_256k"]["warm_onchip_ttft_ms"], 1),
+                "warm256kPathBMs": round(hy4_v3_c2b["path_b_256k_host_ram_restore"]["warm_ram_ttft_ms"], 1),
+                "decode32kTps": round(hy4_v3_c2a["results"]["niah_ttft"]["cases"][1]["warm_onchip_decode_tps"], 2),
+                "decode128kTps": round(hy4_v3_c2a["results"]["niah_ttft"]["cases"][2]["warm_onchip_decode_tps"], 2),
+                "decode256kTps": round(hy4_v3_c2b["user_a_256k"]["warm_onchip_decode_tps"], 2),
+                "visionTtftMs": round(hy4_v3_c1["results"]["vision"]["ttft_ms"], 1),
+                "mathAccPct": round(hy4_v3_qual["math"]["acc_pct"], 1),
+                "codingPass1Pct": round(hy4_v3_qual["coding"]["pass_at_1_pct"], 1),
+                "peakTempC": round(hy4_v3_sum["overall_peak_temp_c"], 2),
+            },
         },
         "minicpm5": {
             "modelId": "openbmb/MiniCPM5-15B-A2.5B",
@@ -410,9 +447,9 @@ def build_receipts_bundle(repo_root: pathlib.Path) -> dict[str, Any]:
             {
                 "id": "yunsooJ/hy4.1-flash-220b-gsq-rco-qb2",
                 "model": "Hy4.1-flash (220B)",
-                "engine": "bh-hy4 Zero-PCIe TP=4 + DFly2.1",
-                "precision": "orig_rco_hq_sweet_v2 (696 BFP8 + 52 BFP4, 0 BFP2 · 114.42/115 GiB)",
-                "highlight": "AIME25 100% · GPQA 96% · KMMLU-HARD CoT 73.3% · 85.5 / 123.8 tok/s · 0-VRAM Vision",
+                "engine": "bh-hy4-v3 Zero-PCIe TP=4 + B=2x4 DFly2.1",
+                "precision": "V3 Default sweet_v3 (93.04 GiB, Dual 2x256K, 0 BFP2) + optional sweet_v2 (107.67 GiB)",
+                "highlight": "V3: B=2x4 91.3/81.1 t/s · 256K Warm 350ms/1.01s · Vision 610ms · V2: AIME25 100% / GPQA 96%",
                 "route": "https://github.com/controlguy-ys/tt-notes/blob/main/models/hy4.1-flash-220b/README.md",
             },
             {

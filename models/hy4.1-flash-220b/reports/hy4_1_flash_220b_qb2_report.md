@@ -2,9 +2,9 @@
 
 [← Back to Hy4.1-flash Hub](../README.md) · [Back to Root Router](../../../README.md)
 
-We ported Tencent's 220B hybrid MoE model (`tencent/Hy4.1-flash`, including 4× 31.68 GB Engram tables, 5-layer DFly2.1 drafter, and SigLIP2-So400m Vision) to a single Tenstorrent QuietBox 2 (`4× Blackhole P300c`, `130.56 GiB` GDDR6) using direct BF16 Custom GSQ-RCO packing (`114.42 / 115.0 GiB`, `0 BFP2`, `0 IQ3`) and bare-metal Zero-PCIe RISC-V/Tensix firmware. Across unbiased Matched-32K and Korean benchmarks on real silicon, the engine beats official BF16 on AIME25 (`100.00%`, `30/30`), GPQA-Diamond (`96.00%`, `48/50`), and ARC-Challenge (`97.99%`, `293/299`) while delivering `85.53 avg / 123.83 peak tok/s` lossless DFly2.1 decode at a worst-case die temperature of `42.01°C`.
+We ported Tencent's 220B hybrid MoE model (`tencent/Hy4.1-flash`, including 4× 31.68 GB Engram tables, 5-layer DFly2.1 drafter, and SigLIP2-So400m Vision) to a single Tenstorrent QuietBox 2 (`4× Blackhole P300c`, `130.56 GiB` GDDR6) using direct BF16 Custom GSQ-RCO packing (`0 BFP2`, `0 IQ3`) and bare-metal Zero-PCIe RISC-V/Tensix firmware. The **V3 default production release (`orig_rco_hq_sweet_v3`, `93.04 GiB` weights)** frees `14.63 GiB` GDDR6 to host **Dual-Slot `2×256K` on-chip KV + on-chip 4:1 Auto-Indexer** (`3,966.49 / 4,080.00 MiB/ch`, `+3.55 GiB` headroom), delivering **`<= 1.0 s` `256K` warm TTFT** (`350 ms` Path A / `0.96–1.01 s` Path B DMA), **`49.4–56.0 tok/s`** long-context Zero-PCIe decode, and **true dual-user `B=2×4` concurrent DFly2.1** (`91.31 tok/s` short / `81.11 tok/s` across `502,067` active `2×256K` tokens) at `39.57°C` peak die temperature. Alongside V3, the optional **V2 Matched-32K precision preset (`orig_rco_hq_sweet_v2`, `107.67 GiB` weights)** remains available via `--profile zero-pcie-sweet-v2`, verified above official BF16 on AIME25 (`100.00%`, `30/30`), GPQA-Diamond (`96.00%`, `48/50`), and ARC-Challenge (`97.99%`, `293/299`) at `85.53 avg / 123.83 peak tok/s` single-stream DFly2.1 decode (`42.01°C` peak).
 
-> **Published Package**: [`yunsooJ/hy4.1-flash-220b-gsq-rco-qb2`](https://huggingface.co/yunsooJ/hy4.1-flash-220b-gsq-rco-qb2) (`tt-model-manager` schema `5.1`, `kind: http-server`, Tenstorrent Community Catalog listed)
+> **Published Package**: [`yunsooJ/hy4.1-flash-220b-gsq-rco-qb2`](https://huggingface.co/yunsooJ/hy4.1-flash-220b-gsq-rco-qb2) (`V3` commit `5a9169d`, `tt-model-manager` schema `5.1`, `kind: http-server`, Tenstorrent Community Catalog listed; 4 profiles: `zero-pcie-dfly` default, `zero-pcie-novision`, `zero-pcie-nodfly`, `zero-pcie-sweet-v2`)
 > **Launch Command**: `tt-model serve yunsooJ/hy4.1-flash-220b-gsq-rco-qb2`
 > **Target Silicon**: Tenstorrent QuietBox 2 (`2× P300c` = 4 Blackhole ASICs, 480 Tensix tiles, 2,400 RISC-V cores, 8-link Ethernet ring @ 1350 MHz AICLK; Ryzen 7 9700X Zen 5 AVX-512, 249 GiB DDR5)
 
@@ -16,7 +16,8 @@ Every claim in this report is backed by sanitized raw JSON receipts under [`../r
 
 | Gate / Suite | Scope | Status | Key Verified Result | Primary Receipt |
 |---|---|---:|---|---|
-| **Gate 1 — Packer** | Direct BF16 -> `orig_rco_hq_sweet_v2` (`<= 115 GiB`, 64B align, `0 BFP2`) | **PASS** | `107.67 GiB` weights + `6.75 GiB` KV = `114.42 / 115.0 GiB`; `0` align/cos violations | [`gate1_packer_sweet_v2_receipt.json`](../receipts/gate1_packer_sweet_v2_receipt.json) |
+| **V3 Gate 1–4 (`sweet_v3` Default)** | `93.04 GiB` pack + Dual-Slot `2×256K` + `4:1` On-Chip Indexer + `B=2×4` DFly2.1 + Vision | **PASS** | `3,966.5/4,080 MiB/ch`, `KL=0.0`, `4/4` NIAH `4K–256K`, `256K` warm `350 ms / 1.01 s`, `B=2×4` `91.3 / 81.1 t/s`, Math `10/10`, Py `6/6`, KO `3/3`, `39.57°C` | [`V3_GOAL_SUMMARY_RECEIPT.json`](../receipts/V3_GOAL_SUMMARY_RECEIPT.json) · [`v3_gate4_c1_v2_receipt.json`](../receipts/v3_gate4_c1_v2_receipt.json) · [`v3_gate4_c2b_2x256k_receipt.json`](../receipts/v3_gate4_c2b_2x256k_receipt.json) |
+| **V2 Gate 1 — Packer (`sweet_v2`)** | Direct BF16 -> `orig_rco_hq_sweet_v2` (`<= 115 GiB`, 64B align, `0 BFP2`) | **PASS** | `107.67 GiB` weights + `6.75 GiB` KV = `114.42 / 115.0 GiB`; `0` align/cos violations | [`gate1_packer_sweet_v2_receipt.json`](../receipts/gate1_packer_sweet_v2_receipt.json) |
 | **Gate 2 — Firmware** | ABI v3 static checks + 40/40 silicon microbenches + SWA-1024 ELF | **PASS** | `0` forbidden FP, `0/480` canary, `B1=0.385 ms/L`, `B8=0.829 ms/L`, `0` ETH retrains | [`gate2_firmware_final_static.json`](../receipts/gate2_firmware_final_static.json) · [`gate2_firmware_shared_kv_receipt.json`](../receipts/gate2_firmware_shared_kv_receipt.json) |
 | **Gate 3 — BF16 Oracle** | Pure BF16/FP32 reference parity (Engram, 42L cosines, logits, greedy) | **PASS\*** | Mean logits `cos = 0.9910` (`ko 0.9942`, `en 0.9878`), **`16/16` greedy**, `8/8` Engram hash | [`gate3_parity_receipt.json`](../receipts/gate3_parity_receipt.json) |
 | **Gate 4 — Production** | Decode perf, 100% lossless DFly2.1, SWA-1024, 4K–128K NIAH, 0-VRAM Vision | **PASS** | `85.53 avg / 123.83 peak tok/s`, `5/5` + `2/2` bit-exact, warm 128K `1.77 s` (`927×`) | [`gate4_prod_receipt.json`](../receipts/gate4_prod_receipt.json) · [`gate4_swa1024_parity_receipt.json`](../receipts/gate4_swa1024_parity_receipt.json) |
@@ -86,8 +87,45 @@ Full implementation chronology is documented in [Log 02](../logs/02_bare_metal_f
 
 ---
 
-## 5. Unresolved Items & Scope Notes
+## 5. V3 Upgrade: Dual-Slot `2×256K` Zero-PCIe, On-Chip 4:1 Auto-Indexer & `B=2×4` Concurrent DFly2.1 (`orig_rco_hq_sweet_v3`)
 
-- **GPQA-Diamond Stratified Sample Size**: GPQA-Diamond was evaluated on a deterministic `seed=42` domain-stratified subset of `50/198` questions (matching exact domain proportions: 22 Physics, 23 Chemistry, 5 Biology) to bound wall time under `max_tokens = 32,768`; full 198-question evaluation remains optional future work.
+![Hy4.1-flash V3 frees 14.63 GiB GDDR6 for 2x256K Zero-PCIe, sub-second warm TTFT, and B=2x4 DFly2.1](../../../site/assets/charts/chart_hy4_v3_upgrade.svg)
+
+*Sources: [`V3_GOAL_SUMMARY_RECEIPT.json`](../receipts/V3_GOAL_SUMMARY_RECEIPT.json), [`v3_gate1_packer_receipt.json`](../receipts/v3_gate1_packer_receipt.json), [`v3_gate2_firmware_static_v2.json`](../receipts/v3_gate2_firmware_static_v2.json), [`v3_gate3_parity_receipt.json`](../receipts/v3_gate3_parity_receipt.json), [`v3_gate4_c1_v2_receipt.json`](../receipts/v3_gate4_c1_v2_receipt.json), [`v3_gate4_c2a_niah_256k_receipt.json`](../receipts/v3_gate4_c2a_niah_256k_receipt.json), [`v3_gate4_c2b_2x256k_receipt.json`](../receipts/v3_gate4_c2b_2x256k_receipt.json), [`v3_gate4_c3_ko_sanity.json`](../receipts/v3_gate4_c3_ko_sanity.json), and [`v3_quality_math_code.json`](../receipts/v3_quality_math_code.json).*
+
+While `orig_rco_hq_sweet_v2` (`107.67 GiB` weights) maximized single-stream weight precision for Matched-32K benchmarks, its `3,446.5 MiB/ch` weight footprint left GDDR6 room for only a single `128K` on-chip KV slot and fell back off Zero-PCIe at long contexts. The **V3 architecture (`orig_rco_hq_sweet_v3`, now the default production profile on `yunsooJ/hy4.1-flash-220b-gsq-rco-qb2`, commit `5a9169d`)** re-allocates `22` mid-to-late MoE tensors from `BFP8` to `BFP4` (`674 BFP8 + 74 BFP4`, still strictly **`0 BFP2`** and **`0 IQ3`**), trimming weights by **`-14.625 GiB`** (`107.666 → 93.041 GiB`, `2,978.49 MiB/ch`) while preserving `KL = 0.0` and `16/16` exact greedy parity against the pure BF16 Golden Oracle.
+
+### Five V3 Architectural Upgrades
+
+1. **On-Chip 4:1 Compressed Auto-Indexer (`IDX_K_POOL`)**: Sparse attention top-2048 token selection now runs directly across all 5 Baby RISC-V cores on-chip (`cnt=2048, sorted=1, tail=1, c0_vs_c1_diff=0, grp514_nz=128/128`, `1.246 ms` at `L0`), keeping `32K / 128K / 256K` decode permanently on the Zero-PCIe fast path at **`56.01 / 53.93 / 49.42–51.37 tok/s`** (`tau = 3.53–3.97`) instead of falling back to `10–18 tok/s` host-assisted decode.
+2. **Dual-Slot `2×256K` Zero-PCIe KV + `BH_HY4_OP_KV_DUMP` / BAR4 WC Path B Restore**: The freed `468 MiB/ch` accommodates **`926.00 MiB/ch`** of Dual-Slot `2×256K` KV + compressed Indexer residency plus `62.00 MiB/ch` static runtime/prefill scratch = **`3,966.49 / 4,080.00 MiB/ch`** (**`+113.51 MiB/ch = 3.55 GiB`** headroom across 4 chips; `31.04 GiB/chip` live GDDR6). New firmware op `BH_HY4_OP_KV_DUMP` (`7.06 / 6.76 GB/s` device-to-host DMA) parks cold slots into host DDR5, and parallel BAR4 write-combining Path B DMA restores `32K / 128K / 256K` slots at **`21.6–21.7 GB/s`** aggregate (`731.6 ms` DMA for `256K`), delivering **`<= 1.0 s` `256K` warm TTFT** (`349.8 ms` Path A on-chip hit, `0.964–1.006 s` Path B RAM restore).
+3. **True Dual-User `B=2×4` Concurrent DFly2.1 Scheduling**: Lock-free dual-slot Zero-PCIe scheduling pairs two active `B=2×4` speculative streams on-chip simultaneously (`v3_dual_slot_b2x4_bitexact`: `top1 = 8/8`, `min_hfinal_cos = 1.000000`):
+   - **Short-Context Concurrent**: `overlap = 1.0`, `100%` bit-exact greedy parity on both streams, zero cross-slot leakage, **`35.34 + 55.97 = 91.31 tok/s` sum** (`65.83 tok/s` wall aggregate).
+   - **Dual `2×256K` Concurrent (`502,067` combined active tokens; Slot 0 = `257,147t`, Slot 1 = `244,920t`)**: `overlap = 1.0`, warm TTFT **`669.2 ms` (A) / `344.4 ms` (B)**, **`42.19 + 38.92 = 81.11 tok/s` sum** (`69.51 tok/s` wall aggregate), zero cross-slot contamination (User A recalled `9643 Hz` cleanly; User B's `no_think` reply blended two numbers `3540`/`2954` into `3549 Hz` within its own oceanography document with zero Slot-0 leakage).
+4. **Thread-Safe LRU OpenMP BPE Prefix Tokenizer Cache**: Eliminates `~1.4 s` repeated CPU BPE tokenization latency on `256K` multi-turn requests, directly unlocking **`226–350 ms`** Path A warm TTFT across `4K–256K` contexts.
+5. **Lock-Free Atomic-Page `Hy4RopeCache` (`>1M` Context)**: Prewarmed lock-free RoPE tables through `pos = 262,143` with atomic concurrent extension beyond `300K` (`max_err = 2.98e-8`, zero data races).
+
+### V3 (`orig_rco_hq_sweet_v3`) vs V2 (`orig_rco_hq_sweet_v2`) Side-by-Side Comparison
+
+| Dimension | V3 Default (`orig_rco_hq_sweet_v3`) | V2 Precision Preset (`orig_rco_hq_sweet_v2`) |
+|---|---|---|
+| **Serve Profile** | `zero-pcie-dfly` *(default)*, `novision`, `nodfly` | `zero-pcie-sweet-v2` *(optional)* |
+| **Weights (`0 BFP2`, `0 IQ3`)** | **`93.04 GiB`** (`23.26 GiB/chip`, `2,978.5 MiB/ch`, **`-14.63 GiB`**) | `107.67 GiB` (`26.92 GiB/chip`, `3,446.5 MiB/ch`) |
+| **Format Split (`BFP8` / `BFP4`)** | `674 BFP8` (`21.53 GiB`) + `74 BFP4` (`71.51 GiB`) · MoE: `2L` 8/8 (`L21, L24`), `4L` 4/8 (`L25, L35, L40, L41`), `35L` 4/4 | `696 BFP8` (`52.61 GiB`) + `52 BFP4` (`55.05 GiB`) · MoE: `6L` 8/8, `18L` 4/8, `17L` 4/4 |
+| **On-Chip KV & Headroom** | **Dual-Slot `2×256K` + `4:1` Indexer (`926 MiB/ch`)** · `3,966.5 / 4,080 MiB/ch` (`+3.55 GiB` free) | Single-Slot `1×128K` (`6.75 GiB` total) · `114.42 / 115.0 GiB` |
+| **Concurrent On-Chip Users** | **2 simultaneous streams (`B=2×4`, up to `502K` active tokens)** | 1 active on-chip stream (`B=1×8`) |
+| **Warm TTFT (`32K / 128K / 256K`)** | **Path A: `333 / 337 / 350 ms`** · **Path B RAM: `285 / 525 / 964–1,006 ms`** | `625 ms` (`32K`) / `1,775 ms` (`128K`) / host-paged `256K` |
+| **Long-Ctx Decode (`32K / 128K / 256K`)** | **`56.01 / 53.93 / 49.42–51.37 tok/s`** (Zero-PCIe + 4:1 Indexer) | `13.33 tok/s` (`32K` host-assisted) |
+| **Short-Ctx & Dual-User Decode** | `90.13` math / `86.85` KO / `77.60` code (`B=1`); **`91.31` short / `81.11` `2×256K`** (`B=2×4` sum) | `85.53 avg / 123.83 peak tok/s` (`B=1` `5L DFly2.1`) |
+| **0-VRAM CPU Vision (`SigLIP2`)** | **`610.0 ms` TTFT** (`0.0 MiB` GDDR6, OCR `7429`) | `1,354.6 ms` TTFT (`0.0 MiB` GDDR6, OCR `7429`) |
+| **Verified Quality & Oracle** | `KL = 0.0`, `16/16` greedy, `18/20` top-20, Math **`10/10`**, Python **`6/6`**, KO **`3/3` (`0` Hanzi)** | **Matched-32K AIME25 `100%`, GPQA `96%`, ARC-C `97.99%`, KMMLU Direct `70.89%` / HARD CoT `73.33%`** |
+| **Peak Die Temp / Fabric** | **`39.57°C`** (`<= 85°C`), `0/480` canary, `0` ETH retrains | `42.01°C` (`<= 85°C`), `0/480` canary, `0` ETH retrains |
+
+---
+
+## 6. Unresolved Items & Scope Notes
+
+- **Matched-32K Full Re-Evaluation on `sweet_v3`**: Full Matched-32K AIME25 (`30Q`), GPQA-Diamond (`50Q`), ARC-Challenge (`299Q`), and 45-subject KMMLU (`3,240Q`) were formally run on `orig_rco_hq_sweet_v2`; `orig_rco_hq_sweet_v3` is separately verified via Gate 3 BF16 Golden Oracle (`KL = 0.0`, `16/16` greedy, `18/20` top-20), Math `10/10`, Executable Python `6/6`, Korean `3/3` (`0` Hanzi), and `4/4` NIAH `4K–256K`, and the `zero-pcie-sweet-v2` profile remains directly selectable when Matched-32K parity receipts are required.
+- **GPQA-Diamond Stratified Sample Size (`sweet_v2`)**: GPQA-Diamond was evaluated on a deterministic `seed=42` domain-stratified subset of `50/198` questions (matching exact domain proportions: 22 Physics, 23 Chemistry, 5 Biology) to bound wall time under `max_tokens = 32,768`; full 198-question evaluation remains optional future work.
 - **KMMLU CoT Token Budget**: Because Hy4.1-flash's high-effort reasoning averages `1,398–2,493` tokens on Korean multiple-choice questions, `max_tokens >= 4096` is recommended for CoT evaluation to avoid truncation on verbose legal/taxation subjects.
-- **Cold Long-Context Prefill**: Cold 128K prefill runs at `78.8 tok/s` (`27.4 min`), whereas warm 8-slot RAM restore drops 128K TTFT to `1.77 s` (`927.1×`); implementing fused tiled prefill kernels (analogous to `bh-gsq-tp4` M11/M12) is the next throughput lever for cold 128K–1M ingestion.
+- **Cold Long-Context Prefill**: V3 improved cold `128K` prefill `2.27×` over V2 (`78.8 → 179.2 tok/s`) and delivers `114–174 tok/s` at `256K`, while Path A (`350 ms`, `6,450×`) and Path B (`0.964–1.006 s`) eliminate cold wait on repeated prefixes; implementing fused tiled prefill kernels (analogous to `bh-gsq-tp4` M11/M12) remains the next throughput lever for cold `256K–1M` ingestion.

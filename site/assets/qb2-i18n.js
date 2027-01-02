@@ -40,8 +40,8 @@
         openCta: "Open Interactive Report →",
         dsTitle: "DeepSeek-V4.1-Flash 748.5B Teardown",
         dsDesc: "Full 6-stage hardware simulator, 128 GiB GDDR6 + 256 GB DDR5 memory map, 7 expandable failure autopsies, and SmartQueue preemption.",
-        hy4Title: "Hy4.1-flash 220B Zero-BFP2 & DFly2.1",
-        hy4Desc: "Interactive 42-layer precision explorer, 114.42/115 GiB zero-BFP2 memory map, bit-exact DFly2.1 speculation, Matched-32K & KMMLU tables, and 0-VRAM Vision.",
+        hy4Title: "Hy4.1-flash 220B V3 Dual-Slot 2x256K & B=2x4",
+        hy4Desc: "V3 sweet_v3 (93.04 GiB, Dual-Slot 2x256K, 4:1 on-chip Indexer, 350 ms / 1.01 s warm TTFT, 610 ms Vision) + V2 sweet_v2 Matched-32K (100% AIME25 / 96% GPQA) & 42-layer map.",
         qwenTitle: "Qwen4-35B-A3B tt-lab 1M Prefill X-Ray",
         qwenDesc: "Interactive 1M stage breakdown workbench, linear/log context scaling SVG, SFPU strip_max + 512 Min-Heap firmware diagrams, and profile selector.",
         qwenGsqTitle: "Qwen4-35B-A3B Blackhole GSQ-RCO Study",
@@ -61,7 +61,8 @@
         svg8: "Qwen4-35B-A3B Quality vs Bitwidth & DFlash Throughput Pareto Frontier",
         svg9: "Phase C Real 4x P300c Validation (R²=0.9995 KL, 511.7 tok/s DFlash-2, 1-Phase FPU & Chip-0 Microbench)",
         svg10: "Blackhole-Native GSQ-RCO Principles: 5-Stage Pipeline, Block-Internal GSQ & MCKP Convex Hull",
-        svg11: "100% QB2-Standalone MiniCPM5-15B Real Silicon (R²=0.99992) & Qwen4 vs MiniCPM5 Causal Matrix"
+        svg11: "100% QB2-Standalone MiniCPM5-15B Real Silicon (R²=0.99992) & Qwen4 vs MiniCPM5 Causal Matrix",
+        svg12: "Hy4.1-flash V3 (sweet_v3 93.04 GiB): Dual-Slot 2x256K GDDR6 Budget, Sub-Second Warm TTFT & B=2x4 DFly2.1"
       },
       ctrl: { play: "Play", pause: "Pause", step: "+1 Step", model: "Model", stage: "Mode", dvfs: "AICLK DVFS", format: "Format", copy: "Copy", copied: "Copied" },
       badge: { measured: "Measured", spec: "Official Spec", derived: "Derived" },
@@ -182,8 +183,8 @@
         openCta: "리포트 보기 →",
         dsTitle: "DeepSeek-V4.1-Flash 748.5B 아키텍처 분석",
         dsDesc: "6단계 하드웨어 시뮬레이터, 128 GiB GDDR6 + 256 GB DDR5 메모리 배치, 7가지 핵심 병목 해결 사례와 SmartQueue 선점 스케줄링.",
-        hy4Title: "Hy4.1-flash 220B Zero-BFP2 · DFly2.1",
-        hy4Desc: "42층 정밀도 탐색기, 114.42/115 GiB Zero-BFP2 메모리 배치, 비트 일치 DFly2.1 투기 디코딩, Matched-32K 및 KMMLU 성적표, 0-VRAM 비전.",
+        hy4Title: "Hy4.1-flash 220B V3 듀얼 2x256K · B=2x4",
+        hy4Desc: "V3 sweet_v3(93.04 GiB, 듀얼 2x256K, 온칩 4:1 인덱서, 256K 웜 350 ms/1.01초, 비전 610 ms) + V2 sweet_v2 Matched-32K(AIME25 100%/GPQA 96%) 및 42층 맵.",
         qwenTitle: "Qwen4-35B-A3B tt-lab 1M 프리필 최적화",
         qwenDesc: "1M 구간별 실측 프로파일 탐색기, 선형·로그 스케일링 차트, SFPU strip_max·512 최소 힙 구조도와 프로파일 전환 명령.",
         qwenGsqTitle: "Qwen4-35B-A3B Blackhole GSQ-RCO 연구",
@@ -203,7 +204,8 @@
         svg8: "Qwen4-35B-A3B 비트폭·DFlash 처리량 대비 품질 파레토 프론티어",
         svg9: "Phase C 4x P300c 실리콘 실측 검증 (R²=0.9995 KL, 511.7 tok/s DFlash-2, 1-Phase FPU)",
         svg10: "Blackhole 네이티브 GSQ-RCO 원리: 5단계 파이프라인 · 블록 내부 GSQ · MCKP 볼록 껍질",
-        svg11: "100% QB2 단독 MiniCPM5-15B 실리콘 실측(R²=0.99992) 및 Qwen4 대 MiniCPM5 인과 매트릭스"
+        svg11: "100% QB2 단독 MiniCPM5-15B 실리콘 실측(R²=0.99992) 및 Qwen4 대 MiniCPM5 인과 매트릭스",
+        svg12: "Hy4.1-flash V3 (sweet_v3 93.04 GiB): 듀얼 슬롯 2x256K 예산, 1초 미만 웜 TTFT 및 B=2x4 DFly2.1"
       },
       ctrl: { play: "재생", pause: "일시정지", step: "+1 스텝", model: "모델", stage: "모드", dvfs: "AICLK 클럭", format: "포맷", copy: "복사", copied: "복사됨" },
       badge: { measured: "실측", spec: "공식 스펙", derived: "계산치" },
@@ -324,8 +326,8 @@
         openCta: "詳細レポートを開く →",
         dsTitle: "DeepSeek-V4.1-Flash 748.5B 完全解剖",
         dsDesc: "6ステージ・ハードウェアシミュレータ、128 GiB GDDR6 + 256 GB DDR5 配置図、7つの失敗解剖と SmartQueue。",
-        hy4Title: "Hy4.1-flash 220B Zero-BFP2 & DFly2.1",
-        hy4Desc: "42層精度エクスプローラ、114.42/115 GiB Zero-BFP2 メモリ配置、ビット一致 DFly2.1、Matched-32K・KMMLU 実測表、0-VRAM ビジョン。",
+        hy4Title: "Hy4.1-flash 220B V3 デュアル 2x256K & B=2x4",
+        hy4Desc: "V3 sweet_v3（93.04 GiB・デュアル 2x256K・4:1 インデクサ・256K 350 ms/1.01 s・Vision 610 ms）＋V2 sweet_v2 Matched-32K（AIME25 100%/GPQA 96%）& 42 層マップ。",
         qwenTitle: "Qwen4-35B-A3B tt-lab 1M プリフィル X-Ray",
         qwenDesc: "1M ステージ別プロファイル探索機、線形/対数スケーリング SVG、SFPU strip_max＋512 最小ヒープ図解。",
         qwenGsqTitle: "Qwen4-35B-A3B Blackhole GSQ-RCO 研究",
@@ -345,7 +347,8 @@
         svg8: "Qwen4-35B-A3B ビット幅・DFlash 処理量 対 品質パレート境界",
         svg9: "Phase C 実 4x P300c シリコン検証（R²=0.9995 KL・511.7 tok/s DFlash-2・1-Phase FPU）",
         svg10: "Blackhole ネイティブ GSQ-RCO 原理：5 段階パイプライン・ブロック内 GSQ・MCKP 凸包",
-        svg11: "100% QB2 単独 MiniCPM5-15B 実シリコン検証（R²=0.99992）と Qwen4 対 MiniCPM5 因果マトリクス"
+        svg11: "100% QB2 単独 MiniCPM5-15B 実シリコン検証（R²=0.99992）と Qwen4 対 MiniCPM5 因果マトリクス",
+        svg12: "Hy4.1-flash V3（sweet_v3 93.04 GiB）：デュアル 2x256K 予算・1 秒未満 Warm TTFT・B=2x4 DFly2.1"
       },
       ctrl: { play: "再生", pause: "一時停止", step: "+1 ステップ", model: "モデル", stage: "モード", dvfs: "AICLK DVFS", format: "フォーマット", copy: "コピー", copied: "コピー済" },
       badge: { measured: "実測", spec: "公式仕様", derived: "算出" },
@@ -466,8 +469,8 @@
         openCta: "打开交互报告 →",
         dsTitle: "DeepSeek-V4.1-Flash 748.5B 深度拆解",
         dsDesc: "6 阶段硬件映射仿真器、128 GiB GDDR6 + 256 GB DDR5 内存映射、7 项故障复盘与 SmartQueue 抢占调度。",
-        hy4Title: "Hy4.1-flash 220B Zero-BFP2 与 DFly2.1",
-        hy4Desc: "42 层精度浏览器、114.42/115 GiB 零 BFP2 显存图、逐位一致 DFly2.1、Matched-32K 与 KMMLU 实测表及 0-VRAM 视觉。",
+        hy4Title: "Hy4.1-flash 220B V3 双槽 2x256K 与 B=2x4",
+        hy4Desc: "V3 sweet_v3（93.04 GiB、双槽 2x256K、片上 4:1 索引、256K 350 ms/1.01 s 热启动、视觉 610 ms）+ V2 sweet_v2 Matched-32K（AIME25 100%/GPQA 96%）与 42 层映射。",
         qwenTitle: "Qwen4-35B-A3B tt-lab 1M 预填充 X-Ray",
         qwenDesc: "1M 上下文阶段耗时探索器、线性/对数缩放 SVG、SFPU strip_max + 512 最小堆固件图与配置切换器。",
         qwenGsqTitle: "Qwen4-35B-A3B Blackhole GSQ-RCO 研究",
@@ -487,7 +490,8 @@
         svg8: "Qwen4-35B-A3B 位宽与 DFlash 吞吐-质量帕累托前沿",
         svg9: "Phase C 4x P300c 实硅验证（R²=0.9995 KL、511.7 tok/s DFlash-2、1-Phase FPU）",
         svg10: "Blackhole 原生 GSQ-RCO 原理：5 阶段流水线、块内 GSQ 与 MCKP 凸包",
-        svg11: "100% QB2 独立 MiniCPM5-15B 实硅验证（R²=0.99992）与 Qwen4 对比 MiniCPM5 因果矩阵"
+        svg11: "100% QB2 独立 MiniCPM5-15B 实硅验证（R²=0.99992）与 Qwen4 对比 MiniCPM5 因果矩阵",
+        svg12: "Hy4.1-flash V3（sweet_v3 93.04 GiB）：双槽 2x256K 预算、亚秒级热启动与 B=2x4 DFly2.1"
       },
       ctrl: { play: "播放", pause: "暂停", step: "+1 步", model: "模型", stage: "模式", dvfs: "AICLK DVFS", format: "格式", copy: "复制", copied: "已复制" },
       badge: { measured: "实测", spec: "官方规格", derived: "推导" },

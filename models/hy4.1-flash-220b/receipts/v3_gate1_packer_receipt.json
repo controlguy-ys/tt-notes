@@ -1,0 +1,55 @@
+{
+  "gate": "gate1_packer_v3",
+  "timestamp_utc": "2027-01-01T17:17:29.750573+00:00",
+  "pass": true,
+  "cache_dir": "/opt/bh-hy4/cache/orig_rco_hq_sweet_v3",
+  "preset": "orig_rco_hq_sweet_v3",
+  "weights_total_gib": 93.0413,
+  "weights_max_channel_mib": 2978.49,
+  "two_x_256k_budget": {
+    "weights_mib_ch": 2978.49,
+    "kv_2x256k_slots_mib_ch": 926.0,
+    "static_rt_and_pf_scratch_mib_ch": 62.0,
+    "projected_total_mib_ch": 3966.49,
+    "channel_limit_mib": 4080.0,
+    "headroom_mib_ch": 113.51,
+    "headroom_4chip_gib": 3.55
+  },
+  "bfp2_count": 0,
+  "iq3_tq1_count": 0,
+  "format_breakdown": {
+    "BFP8_b": {
+      "count": 4762,
+      "total_bytes": 23121444864,
+      "total_gib": 21.533524,
+      "chip_gib": 5.383381
+    },
+    "BFP4_b": {
+      "count": 37888,
+      "total_bytes": 76780929024,
+      "total_gib": 71.507812,
+      "chip_gib": 17.876953
+    }
+  },
+  "quality": {
+    "avg_cos_all": 0.999394,
+    "min_cos_all": 0.99384,
+    "min_cos_all_name": "L23.moe_dn",
+    "avg_cos_bfp8": 0.999971,
+    "avg_cos_bfp4": 0.994134,
+    "min_cos_bfp4": 0.99384
+  },
+  "legacy_binary_audit": {
+    "rc": 0,
+    "out_path": "/opt/bh-hy4/eval/v3_gate1_legacy_detail.json",
+    "stdout_tail": [
+      "=== Gate 1 Packer Audit: PASS ===",
+      "  GDDR6 weights: 93.0413 GiB | per-chip: [23.2603, 23.2603, 23.2603, 23.2603] GiB | projected w/ 1M KV: 124.1213 / 127.5 GiB",
+      "  Formats: {'BFP8': 674, 'BFP4': 74} | BFP2=0 | align_err=0 | cos_err=0",
+      "    BFP4: n=74 avg_cos=0.9941341 min_cos=0.9938400 (L23.moe.dn)",
+      "    BFP8: n=674 avg_cos=0.9999714 min_cos=0.9999580 (L1.moe_router)",
+      "  Receipt saved: /opt/bh-hy4/eval/v3_gate1_legacy_detail.json"
+    ]
+  },
+  "failures": []
+}
